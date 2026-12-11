@@ -59,13 +59,13 @@ For an HTTP / HTTPS proxy expressed as an `http://` or `https://` link, use **Cu
 ## Import another subscription or profile file {#other-subscription}
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-import-link-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="Import from link and the Save checkmark in FlClash for oixCloud">
-    <img src="/illustrations/flclash-import-link-en.svg?v=20261127-5" alt="Import from link and the Save checkmark in FlClash for oixCloud" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/flclash-import-link-en.svg?v=20261210-1" target="_blank" rel="noopener" aria-label="Import from link and the Save checkmark in FlClash for oixCloud">
+    <img src="/illustrations/flclash-import-link-en.svg?v=20261210-1" alt="Import from link and the Save checkmark in FlClash for oixCloud" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
 
-1. Copy the provider’s complete Clash / mihomo subscription URL. For an ordinary oixCloud subscription, copy the main **Clash/Stash** row under [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details). The Provider URL supplies nodes to an existing profile.
+1. Copy the provider’s complete Clash / mihomo subscription URL. For an ordinary oixCloud subscription, select **Clash / Stash** under [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details) and copy the **Full profile**. The **Node list** supplies nodes to an existing profile.
 2. Open **Profiles → Add Profile → Link**, paste the URL and confirm. For a QR code, choose the image on desktop or scan it on an Android phone. Choose **File** for a downloaded YAML file.
 3. Wait for download and validation to succeed, select the new profile in the list, then start or apply the client.
 4. Open **Proxies**, select a node in this profile's groups and verify the rule and outbound with a new connection. To return to managed nodes, select the oixCloud managed profile in **Profiles** again.

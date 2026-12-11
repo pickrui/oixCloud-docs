@@ -24,7 +24,7 @@ For an HTTP / HTTPS proxy, manual entry is the clearest option. **Link** recogni
 
 ## Add a third-party subscription {#third-party-subscription}
 
-1. Copy the provider’s complete Clash, Surge or sing-box subscription URL. For an ordinary oixCloud subscription, copy the main URL for that format under [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details). For managed nodes, [sign in to oixCloud](/en/oixflow/connect).
+1. Copy the provider’s complete Clash, Surge or sing-box subscription URL. For an ordinary oixCloud subscription, select **Clash / Stash** under [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details) and copy the **Full profile**. For managed nodes, [sign in to oixCloud](/en/oixflow/connect).
 2. Open **Proxies → Servers → Add → Link**, paste the URL and choose **Continue**. A subscription QR code can also be read through **QR Code**.
 3. If the provider requires **Remnawave HWID**, understand that enabling it sends this device's identifier to that subscription over HTTPS, then enable it as needed. Leave it off when ordinary import does not require it.
 4. Wait for download and parsing to finish. Expand the new subscription under **Servers**, check its name and node count, then select a node on Home and verify the connection.

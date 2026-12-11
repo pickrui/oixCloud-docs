@@ -6,9 +6,19 @@ description: Choose a subscription format, filter nodes, restore defaults and un
 
 ## Choose how to connect
 
-oixFlow, FlClash for oixCloud, the integrated OpenClash build, oixClash on Merlin routers and oixCloud Helper can sign in to retrieve managed profiles. For another compatible client, open [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details), copy the full main subscription URL for its format and [import it](/en/start/quick-start#import-subscription). Use [Subscription Management](https://oixcloud.com/user/sub_manage) to manage individual URLs and filters. **Copy Token** there copies only the subscription token.
+oixFlow, FlClash for oixCloud, the integrated OpenClash build, oixClash on Merlin routers and oixCloud Helper can sign in to retrieve managed profiles. For another compatible client, open [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details), select your client, copy the **Full profile** (the **Universal subscription** for Shadowrocket) and [import it](/en/start/quick-start#import-subscription). Use [Subscription Management](https://oixcloud.com/user/sub_manage) to manage individual URLs and filters. **Copy Token** there copies only the subscription token.
 
-A full profile and a Provider node list serve different purposes. A Provider must be referenced by an existing client configuration; it is not a complete runnable profile. An Access Token is a sign-in credential, not a subscription URL.
+The **Full profile** and the **Node list** serve different purposes. A node list contains only nodes and must be referenced by an existing client profile. It cannot run on its own. If a row warns that the URL or its node list has changed format, restore that URL’s default format in Subscription Management before copying it. Unmarked URLs are unaffected. An Access Token is a sign-in credential, not a subscription URL.
+
+### Third-party apps on iPhone, iPad or Apple TV {#fusion-dns}
+
+On iPhone, iPad and Apple TV, supported third-party apps can also receive some Fusion nodes. Some of these nodes only connect with matching DNS settings:
+
+- **Full Profile:** It already includes the DNS settings these nodes need. No separate module is required.
+- **Shadowrocket’s Universal Subscription, or the Node List in Loon, Stash or Surge:** In [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details), select your client. On the **DNS Module** row, select **Import**, or select **Copy** and add it in the app. In Loon, look for **DNS Plugin**. For Stash, use **DNS Override** on the **Clash / Stash** tab. If you configured a custom proxy-server DNS resolver in Stash, disable that setting or switch to the default full profile.
+- **Quantumult X Node List:** A module cannot change DNS in Quantumult X. Switch to the full profile to connect to Fusion nodes that need these DNS settings.
+
+The DNS module appears only if your plan includes Fusion and a module is available for the client. Like your subscription URL, the module URL is private. Do not share it.
 
 ## A node appears in the website’s node list but is missing from the client’s proxy list {#missing-nodes}
 
@@ -17,7 +27,7 @@ A full profile and a Provider node list serve different purposes. A Provider mus
 3. On the **oixCloud** account page, select **Refresh Nodes** in oixFlow on iPhone or iPad, or **Refresh nodes** in FlClash for oixCloud. In older FlClash for oixCloud builds with separate **Refresh** and **Sync** actions, select **Sync**. In an ordinary subscription client, update the imported URL and select the updated profile.
 4. Search for the same name again in the client. If it is still missing, include the client version, subscription format and whether the node appeared in the preview when contacting support. Keep the full subscription URL private.
 
-Ordinary third-party subscriptions can include **Edge, Home ISP and the account’s dedicated IPs**, subject to plan permissions, format and filters. For CIA, IXP, Fusion or GIA, sign in to a dedicated client that supports the line. If your plan includes IXP but Smart Selection only shows Fusion, retain IXP alongside the other lines you want. For your own forwarder, see [IXP connection options](/en/account/ixp).
+Ordinary third-party subscriptions can include **Edge, Home ISP and the account’s dedicated IPs**, subject to plan permissions, format and filters. Supported third-party apps on iPhone, iPad and Apple TV can also receive some Fusion nodes, which do not appear in the web filter preview. For the remaining Fusion nodes and advanced lines such as CIA, IXP and GIA, use a dedicated client that supports the line. If your plan includes IXP but Smart Selection only shows Fusion, retain IXP alongside the other lines you want. For your own forwarder, see [IXP connection options](/en/account/ixp).
 
 ## Configure a filter
 
@@ -54,7 +64,7 @@ See the illustrations for [oixFlow](/en/oixflow/proxies#update-and-filter) and [
 | Address type | Without custom conditions |
 | --- | --- |
 | Official-client smart subscription | Uses Smart Selection's default lines by plan:<br>• **Plans with Fusion**: permitted Fusion and GIA (without dedicated IPs or Home ISP)<br>• **Plans with CIA / IXP**: CIA + IXP (without dedicated IPs or Home ISP)<br>• **Plans with Edge only**: Edge, Home ISP nodes eligible for default inclusion and the account's dedicated IPs<br>Only if that default set is empty does it fall back to permitted nodes eligible for default inclusion. |
-| Ordinary personal subscription URL | Returns permitted nodes eligible for default inclusion in that subscription format, without an additional custom filter. |
+| Ordinary personal subscription URL | Returns permitted nodes eligible for default inclusion in that subscription format, without an additional custom filter. In third-party apps on iPhone, iPad and Apple TV, plans with Fusion receive only Fusion nodes by default. Only if none is available does it fall back to those nodes. |
 
 In oixFlow, FlClash for oixCloud and macOS Helper, confirming **Restore default** clears the draft. To replace a saved custom filter with Smart Selection, select **Save** and wait for the managed nodes to update.
 

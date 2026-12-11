@@ -24,7 +24,7 @@ HTTP／HTTPS 代理在「手动」中填写最清楚。「链接」入口只有�
 
 ## 添加第三方订阅 {#third-party-subscription}
 
-1. 复制提供方给出的完整 Clash、Surge 或 sing-box 订阅网址。使用 oixCloud 普通订阅时，在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)复制对应格式的主订阅；使用托管节点可直接[登录账户](/oixflow/connect)
+1. 复制提供方给出的完整 Clash、Surge 或 sing-box 订阅网址。使用 oixCloud 普通订阅时，在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中「Clash / Stash」，复制「完整配置」；使用托管节点可直接[登录账户](/oixflow/connect)
 2. 打开「代理 → 服务器 → 添加 → 链接」，粘贴 URL，点「继续」；订阅二维码也可从「二维码」入口读取
 3. 若提供方要求 `Remnawave HWID`，先了解开启后会经 HTTPS 向该订阅发送本机设备标识，再按需开启；普通导入无此要求时保持关闭
 4. 等待下载和解析完成，在「服务器」中展开新增订阅，核对名称与节点数量，再在主页选择其中的节点并验证连接

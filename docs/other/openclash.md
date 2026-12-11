@@ -53,7 +53,7 @@ LuCI 插件和代理内核可单独更新。找不到新菜单时，仅更新内
 
 ### 用普通订阅网址导入 {#import-url}
 
-1. 在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)复制 Clash/Stash 的完整主订阅网址。它可以直接作为配置导入；下方 Provider 地址需要已有配置引用
+1. 在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中「Clash / Stash」，复制「完整配置」。它可以直接作为配置导入；「节点列表」需要已有配置引用
 2. 在 OpenClash「配置订阅」添加一项，填写「配置文件名」和「订阅地址」，保存后更新该项
 3. 到「运行状态」选中刚下载的配置并切换。要使用套餐内的 CIA、IXP、Fusion 或 GIA，请使用上面的账户登录方式。[普通订阅能看到哪些节点](/account/subscriptions#missing-nodes)
 

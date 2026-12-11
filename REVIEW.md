@@ -1,3 +1,9 @@
+# Fusion nodes for third-party apps on iPhone, iPad and Apple TV — 2026-12-10
+
+Updated the paired guides and illustrations for the User Center’s client tabs. The guides distinguish full profiles from node lists, explain which Fusion nodes supported Apple apps can receive, and cover the DNS steps for Shadowrocket, Loon, Stash, Surge and Quantumult X. The oixFlow guide names the Clash / Stash tab for ordinary subscriptions.
+
+Publish only after the new subscription page is live and DNS resolution for the affected Fusion nodes has been verified from a third-party client.
+
 # Homepage directory, article trail and theme restructure — 2026-11-27
 
 Reworked the theme for readability in both languages without changing article text, page paths, anchors or legacy fragment mappings. In articles, top-level ordered lists render as numbered steps, callouts use a tinted border and a title in their tone, the rule directly under the title is gone, table text is 15 px on wide screens, and a trail above each title names the section and, for app guides, the client (replacing `ClientBadge.vue`; oixFlow and FlClash for oixCloud hub pages keep the app mark). Section indexes show their "I want to → read" tables as linked cards; `markdown.mjs` marks two-column tables whose second column is one link per row. The homepage replaces the feature cards and task table with a search box and a directory of every section and article generated from `navigation.json`. Both homepages are now `search: false`, and `check-search.mjs` skips pages that opt out. The sidebar highlights the current page, the outline opens subheadings only under the section being read, and step connectors appear only below steps taller than one line. The logo in the navigation bar and hero is drawn in the brand color (`/logo.svg` remains the favicon), illustrations are dimmed in dark mode, and the homepage footer links to the user center, download center and support page. Brand colors are unchanged.

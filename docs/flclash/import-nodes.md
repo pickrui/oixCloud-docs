@@ -59,13 +59,13 @@ HTTP / HTTPS 代理的 `http://`、`https://` 链接请使用前面的「自定�
 ## 导入其他订阅或配置文件 {#other-subscription}
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-import-link-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud 的「从链接导入」表单和保存按钮">
-    <img src="/illustrations/flclash-import-link-zh.svg?v=20261127-5" alt="FlClash for oixCloud 的「从链接导入」表单和保存按钮" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/flclash-import-link-zh.svg?v=20261210-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud 的「从链接导入」表单和保存按钮">
+    <img src="/illustrations/flclash-import-link-zh.svg?v=20261210-1" alt="FlClash for oixCloud 的「从链接导入」表单和保存按钮" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
 
-1. 复制提供方给出的完整 Clash / mihomo 订阅网址。使用 oixCloud 普通订阅时，到[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)复制 Clash/Stash 主订阅那一行。Provider 地址用于给已有配置添加节点
+1. 复制提供方给出的完整 Clash / mihomo 订阅网址。使用 oixCloud 普通订阅时，到[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中「Clash / Stash」，复制「完整配置」。「节点列表」用于给已有配置添加节点
 2. 打开「配置 → 添加配置 → 链接」，粘贴网址并确认。使用二维码时，桌面端选择二维码图片，Android 手机可直接扫码。已有 YAML 文件可选「文件」
 3. 等待下载与校验成功，在配置列表中选中新配置，启动或应用客户端
 4. 打开「代理」，在这份配置对应的策略组中选择节点，使用新连接核对规则与出口。需要用回托管节点时，在「配置」中重新选中 oixCloud 托管配置

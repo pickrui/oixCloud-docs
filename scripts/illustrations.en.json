@@ -986,7 +986,13 @@
       "用户中心": "User Center",
       "订阅地址": "Subscription addresses",
       "二维码": "QR code",
-      "导入": "Import"
+      "导入": "Import",
+      "复制": "Copy",
+      "完整配置": "Full profile",
+      "节点、分流规则和策略组都有，导入就能用": "Nodes, rules and policy groups, ready to use after import",
+      "节点列表": "Node list",
+      "只有节点，在自己的配置里引用": "Nodes only, for use in your own profile",
+      "只在使用第三方客户端时需要": "Only needed for third-party clients"
     },
     "account-ticket": {
       "购买／支付问题": "Purchase or payment problem",
@@ -2423,20 +2429,20 @@
       ]
     ],
     "account-dashboard-subscription": [
-      "Copy the full subscription URL in the User Center",
+      "Copy the full profile in the User Center",
       "User Center → Subscription addresses",
       [
         [
           "Open the address list",
-          "It appears with an active plan. Dedicated clients can sign in directly."
+          "It appears with an active plan. Dedicated clients only need you to sign in."
         ],
         [
-          "Copy the client format",
-          "For Clash/Stash, paste the complete URL into the remote subscription field."
+          "Select your client",
+          "Clash / Stash is shown here. Each tab lists only the addresses that client uses."
         ],
         [
-          "Check the Provider heading",
-          "Use this list when an existing profile needs a node source."
+          "Copy the full profile",
+          "Paste it into the remote subscription field, or select Import to open the client."
         ]
       ]
     ],
@@ -2446,7 +2452,7 @@
       [
         [
           "Copy the full URL",
-          "For oixCloud, copy the main Clash/Stash URL under Subscription addresses."
+          "For oixCloud, select Clash / Stash under Subscription addresses and copy the Full profile."
         ],
         [
           "Paste and save",

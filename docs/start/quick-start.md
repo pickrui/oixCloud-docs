@@ -31,15 +31,15 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 
 ## 其他客户端导入订阅 {#import-subscription}
 
-1. 有生效套餐后，在[用户中心](https://oixcloud.com/user#subscription-details)展开「订阅地址」，找到你的客户端，例如 Clash/Stash
-2. 点该行的「复制」，在客户端添加远程订阅并粘贴完整地址。有「导入」按钮时也可以直接打开客户端。下方的 **Provider** 只供已有配置引用节点列表
-3. 更新并选中导入的配置。普通订阅可获取有权限且格式支持的 Edge、Home ISP 和已分配的独享 IP。要使用套餐内的 CIA、IXP、Fusion 或 GIA，请在支持的专用客户端登录
+1. 有生效套餐后，在[用户中心](https://oixcloud.com/user#subscription-details)展开「订阅地址」，选中你的客户端，例如「Clash / Stash」
+2. 点「完整配置」一行的「复制」（Shadowrocket 为「通用订阅」），在客户端添加远程订阅并粘贴。有「导入」按钮时也可以直接打开客户端。「节点列表」只供已有配置引用。如果该行提示地址或节点列表的格式已变更，先到[订阅管理](https://oixcloud.com/user/sub_manage)恢复该地址的默认格式，再复制
+3. 更新并选中导入的配置。普通订阅可获取有权限且格式支持的 Edge、Home ISP 和已分配的独享 IP，支持的 iPhone、iPad 和 Apple TV 第三方 App 还可获取部分 Fusion 节点。若只导入「节点列表」或使用 Shadowrocket 的「通用订阅」，请按 [DNS 设置说明](/account/subscriptions#fusion-dns)连接这些节点。要使用套餐内的其他高级节点，请在支持对应线路的专用客户端登录
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-dashboard-subscription-zh.svg?v=20261127-2" target="_blank" rel="noopener" aria-label="在用户中心复制 Clash/Stash 订阅地址，Provider 单独列在下方">
-    <img src="/illustrations/account-dashboard-subscription-zh.svg?v=20261127-2" alt="在用户中心复制 Clash/Stash 订阅地址，Provider 单独列在下方" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/account-dashboard-subscription-zh.svg?v=20261210-1" target="_blank" rel="noopener" aria-label="在用户中心选中 Clash / Stash，复制完整配置">
+    <img src="/illustrations/account-dashboard-subscription-zh.svg?v=20261210-1" alt="在用户中心选中 Clash / Stash，复制完整配置" width="1120" height="975" loading="lazy">
   </a>
-  <figcaption>以 Clash/Stash 为例，图中已隐藏订阅地址</figcaption>
+  <figcaption>以 Clash / Stash 为例，图中已隐藏订阅地址</figcaption>
 </figure>
 
 ## 怎么确认已经可用

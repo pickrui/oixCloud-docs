@@ -31,15 +31,15 @@ To use an Access Token, select **New Token** in [Access Token Management](https:
 
 ## Import a subscription in another client {#import-subscription}
 
-1. With an active plan, open **Subscription addresses** in the [User Center](https://oixcloud.com/user#subscription-details). Find your client, for example **Clash/Stash**.
-2. Select **Copy** on that row and paste the full URL into a new remote subscription in your client. If the row offers **Import**, you can open the client directly. Use the separate **Provider** list only when an existing configuration needs a node source.
-3. Update and select the imported profile. An ordinary subscription can include Edge, Home ISP and your assigned dedicated IPs, subject to your plan and format. For CIA, IXP, Fusion or GIA included in your plan, sign in to a supported dedicated client.
+1. With an active plan, open **Subscription addresses** in the [User Center](https://oixcloud.com/user#subscription-details). Select your client, for example **Clash / Stash**.
+2. Select **Copy** on the **Full profile** row (**Universal subscription** for Shadowrocket) and paste it into a new remote subscription in your client. If the row offers **Import**, you can open the client directly. Use the **Node List** only when an existing profile needs a node source. If the row warns that the URL or its node list has changed format, restore that URL’s default format in [Subscription Management](https://oixcloud.com/user/sub_manage) before copying it.
+3. Update and select the imported profile. An ordinary subscription can include Edge, Home ISP and your assigned dedicated IPs, subject to your plan and format. Supported third-party apps on iPhone, iPad and Apple TV can also receive some Fusion nodes. If you import only the **Node List** or use Shadowrocket’s **Universal Subscription**, follow the [DNS setup instructions](/en/account/subscriptions#fusion-dns) to connect to those nodes. For other advanced nodes in your plan, sign in to a dedicated client that supports the line.
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-dashboard-subscription-en.svg?v=20261127-2" target="_blank" rel="noopener" aria-label="Copy the Clash/Stash subscription URL in the User Center, above the separate Provider list">
-    <img src="/illustrations/account-dashboard-subscription-en.svg?v=20261127-2" alt="Copy the Clash/Stash subscription URL in the User Center, above the separate Provider list" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-dashboard-subscription-en.svg?v=20261210-1" target="_blank" rel="noopener" aria-label="Select Clash / Stash in the User Center and copy the full profile">
+    <img src="/illustrations/account-dashboard-subscription-en.svg?v=20261210-1" alt="Select Clash / Stash in the User Center and copy the full profile" width="1120" height="1100" loading="lazy">
   </a>
-  <figcaption>Clash/Stash example with the subscription URL hidden</figcaption>
+  <figcaption>Clash / Stash example with the subscription URL hidden</figcaption>
 </figure>
 
 ## Verify
