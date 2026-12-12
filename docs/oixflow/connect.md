@@ -8,25 +8,20 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 
 ## 安装与系统要求
 
-| 设备 | 最低系统 | 安装入口 |
-| --- | --- | --- |
-| iPhone | iOS 18.0 | [App Store](https://apps.apple.com/app/id6838819085) · [TestFlight](#testflight) |
-| iPad | iPadOS 18.0 | 同 iPhone |
+需要 iOS / iPadOS 18.0 或更高版本。先到[软件中心](https://oixcloud.com/client#apple)查看 oixFlow 的可用下载方式
 
-### 通过 TestFlight 安装或更新 {#testflight}
+### 自签安装 IPA {#self-sign}
 
-首次安装时，在 iPhone 或 iPad 上安装 [TestFlight](https://apps.apple.com/app/id899247664)，打开 [oixFlow 测试邀请](https://testflight.apple.com/join/CfGzSk6M)，点「接受」再点「安装」。已加入测试的用户可直接打开 TestFlight，在 oixFlow 旁点「更新」。首次加入需有测试名额，安装和更新都需要尚未过期且兼容当前系统的构建
+1. 点「下载自签 IPA」，将 `oixFlow.ipa` 导入自签工具
+2. 选择自己的证书和支持 VPN 的描述文件。若修改了应用包名（Bundle ID），确保与描述文件匹配
+3. **保留 VPN 扩展**，为它选择与扩展包名匹配的描述文件，再依次点「签名」「安装」
+4. 若系统提示需要开发者模式，到「设置 → 隐私与安全性 → 开发者模式」开启，重启并确认。首次在 oixFlow 连接时，允许添加 VPN 配置
 
-**中国大陆区 Apple ID 无法直接安装或更新**。Apple 已停用 oixFlow 在中国大陆的内部测试、外部测试和公开邀请。以下是用户分享的临时切换商店方法，能否安装或更新以 TestFlight 显示为准
+自签后的 Apple 登录和 iCloud 同步取决于签名保留的权限。若没有合适的证书或描述文件，可在 Surge、Shadowrocket、Loon、Quantumult X 或 Stash 3.4 及以上版本中[导入订阅](/start/quick-start#import-subscription)。使用 Fusion 时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作
 
-1. 用 iPhone 或 iPad 打开[商店地区选择页](https://www.liangjianghu.com/searchads-appstore-switch)，点「US 美国」
-2. 从后台退出 TestFlight，再重新打开。找到 oixFlow 后点「安装」或「更新」，首次加入请打开上方测试邀请
+### App Store 与 TestFlight {#testflight}
 
-::: details 使用 Mac 或打不开地区选择页？
-添加 [App Store Region 快捷指令](https://www.icloud.com/shortcuts/cd008a5e6d1440689173d548ce0eac78)，运行后选择「United States」，再重开 TestFlight。也可以在 [Store Redirect](https://apps.apple.com/cn/app/store-redirect/id1601434613) 中选择美国
-
-如果曾启用 TestFlight 的 MitM 模块或规则，请先停用或删除
-:::
+软件中心目前将这两个入口标为「暂不可用」。恢复后请从软件中心进入；TestFlight 还需有测试名额及未过期、兼容当前系统的构建
 
 ## 操作示意
 
@@ -40,14 +35,14 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 ## 登录托管账户
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-login-zh.svg?v=20261126-1" target="_blank" rel="noopener" aria-label="oixFlow · 登录账户">
-    <img src="/illustrations/oixflow-login-zh.svg?v=20261126-1" alt="oixFlow · 登录账户" width="1120" height="982" loading="lazy">
+  <a href="/illustrations/oixflow-login-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="oixFlow · 登录账户">
+    <img src="/illustrations/oixflow-login-zh.svg?v=20261213-1" alt="oixFlow · 登录账户" width="1120" height="982" loading="lazy">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
 
-1. 安装 oixFlow 后打开「oixCloud」账户页。需要购买套餐或充值时，到网站用户中心办理
-2. 默认用邮箱和密码登录；已有 Access Token 时从页面底部切换，也可选择「使用 Google 登录」。Google 只登录已有账户，并需客户端和网站同时支持，步骤见 [Google 登录说明](/account/client-sign-in#google-client-login)。确认套餐生效，等待托管节点加载完成再连接
+1. 首次启动若看到引导页，按需设置「国家/地区分流」或选「禁用」。使用托管节点选「登录 oixCloud」，自有节点选「添加自己的服务器」。也可以「直接进入主页」，稍后打开「oixCloud」账户页
+2. 默认用邮箱和密码登录，也可从底部切换到 Access Token。已有账户可选[使用 Google 登录](/account/client-sign-in#google-client-login)。若提供[通过 Apple 登录](/account/client-sign-in#apple-client-login)，首次授权前先核对邮箱，以免进入其他账户。确认套餐生效，等待托管节点加载
 3. 在主页点当前节点卡片，[选一个节点或策略组](/oixflow/policies#choose-outbound)，保持「规则」模式并点状态卡片的电源按钮；首次连接时，按系统提示允许添加 VPN 配置
 
 登录成功后即可获取托管节点，不需要批准设备；新设备第一次登录时账户会收到提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)。要用 Access Token 登录，先在网站 [新增 Access Token](/account/access-tokens#manual-token)，完整内容只显示一次
@@ -72,7 +67,7 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 
 ## 退出账户
 
-在「oixCloud → 账户管理 → 退出登录」确认后，本机会清除登录状态。要在服务器上撤销邮箱/密码或 Google 登录，请到网站[已登录的客户端](/account/client-sign-in#signed-in-clients)点「下线」，共用该凭据的设备（包括已同步的 Apple TV）也会退出。手动 Access Token 在网站的「Access Token」列表管理
+在「oixCloud → 账户管理 → 退出登录」确认后，本机会清除登录状态。要在服务器上撤销邮箱/密码、Google 或 Apple 登录，请到网站[已登录的客户端](/account/client-sign-in#signed-in-clients)点「下线」，共用该凭据的设备（包括已同步的 Apple TV）也会退出。手动 Access Token 在网站的「Access Token」列表管理
 
 ## Google 登录排查
 

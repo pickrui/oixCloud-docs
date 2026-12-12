@@ -8,25 +8,20 @@ For iPhone / iPad. See the separate [Apple TV guide](/en/oixflow/apple-tv).
 
 ## Installation and system requirements
 
-| Device | Minimum OS | Download |
-| --- | --- | --- |
-| iPhone | iOS 18.0 | [App Store](https://apps.apple.com/app/id6838819085) · [TestFlight](#testflight) |
-| iPad | iPadOS 18.0 | Same as iPhone |
+You need iOS or iPadOS 18.0 or later. Check the [Software Center](https://oixcloud.com/client#apple) for available oixFlow downloads.
 
-### Install or update with TestFlight {#testflight}
+### Sign and install the IPA {#self-sign}
 
-On your iPhone or iPad, install [TestFlight](https://apps.apple.com/app/id899247664), open the [oixFlow beta invitation](https://testflight.apple.com/join/CfGzSk6M), then tap **Accept** and **Install**. If you have already joined, open TestFlight and tap **Update** next to oixFlow. Joining requires an open slot. To install or update, you need an unexpired build that supports your OS version.
+1. Select **Download IPA for self-signing** and import `oixFlow.ipa` into your signing tool.
+2. Choose your certificate and a provisioning profile with VPN support. If you change the app’s Bundle ID, make sure it matches the profile.
+3. **Keep the VPN extension** and choose a profile matching the extension’s own Bundle ID. Select **Sign**, then **Install**.
+4. If prompted, enable **Settings → Privacy & Security → Developer Mode**, restart and confirm. Allow oixFlow to add a VPN configuration on your first connection.
 
-**A mainland China Apple Account cannot install or update the beta directly.** Apple has disabled internal testing, external testing and public invitations for oixFlow in mainland China. Some users suggest temporarily switching storefronts. Check TestFlight to see whether a build is available to you.
+Sign in with Apple and iCloud sync depend on the capabilities retained when signing. Without a suitable certificate or profile, you can [import a subscription](/en/start/quick-start#import-subscription) in Surge, Shadowrocket, Loon, Quantumult X or Stash 3.4 or later. For Fusion, check [DNS for your app](/en/account/subscriptions#fusion-dns).
 
-1. On your iPhone or iPad, open the [storefront picker](https://www.liangjianghu.com/searchads-appstore-switch) and select **US 美国 United States**.
-2. Quit TestFlight completely and reopen it. If oixFlow appears, tap **Install** or **Update**. If this is your first time joining, open the beta invitation above.
+### App Store and TestFlight {#testflight}
 
-::: details On a Mac or unable to open the storefront picker?
-Add the [App Store Region shortcut](https://www.icloud.com/shortcuts/cd008a5e6d1440689173d548ce0eac78), run it, choose **United States**, then reopen TestFlight. You can also select the United States in [Store Redirect](https://apps.apple.com/cn/app/store-redirect/id1601434613).
-
-If you previously enabled any TestFlight MitM modules or rules, turn them off or remove them first.
-:::
+The Software Center currently marks both options as unavailable. Use its links when they return. TestFlight also requires an open slot and an unexpired build compatible with your OS.
 
 ## Illustrated steps
 
@@ -40,14 +35,14 @@ If you previously enabled any TestFlight MitM modules or rules, turn them off or
 ## Managed account
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-login-en.svg?v=20261126-1" target="_blank" rel="noopener" aria-label="oixFlow · Sign in to your account">
-    <img src="/illustrations/oixflow-login-en.svg?v=20261126-1" alt="oixFlow · Sign in to your account" width="1120" height="1120" loading="lazy">
+  <a href="/illustrations/oixflow-login-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="oixFlow · Sign in to your account">
+    <img src="/illustrations/oixflow-login-en.svg?v=20261213-1" alt="oixFlow · Sign in to your account" width="1120" height="1120" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
 
-1. Install oixFlow and open its **oixCloud** account page. To buy a plan or add funds, use your account on the website.
-2. Sign in with email and password, switch to an Access Token at the bottom of the form, or choose **Sign in with Google**. Google sign-in is for existing accounts and needs client and website support; follow the [Google sign-in steps](/en/account/client-sign-in#google-client-login). Wait for the active plan and managed nodes to load before connecting.
+1. If the first-run guide appears, set **Country Routing** or choose **Disable**. Select **Sign In to oixCloud** for managed nodes or **Add Your Own Server** for your own nodes. You can also select **Continue to Home** and open the **oixCloud** account page later.
+2. Use email and password or switch to an Access Token at the bottom. Existing users can [sign in with Google](/en/account/client-sign-in#google-client-login). If [Sign in with Apple](/en/account/client-sign-in#apple-client-login) is available, check the email before first authorization to avoid signing in to a different account. Wait for the active plan and managed nodes to load.
 3. On Home, tap the current node card and [choose a node or policy group](/en/oixflow/policies#choose-outbound). Keep Rule mode selected and tap the power button in the status card. Allow the system to add a VPN configuration when prompted on your first connection.
 
 Once signed in, the app loads managed nodes without device approval. The first sign-in on a new device sends an alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval). To sign in with an Access Token, first [create one](/en/account/access-tokens#manual-token) on the website; its full value is shown only once.
@@ -72,7 +67,7 @@ Open a destination after connecting and check the actual outbound in [requests a
 
 ## Sign out
 
-Confirm **Sign Out** under **oixCloud → Account Management** to clear the sign-in on this device. To revoke an email/password or Google sign-in on the server, use **Sign out** under [Signed-in clients](/en/account/client-sign-in#signed-in-clients). This also signs out devices using that credential, including a synced Apple TV. Manage a manually created token in the website’s **Access Tokens** list.
+Confirm **Sign Out** under **oixCloud → Account Management** to clear the sign-in on this device. To revoke an email/password, Google or Apple sign-in on the server, use **Sign out** under [Signed-in clients](/en/account/client-sign-in#signed-in-clients). This also signs out devices using that credential, including a synced Apple TV. Manage a manually created token in the website’s **Access Tokens** list.
 
 ## Google sign-in troubleshooting
 

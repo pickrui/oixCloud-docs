@@ -24,7 +24,7 @@ For an HTTP / HTTPS proxy, manual entry is the clearest option. **Link** recogni
 
 ## Add a third-party subscription {#third-party-subscription}
 
-1. Copy the provider’s complete Clash, Surge or sing-box subscription URL. For an ordinary oixCloud subscription, select **Clash / Stash** under [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details) and copy the **Full profile**. For managed nodes, [sign in to oixCloud](/en/oixflow/connect).
+1. Copy the provider’s complete Clash, Surge or sing-box subscription URL. For an ordinary oixCloud subscription, select **Clash / Stash** under [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details) and copy the **Full Profile**. For managed nodes, [sign in to oixCloud](/en/oixflow/connect).
 2. Open **Proxies → Servers → Add → Link**, paste the URL and choose **Continue**. A subscription QR code can also be read through **QR Code**.
 3. If the provider requires **Remnawave HWID**, understand that enabling it sends this device's identifier to that subscription over HTTPS, then enable it as needed. Leave it off when ordinary import does not require it.
 4. Wait for download and parsing to finish. Expand the new subscription under **Servers**, check its name and node count, then select a node on Home and verify the connection.
@@ -43,7 +43,7 @@ A local file imports a copy and has no remote URL for updating the whole file. R
 
 ## One-tap import links {#add-proxy-link}
 
-Supporting versions can open `oixflow://add-proxy?link=…` or `anywhere://add-proxy?link=…` links. From 2.1.6 (520), the Add Proxy page also accepts the complete wrapper link by paste, scan or text entry. The ellipsis illustrates the format and is not a usable import link.
+Supporting versions can open `oixflow://add-proxy?link=…` or `anywhere://add-proxy?link=…` links. The Add Proxy page also accepts the complete wrapper link by paste, scan or text entry. The ellipsis illustrates the format and is not a usable import link.
 
 Review the node link or subscription URL in the import form, select **Continue**, then check the new list entry. These links may contain node credentials or subscription secrets; do not send them to public conversion services. If the entry is missing or the link is unrecognized, check your installed version or use the provider's original node/subscription link.
 

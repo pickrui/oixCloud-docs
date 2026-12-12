@@ -7,8 +7,8 @@ description: Install oixCloud Helper on macOS, choose an integration mode and co
 oixCloud Helper runs alongside Surge Mac and also supports local proxy ports and Linux. It is not an iPhone/iPad `.sgmodule` module.
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-surge-en.svg?v=20261127-3" target="_blank" rel="noopener" aria-label="oixCloud Helper · Apply Helper’s profile in Surge">
-    <img src="/illustrations/helper-surge-en.svg?v=20261127-3" alt="oixCloud Helper · Apply Helper’s profile in Surge" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/helper-surge-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="oixCloud Helper · Apply Helper’s profile in Surge">
+    <img src="/illustrations/helper-surge-en.svg?v=20261213-1" alt="oixCloud Helper · Apply Helper’s profile in Surge" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
@@ -29,26 +29,26 @@ Download the [public launcher ZIP](https://github.com/pickrui/oixcloud-external-
 
 1. Download the launcher package above, or manually select the matching executable from the [latest release](https://github.com/pickrui/oixcloud-external-proxy-program/releases/latest).
 2. For the launcher package, double-click `启动 oixCloud.command` and select resident startup on first use. For a directly downloaded executable, follow the public installation guide and start it with `--tray`.
-3. Open the oixCloud menu-bar icon and choose **Sign in…**. Use email and password, paste the [full Access Token shown when you create it](/en/account/access-tokens#manual-token), or choose **Sign in with Google**. For Google, select the email of your existing oixCloud account in a browser on this Mac.
-4. Return to Helper and wait for nodes to load. If you just activated a plan or the list is empty, choose **Nodes → Refresh nodes**.
+3. Click the oixCloud menu-bar icon and choose **Overview → Sign in** in the dashboard. Use email and password, paste the [full Access Token shown when you create it](/en/account/access-tokens#manual-token), or choose **Sign in with Google**. For Google, select the email of your existing oixCloud account in a browser on this Mac.
+4. Wait for the nodes to load. If **Get started** appears, you can choose the mode and select **Apply in Surge** there. If you just activated a plan or the list is empty, click the **Refresh nodes** arrow at the bottom of the dashboard.
 
 Once signed in, Helper can load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
 
 ## Choose an integration mode
 
-Choose **Settings → Mode…**. Local port mapping is the default.
+Switch modes directly under **Setup** in the dashboard. Local port mapping is the default. Right-click or Control-click the menu-bar icon to open the original menu.
 
 | Mode | Where to select nodes | Intended use |
 | --- | --- | --- |
 | Local port mapping | Surge policy groups | Each node has a local port; Surge selects or tests them. |
-| Single port | Helper's node or automatic selection | Connections using that port follow Helper's current selection. |
+| Single port | Helper’s **Nodes** tab or Auto-select | Connections using that port follow Helper's current selection. |
 
-In mapping mode, Helper tells you to select nodes in Surge; it does not show the single-port mode's node-selection list.
+In mapping mode, search **Nodes** by name or port and click an active mapping to copy its local address. This does not switch the exit. In single-port mode, search, mark favorites or sort by latency to select a node.
 
 ## Apply in Surge and verify
 
 1. Confirm Surge Mac is installed and working.
-2. In Helper, select **Client Setup → Apply in Surge** and confirm that Surge switches to the generated profile.
+2. In Helper, select **Apply in Surge** under **Overview** or **Setup** and confirm that Surge switches to the generated profile.
 3. Enable System Proxy or Enhanced Mode in Surge as needed; start with Rule mode.
 4. Select nodes in Surge for mapping mode, or in Helper for single-port mode.
 5. Visit a target site and check its matched policy and outbound in Surge's connection records.
@@ -58,12 +58,18 @@ Keep both Helper and Surge running. A successful profile write does not necessar
 ## Filters, ports and maintenance
 
 1. Open **Nodes → Node Filter**, choose lines, regions or names, check the preview and click **Save**. To return to Smart Selection, choose **Restore Default**, confirm and click **Save**.
-2. Helper fetches nodes and updates its mappings after saving. If you edited the filter on the website, choose **Nodes → Refresh nodes** in Helper. Other devices follow the filter for the [subscription URL they use](/en/account/subscriptions).
-3. If Surge still shows old nodes, choose **Client Setup → Reapply in Surge**. After applying manually once, you can enable **Automatically reapply Surge after node updates**. This option is off by default.
+2. Helper fetches nodes and updates its mappings after saving. If you edited the filter on the website, click the refresh arrow at the bottom of the Helper dashboard. Other devices follow the filter for the [subscription URL they use](/en/account/subscriptions).
+3. If Surge still shows old nodes, choose **Setup → Reapply in Surge**. After applying manually once, you can enable **Automatically reapply Surge after node updates**. This option is off by default.
 
-After changing the mode, local ports or LAN authentication, follow Helper’s prompt to apply the profile in Surge again. **Lean rules** is under **Client Setup**.
+After changing the mode, local ports or LAN authentication, follow Helper’s prompt to apply the profile in Surge again. **Lean rules** is under **Setup**.
 
 For other apps and devices, see [Local ports and LAN access](/en/other/helper-mapping). For server operation, see [Linux and runtime diagnostics](/en/other/helper-linux).
+
+## Check traffic and connection issues {#activity}
+
+- **Overview** shows status and the last 60 seconds of traffic. Click the connection count or open **Activity**.
+- **Activity → Connections** lists current connections. **By node** estimates traffic for this session, not your plan usage. Under **Issues**, check causes, error codes and counts. Similar failures may be grouped.
+- **Settings → Show speed in menu bar** is off by default. When enabled, upload appears above download. Both hide when idle.
 
 ## After the first connection
 
@@ -79,4 +85,4 @@ For other apps and devices, see [Local ports and LAN access](/en/other/helper-ma
 | DNS, TLS, certificate-time or captive-portal error | Follow the specific message, check DNS/time/network and complete network sign-in. Do not bypass HTTPS certificate validation. |
 | Token or plan restricted | Check account state, plan and credentials rather than assuming every error is a node outage. |
 
-Use **Tools → Diagnostics…**. Raw logs are in `~/Library/Logs/oixcloud/`; review private data before sharing. Further release guidance: [Helper public documentation](https://github.com/pickrui/oixcloud-external-proxy-program).
+Select **Diagnose** at the bottom of the dashboard to check the current mode. Raw logs are in `~/Library/Logs/oixcloud/`; review private data before sharing. Further release guidance: [Helper public documentation](https://github.com/pickrui/oixcloud-external-proxy-program).

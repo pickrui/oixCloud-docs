@@ -22,14 +22,14 @@ On versions that support DNS lookup, run `surge-cli dns lookup example.com` with
 ## Choose a node or policy group {#routing}
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-nodes-en.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="Select Auto-select or a specific node in the single-port Helper menu">
-    <img src="/illustrations/helper-nodes-en.svg?v=20261127-4" alt="Select Auto-select or a specific node in the single-port Helper menu" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/helper-nodes-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Select Auto-select or a specific node in the single-port Helper menu">
+    <img src="/illustrations/helper-nodes-en.svg?v=20261213-1" alt="Select Auto-select or a specific node in the single-port Helper menu" width="1120" height="1100" loading="lazy">
   </a>
-  <figcaption>Illustrated interface · Fictional data</figcaption>
+  <figcaption>Right-click the oixCloud menu-bar icon to open this menu · Simulated data</figcaption>
 </figure>
 
 - **Local multi-port mapping**. Open the **Surge** menu bar icon, open the site's Select group, and choose a mapped node. If the selected member is another group, open it to choose its member.
-- **Single port**. Open the **oixCloud → Nodes** menu in the menu bar. Choosing a specific node turns off auto-selection. Click **Auto-select** to turn it back on. Applications using that port share the chosen exit.
+- **Single port**. Open **Nodes** in the Helper dashboard. Choosing a specific node turns off auto-selection. Click **Auto-select** to turn it back on. Applications using that port share the chosen exit.
 
 ## Route a website or use a proxy chain {#routing-rules}
 
@@ -40,5 +40,5 @@ On versions that support DNS lookup, run `surge-cli dns lookup example.com` with
    DOMAIN-SUFFIX,example.com,DIRECT
    ```
 
-2. To use a group, replace `DIRECT` with its name from the active Surge profile. Save the file, then open **Client Setup** in Helper and choose **Apply in Surge** or **Reapply in Surge**. Use Rule mode in Surge, revisit the site and check the matched rule and policy in its requests.
+2. To use a group, replace `DIRECT` with its name from the active Surge profile. Save the file, then open **Setup** in the Helper dashboard and choose **Apply in Surge** or **Reapply in Surge**. Use Rule mode in Surge, revisit the site and check the matched rule and policy in its requests.
 3. To chain two **remote proxy servers that Surge connects to itself**, append `underlying-proxy=EntryPolicyName` to the exit proxy in your own `[Proxy]` section. Target the exit policy from a rule or a Select group. Each local Helper mapping makes its own connection to its node. To relay managed nodes, eligible accounts can set up an [internal relay](/en/account/relay#internal-relay) and choose its entry in Surge. See the [Surge proxy chain parameter](https://manual.nssurge.com/policies/parameters.html#underlying-proxy).

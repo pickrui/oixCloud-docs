@@ -39,8 +39,8 @@ Subscription URLs and node links may contain credentials. Do not post them in pu
 <span id="手动与自动更新"></span>
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-profiles-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Update and manage profiles">
-    <img src="/illustrations/flclash-profiles-en.svg?v=20261127-5" alt="FlClash for oixCloud · Update and manage profiles" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/flclash-profiles-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Update and manage profiles">
+    <img src="/illustrations/flclash-profiles-en.svg?v=20261213-1" alt="FlClash for oixCloud · Update and manage profiles" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
@@ -52,8 +52,8 @@ To keep using an ordinary subscription, update it from its own menu. **oixCloud 
 ## Managed options
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-filter-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Filter managed nodes">
-    <img src="/illustrations/flclash-filter-en.svg?v=20261127-5" alt="FlClash for oixCloud · Filter managed nodes" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/flclash-filter-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Filter managed nodes">
+    <img src="/illustrations/flclash-filter-en.svg?v=20261213-1" alt="FlClash for oixCloud · Filter managed nodes" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>

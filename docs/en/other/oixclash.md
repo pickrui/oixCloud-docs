@@ -4,7 +4,7 @@ description: Install oixClash on a Merlin router, sign in, turn on the proxy and
 
 # oixClash installation and configuration
 
-For Merlin firmware with the KoolCenter software center (Merlin mods and modified stock firmware). Use the build linked by the [download center](https://oixcloud.com/client#router). oixClash takes over LAN devices with the configuration oixCloud delivers, so LAN devices need the correct gateway and DNS but no separate client installation. The plugin cannot import other subscriptions. The plugin page is in Chinese, so its labels below are given in Chinese with a translation.
+For Merlin firmware with the KoolCenter software center (Merlin mods and modified stock firmware). Use the build linked by the [download center](https://oixcloud.com/client#merlin). oixClash takes over LAN devices with the configuration oixCloud delivers, so LAN devices need the correct gateway and DNS but no separate client installation. The plugin cannot import other subscriptions. The plugin page is in Chinese, so its labels below are given in Chinese with a translation.
 
 ## 1. Choose the package
 
@@ -27,7 +27,7 @@ These links follow the latest stable release. You can also download the [SHA256 
 
 In-plugin updates choose the architecture automatically, including the first update from an older version. For offline installation, run `uname -m` over SSH on the router. Choose the 32-bit package for `armv7l` or `armv8l` and the 64-bit package for `aarch64`. Both packages include the core. The original `oixclash_hnd.tar.gz` link also works and requires the router to be online to fetch the matching package.
 
-In-plugin updates reuse a compatible core. Upgrading from the core bundled with 0.0.14 to 0.0.39 requires a new core and needed about 20 MiB of free JFFS space in testing. If the installer reports insufficient space, it preserves the previous version and settings. Free the amount of space shown in the log and try again. Models with 512 MB of RAM or more can use the defaults; smaller models, including 256 MB routers, can use [memory optimization](#low-memory), available from 0.0.3. In normal mode, extracting the core into RAM consumes memory in addition to the running proxy, GeoIP data and dashboard. The amount depends on the build and architecture.
+Use the full package for your platform for a first install or offline reinstall. Online updates prefer a lightweight package that reuses a compatible core. If the core is missing or incompatible, the updater switches to the full package. If the installer reports insufficient space, it preserves the previous version and settings. Free the amount of space shown in the log and try again. Models with 512 MB of RAM or more can use the defaults; smaller models, including 256 MB routers, can use [memory optimization](#low-memory), available from 0.0.3. In normal mode, extracting the core into RAM consumes memory in addition to the running proxy, GeoIP data and dashboard. The amount depends on the build and architecture.
 
 ## 2. Install offline
 
@@ -87,7 +87,7 @@ From oixClash 0.0.3, **内存优化** (Memory Optimization) turns on automatical
 | Use a smaller GeoIP database | Covers only CN and a few other regions. Check matching if custom `GEOIP` rules reference other regions. |
 | Cap the core's memory | Reclaims memory early near the cap to limit peaks, which costs CPU time at that point. It does not guarantee every configuration will run on a 256 MB router. |
 
-After disabling memory optimization, a core already stored on JFFS stays there. The next plugin update restores the compressed archive for extraction to RAM at run time.
+After disabling memory optimization, a core already stored on JFFS stays there. A plugin update may also keep the existing storage method.
 
 ## 5. Verify with a LAN device
 
@@ -95,7 +95,7 @@ After disabling memory optimization, a core already stored on JFFS stays there. 
 2. Visit a site that should go direct and one that needs the proxy.
 3. Click **打开控制面板** (Open Dashboard) and check the destination, matched rule and outbound in the connection list.
 
-Traffic of the router itself and of guest networks does not pass through oixClash. Devices that use IPv6 bypass the proxy; the status warns about it. To avoid this bypass, set the connection type on the router's **IPv6** page to disabled and verify from a LAN device. The website's [IPv4 Only](/en/account/unlock#ipv4-only) controls remote-node egress and does not fix IPv6 bypass on the router.
+The router’s own traffic and guest networks are outside oixClash. The plugin captures IPv4 only, so devices may still connect directly over IPv6. Check the [effects of blocking IPv6 bypass](/en/other/oixclash-network#ipv6-bypass) before changing this. The website’s [IPv4 Only](/en/account/unlock#ipv4-only) affects only the remote node’s exit.
 
 ## 6. Nodes, filters and updates
 
@@ -109,9 +109,23 @@ Traffic of the router itself and of guest networks does not pass through oixClas
 - **Switch nodes**: click **打开控制面板** and pick a node in a proxy group; the choice survives restarts.
 - **Filter nodes** using **节点筛选** (Node Filter) beside the account. Preview and save on the website, then return to the plugin, click **更新节点** (Update Nodes) and check the dashboard. A running plugin also updates daily. A stopped plugin fetches nodes the next time you enable it.
 - **刷新** (Refresh) beside the account updates plan and traffic details. The node filter follows the subscription URL used by the router. [Subscriptions and filters](/en/account/subscriptions).
-- **Update the plugin**: while it is turned on, the plugin checks for a new version daily, or click **检查更新** (Check for Updates) next to the version. When **更新到 x.y.z** (Update to x.y.z) appears, click it; the plugin downloads and verifies the package before installing, and the proxy pauses briefly.
+
+### Update the plugin or core {#updates}
+
+Installing an update or reverting a core briefly interrupts an active proxy. Checking for updates does not install them. Choose a time when a short interruption is acceptable.
+
+- **插件更新 → 重新检查更新** (Plugin updates → Check again): read the release notes, then click **更新到 x.y.z** (Update to x.y.z). Reload the page and check the plugin version and service status.
+- **内核更新 → 检查内核更新** (Core updates → Check for core updates): follow the prompts to install manually. The plugin version stays the same. If the new core fails and a backup is available, **回退上一版内核** (Revert to previous core) restores only the core, not the plugin or settings.
 
 If the in-plugin updater cannot verify a package, or an older self-check reports missing `sha256sum`, download the matching package from this page and update through **软件中心 → 离线安装** (Software Center → Offline Install). Do not install a package with a checksum mismatch; download it again and verify SHA256.
+
+### Back up and restore local settings {#settings-backup}
+
+1. Under **本机设置备份** (Local settings backup), select **导出已保存设置** (Export saved settings). The file includes switches, device policies, notes and DNS, not account credentials, LAN proxy credentials or account rules.
+2. Preserve any unsaved edits first. Select **导入备份文件** (Import backup), review the differences and select **载入为草稿** (Load as draft). This replaces the draft without changing the running proxy.
+3. Check the draft, click **保存并应用** (Save and apply) and verify service status and device traffic. If saved settings cannot be read, wait for the automatic retry rather than configuring from the displayed defaults.
+
+If applying fails, check the recovery message. For **设置恢复失败** (Settings recovery failed), use **维护与诊断 → 重试恢复设置** (Maintenance and diagnostics → Retry settings recovery). **设置已恢复，内核恢复失败** means the settings are back but the core did not restart. Check core status and logs separately.
 
 ## After the first connection
 
@@ -134,4 +148,4 @@ If the in-plugin updater cannot verify a package, or an older self-check reports
 | The router runs but a device still misbehaves | Check the device's gateway, DNS and IPv6, then the dashboard's connection list |
 | The same node is slower through the router than on a phone or computer | • **Check the core architecture**: Click **自检** (Self-check) and check the core—64-bit hnd models should show **使用 arm64 内核** (using the arm64 core); to switch from armv7, install the HND 64-bit package offline. 32-bit models are limited by the CPU.<br>• **Check port filtering**: Speed tests on uncommon ports go direct, so turn off **仅代理常用端口** (Common ports only) temporarily before comparing |
 
-Before contacting support, click **自检** and send its result together with the plugin log from **查看日志** (View Log), with account details hidden.
+Before contacting support, open **维护与诊断 → 运行诊断** (Maintenance and diagnostics → Run diagnostics), then select **下载脱敏报告** (Download redacted report). Review it for personal information before sharing.

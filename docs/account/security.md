@@ -35,7 +35,7 @@ description: "账户与令牌安全的操作步骤、适用范围与常见问题
 3. 按提示重新登录网站，在仍需使用的客户端重新登录；需要 Access Token 时重新新增，并更新使用旧主订阅地址的设备
 4. 重新添加仍需使用的 Passkey；开启账户同步时，检查其他设备和 Apple TV 的登录结果
 
-若禁止了客户端邮箱/密码登录，客户端改用 Google 或新增的 Access Token 登录，见 [登录限制说明](/account/access-tokens#token-only)。改密码不能替代逐项核对泄露内容，个人订阅地址等仍按下方对应表处理
+若禁止了客户端邮箱/密码登录，改用 Access Token 或客户端支持的 Google、Apple 登录，见 [登录限制说明](/account/access-tokens#token-only)。改密码不能替代逐项核对泄露内容，个人订阅地址等仍按下方对应表处理
 
 ## 添加和管理 Passkey {#passkey}
 
@@ -85,15 +85,15 @@ Passkey 用于网站登录，不是客户端 Access Token，也不是 TOTP 验�
 
 | 泄露内容 | 对应操作 |
 | --- | --- |
-| 某条个人订阅地址 | 到[订阅管理](https://oixcloud.com/user/sub_manage)删除泄露的地址。需要继续使用时新建地址并更新客户端。若对方可能已经下载节点配置，再重置连接参数并更新所有相关设备 |
-| 主订阅地址或节点连接参数 | 在[订阅管理](https://oixcloud.com/user/sub_manage)找到「主订阅」，点「重置」并确认，立即更新所有设备的订阅或托管配置。重置会更换连接参数和主地址，个人订阅地址仍可拉取新配置，已登录设备和 Access Token 继续有效 |
+| 主订阅或其他第三方订阅地址 | 只换地址不能停用已下载的节点配置。在[订阅管理](https://oixcloud.com/user/sub_manage)找到泄露的那一行，点「更换地址」，勾选「同时重置账户连接凭据」再确认。旧地址失效，该行筛选、加密设置和令牌绑定保留，其他地址不变。换上新地址，再刷新所有客户端的订阅或托管配置 |
+| 只有节点连接凭据 | 重置会更换账户共用的节点端口和密码，不改变订阅地址、筛选或登录状态。在「订阅管理 → 账户连接凭据」点「重置账户连接凭据」，确认后刷新所有客户端的订阅或托管配置 |
 | Access Token | 在令牌页重新生成或删除对应的 Access Token；重置订阅地址不能代替这一步 |
 | 陌生设备登录 | 打开[新设备登录提醒](/account/client-sign-in#device-approval)中的链接，撤销对应的登录或 Access Token。若怀疑密码泄露，请[修改密码](#change-password) |
 | 登录密码 | 按 [修改密码说明](#change-password) 重新登录客户端，更新 Access Token、主订阅与 Passkey；不要只换订阅 URL |
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-subscription-reset-zh.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="主订阅上的重置与个人订阅上的删除">
-    <img src="/illustrations/account-subscription-reset-zh.svg?v=20261127-1" alt="主订阅上的重置与个人订阅上的删除" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/account-subscription-reset-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="找到泄露的订阅并选择更换地址和重置账户连接凭据">
+    <img src="/illustrations/account-subscription-reset-zh.svg?v=20261213-1" alt="找到泄露的订阅并选择更换地址和重置账户连接凭据" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>手机订阅为示例名称，订阅 Token 已隐藏</figcaption>
 </figure>

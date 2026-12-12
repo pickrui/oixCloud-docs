@@ -9,8 +9,8 @@ To add sources first, see [individual third-party nodes](/en/flclash/import-node
 ## Illustrated steps
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-proxies-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Select a node in its group">
-    <img src="/illustrations/flclash-proxies-en.svg?v=20261127-5" alt="FlClash for oixCloud · Select a node in its group" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-proxies-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Select a node in its group">
+    <img src="/illustrations/flclash-proxies-en.svg?v=20261213-1" alt="FlClash for oixCloud · Select a node in its group" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>

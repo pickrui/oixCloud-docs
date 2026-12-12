@@ -6,6 +6,14 @@ Under **运行** (Run), select **开启** (Enable), then **保存并应用** (Sa
 
 This plugin uses the router firewall to capture LAN traffic and generates a profile with TUN off. Devices can use it through their gateway without setting a system proxy or enabling TUN in the dashboard. If a request is missing, check device policies, the gateway, common ports and the mainland IP bypass option.
 
+**运行 → 大陆 IP 直连** (Run → Direct mainland IPs) is on by default. Apart from exceptions such as Play Store connections, the router forwards these requests without sending them through the core. Neither Global mode nor account rules apply to them. To send them through the core, clear the option, save and test a new connection.
+
+### Block IPv6 bypass {#ipv6-bypass}
+
+This option is off by default. **Affected devices lose access to external IPv6-only services when it is on.** Devices set to direct by MAC address are exempt. IPv6 rules cannot distinguish devices by IPv4 address, so use MAC addresses for per-device settings.
+
+To keep IPv6 enabled on the router, select **运行 → 阻止 IPv6 绕过** (Run → Block IPv6 bypass), then **保存并应用** (Save and apply). Check status for rule errors, disconnect and reconnect the device to the network and verify IPv4 capture with a new connection. This blocks external IPv6 connections rather than proxying them.
+
 ## Set DNS on this router {#configure-dns}
 
 <figure class="guide-figure">

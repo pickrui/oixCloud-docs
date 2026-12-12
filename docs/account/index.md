@@ -29,6 +29,7 @@ description: 按当前任务查找套餐、流量、节点、订阅与账户安�
 | 我想要 | 阅读教程 |
 | --- | --- |
 | 比较节点类型与连接方式 | [节点与连接方式](/account/nodes) |
+| 在专用客户端或第三方 App 使用 Fusion | [Fusion 节点接入方式](/account/nodes#fusion-access) |
 | 在客户端使用 IXP，或通过云主机接入 | [IXP 节点接入方式](/account/ixp) |
 | 了解独享 IP、购买续费与保证金 | [独享 IP](/account/dedicated-ip) |
 | 关闭 Google 定位、防送中或申请纠正 IP 地区 | [独享 IP 防送中指南](/account/google-ip-location) |

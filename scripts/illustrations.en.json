@@ -5,6 +5,8 @@
       "MITM 证书": "MITM Certificates",
       "iCloud 同步": "iCloud Sync",
       "oixFlow 已启动": "oixFlow Started",
+      "通过 Apple 登录": "Sign in with Apple",
+      "或": "or",
       "上次同步": "Last Synced",
       "主机": "Host",
       "主页": "Home",
@@ -198,7 +200,7 @@
       "内容": "Content",
       "内核 DNS": "Core DNS",
       "内核响应": "Core response",
-      "出站模式": "Outbound mode",
+      "出站": "Outbound",
       "刚刚": "Just now",
       "删除": "Delete",
       "刷新": "Refresh",
@@ -372,7 +374,16 @@
       "工具": "Tools",
       "开机启动": "Start at login",
       "接入 Surge": "Apply in Surge",
-      "接入模式…（当前：单端口）": "Mode… (currently Single port)",
+      "接入模式 · 单端口": "Mode · Single port",
+      "菜单栏显示网速": "Show speed in menu bar",
+      "概览": "Overview",
+      "活动": "Activity",
+      "接入": "Setup",
+      "单端口": "Single port",
+      "每个节点独立端口，在 Surge 或 OpenSurge 选节点": "One port per node. Select nodes in Surge or OpenSurge.",
+      "诊断": "Diagnose",
+      "复制终端代理": "Copy proxy env",
+      "MITM 证书": "MITM certificate",
       "接入模式…（当前：本地多端口映射）": "Mode… (currently Local port mapping)",
       "本地端口…": "Local port…",
       "精简规则": "Lean rules",
@@ -388,7 +399,7 @@
       "自动选择": "Auto-select",
       "更新节点": "Refresh nodes",
       "节点筛选": "Node filter",
-      "本地多端口映射": "Local multi-port mapping",
+      "本地多端口映射": "Local port mapping",
       "在 Surge 或 OpenSurge 中选择节点": "Select a node in Surge or OpenSurge",
       "出站模式": "Outbound Mode",
       "设置为系统代理": "Set as System Proxy",
@@ -962,15 +973,24 @@
       "编辑单条规则": "Edit individual rule",
       "保存修改": "Save changes"
     },
+    "account-subscription-preview": {
+      "订阅管理": "Subscription Management",
+      "节点筛选": "Node Filters",
+      "清除筛选": "Clear Filters",
+      "预览客户端": "Preview client",
+      "预计保留": "Expected",
+      "线路": "Lines",
+      "节点预览": "Node Preview",
+      "确认": "Confirm"
+    },
     "account-subscription-reset": {
       "订阅管理": "Subscription Management",
-      "主订阅": "Main Subscription",
+      "更换订阅地址": "Replace subscription URL",
+      "旧地址将失效，节点筛选、加密设置和令牌绑定会保留": "The old URL will stop working. Filters, encryption settings and token bindings stay the same.",
       "手机订阅": "Phone",
-      "订阅 Token": "Subscription Token",
-      "编辑": "Edit",
-      "重置": "Reset",
-      "删除": "Delete",
-      "个人订阅": "Personal Subscriptions"
+      "同时重置账户连接凭据（所有客户端都需刷新）": "Also reset account connection credentials (all clients must refresh)",
+      "取消": "Cancel",
+      "更换地址": "Replace URL"
     },
     "account-reward-link": {
       "权益中心": "Benefits Center",
@@ -984,15 +1004,15 @@
     },
     "account-dashboard-subscription": {
       "用户中心": "User Center",
-      "订阅地址": "Subscription addresses",
+      "订阅地址": "Subscription URLs",
       "二维码": "QR code",
       "导入": "Import",
       "复制": "Copy",
-      "完整配置": "Full profile",
+      "完整配置": "Full Profile",
       "节点、分流规则和策略组都有，导入就能用": "Nodes, rules and policy groups, ready to use after import",
-      "节点列表": "Node list",
+      "节点列表": "Node List",
       "只有节点，在自己的配置里引用": "Nodes only, for use in your own profile",
-      "只在使用第三方客户端时需要": "Only needed for third-party clients"
+      "仅在使用第三方客户端时需要": "Required only for third-party clients"
     },
     "account-ticket": {
       "购买／支付问题": "Purchase or payment problem",
@@ -1012,7 +1032,7 @@
       [
         [
           "Enter email and password",
-          "The form opens in email mode. Existing users can also sign in with Google."
+          "You can also use Apple or Google sign-in when offered."
         ],
         [
           "Select Sign In",
@@ -1372,7 +1392,7 @@
       [
         [
           "Choose lines and regions",
-          "This example keeps Fusion and ISP. Available tags depend on the account."
+          "Here, we keep Fusion and ISP. Available tags depend on your account."
         ],
         [
           "Inspect the preview",
@@ -1394,7 +1414,7 @@
         ],
         [
           "Check entry-to-exit order",
-          "Reorder the hops here. Per-hop latency is not full-chain latency."
+          "Reorder the hops here. A hop’s latency is not the chain’s total."
         ],
         [
           "Save, then select the chain name",
@@ -1469,7 +1489,7 @@
           "This field is for ordinary destinations. Proxy hostnames can use a separate resolver."
         ],
         [
-          "Open DNS queries",
+          "Open Requests → DNS",
           "Visit a fresh domain. Find its DNS record and check Upstream."
         ]
       ]
@@ -1538,7 +1558,7 @@
         ],
         [
           "Choose Interactive",
-          "The current login method is a segmented control, not a dropdown."
+          "Choose a login method using the buttons, not a dropdown."
         ],
         [
           "Scroll to Save and log in",
@@ -1584,11 +1604,11 @@
     ],
     "helper-surge": [
       "Apply Helper’s profile in Surge",
-      "oixCloud menu bar → Client Setup",
+      "Click the oixCloud menu-bar icon → Setup",
       [
         [
-          "Refresh under Nodes",
-          "Once signed in, use Nodes to filter or refresh managed nodes."
+          "Choose a mode",
+          "Use the default local port mapping to select an exit in Surge."
         ],
         [
           "Apply manually once",
@@ -1602,7 +1622,7 @@
     ],
     "helper-lan": [
       "Set ports and LAN access",
-      "oixCloud menu bar → Settings",
+      "Right-click the oixCloud menu-bar icon → Settings",
       [
         [
           "Check the ports",
@@ -2392,22 +2412,22 @@
         ]
       ]
     ],
-    "account-subscription-reset": [
-      "Identify the leaked subscription URL",
-      "Website → Subscription Management → Personal subscriptions",
+    "account-subscription-preview": [
+      "Preview Fusion and Edge on iPad",
+      "Subscription Management → Edit → Node Filters",
       [
-        [
-          "Find the affected URL",
-          "Identify the exact URL. The example personal subscription is named Phone."
-        ],
-        [
-          "Delete a personal URL",
-          "Create a replacement if needed and update the devices that used it."
-        ],
-        [
-          "Reset the main URL",
-          "Reset rotates the main URL and node credentials. Personal URLs stay valid."
-        ]
+        ["Select the platform and app", "For Stash on iPad, choose Clash / Stash in the Apple device group."],
+        ["Keep both lines", "Set Edge and Fusion to Keep Only. Check the expected count."],
+        ["Check the nodes", "Confirm and update in the app. Devices using the same URL share these filters."]
+      ]
+    ],
+    "account-subscription-reset": [
+      "Replace an exposed subscription URL",
+      "Subscription Management → Third-Party Client Subscriptions → Replace URL",
+      [
+        ["Check the affected URL", "Here it is named Phone. Other subscription URLs stay the same."],
+        ["Reset credentials too", "Replacing the URL alone does not disable downloaded profiles."],
+        ["Confirm the change", "Replace the old URL wherever it is used, then refresh every client."]
       ]
     ],
     "account-reward-link": [
@@ -2430,7 +2450,7 @@
     ],
     "account-dashboard-subscription": [
       "Copy the full profile in the User Center",
-      "User Center → Subscription addresses",
+      "User Center → Subscription URLs",
       [
         [
           "Open the address list",
@@ -2452,7 +2472,7 @@
       [
         [
           "Copy the full URL",
-          "For oixCloud, select Clash / Stash under Subscription addresses and copy the Full profile."
+          "For oixCloud, select Clash / Stash under Subscription URLs and copy the Full Profile."
         ],
         [
           "Paste and save",
@@ -2556,7 +2576,7 @@
     ],
     "helper-nodes": [
       "Switch nodes in single-port mode",
-      "oixCloud menu bar icon → Nodes",
+      "Right-click the oixCloud menu-bar icon → Nodes",
       [
         [
           "Open Nodes",

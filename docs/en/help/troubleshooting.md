@@ -24,8 +24,8 @@ Try signing in to the [User Center](https://oixcloud.com/user) first, then follo
 | What you see | What to do |
 | --- | --- |
 | Website password sign-in fails | On the [website sign-in page](https://oixcloud.com/auth/login), use a registered passkey or enter your account password and the two-step code if enabled. If you need a password reset, **Forgot password** sends an email. Resetting revokes all client sign-ins and Access Tokens, changes the main subscription URL, turns off two-step verification and removes passkeys. |
-| Website sign-in works, but the client rejects your credentials | Enter the account password or full Access Token in its respective field. If client password sign-in is disabled, use an Access Token or supported Google sign-in. [Check sign-in methods](/en/account/client-sign-in#first-client-login). |
-| A device signed in with email/password or Google suddenly signs out | Check its entry under [Signed-in clients](https://oixcloud.com/user/token#devices). Devices sharing a sign-in are signed out together. Sign-ins unused for 180 days are also removed. Sign in again on the devices you use. For Apple TV, [sync again](/en/oixflow/apple-tv#approval) from a signed-in iPhone or iPad. |
+| Website sign-in works, but the client rejects your credentials | Enter the account password or full Access Token in its respective field. If client password sign-in is disabled, use an Access Token or Google or Apple sign-in where supported. [Check sign-in methods](/en/account/client-sign-in#first-client-login). |
+| A device signed in with email/password, Google or Apple suddenly signs out | Check its entry under [Signed-in clients](https://oixcloud.com/user/token#devices). Devices sharing a sign-in are signed out together. Sign-ins unused for 180 days are also removed. Sign in again on the devices you use. For Apple TV, [sync again](/en/oixflow/apple-tv#approval) from a signed-in iPhone or iPad. |
 | A device using an Access Token suddenly signs out | Check whether the token expired, was deleted or was regenerated. Use the new value after regeneration. For an expired or deleted token, [create a new one](/en/account/access-tokens#manual-token) and update the devices or scripts that used it. Changing the account password also revokes all client sign-ins and Access Tokens. |
 | The client reports an invalid device registration | Sign out in the client and sign in again. Nodes can then load without a separate approval. |
 | The client says the device clock is too far from the server | Enable automatic date and time, or NTP on a router, then try again. |
@@ -43,10 +43,11 @@ If a new-device alert is unfamiliar, check the sign-in it identifies and follow 
 ### A website node is missing from the subscription {#missing-subscription}
 
 1. Search for the same name in the website’s [node list](https://oixcloud.com/user/node). If it is missing there too, check the **Active** plan and its included lines.
-2. If only the client is missing the node, check how it connects. Ordinary third-party subscriptions can include Edge, Home ISP and your assigned dedicated IPs within your plan and format, and supported third-party apps on iPhone, iPad and Apple TV can also receive some Fusion nodes. For the remaining Fusion nodes and advanced lines such as CIA, IXP and GIA, sign in to a dedicated client that supports the line. In a third-party app on iPhone, iPad or Apple TV, plans with Fusion receive only Fusion nodes by default, and other nodes only when no Fusion node is available. To use Edge, Home ISP or dedicated IPs alongside Fusion, keep those lines as well in a [node filter](/en/account/subscriptions#configure-a-filter). If a Fusion node appears but will not connect and you use the **Node List** or Shadowrocket’s **Universal Subscription**, check the [DNS settings for your app](/en/account/subscriptions#fusion-dns).
-3. Check the **subscription this device actually uses**. In the filter preview, check the line, region and name filters and keep the nodes you need. On the account page, use **Refresh Nodes** in oixFlow on iPhone or iPad, or **Refresh nodes** in FlClash for oixCloud. In a third-party client, update the imported URL and select that profile. See the [steps for each client](/en/account/subscriptions#apply-filter).
+2. If the website lists the node, check the [connection method](/en/account/nodes#fusion-access). With a Fusion plan, Smart Selection in a dedicated client may omit IXP. Compatible third-party apps on iPhone, iPad or Apple TV default to Fusion when available and omit other lines such as Edge.
+3. Find the **URL this device uses**. For a third-party subscription, choose the correct platform and app in [Preview client](/en/account/subscriptions#preview-client). Set all the lines you want to **Keep Only**, then check the regions, original node names and expected count.
+4. Save and [refresh the client](/en/account/subscriptions#apply-filter). If a third-party subscription returns HTTP 422 or reports that no nodes match, relax the filter, save and update again. If the node appears but will not connect, check [DNS for your app](/en/account/subscriptions#fusion-dns).
 
-If a first import rejects the URL, [copy the full subscription URL](/en/start/quick-start#import-subscription) and try again. If you use a separate personal URL, check that entry and its filters in [Subscription Management](https://oixcloud.com/user/sub_manage). After a manual reset of the main subscription, replace the old main URL on devices that use it. Devices using a personal URL or a managed profile need to refresh their node credentials. If a URL was exposed, follow the [steps for that type of URL](/en/account/security#match-the-response-to-the-leak).
+If a first import rejects the URL, [copy the full subscription URL](/en/start/quick-start#import-subscription) and try again. After **Replace URL**, update devices using the old URL. If you also reset account connection credentials, refresh the subscription or managed profile on every client. If a URL was exposed, follow the [steps for that type of leak](/en/account/security#match-the-response-to-the-leak).
 
 ## Connected, but websites do not load
 
@@ -91,8 +92,8 @@ Follow the client-specific steps and verification guidance: [oixFlow DNS and IPv
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-diagnostics-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="Run a network self-check">
-    <img src="/illustrations/flclash-diagnostics-en.svg?v=20261127-5" alt="Run a network self-check" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-diagnostics-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Run a network self-check">
+    <img src="/illustrations/flclash-diagnostics-en.svg?v=20261213-1" alt="Run a network self-check" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>FlClash for oixCloud desktop example · Follow the relevant guide for other clients</figcaption>
 </figure>

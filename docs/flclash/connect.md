@@ -14,22 +14,22 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 | --- | --- | --- |
 | Windows | Windows 10 及以上，64 位系统 | Intel / AMD 用 `amd64`（x64），ARM 设备用 `arm64`；`.exe` 为安装版，`.zip` 为便携版 |
 | macOS | 普通版要求 macOS 13.0 及以上 | Apple Silicon 用 `arm64.dmg`，Intel 用 `amd64.dmg` |
-| Android | Android 7.0（API 24）及以上 | 通常选 `arm64-v8a.apk`；32 位系统选 `armeabi-v7a.apk`，x86_64 设备或模拟器选 `x86_64.apk` |
+| Android | v0.9.5 起需 Android 9（API 28）及以上 | 通常选 `arm64-v8a.apk`；32 位系统选 `armeabi-v7a.apk`，x86_64 设备或模拟器选 `x86_64.apk` |
 | Linux | 64 位图形环境、glibc 2.35 及以上、GTK 3 等运行库 | 按 `uname -m` 选择 `amd64` / `arm64`，再选 `.deb`、`.rpm` 或 AppImage；ARM64 的 RPM / AppImage 可在 GitHub 发行页获取 |
 
 ::: warning macOS 12 兼容版
 使用 macOS 12 Monterey 时，到[发行页](https://github.com/pickrui/FlClash/releases/latest)选择文件名带有 `macos12` 的 DMG，Apple Silicon 选 `arm64`，Intel 选 `amd64`。如果该版只提供普通 DMG，可下载 v0.9.4 兼容包（[Apple Silicon](https://github.com/pickrui/FlClash/releases/download/v0.9.4/flclash-v0.9.4-macos12-arm64.dmg)、[Intel](https://github.com/pickrui/FlClash/releases/download/v0.9.4/flclash-v0.9.4-macos12-amd64.dmg)）。兼容版需手动更新，先退出 FlClash 再安装
 :::
 
-Linux 的 DEB 包声明依赖 `libayatana-appindicator3-1` 和 `libsecret-1-0`，应由包管理器安装依赖；RPM / AppImage 也仍需要兼容的系统运行库。AppImage 不会绕过 glibc 要求，只有 SSH 的服务器请看本页 [后台与服务器运行](#headless)
+Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理器安装依赖；RPM / AppImage 也仍需要兼容的系统运行库。AppImage 不会绕过 glibc 要求，只有 SSH 的服务器请看本页 [后台与服务器运行](#headless)
 
 下载后，普通安装包用发行页的 `SHA256SUMS` 核对，macOS 12 兼容包用同一版本的 `SHA256SUMS-macos12` 核对。Windows 缺少运行库时见 [DLL 修复](/flclash/windows-dll)
 
 ## 操作示意
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-connect-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 仪表盘启动与接管">
-    <img src="/illustrations/flclash-connect-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 仪表盘启动与接管" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/flclash-connect-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 仪表盘启动与接管">
+    <img src="/illustrations/flclash-connect-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 仪表盘启动与接管" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
@@ -37,8 +37,8 @@ Linux 的 DEB 包声明依赖 `libayatana-appindicator3-1` 和 `libsecret-1-0`�
 ## 导入账户配置
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-login-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 登录账户">
-    <img src="/illustrations/flclash-login-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 登录账户" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/flclash-login-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 登录账户">
+    <img src="/illustrations/flclash-login-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 登录账户" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
@@ -53,15 +53,15 @@ Linux 的 DEB 包声明依赖 `libayatana-appindicator3-1` 和 `libsecret-1-0`�
 
 ## 让应用使用代理
 
-1. 在仪表盘的「状态」卡片点播放按钮启动，在「出站模式」选「规则」
+1. 在仪表盘的「状态」卡片点播放按钮启动，在「出站」选「规则」
 2. 桌面打开仪表盘的「系统代理」。要接管忽略系统代理的应用，开启「虚拟网卡」并按提示授权
-3. Android 在「工具 → 进阶配置 → 网络」开启「VPN」，启动时同意系统请求，并确认目标应用在接管范围内。[按平台验证接管](/flclash/capture#mode)
+3. Android 在「工具 → 进阶配置 → 网络」开启「VPN」，启动时同意系统请求，并确认目标应用在接管范围内。[按平台验证接管](/flclash/capture#mode)。需要重启解锁后自动连接时，另行开启[开机自启](/flclash/android#start-on-boot)
 
 仪表盘顶部的状态按钮可查看内核状态。支持应用内更新的版本也会在这里显示下载进度；点开状态卡后，可以切换卡片查看更新是否已准备好安装
 
 ## 验证连接
 
-在「代理」打开目标网站使用的手动选择组，点一个可用节点。重新访问网站，在「请求」核对命中规则与出口。[自动组的首选节点](/flclash/proxies#choose-outbound)可在同一页设置。套餐或节点变化后刷新托管配置即可
+在「代理」打开目标网站使用的手动选择组，点一个可用节点。重新访问网站，在[请求 → 连接](/flclash/diagnostics#other-platforms-and-routing)核对命中规则与出口。[自动组的首选节点](/flclash/proxies#choose-outbound)可在同一页设置。套餐或节点变化后刷新托管配置即可
 
 登录失败时保留原始报错与客户端版本，先排查网络、系统时间及账户状态
 

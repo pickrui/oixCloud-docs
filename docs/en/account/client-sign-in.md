@@ -4,34 +4,35 @@
 
 ## Sign-in, sign-out, and Access Tokens
 
-Official clients can sign in with email/password, Google or an Access Token. Both kinds of sign-in appear on [Access Token Management](https://oixcloud.com/user/token):
+Official client credentials appear in two sections of [Access Token Management](https://oixcloud.com/user/token):
 
 | Section | What it lists | Expiry |
 | --- | --- | --- |
 | Access Tokens | Tokens you create. Paste one into a client to sign in, or use it with third-party clients and scripts. Devices signed in with a token are listed under it | Follows the validity you chose |
-| Signed-in clients | Email/password or Google sign-ins. Each row represents one sign-in credential. Ending it signs out every device that uses it | No fixed expiry. Sign-ins unused for 180 days are removed automatically |
+| Signed-in clients | Email/password, Google or Apple sign-ins. Each row represents one sign-in credential. Ending it signs out every device that uses it | No fixed expiry. Sign-ins unused for 180 days are removed automatically |
 
 Signing out in a client clears its local sign-in state. The credential stays valid on the server. If iCloud account sync or Apple TV sync is enabled, the sign-in state on other devices may also change. To revoke the credential, find the corresponding sign-in or Access Token on the website.
 
 ## Sign in to a custom client {#first-client-login}
 
-Sign in directly in the client on each device, using any of these methods:
+Choose a method offered on your device:
 
 - Email and password.
 - **Sign in with Google**, if the client offers it. See [Sign in to a client with Google](#google-client-login).
+- [Sign in with Apple](#apple-client-login) in supported oixFlow builds on iPhone or iPad.
 - An Access Token: [create one](/en/account/access-tokens#manual-token) on the website, then paste it into the client's Access Token field. Enter the token itself, not a subscription URL.
 
-All three methods provide the same features, and the device can load nodes as soon as it signs in. To use the same client on another device, sign in there with email/password or Google, or paste a saved or newly created Access Token. The website never shows client sign-in credentials, so there is no sign-in token to copy.
+After sign-in, the client can load the account’s managed nodes. On a new device, sign in again or paste your saved Access Token. You cannot copy a client sign-in credential from the website.
 
 Maintained versions of oixFlow for iPhone/iPad, FlClash for oixCloud, macOS Helper, OpenClash with account integration and oixClash for Merlin offer Google sign-in. Apple TV [receives the account from an iPhone or iPad](/en/oixflow/apple-tv#approval). Linux Helper reads credentials from its [configuration file](/en/other/helper-linux).
 
 ## What to do about a “New device signed in” alert {#device-approval}
 
-Once a client signs in with email/password, Google or an Access Token, the device can load nodes immediately without website approval. If two-step verification is enabled, the website asks for an authenticator code at password sign-in and for some account actions.
+Once a client signs in, the device can load nodes immediately without website approval. If two-step verification is enabled, the website asks for an authenticator code at password sign-in and for some account actions.
 
 The **New device signed in** alert arrives by email and, if linked, Telegram. It names the client, device fingerprint and time. If you do not recognize the device, follow the link in the alert to open the matching entry.
 
-- For email/password or Google, select **Sign out** under **Signed-in clients**. Check which devices share the sign-in before confirming.
+- For email/password, Google or Apple, select **Sign out** under **Signed-in clients**. Check which devices share the sign-in before confirming.
 - For an Access Token, delete the matching token under **Access Tokens**, or [regenerate it](/en/account/access-tokens#refresh-client-token) and update the devices and scripts you still use.
 
 If you suspect your account password was exposed, [change your password](/en/account/security#change-password). This signs out all clients and deletes all Access Tokens.
@@ -50,14 +51,20 @@ Open [Access Token Management → Signed-in clients](https://oixcloud.com/user/t
 
 1. Find the sign-in under its client using the device name and last use.
 2. Select **Sign out** on that row and check the devices listed in the confirmation. Confirming immediately revokes the credential and signs out every device that uses it.
-3. Sign in again on the devices you still use. For Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from the iPhone or iPad after signing in again. Email/password or Google sign-in keeps that client’s existing **Subscription Configuration**. A manually created Access Token uses [its bound URL](/en/account/subscriptions).
+3. Sign in again on the devices you still use. For Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from the iPhone or iPad after signing in again. Email/password, Google or Apple sign-in keeps that client’s existing **Subscription Configuration**. A manually created Access Token uses [its bound URL](/en/account/subscriptions).
 
 To sign out every device at once, [change your password](/en/account/security#change-password).
+
+## Sign in to oixFlow with Apple {#apple-client-login}
+
+1. On iPhone or iPad, tap **Sign in with Apple** on the **oixCloud** sign-in page. A self-signed build without the required capability may not show this button. Use email and password or an Access Token instead.
+2. **To link an existing account for the first time, select Share My Email and check that the address matches your verified oixCloud email** before confirming. **Hide My Email** uses an Apple relay address. If no account matches, a new account may be created where registration is allowed. Your original plan does not transfer.
+3. Check the email and plan after sign-in. If the plan is missing, try your original sign-in method before buying anything. A previously linked Apple Account signs in to the account it is linked to.
 
 ## Sign in to a client with Google {#google-client-login}
 
 1. Select **Sign in with Google** in the client, then continue in the system authentication window or browser.
-2. Choose the Google account matching the email of your existing oixCloud account. This entry signs in existing accounts; it does not register new ones.
+2. Choose the Google account matching the email of your existing oixCloud account. If prompted, verify the email on your oixCloud account first. This entry signs in existing accounts; it does not register new ones.
 3. After verification, return to the client that started sign-in. On a phone, tap **Return to App** if offered. For a router, open the plugin at its LAN address, allow the pop-up and keep the original tab open. For macOS Helper, complete verification in a browser on the same Mac.
 4. Wait for account information and managed nodes before connecting. If the flow expires or return verification fails, start again from the client instead of reopening an old completion page.
 

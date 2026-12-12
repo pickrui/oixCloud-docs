@@ -34,6 +34,6 @@ Windows、macOS、Android 与 Linux 的配置、流量接管与网络工具
 | 我想要 | 阅读教程 |
 | --- | --- |
 | 备份配置或迁移设备 | [备份、恢复与 WebDAV](/flclash/backup) |
-| 设置 Android 应用访问与后台运行 | [Android 应用访问与后台运行](/flclash/android) |
+| 设置 Android 应用访问、开机自启与后台运行 | [Android 应用访问与后台运行](/flclash/android) |
 | 诊断网络并核对连接记录 | [网络自检与连接记录](/flclash/diagnostics) |
 | 修复 Windows 缺少 DLL | [FlClash for oixCloud 缺少 DLL 修复](/flclash/windows-dll) |

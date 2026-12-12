@@ -8,15 +8,15 @@ description: "系统代理与虚拟网卡的操作步骤、适用范围与常见
 
 ## 先选择接管方式 {#mode}
 
-1. 在「仪表盘 → 状态」点播放按钮启动，在「出站模式」选「规则」「全局」或「直连」。日常选「规则」，网站会按分流规则选择出口。选「全局」时到「代理」选择全局组的出口；选「直连」时，进入客户端的普通请求直接连接目标
+1. 在「仪表盘 → 状态」点播放按钮启动，在「出站」选「规则」「全局」或「直连」。日常选「规则」，网站会按分流规则选择出口。选「全局」时到「代理」选择全局组的出口；选「直连」时，进入客户端的普通请求直接连接目标
 2. 按设备开启下方的系统代理、虚拟网卡或 Android VPN，然后重新打开目标网站。已有连接可能继续使用旧出口
-3. 桌面侧栏点「请求」，窄屏或手机从「工具 → 更多 → 请求」进入，按域名打开刚产生的记录，核对规则与出口。能看到新记录说明该请求已进入客户端
+3. 在[请求 → 连接](/flclash/diagnostics#other-platforms-and-routing)中按域名打开刚产生的记录，核对规则与出口。能看到新记录说明该请求已进入客户端
 
 ## 桌面系统代理
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-capture-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="在网络设置开启系统代理或虚拟网卡">
-    <img src="/illustrations/flclash-capture-zh.svg?v=20261127-5" alt="在网络设置开启系统代理或虚拟网卡" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/flclash-capture-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="在网络设置开启系统代理或虚拟网卡">
+    <img src="/illustrations/flclash-capture-zh.svg?v=20261213-1" alt="在网络设置开启系统代理或虚拟网卡" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
@@ -51,12 +51,12 @@ Windows 和 macOS 还可从「工具 → 网络自检」核对 TUN 路由。Linu
 </figure>
 
 1. 打开「工具 → 进阶配置 → 网络」，开启「VPN」，回到仪表盘启动，首次使用时同意 Android 的 VPN 连接请求
-2. 在系统 VPN 页面确认 FlClash for oixCloud 已连接。从[访问控制](/flclash/android)允许的应用发起新请求，到「工具 → 更多 → 请求」核对出口
+2. 在系统 VPN 页面确认 FlClash for oixCloud 已连接。从[访问控制](/flclash/android)允许的应用发起新请求，到「请求 → 连接」核对出口
 3. Android 10 及以上，同一网络设置里的「系统代理」可为这个 VPN 提供 HTTP 代理。只想让应用走 VPN 时，开启「VPN」即可
 
 ## 验证
 
-有请求记录但出口不对时，检查「出站模式」、命中规则和所选组；完全找不到请求时，先核对接管方式、应用排除及其他 VPN。需要验证解析服务器时，按[查看 DNS 查询](/flclash/dns#configure-dns)操作
+有请求记录但出口不对时，检查「出站」、命中规则和所选组；完全找不到请求时，先核对接管方式、应用排除及其他 VPN。需要验证解析服务器时，按[查看 DNS 查询](/flclash/dns#configure-dns)操作
 
 ## 代理冲突与端口占用
 

@@ -14,9 +14,11 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 
 ## 首次登录定制客户端
 
-先核对[系统要求](/clients/#requirements)，从[软件中心](https://oixcloud.com/client)下载适合设备的版本，按下表打开设备教程。用邮箱和账户密码、Access Token，或客户端提供的「使用 Google 登录」登录，随后选择节点。Google 登录需要已有账户。Apple TV 从已登录的 iPhone 或 iPad [同步账户](/oixflow/apple-tv#approval)
+先核对[系统要求](/clients/#requirements)，从[软件中心](https://oixcloud.com/client)下载适合设备的版本。iPhone / iPad 可查看 [oixFlow 自签安装](/oixflow/connect#self-sign)，不方便自签时也可以[在第三方 App 导入订阅](#import-subscription)
 
-选择 Access Token 时，到 [Access Token 管理](https://oixcloud.com/user/token)点「新增 Token」，复制并保存只显示一次的完整值。若已禁止客户端邮箱/密码登录，可用 Access Token 或受支持的 Google 登录。登录成功即可获取节点，详见[客户端登录说明](/account/client-sign-in#first-client-login)
+按客户端提供的入口使用邮箱和账户密码、Access Token 或 Google 登录。Google 只登录已有账户；支持的 oixFlow 版本还可[通过 Apple 登录](/account/client-sign-in#apple-client-login)。Apple TV 从已登录的 iPhone 或 iPad [同步账户](/oixflow/apple-tv#approval)
+
+使用 Access Token 时，到 [Access Token 管理](https://oixcloud.com/user/token)点「新增 Token」，复制并保存只显示一次的完整值。登录后即可获取节点，详见[客户端登录说明](/account/client-sign-in#first-client-login)
 
 ## 选择你的设备
 
@@ -32,12 +34,14 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 ## 其他客户端导入订阅 {#import-subscription}
 
 1. 有生效套餐后，在[用户中心](https://oixcloud.com/user#subscription-details)展开「订阅地址」，选中你的客户端，例如「Clash / Stash」
-2. 点「完整配置」一行的「复制」（Shadowrocket 为「通用订阅」），在客户端添加远程订阅并粘贴。有「导入」按钮时也可以直接打开客户端。「节点列表」只供已有配置引用。如果该行提示地址或节点列表的格式已变更，先到[订阅管理](https://oixcloud.com/user/sub_manage)恢复该地址的默认格式，再复制
-3. 更新并选中导入的配置。普通订阅可获取有权限且格式支持的 Edge、Home ISP 和已分配的独享 IP，支持的 iPhone、iPad 和 Apple TV 第三方 App 还可获取部分 Fusion 节点。若只导入「节点列表」或使用 Shadowrocket 的「通用订阅」，请按 [DNS 设置说明](/account/subscriptions#fusion-dns)连接这些节点。要使用套餐内的其他高级节点，请在支持对应线路的专用客户端登录
+2. 点「完整配置」一行的「复制」（Shadowrocket 为「通用订阅」），在客户端添加远程订阅并粘贴。有「导入」按钮时也可以直接打开客户端。「节点列表」只供已有配置引用。若提示地址或节点列表格式已变更，或不支持 Smart 策略组，先按[格式提示说明](/account/subscriptions#format-warning)处理
+3. 在目标设备的 App 内更新并选中配置。普通订阅支持有权限且格式兼容的 Edge、Home ISP 和独享 IP。CIA、托管 IXP 和 GIA 请用专用客户端登录
+
+**想用 Fusion？** 在 iPhone、iPad 或 Apple TV 上，兼容的第三方 App 可获取[部分 Fusion 节点](/account/nodes#fusion-access)。使用 Shadowrocket 的「通用订阅」或只导入「节点列表」时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作。更新后只看到 Fusion，想同时保留 Edge 或家宽时，先[按客户端预览并调整筛选](/account/subscriptions#preview-client)
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-dashboard-subscription-zh.svg?v=20261210-1" target="_blank" rel="noopener" aria-label="在用户中心选中 Clash / Stash，复制完整配置">
-    <img src="/illustrations/account-dashboard-subscription-zh.svg?v=20261210-1" alt="在用户中心选中 Clash / Stash，复制完整配置" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/account-dashboard-subscription-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="在用户中心选中 Clash / Stash，复制完整配置">
+    <img src="/illustrations/account-dashboard-subscription-zh.svg?v=20261213-1" alt="在用户中心选中 Clash / Stash，复制完整配置" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>以 Clash / Stash 为例，图中已隐藏订阅地址</figcaption>
 </figure>
@@ -46,8 +50,8 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-connect-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 仪表盘启动与接管">
-    <img src="/illustrations/flclash-connect-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 仪表盘启动与接管" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-connect-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 仪表盘启动与接管">
+    <img src="/illustrations/flclash-connect-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 仪表盘启动与接管" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>FlClash for oixCloud 桌面界面示例 · 其他客户端按对应教程操作</figcaption>
 </figure>

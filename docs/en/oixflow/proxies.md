@@ -24,7 +24,7 @@ For iPhone / iPad, using the maintained client's menus. If an option is missing,
 
 ## Organize standalone nodes in folders {#folders}
 
-These folder operations apply to iPhone / iPad in 2.1.6 (520) and later supporting builds; availability depends on your release channel. The node-picker illustration on this page does not show folder editing. This does not imply an equivalent management interface on Apple TV.
+These steps apply to iPhone/iPad builds that offer **New Folder**. The node picker illustration does not show folder editing. Apple TV has a different interface.
 
 1. In **Proxies**, select **Servers**, then choose **New Folder** from the toolbar's additional actions.
 2. Enter a name, use **Add Proxy** to select standalone nodes not already in other folders, finish selection and save.

@@ -9,8 +9,8 @@ Follow [Add an individual third-party node](/en/flclash/import-nodes#single-node
 ## Add a whole third-party subscription {#managed-subscription}
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-provider-members-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="Add a third-party provider to your group">
-    <img src="/illustrations/flclash-provider-members-en.svg?v=20261127-5" alt="Add a third-party provider to your group" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-provider-members-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Add a third-party provider to your group">
+    <img src="/illustrations/flclash-provider-members-en.svg?v=20261213-1" alt="Add a third-party provider to your group" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>

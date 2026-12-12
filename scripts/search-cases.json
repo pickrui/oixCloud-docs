@@ -1,5 +1,45 @@
 [
   {
+    "terms": ["Fusion 节点", "Fusion AnyTLS", "Pass Bronze Fusion"],
+    "targets": ["/account/nodes.html"]
+  },
+  {
+    "terms": ["预览客户端", "Preview client", "HTTP 422", "节点名称语言", "Node name language", "Fusion DNS", "Smart 策略组", "Smart policy groups"],
+    "targets": ["/account/subscriptions.html"]
+  },
+  {
+    "terms": ["oixFlow 自签 IPA", "oixFlow self-signing"],
+    "targets": ["/oixflow/connect.html"]
+  },
+  {
+    "terms": ["通过 Apple 登录", "Sign in with Apple"],
+    "targets": ["/account/client-sign-in.html"]
+  },
+  {
+    "terms": ["更换地址", "Replace URL", "重置账户连接凭据", "Reset connection credentials"],
+    "targets": ["/account/security.html"]
+  },
+  {
+    "terms": ["Android 开机自启", "Android Start on boot"],
+    "targets": ["/flclash/android.html"]
+  },
+  {
+    "terms": ["FlClash 复制摘要", "FlClash Copy summary"],
+    "targets": ["/flclash/diagnostics.html"]
+  },
+  {
+    "terms": ["Helper 菜单栏显示网速", "Helper Show speed in menu bar"],
+    "targets": ["/other/surge.html"]
+  },
+  {
+    "terms": ["oixClash 本机设置备份", "oixClash local settings backup"],
+    "targets": ["/other/oixclash.html"]
+  },
+  {
+    "terms": ["oixClash 阻止 IPv6 绕过", "oixClash Block IPv6 bypass"],
+    "targets": ["/other/oixclash-network.html"]
+  },
+  {
     "terms": [
       "oixFlow 第三方节点",
       "oixFlow 第三方订阅",

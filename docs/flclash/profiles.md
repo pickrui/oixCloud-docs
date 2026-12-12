@@ -39,8 +39,8 @@ FlClash for oixCloud 可以使用兼容的第三方节点和订阅，普通导�
 <span id="手动与自动更新"></span>
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-profiles-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 更新与管理配置">
-    <img src="/illustrations/flclash-profiles-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 更新与管理配置" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/flclash-profiles-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 更新与管理配置">
+    <img src="/illustrations/flclash-profiles-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 更新与管理配置" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
@@ -52,8 +52,8 @@ FlClash for oixCloud 可以使用兼容的第三方节点和订阅，普通导�
 ## 托管订阅选项
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-filter-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 可视化节点筛选">
-    <img src="/illustrations/flclash-filter-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 可视化节点筛选" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/flclash-filter-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 可视化节点筛选">
+    <img src="/illustrations/flclash-filter-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 可视化节点筛选" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>

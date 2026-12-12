@@ -6,28 +6,52 @@ description: Choose a subscription format, filter nodes, restore defaults and un
 
 ## Choose how to connect
 
-oixFlow, FlClash for oixCloud, the integrated OpenClash build, oixClash on Merlin routers and oixCloud Helper can sign in to retrieve managed profiles. For another compatible client, open [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details), select your client, copy the **Full profile** (the **Universal subscription** for Shadowrocket) and [import it](/en/start/quick-start#import-subscription). Use [Subscription Management](https://oixcloud.com/user/sub_manage) to manage individual URLs and filters. **Copy Token** there copies only the subscription token.
+oixFlow, FlClash for oixCloud, the integrated OpenClash build, oixClash on Merlin routers and oixCloud Helper can sign in to retrieve managed profiles. For another compatible client, open [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client, copy the **Full Profile** (the **Universal Subscription** for Shadowrocket) and [import it](/en/start/quick-start#import-subscription). Use [Subscription Management](https://oixcloud.com/user/sub_manage) to manage individual URLs and filters. **Copy Token** there copies only the subscription token.
 
-The **Full profile** and the **Node list** serve different purposes. A node list contains only nodes and must be referenced by an existing client profile. It cannot run on its own. If a row warns that the URL or its node list has changed format, restore that URL’s default format in Subscription Management before copying it. Unmarked URLs are unaffected. An Access Token is a sign-in credential, not a subscription URL.
+A **Node List** contains only nodes and must be referenced by an existing client profile. It cannot run on its own. An Access Token is a sign-in credential, not a subscription URL.
+
+### Format changes and Smart policy group warnings {#format-warning}
+
+- **A URL or its referenced node list has changed format:** In [Subscription Management](https://oixcloud.com/user/sub_manage), open **Main Subscription → Edit → Subscription Encryption** and check the Age settings. [Contact support](/en/help/support) to clear legacy parameters. Other unmarked URLs and DNS modules are unaffected.
+- **The full profile requires Smart policy groups:** If your app does not support them, use the **Node List** in your own profile or ask support to disable the `mihomo` parameter. For Fusion, check the DNS steps below.
 
 ### Third-party apps on iPhone, iPad or Apple TV {#fusion-dns}
 
-On iPhone, iPad and Apple TV, supported third-party apps can also receive some Fusion nodes. Some of these nodes only connect with matching DNS settings:
+Update the subscription directly in the app on the target device. The service uses the requesting app and platform to select [compatible Fusion nodes](/en/account/nodes#fusion-access). Downloading the same URL in a browser or refreshing it on a Mac can give different results. If a node appears but will not connect, check how you imported it:
 
-- **Full Profile:** It already includes the DNS settings these nodes need. No separate module is required.
-- **Shadowrocket’s Universal Subscription, or the Node List in Loon, Stash or Surge:** In [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details), select your client. On the **DNS Module** row, select **Import**, or select **Copy** and add it in the app. In Loon, look for **DNS Plugin**. For Stash, use **DNS Override** on the **Clash / Stash** tab. If you configured a custom proxy-server DNS resolver in Stash, disable that setting or switch to the default full profile.
+- **Default full profile:** The required DNS settings are included. No separate module is needed. If you edited the Clash template or disabled DNS in the profile, switch back to the default full profile and update it.
+- **Shadowrocket’s Universal Subscription, or the Node List in Loon, Stash or Surge:** In [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client. On the **DNS Module** row, select **Import**, or select **Copy** and add it in the app. In Loon, look for **DNS Plugin**. For Stash, use **DNS Override** on the **Clash / Stash** tab. If you configured a custom proxy-server DNS resolver in Stash, disable that setting or switch to the default full profile.
 - **Quantumult X Node List:** A module cannot change DNS in Quantumult X. Switch to the full profile to connect to Fusion nodes that need these DNS settings.
 
 The DNS module appears only if your plan includes Fusion and a module is available for the client. Like your subscription URL, the module URL is private. Do not share it.
 
+This DNS setting in third-party apps applies only to managed Fusion domains. The app may query both encrypted and plaintext DNS servers in parallel for these domains. Not every lookup is encrypted.
+
 ## A node appears in the website’s node list but is missing from the client’s proxy list {#missing-nodes}
 
 1. Search for the node in your account’s [node list](https://oixcloud.com/user/node). If it is missing there too, check the active plan and the lines it includes.
-2. Open the **subscription this device uses**. If you set a filter, search for the node in the preview and check the line, region and name conditions. For a default smart subscription, check which lines your plan receives by default in the section below.
+2. Open the **subscription this device uses**. [Preview the client](#preview-client) on the website and check whether the line, region and name filters keep the node. For a default smart subscription, check which lines your plan receives by default in the section below.
 3. On the **oixCloud** account page, select **Refresh Nodes** in oixFlow on iPhone or iPad, or **Refresh nodes** in FlClash for oixCloud. In older FlClash for oixCloud builds with separate **Refresh** and **Sync** actions, select **Sync**. In an ordinary subscription client, update the imported URL and select the updated profile.
 4. Search for the same name again in the client. If it is still missing, include the client version, subscription format and whether the node appeared in the preview when contacting support. Keep the full subscription URL private.
 
-Ordinary third-party subscriptions can include **Edge, Home ISP and the account’s dedicated IPs**, subject to plan permissions, format and filters. Supported third-party apps on iPhone, iPad and Apple TV can also receive some Fusion nodes, which do not appear in the web filter preview. For the remaining Fusion nodes and advanced lines such as CIA, IXP and GIA, use a dedicated client that supports the line. If your plan includes IXP but Smart Selection only shows Fusion, retain IXP alongside the other lines you want. For your own forwarder, see [IXP connection options](/en/account/ixp).
+Ordinary third-party subscriptions can include **Edge, Home ISP and dedicated IPs**, subject to plan and format. Some Fusion nodes also work on the Apple devices above. For CIA, managed [IXP](/en/account/ixp) and GIA, sign in to a dedicated client that supports the line.
+
+### Preview a specific client on the website {#preview-client}
+
+1. In [Subscription Management](https://oixcloud.com/user/sub_manage), find the URL in use and open **Edit → Node Filters**.
+2. For a third-party subscription, choose the platform and app under **Preview client**. For Stash on iPad, select **Clash / Stash** under **iPhone / iPad / Apple TV**, not Clash under **Other platforms**. Dedicated client subscriptions already preview dedicated clients.
+3. Check the **Expected** count and look for the node you want. To use Fusion and Edge together, set both lines to **Keep Only**. Include ISP for home broadband. Check that the region and name conditions do not exclude the node.
+4. **The selection is for preview and validation only. It does not change the format or save a separate filter per device.** If a phone and computer share a URL, preview both before saving. Use separate URLs for different filters.
+5. Switch back to the client you use, select **Confirm**, then [refresh the subscription in your client](#apply-filter).
+
+<figure class="guide-figure">
+  <a href="/illustrations/account-subscription-preview-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Preview Clash / Stash on iPad and keep both Fusion and Edge">
+    <img src="/illustrations/account-subscription-preview-en.svg?v=20261213-1" alt="Preview Clash / Stash on iPad and keep both Fusion and Edge" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Filter preview with other fields omitted · Fictional nodes</figcaption>
+</figure>
+
+If a custom filter leaves no compatible nodes when a third-party app updates, you may see “No nodes match this filter on this client” or HTTP 422. The service does not ignore the filter and send other nodes. Relax the conditions or select **Clear Filters** to restore the defaults, select **Confirm**, then update in the app. Clearing filters affects all devices sharing that URL.
 
 ## Configure a filter
 
@@ -50,21 +74,25 @@ Ordinary third-party subscriptions can include **Edge, Home ISP and the account�
 | --- | --- |
 | oixFlow | Managed nodes refresh automatically; check the result and selected outbound. |
 | FlClash for oixCloud | Refreshes the account, then selects and applies the managed profile when sync succeeds. If sync fails, resolve the reported error and select **Refresh nodes** on the account page to retry. |
-| macOS Helper | Fetches nodes and updates mappings. Reapply in Surge under **Client Setup** when needed, or enable automatic reapplication after the first manual setup. |
+| macOS Helper | Fetches nodes and updates mappings. Reapply in Surge under **Setup** in the dashboard when needed, or enable automatic reapplication after the first manual setup. |
 | OpenClash | Open **Node Filter** on the oixCloud tab. After saving on the website, select **Update Config** on that tab and check the active `oixCloud.yaml`. |
 | oixClash | Select **节点筛选** (Node Filter) beside the account. Save on the website, then select **更新节点** (Update Nodes) in the plugin. A stopped plugin fetches the update the next time you enable it. |
 | Other subscription clients | Update the imported address and confirm the updated profile is selected. |
 
-Names support case-insensitive regular expressions: `香港|日本` matches either word. Changing the interface language does not translate node names. Search within the preview only locates entries; it does not add a filter. Wait for the preview and correct any invalid expressions. Custom conditions saved in an official client or on its dedicated URL must keep at least one node.
+**Name Includes** and **Name Excludes** match the **original node name** using case-insensitive regular expressions. For example, `香港|日本` matches either term. Searching the preview only locates entries. Before saving a custom filter, check that it keeps at least one compatible node for the selected client.
 
 See the illustrations for [oixFlow](/en/oixflow/proxies#update-and-filter) and [FlClash for oixCloud](/en/flclash/profiles#managed-options).
+
+### Change the node name language {#node-language}
+
+In [Subscription Management](https://oixcloud.com/user/sub_manage), set **Node name language** to Simplified Chinese or English, then refresh your clients. This applies to **all subscriptions and managed profiles on the account**. It is independent of the website and app languages and does not change custom labels or filters that match original names.
 
 ## Empty filters and restoring defaults
 
 | Address type | Without custom conditions |
 | --- | --- |
-| Official-client smart subscription | Uses Smart Selection's default lines by plan:<br>• **Plans with Fusion**: permitted Fusion and GIA (without dedicated IPs or Home ISP)<br>• **Plans with CIA / IXP**: CIA + IXP (without dedicated IPs or Home ISP)<br>• **Plans with Edge only**: Edge, Home ISP nodes eligible for default inclusion and the account's dedicated IPs<br>Only if that default set is empty does it fall back to permitted nodes eligible for default inclusion. |
-| Ordinary personal subscription URL | Returns permitted nodes eligible for default inclusion in that subscription format, without an additional custom filter. In third-party apps on iPhone, iPad and Apple TV, plans with Fusion receive only Fusion nodes by default. Only if none is available does it fall back to those nodes. |
+| Official-client smart subscription | Uses Smart Selection's default lines by plan:<br>• **Plans with Fusion**: eligible Fusion lines, plus GIA if included (without dedicated IPs or Home ISP)<br>• **CIA / IXP without Fusion**: CIA + IXP (without dedicated IPs or Home ISP)<br>• **Plans with Edge only**: Edge, Home ISP nodes eligible for default inclusion and the account's dedicated IPs<br>Only if that default set is empty does it fall back to permitted nodes eligible for default inclusion. |
+| Ordinary personal subscription URL | Returns permitted nodes eligible for default inclusion in that subscription format, without an additional custom filter. In compatible third-party apps on iPhone, iPad and Apple TV, plans with Fusion receive only compatible Fusion nodes by default. Only if none is available does it fall back to those nodes. |
 
 In oixFlow, FlClash for oixCloud and macOS Helper, confirming **Restore default** clears the draft. To replace a saved custom filter with Smart Selection, select **Save** and wait for the managed nodes to update.
 
@@ -82,7 +110,7 @@ Region or name filters alone do not add these nodes. Restoring defaults removes 
 
 ## Which devices share a filter?
 
-Filters are saved on the **subscription URL**. Devices signed in to the same official client with email/password or Google share that client’s binding. A manually created Access Token uses its own binding. Devices using the same URL see filter changes on their next refresh.
+Filters are saved on the **subscription URL**. Devices signed in to the same official client with email/password, Google or Apple share that client’s binding. A manually created Access Token uses its own binding. Devices using the same URL see filter changes on their next refresh.
 
 - If a personal subscription URL is already bound, saving or resetting filters edits that URL.
 - Without a personal binding, the first save from a recognized official client creates or reuses its dedicated URL and leaves the main subscription’s filters intact.

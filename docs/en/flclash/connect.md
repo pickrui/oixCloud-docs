@@ -14,22 +14,22 @@ Use the [download center](https://oixcloud.com/client), or this fork's [latest G
 | --- | --- | --- |
 | Windows | Windows 10 or later, 64-bit | `amd64` (x64) for Intel / AMD; `arm64` for ARM devices. Use `.exe` to install or `.zip` for the portable edition. |
 | macOS | Standard builds require macOS 13.0 or later | `arm64.dmg` for Apple Silicon; `amd64.dmg` for Intel. |
-| Android | Android 7.0 (API 24) or later | Usually `arm64-v8a.apk`; use `armeabi-v7a.apk` for a 32-bit OS or `x86_64.apk` for x86_64 devices and emulators. |
+| Android | Android 9 (API 28) or later from v0.9.5 | Usually `arm64-v8a.apk`; use `armeabi-v7a.apk` for a 32-bit OS or `x86_64.apk` for x86_64 devices and emulators. |
 | Linux | 64-bit graphical desktop, glibc 2.35 or later, GTK 3 and other runtime libraries | Match `amd64` / `arm64` to `uname -m`, then choose DEB, RPM or AppImage. ARM64 RPM / AppImage packages are also available on GitHub. |
 
 ::: warning macOS 12 compatibility builds
 On macOS 12 Monterey, look for a DMG with `macos12` in its name on the [release page](https://github.com/pickrui/FlClash/releases/latest). Choose `arm64` for Apple Silicon or `amd64` for Intel. If that release lists only standard DMGs, the v0.9.4 compatibility installers are available for [Apple Silicon](https://github.com/pickrui/FlClash/releases/download/v0.9.4/flclash-v0.9.4-macos12-arm64.dmg) and [Intel](https://github.com/pickrui/FlClash/releases/download/v0.9.4/flclash-v0.9.4-macos12-amd64.dmg). To update a compatibility build, quit FlClash and install the new DMG manually.
 :::
 
-The DEB declares `libayatana-appindicator3-1` and `libsecret-1-0` as dependencies; let the package manager install them. RPM / AppImage packages also need compatible system libraries. AppImage does not bypass the glibc requirement. For SSH-only servers, see [background and server operation](#headless).
+The DEB declares `libgtk-3-0` and `libsecret-1-0` as dependencies; let the package manager install them. RPM / AppImage packages also need compatible system libraries. AppImage does not bypass the glibc requirement. For SSH-only servers, see [background and server operation](#headless).
 
 Use the release's `SHA256SUMS` to verify a standard package or the matching `SHA256SUMS-macos12` to verify a macOS 12 installer. For missing Windows runtimes, see [DLL repair](/en/flclash/windows-dll).
 
 ## Illustrated steps
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-connect-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Start from the dashboard">
-    <img src="/illustrations/flclash-connect-en.svg?v=20261127-5" alt="FlClash for oixCloud · Start from the dashboard" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/flclash-connect-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Start from the dashboard">
+    <img src="/illustrations/flclash-connect-en.svg?v=20261213-1" alt="FlClash for oixCloud · Start from the dashboard" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
@@ -37,8 +37,8 @@ Use the release's `SHA256SUMS` to verify a standard package or the matching `SHA
 ## Import your account configuration
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-login-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Sign in to your account">
-    <img src="/illustrations/flclash-login-en.svg?v=20261127-5" alt="FlClash for oixCloud · Sign in to your account" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/flclash-login-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Sign in to your account">
+    <img src="/illustrations/flclash-login-en.svg?v=20261213-1" alt="FlClash for oixCloud · Sign in to your account" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
@@ -53,15 +53,15 @@ After a plan or filter change, select **Refresh nodes** on the **oixCloud** page
 
 ## Capture application traffic
 
-1. Press play in **Dashboard → Status** and select **Rule** under **Outbound mode**.
+1. Press play in **Dashboard → Status** and select **Rule** under **Outbound**.
 2. On desktop, enable **System proxy** on the dashboard. For apps that ignore the system proxy, enable **TUN** and complete the permission prompt.
-3. On Android, enable **VPN** under **Tools → Advanced configuration → Network**, approve the system request when starting, and include the target app in access control. [Verify capture on your platform](/en/flclash/capture#mode)
+3. On Android, enable **VPN** under **Tools → Advanced configuration → Network**, approve the system request when starting, and include the target app in access control. [Verify capture on your platform](/en/flclash/capture#mode). To reconnect after a restart and unlock, enable [Start on boot](/en/flclash/android#start-on-boot).
 
 The status button at the top of the dashboard shows the core state. Builds with an in-app updater also show download progress here. Open the status cards and switch between them to see when an update is ready to install.
 
 ## Verify the connection
 
-In **Proxies**, open the site's Select group and choose an available node. Visit the site again and check its matched rule and exit in **Requests**. You can also [set a preferred node in an automatic group](/en/flclash/proxies#choose-outbound). Refresh the managed profile after plan or node changes.
+In **Proxies**, open the site's Select group and choose an available node. Visit the site again and check its matched rule and exit in [Requests → Connections](/en/flclash/diagnostics#other-platforms-and-routing). You can also [set a preferred node in an automatic group](/en/flclash/proxies#choose-outbound). Refresh the managed profile after plan or node changes.
 
 For sign-in failures, retain the exact error and version, then check networking, system time and account status.
 

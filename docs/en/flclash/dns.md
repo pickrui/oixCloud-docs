@@ -9,15 +9,15 @@ description: "DNS overrides and network settings \u2014 setup, practical steps a
 ## Begin with default DNS
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-dns-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Add DNS override entries">
-    <img src="/illustrations/flclash-dns-en.svg?v=20261127-5" alt="FlClash for oixCloud · Add DNS override entries" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-dns-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Add DNS override entries">
+    <img src="/illustrations/flclash-dns-en.svg?v=20261213-1" alt="FlClash for oixCloud · Add DNS override entries" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
 
 1. Open **Tools → Advanced Configuration → DNS**. To change the resolver for ordinary websites, select **+** at the top right and add **Nameserver**. If it is already listed, open that entry. Edit the list, enter a reachable DNS server and confirm.
-2. Keep this profile active. Use a test app to visit a fresh, resolvable domain. Open **DNS queries** in the desktop sidebar, or **Tools → More → DNS queries** on a phone or compact layout.
-3. Open the record for that domain and check **Upstream**. If the answer was cached, try another fresh domain. An app using its own encrypted DNS may send the query outside this view.
+2. Keep this profile active. Use a test app to visit a fresh, resolvable domain. Open [Requests](/en/flclash/diagnostics#other-platforms-and-routing) and switch to **DNS**.
+3. Open the query and check **Upstream** and the cache status. A cache hit may not show an upstream. Try a different domain or select **Clear DNS cache** from the tab’s menu and retry. Queries from an app using its own encrypted DNS may not appear here.
 4. To undo the change, restore the previous server list. If you added the override during this test, remove it to inherit the profile’s value again.
 
 App-level overrides apply to the selected fields across profiles. A custom profile’s own DNS settings take priority. Scripts and domain-specific policies can also affect the result. For proxy servers’ own hostnames, see the fields table below.

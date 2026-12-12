@@ -3,10 +3,10 @@
 Complete [installation and sign-in](/en/other/surge) first. The default loopback listener is for Surge or another proxy app on the same Mac.
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-lan-en.svg?v=20261127-3" target="_blank" rel="noopener" aria-label="oixCloud Helper · Set ports and LAN access">
-    <img src="/illustrations/helper-lan-en.svg?v=20261127-3" alt="oixCloud Helper · Set ports and LAN access" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/helper-lan-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="oixCloud Helper · Set ports and LAN access">
+    <img src="/illustrations/helper-lan-en.svg?v=20261213-1" alt="oixCloud Helper · Set ports and LAN access" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
-  <figcaption>English interface simulation · Fictional data</figcaption>
+  <figcaption>Right-click the oixCloud menu-bar icon to open this menu · Simulated data</figcaption>
 </figure>
 
 ## Configuration ports versus proxy ports
@@ -17,7 +17,7 @@ Complete [installation and sign-in](/en/other/surge) first. The default loopback
 | `7100` | Mixed proxy in menu-bar single-port mode |
 | Starting at `7200` | Per-node listeners in mapping mode |
 
-Check the ports under **Settings → Local port…**. After changing them, update the clients that use those ports, then choose **Client Setup → Apply in Surge**.
+Right-click the oixCloud menu-bar icon and check ports under **Settings → Local port…**. After changing them, update the clients that use those ports, then choose **Client Setup → Apply in Surge**.
 
 The default configuration service is `http://127.0.0.1:6172`:
 
@@ -31,7 +31,10 @@ The default configuration service is `http://127.0.0.1:6172`:
 | `/health` | HTTP-service liveness check |
 | `/status` | Runtime and mapping status |
 
-Under **Client Setup**, use **Copy local node list URL** for a local app that expects a node list, or choose **Export OpenSurge config** for import into OpenSurge.
+Under **Setup** in the dashboard, choose the action you need:
+
+- **Copy local node list URL** copies the Surge `/list` URL, not the Clash `/clash` URL. It may contain credentials when authentication is on. Paste it only into a trusted, compatible local app and do not share it.
+- Exporting enables start at login for non-Homebrew installations. Select **Export OpenSurge config**, then import the YAML file selected in Finder from **Sources** in OpenSurge.
 
 ## Access from trusted LAN devices
 
@@ -47,7 +50,7 @@ Allow only the network scope you need; do not expose these ports publicly throug
 
 In CLI configuration, omitting `listeners` enables automatic mappings, `[]` creates no mapped listeners, and a nonempty array creates only declared listeners. A fixed node name must exactly match the current list; filtering it out prevents that listener from being created.
 
-Automatic mappings change with the node list. Do not assume an automatic port permanently identifies one node. Use fixed mappings for applications requiring stable ports and confirm the target node remains available.
+After changing the [node name language](/en/account/subscriptions#node-language), recheck the names in fixed mappings. Automatic mappings change with the node list. Do not assume an automatic port permanently identifies one node. Use fixed mappings for applications requiring stable ports and confirm the target node remains available.
 
 ## UDP and reachability
 

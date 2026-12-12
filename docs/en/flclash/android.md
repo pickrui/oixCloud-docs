@@ -31,6 +31,14 @@ Traffic entering the VPN still follows routing rules. Access control does not as
 
 Grant the system's installed-app-list permission when requested, then refresh. If the interface offers package-name entry, use the real package name rather than the display name.
 
+## Connect after a restart {#start-on-boot}
+
+FlClash for oixCloud v0.9.5 introduced **Start on boot**, which is off by default. **Auto run** is a separate setting that starts the proxy when you open the app.
+
+1. Connect manually once, grant VPN permission and verify your current profile.
+2. Enable **Tools → General → Startup and background → Start on boot**.
+3. Restart and unlock the device. Check Android’s VPN status and visit a website in an included app. If the VPN did not reconnect, check system permissions for automatic startup and background activity.
+
 ## Disconnects in the background
 
 Check system VPN status, battery optimization, background restrictions and startup permissions. Settings differ by device manufacturer.

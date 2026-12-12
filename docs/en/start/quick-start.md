@@ -14,9 +14,11 @@ Get one normal connection working before enabling advanced features.
 
 ## First sign-in to a custom client
 
-Check the [system requirements](/en/clients/#requirements), then download the version for your device from the [Software Center](https://oixcloud.com/client) and follow its guide below. Sign in with your email and account password, an Access Token, or **Sign in with Google** if offered, then choose a node. Google sign-in requires an existing account. On Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from a signed-in iPhone or iPad.
+Check the [system requirements](/en/clients/#requirements) and download the version for your device from the [Software Center](https://oixcloud.com/client). On iPhone or iPad, you can [sign and install the oixFlow IPA](/en/oixflow/connect#self-sign) or [import a subscription in another app](#import-subscription).
 
-To use an Access Token, select **New Token** in [Access Token Management](https://oixcloud.com/user/token). Copy and save the full value when it appears. It is shown once. If password sign-in is disabled for clients, use an Access Token or a supported Google sign-in. Nodes can load as soon as you sign in. See [client sign-in](/en/account/client-sign-in#first-client-login).
+Use email and password, an Access Token or Google, depending on your client. Google requires an existing account. Supported oixFlow builds also offer [Sign in with Apple](/en/account/client-sign-in#apple-client-login). On Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from a signed-in iPhone or iPad.
+
+For an Access Token, select **New Token** in [Access Token Management](https://oixcloud.com/user/token). Copy and save the full value when it appears. It is shown once. Nodes can load as soon as you sign in. See [client sign-in](/en/account/client-sign-in#first-client-login).
 
 ## Choose your device
 
@@ -31,13 +33,15 @@ To use an Access Token, select **New Token** in [Access Token Management](https:
 
 ## Import a subscription in another client {#import-subscription}
 
-1. With an active plan, open **Subscription addresses** in the [User Center](https://oixcloud.com/user#subscription-details). Select your client, for example **Clash / Stash**.
-2. Select **Copy** on the **Full profile** row (**Universal subscription** for Shadowrocket) and paste it into a new remote subscription in your client. If the row offers **Import**, you can open the client directly. Use the **Node List** only when an existing profile needs a node source. If the row warns that the URL or its node list has changed format, restore that URL’s default format in [Subscription Management](https://oixcloud.com/user/sub_manage) before copying it.
-3. Update and select the imported profile. An ordinary subscription can include Edge, Home ISP and your assigned dedicated IPs, subject to your plan and format. Supported third-party apps on iPhone, iPad and Apple TV can also receive some Fusion nodes. If you import only the **Node List** or use Shadowrocket’s **Universal Subscription**, follow the [DNS setup instructions](/en/account/subscriptions#fusion-dns) to connect to those nodes. For other advanced nodes in your plan, sign in to a dedicated client that supports the line.
+1. With an active plan, open **Subscription URLs** in the [User Center](https://oixcloud.com/user#subscription-details). Select your client, for example **Clash / Stash**.
+2. Select **Copy** on the **Full Profile** row (**Universal Subscription** for Shadowrocket) and paste it into a new remote subscription in your client. If the row offers **Import**, you can open the client directly. Use the **Node List** only when an existing profile needs a node source. If the URL or its node list has changed format, or your app cannot use Smart policy groups, [check the format warning](/en/account/subscriptions#format-warning) first.
+3. Update and select the profile in the app on the target device. Ordinary subscriptions can include Edge, Home ISP and your dedicated IPs, subject to plan and format. For CIA, managed IXP and GIA, sign in to a dedicated client.
+
+**Want to use Fusion?** Compatible third-party apps on iPhone, iPad and Apple TV can receive [some Fusion nodes](/en/account/nodes#fusion-access). If you use Shadowrocket’s **Universal Subscription** or import only a **Node List**, follow the [DNS steps for your app](/en/account/subscriptions#fusion-dns). If you see only Fusion and want to keep Edge or Home ISP too, [preview your client and adjust the filter](/en/account/subscriptions#preview-client).
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-dashboard-subscription-en.svg?v=20261210-1" target="_blank" rel="noopener" aria-label="Select Clash / Stash in the User Center and copy the full profile">
-    <img src="/illustrations/account-dashboard-subscription-en.svg?v=20261210-1" alt="Select Clash / Stash in the User Center and copy the full profile" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-dashboard-subscription-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Select Clash / Stash in the User Center and copy the full profile">
+    <img src="/illustrations/account-dashboard-subscription-en.svg?v=20261213-1" alt="Select Clash / Stash in the User Center and copy the full profile" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Clash / Stash example with the subscription URL hidden</figcaption>
 </figure>
@@ -46,8 +50,8 @@ To use an Access Token, select **New Token** in [Access Token Management](https:
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-connect-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="Start from the dashboard">
-    <img src="/illustrations/flclash-connect-en.svg?v=20261127-5" alt="Start from the dashboard" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-connect-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Start from the dashboard">
+    <img src="/illustrations/flclash-connect-en.svg?v=20261213-1" alt="Start from the dashboard" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>FlClash for oixCloud desktop example · Follow the relevant guide for other clients</figcaption>
 </figure>

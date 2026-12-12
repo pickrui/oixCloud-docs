@@ -20,14 +20,14 @@ description: 按设备与应用查找连接和设置教程
 
 | 客户端与设备 | 当前系统要求 | 下载入口 |
 | --- | --- | --- |
-| oixFlow：iPhone / iPad | iOS / iPadOS 18.0 及以上 | [App Store](https://apps.apple.com/app/id6838819085) · [TestFlight 安装与更新](/oixflow/connect#testflight) |
-| oixFlow：Apple TV | tvOS 18.0 及以上；账户与配置同步还需兼容的 iPhone / iPad | [App Store](https://apps.apple.com/app/id6838819085) · [安装与同步](/oixflow/apple-tv) |
-| FlClash for oixCloud：桌面与 Android | Windows 10+；macOS 13.0+；Android 7.0+；Linux 需图形环境与兼容运行库 | [安装包、架构与兼容版](/flclash/connect#downloads) |
+| oixFlow：iPhone / iPad | iOS / iPadOS 18.0 及以上 | [自签 IPA 与其他安装方式](/oixflow/connect#self-sign) |
+| oixFlow：Apple TV | tvOS 18.0 及以上；账户与配置同步还需兼容的 iPhone / iPad | [安装渠道与同步](/oixflow/apple-tv) |
+| FlClash for oixCloud：桌面与 Android | Windows 10+；macOS 13.0+；Android 9+；Linux 需图形环境与兼容运行库 | [安装包、架构与兼容版](/flclash/connect#downloads) |
 | oixCloud Helper：Mac | macOS 14+ 用普通版；macOS 12 / 13 用 Legacy | [下载与 Surge 接入](/other/surge#downloads) |
 | oixCloud Helper：Linux / NAS | Docker Engine 与 Compose；amd64 / arm64 | [容器部署](/other/helper-linux) |
 | OpenClash / oixClash：路由器 | 分别需要兼容的 OpenWrt / LuCI 或带 KoolCenter 软件中心的 Merlin 固件 | [OpenClash](/other/openclash)、[oixClash 平台包](/other/oixclash) |
 
-以上要求按 2026-10-30 的公开发行信息核对。下载入口跟随当前发行版，旧系统不要仅凭版本号相同就选择普通安装包；TestFlight 还受测试名额、构建有效期与该构建的系统要求限制
+oixFlow 的 App Store 和 TestFlight 入口暂不可用，以[软件中心](https://oixcloud.com/client#apple)为准。iPhone / iPad 的自签 IPA 不能用于 Apple TV。也可以在兼容的第三方 App 中[导入订阅](/start/quick-start#import-subscription)，但可用的 [Fusion 节点](/account/nodes#fusion-access)可能不同
 
 ## 按操作查找
 

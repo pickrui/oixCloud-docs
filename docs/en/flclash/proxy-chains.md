@@ -7,8 +7,8 @@ In FlClash for oixCloud, a proxy chain connects the entry and exit in order. Cre
 ## Create a proxy chain {#create-chain}
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-chains-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Edit the chain’s forwarding order">
-    <img src="/illustrations/flclash-chains-en.svg?v=20261127-5" alt="FlClash for oixCloud · Edit the chain’s forwarding order" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-chains-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Edit the chain’s forwarding order">
+    <img src="/illustrations/flclash-chains-en.svg?v=20261213-1" alt="FlClash for oixCloud · Edit the chain’s forwarding order" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>

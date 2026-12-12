@@ -3,10 +3,10 @@
 先完成 [安装与登录](/other/surge)。默认只监听本机回环地址，适合同一台 Mac 上的 Surge 或其他代理应用
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-lan-zh.svg?v=20261127-3" target="_blank" rel="noopener" aria-label="Helper · 本地端口与局域网访问">
-    <img src="/illustrations/helper-lan-zh.svg?v=20261127-3" alt="Helper · 本地端口与局域网访问" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/helper-lan-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Helper · 本地端口与局域网访问">
+    <img src="/illustrations/helper-lan-zh.svg?v=20261213-1" alt="Helper · 本地端口与局域网访问" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
-  <figcaption>中文模拟界面 · 虚构数据</figcaption>
+  <figcaption>右键点按 oixCloud 菜单栏图标后的菜单示意 · 虚构数据</figcaption>
 </figure>
 
 ## 分清配置端口与代理端口
@@ -17,7 +17,7 @@
 | `7100` | 菜单栏单端口模式的混合代理 |
 | 从 `7200` 开始 | 多端口模式为节点分配的代理监听 |
 
-在「设置 → 本地端口…」查看实际配置。修改后更新使用这些端口的客户端，再点「客户端接入 → 接入 Surge」
+右键点按菜单栏的 oixCloud 图标，在「设置 → 本地端口…」查看实际配置。修改后更新使用这些端口的客户端，再点「客户端接入 → 接入 Surge」
 
 默认配置服务是 `http://127.0.0.1:6172`，不同路径的用途如下：
 
@@ -31,7 +31,10 @@
 | `/health` | HTTP 服务存活检查 |
 | `/status` | 当前运行状态与映射信息 |
 
-在「客户端接入」可点「复制本机节点列表 URL」给需要节点列表的本机应用，或点「导出 OpenSurge 配置」供 OpenSurge 导入
+在控制面板打开「接入」，按用途选择：
+
+- 「复制本机节点列表 URL」复制的是 Surge 的 `/list`，不是 Clash 的 `/clash`。启用鉴权时地址可能包含凭据，只粘贴到可信的兼容本机应用，不要分享
+- 非 Homebrew 安装的 Helper 导出时会启用开机启动。需要接入 OpenSurge 时，点「导出 OpenSurge 配置」，再到 OpenSurge 的「来源」页导入 Finder 中选中的 YAML 文件
 
 ## 让可信局域网设备使用
 
@@ -45,7 +48,7 @@
 
 ## 固定映射与节点变化
 
-命令行配置的 `listeners` 省略时按节点自动映射，空数组 `[]` 表示不创建映射监听，非空数组则只创建声明的端口。固定节点名称必须与实际列表完全一致；筛选移除该节点后，对应监听不会创建
+命令行配置的 `listeners` 省略时按节点自动映射，空数组 `[]` 表示不创建映射监听，非空数组则只创建声明的端口。固定节点名称必须与实际列表完全一致；筛选移除该节点后，对应监听不会创建。更改[节点名称语言](/account/subscriptions#node-language)后，也要重新核对固定映射的名称
 
 自动映射数量会随节点列表改变，不应在其他应用里假定某个自动端口永久对应同一个节点。需要固定端口的服务使用固定映射，并检查节点是否仍有权限
 

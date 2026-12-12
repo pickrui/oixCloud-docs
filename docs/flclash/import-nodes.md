@@ -5,8 +5,8 @@
 ## 添加单个第三方节点 {#single-node}
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-custom-node-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 在当前配置添加自定义节点">
-    <img src="/illustrations/flclash-custom-node-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 在当前配置添加自定义节点" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-custom-node-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 在当前配置添加自定义节点">
+    <img src="/illustrations/flclash-custom-node-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 在当前配置添加自定义节点" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
@@ -59,8 +59,8 @@ HTTP / HTTPS 代理的 `http://`、`https://` 链接请使用前面的「自定�
 ## 导入其他订阅或配置文件 {#other-subscription}
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-import-link-zh.svg?v=20261210-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud 的「从链接导入」表单和保存按钮">
-    <img src="/illustrations/flclash-import-link-zh.svg?v=20261210-1" alt="FlClash for oixCloud 的「从链接导入」表单和保存按钮" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/flclash-import-link-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud 的「从链接导入」表单和保存按钮">
+    <img src="/illustrations/flclash-import-link-zh.svg?v=20261213-1" alt="FlClash for oixCloud 的「从链接导入」表单和保存按钮" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>

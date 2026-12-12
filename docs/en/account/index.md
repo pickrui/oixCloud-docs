@@ -29,6 +29,7 @@ description: Find help with plans, traffic, nodes, subscriptions and account sec
 | I want to… | Guide |
 | --- | --- |
 | Compare node types and connection options | [Nodes and connection options](/en/account/nodes) |
+| Use Fusion in a dedicated client or third-party app | [Fusion connection options](/en/account/nodes#fusion-access) |
 | Use IXP in a managed client or connect through a cloud server | [IXP connection options](/en/account/ixp) |
 | Understand dedicated IPs, purchases, renewals and deposits | [Dedicated IPs](/en/account/dedicated-ip) |
 | Check or correct the region Google assigns to a dedicated IP | [Google IP location guide](/en/account/google-ip-location) |

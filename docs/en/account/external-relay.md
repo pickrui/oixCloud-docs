@@ -4,7 +4,7 @@
 
 External relay sends traffic to a specified host and port. Decide which mode you need before filling in the form. **Leaving Protocol keep mode unchecked selects protocol conversion.** Some lines automatically enable and lock protocol-preserving mode.
 
-A Fusion node with its own public entry can be used as an external relay source. A Fusion node that uses its parent’s entry is ineligible. Check the entry list when adding the rule.
+A [Fusion node](/en/account/nodes#fusion-access) needs its own public entry and Hollow support to serve as an external relay source. AnyTLS-only nodes and nodes using a parent’s entry are ineligible. If a node switches to either setup, existing rules remain listed but no longer apply.
 
 | Mode | Client connection details | Destination preparation |
 | --- | --- | --- |

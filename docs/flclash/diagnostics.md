@@ -7,8 +7,8 @@ description: "网络自检与连接记录的操作步骤、适用范围与常见
 ## Windows / macOS 网络自检
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-diagnostics-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 运行网络自检">
-    <img src="/illustrations/flclash-diagnostics-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 运行网络自检" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-diagnostics-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 运行网络自检">
+    <img src="/illustrations/flclash-diagnostics-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 运行网络自检" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
@@ -36,11 +36,15 @@ description: "网络自检与连接记录的操作步骤、适用范围与常见
 
 <span id="其他平台与规则排查"></span>
 
-桌面侧栏点「请求」；手机或窄屏从「工具 → 更多 → 请求」进入。关闭旧连接，重新访问域名，点新记录核对命中规则、代理组和出口。要核对实际解析器，从同一入口打开「DNS 查询」并查看「上游解析器」
+桌面侧栏点「请求」。手机或窄屏先看底栏，没有「请求」时从「工具 → 更多 → 请求」进入。v0.9.5 起，「最近请求」和「运行中」合并为「连接」，DNS 查询也在这一页
 
-复制诊断报告前检查个人数据，通过 [服务单](/help/support) 提供版本、时间、网络类型和重现步骤。不要把完整订阅或令牌放到公开 Issue
+1. 重新访问目标网站，在「连接」选「全部」「活动」或「失败」，按域名搜索。还可按应用、出口、规则、协议或 IP 缩小范围
+2. 点新记录，检查命中规则、出口和时间线。失败时查看原因，按需从菜单点「复制摘要」
+3. 检查解析时切到 [DNS](/flclash/dns#configure-dns)。列表只保留最近 2,000 条连接和 3,000 次 DNS 查询，复现后及时查看
 
-手机上点一条日志可查看时间、级别和完整消息。长按选取需要的文字，或用复制按钮复制整条记录；分享前遮住订阅地址和账户资料
+需要日志时，先在「工具 → 常规 → 日志与诊断」开启「日志捕获」，再复现问题，到「工具 → 更多 → 日志」查看。手机上点一条日志可查看时间、级别和完整消息
+
+发送摘要、日志或诊断报告前，遮住账户资料、订阅地址和令牌。通过[服务单](/help/support)提供版本、时间、网络类型和复现步骤
 
 ## 按结果进入修复入口
 

@@ -53,7 +53,7 @@ While signed in, the integrated build selects the dedicated core automatically.
 
 ### Import an ordinary subscription URL {#import-url}
 
-1. Under [User Center → Subscription addresses](https://oixcloud.com/user#subscription-details), select **Clash / Stash** and copy the **Full profile**. It provides a complete profile. The **Node list** supplies nodes to an existing profile.
+1. Under [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select **Clash / Stash** and copy the **Full Profile**. It provides a complete profile. The **Node List** supplies nodes to an existing profile.
 2. Add an entry under **Config Subscribe**. Fill in **Config Alias** and **Subscribe Address**, save, then update that entry.
 3. Select the downloaded profile on the status page and switch to it. For CIA, IXP, Fusion or GIA included in your plan, use the account sign-in steps above. [Nodes available to ordinary subscriptions](/en/account/subscriptions#missing-nodes).
 

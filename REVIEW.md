@@ -1,3 +1,9 @@
+# Fusion access, subscription previews and client updates — 2026-12-13
+
+Updated both languages for Fusion access on Pass Bronze, Hollow versus AnyTLS, DNS requirements and app-specific filter previews. Added an illustrated iPad example, node name language, HTTP 422 recovery and the difference between replacing one URL and resetting shared connection credentials. Checked the panel’s plan access, subscription generation, client preview, subscription forms and localized notices, including changes in progress. Recheck the deployed panel and actual third-party Fusion connectivity before publication.
+
+Updated oixFlow installation and first sign-in against the [Software Center](https://oixcloud.com/client#apple) and maintained iPhone/iPad and Apple TV interfaces. The guide distinguishes self-signing from store availability and does not assume a self-signed copy has Apple sign-in or iCloud capabilities. Reviewed [FlClash for oixCloud v0.9.5](https://github.com/pickrui/FlClash/releases/tag/v0.9.5), [Helper v0.0.93](https://github.com/pickrui/oixcloud-external-proxy-program/releases/tag/v0.0.93) and [oixClash v0.0.43](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.43) for changes to requirements, startup, DNS, diagnostics, menu-bar controls and router maintenance. All illustrations use fictional data.
+
 # Fusion nodes for third-party apps on iPhone, iPad and Apple TV — 2026-12-10
 
 Updated the paired guides and illustrations for the User Center’s client tabs. The guides distinguish full profiles from node lists, explain which Fusion nodes supported Apple apps can receive, and cover the DNS steps for Shadowrocket, Loon, Stash, Surge and Quantumult X. The oixFlow guide names the Clash / Stash tab for ordinary subscriptions.

@@ -66,6 +66,8 @@ Set the receiving app to use the host address and a published proxy port, then o
 
 Configure LAN authentication before non-loopback access. Subscription and proxy listeners are separate (`--listen` and `--bind` in the CLI); also check fixed-listener addresses. Limit published host addresses and firewall scope to the LAN access you need.
 
+If a `/clash` subscription via a published Docker port or LAN returns nodes but no usage or expiry details, configure `lanAuth` and supply the corresponding username and password in the subscription request. With authentication disabled, LAN clients can still retrieve nodes but not those account details.
+
 ## Filters and troubleshooting
 
 1. In [Subscription Management](https://oixcloud.com/user/sub_manage), edit the URL the container actually uses, or change the filter in macOS Helper using **that same URL**. For a manually created Access Token, check its [subscription binding](/en/account/subscriptions).

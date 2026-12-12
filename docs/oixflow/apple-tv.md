@@ -8,17 +8,11 @@ description: "Apple TV 连接与同步的操作步骤、适用范围与常见问
 
 ## 安装与系统要求
 
-Apple TV 需要 tvOS 18.0 或更高版本，用于发布账户与配置的 iPhone / iPad 也需运行 iOS / iPadOS 18.0 或更高版本。使用非中国大陆地区的 Apple 账户，在电视的 App Store 搜索 oixFlow，可用地区以 [App Store 页面](https://apps.apple.com/app/id6838819085) 为准
+Apple TV 需要 tvOS 18.0 或更高版本，用于发布账户与配置的 iPhone / iPad 也需运行 iOS / iPadOS 18.0 或更高版本
 
-也可以通过 TestFlight 安装测试版，手机或平板与电视的 TestFlight 须使用同一 App Store 账户：
+[软件中心](https://oixcloud.com/client#apple)的 App Store 与 TestFlight 入口暂不可用。iPhone / iPad 自签 IPA 不能装在 Apple TV 上。尚未安装电视版时，可在兼容的 tvOS 第三方 App 中[导入订阅](/start/quick-start#import-subscription)，并核对 [Fusion 节点的 DNS 设置](/account/subscriptions#fusion-dns)
 
-1. 在 Apple TV 的 App Store 安装 TestFlight
-2. 在 iPhone 或 iPad 上安装 [TestFlight](https://apps.apple.com/app/id899247664)，用同一 App Store 账户接受 [oixFlow 测试邀请](https://testflight.apple.com/join/CfGzSk6M)
-3. 在电视上打开 TestFlight，选择 oixFlow 并点「安装」；有新构建时在这里点「更新」
-
-首次加入需有名额，构建须在有效期内并支持当前 tvOS 版本
-
-中国大陆区 Apple ID 无法直接安装或更新。有关手机或平板上的邀请和商店地区选项，见 [TestFlight 安装与更新](/oixflow/connect#testflight)
+下文适用于已安装 oixFlow 的 Apple TV。要同步托管账户，两端还需支持 iCloud 同步
 
 ## 方式一：接收手机或平板配置
 
@@ -49,7 +43,7 @@ Tailscale 账户授权是独立功能，不能用来登录 oixCloud 托管账户
 
 Apple TV 继续通过 iPhone / iPad 的「同步到 Apple TV」登录：手机或平板需要已登录并开启这个开关，电视收到同步后即可获取节点，不需要批准，也不需要再由 iPhone 确认
 
-手机或平板用邮箱/密码或 Google 登录时，电视使用这次登录后，会列在网站[已登录的客户端](/account/client-sign-in#signed-in-clients)对应记录下。点该记录的「下线」会让两端一起退出。使用手动 Access Token 时，在该 Token 下查看设备。要恢复，在手机或平板重新登录，再确认「同步到 Apple TV」仍开启
+手机或平板用邮箱/密码、Google 或 Apple 登录时，电视使用这次登录后，会列在网站[已登录的客户端](/account/client-sign-in#signed-in-clients)对应记录下。点该记录的「下线」会让两端一起退出。使用手动 Access Token 时，在该 Token 下查看设备。要恢复，在手机或平板重新登录，再确认「同步到 Apple TV」仍开启
 
 <span id="routing"></span>
 

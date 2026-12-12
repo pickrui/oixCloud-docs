@@ -20,14 +20,14 @@ If you have not installed an app, visit the [download center](https://oixcloud.c
 
 | Client and device | Current requirements | Download |
 | --- | --- | --- |
-| oixFlow: iPhone / iPad | iOS / iPadOS 18.0 or later | [App Store](https://apps.apple.com/app/id6838819085) · [TestFlight installation and updates](/en/oixflow/connect#testflight) |
-| oixFlow: Apple TV | tvOS 18.0 or later; account and configuration sync also needs a compatible iPhone / iPad | [App Store](https://apps.apple.com/app/id6838819085) · [Installation and sync](/en/oixflow/apple-tv) |
-| FlClash for oixCloud: desktop and Android | Windows 10+; macOS 13.0+; Android 7.0+; Linux needs a desktop and compatible runtime libraries | [Packages, architectures and compatibility builds](/en/flclash/connect#downloads) |
+| oixFlow: iPhone / iPad | iOS / iPadOS 18.0 or later | [Self-signed IPA and other options](/en/oixflow/connect#self-sign) |
+| oixFlow: Apple TV | tvOS 18.0 or later; account and configuration sync also needs a compatible iPhone / iPad | [Availability and sync](/en/oixflow/apple-tv) |
+| FlClash for oixCloud: desktop and Android | Windows 10+; macOS 13.0+; Android 9+; Linux needs a desktop and compatible runtime libraries | [Packages, architectures and compatibility builds](/en/flclash/connect#downloads) |
 | oixCloud Helper: Mac | Main builds for macOS 14+; Legacy for macOS 12 / 13 | [Downloads and Surge setup](/en/other/surge#downloads) |
 | oixCloud Helper: Linux / NAS | Docker Engine and Compose; amd64 / arm64 | [Container deployment](/en/other/helper-linux) |
 | OpenClash / oixClash: routers | Compatible OpenWrt / LuCI, or Merlin firmware with the KoolCenter software center, respectively | [OpenClash](/en/other/openclash), [oixClash platform packages](/en/other/oixclash) |
 
-Checked against public releases on 2026-10-30. Download entries follow current releases. Matching version numbers do not make a standard package suitable for an older OS. TestFlight also depends on available slots, build expiry and that build's system requirements.
+The [Software Center](https://oixcloud.com/client#apple) currently lists the App Store and TestFlight options for oixFlow as unavailable. The iPhone/iPad IPA is not for Apple TV. You can also [import a subscription](/en/start/quick-start#import-subscription) in a compatible third-party app, but the available [Fusion nodes](/en/account/nodes#fusion-access) may differ.
 
 ## Find an operation
 

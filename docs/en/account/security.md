@@ -35,7 +35,7 @@ Before changing your password, confirm you can update the affected devices:
 3. Sign in to the website again if prompted and sign in again on the clients you still use. Create new Access Tokens where you need them, and update devices using the old main subscription URL.
 4. Add the Passkeys you still need again. With account sync enabled, check the resulting sign-in state on other devices and Apple TV.
 
-If client email/password sign-in is disabled, sign in to clients with Google or a newly created Access Token; see the [sign-in restriction guidance](/en/account/access-tokens#token-only). Also check each leaked item separately; personal subscription URLs and other items still need the actions in the table below.
+If client email/password sign-in is disabled, use an Access Token or, where supported, Google or Apple sign-in; see the [sign-in restriction guidance](/en/account/access-tokens#token-only). Also check each leaked item separately; personal subscription URLs and other items still need the actions in the table below.
 
 ## Add and manage Passkeys {#passkey}
 
@@ -85,15 +85,15 @@ Redact passwords, Access Tokens, full subscription URLs, node passwords and cert
 
 | Leaked item | Response |
 | --- | --- |
-| A personal subscription URL | Delete the leaked URL in [Subscription Management](https://oixcloud.com/user/sub_manage). Create a replacement if needed and update its clients. If someone may already have downloaded the node configuration, then reset connection credentials and update all affected devices |
-| Main subscription URL or node credentials | In [Subscription Management](https://oixcloud.com/user/sub_manage), find the main subscription, select **Reset** and confirm. Immediately update subscriptions or managed profiles on all devices. The main URL and connection credentials change. Personal URLs can still fetch the new configuration, and signed-in devices and Access Tokens stay valid |
+| Main or other third-party subscription URL | Replacing the URL alone does not disable downloaded profiles. In [Subscription Management](https://oixcloud.com/user/sub_manage), select **Replace URL** on the affected row, check **Also reset account connection credentials** and confirm. The old URL stops working. Filters, encryption settings, token bindings and other URLs are preserved. Replace the exposed URL on devices using it, then refresh every client’s subscription or managed profile. |
+| Node credentials only | Resetting changes the shared node port and password, not the URLs, filters or sign-ins. In **Subscription Management → Account connection credentials**, select **Reset connection credentials**. Confirm and refresh every client’s subscription or managed profile. |
 | Access Token | Regenerate or delete the corresponding Access Token on the token page; resetting a subscription cannot replace this step. |
 | Unrecognized device sign-in | Follow the link in the [new-device alert](/en/account/client-sign-in#device-approval) and revoke the matching sign-in or Access Token. If you suspect your password was exposed, [change it](#change-password). |
 | Sign-in password | Follow [password-change guidance](#change-password) to sign in to clients again and update Access Tokens, the main subscription and Passkeys; changing only a subscription URL is insufficient. |
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-subscription-reset-en.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="Reset on the main subscription and Delete on a personal subscription">
-    <img src="/illustrations/account-subscription-reset-en.svg?v=20261127-1" alt="Reset on the main subscription and Delete on a personal subscription" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-subscription-reset-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Replace the exposed URL and reset account connection credentials">
+    <img src="/illustrations/account-subscription-reset-en.svg?v=20261213-1" alt="Replace the exposed URL and reset account connection credentials" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Phone is an example subscription name. Subscription tokens are hidden.</figcaption>
 </figure>

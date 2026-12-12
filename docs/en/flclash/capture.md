@@ -8,15 +8,15 @@ description: "System Proxy and TUN \u2014 setup, practical steps and troubleshoo
 
 ## Choose traffic capture {#mode}
 
-1. Press play in **Dashboard → Status**. Under **Outbound mode**, choose **Rule**, **Global** or **Direct**. Use Rule for per-site routing. For Global, choose the global group's exit under **Proxies**. Direct sends ordinary captured requests straight to their destinations.
+1. Press play in **Dashboard → Status**. Under **Outbound**, choose **Rule**, **Global** or **Direct**. Use Rule for per-site routing. For Global, choose the global group's exit under **Proxies**. Direct sends ordinary captured requests straight to their destinations.
 2. Enable System Proxy, TUN or Android VPN as described below, then reopen the site. Existing connections can keep their previous exit.
-3. Open **Requests** in the desktop sidebar, or **Tools → More → Requests** on a phone or compact layout. Find the new record by domain and check its rule and exit. A new record confirms the client captured that request.
+3. Open [Requests → Connections](/en/flclash/diagnostics#other-platforms-and-routing). Find the new record by domain and check its rule and exit. A new record confirms the client captured that request.
 
 ## Desktop System Proxy
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-capture-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="Enable System Proxy or TUN in network settings">
-    <img src="/illustrations/flclash-capture-en.svg?v=20261127-5" alt="Enable System Proxy or TUN in network settings" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/flclash-capture-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Enable System Proxy or TUN in network settings">
+    <img src="/illustrations/flclash-capture-en.svg?v=20261213-1" alt="Enable System Proxy or TUN in network settings" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
@@ -50,12 +50,12 @@ On Windows and macOS, **Tools → Network self-check** can also check TUN routes
 </figure>
 
 1. Turn on **VPN** in **Tools → Advanced Configuration → Network**, start from the dashboard and accept Android’s VPN connection request on first use.
-2. Confirm FlClash for oixCloud is connected in Android’s VPN settings. Make a new request from an app included by [access control](/en/flclash/android). Check the exit under **Tools → More → Requests**.
+2. Confirm FlClash for oixCloud is connected in Android’s VPN settings. Make a new request from an app included by [access control](/en/flclash/android). Check the exit under **Requests → Connections**.
 3. On Android 10 and later, the separate **System Proxy** option in Network can advertise an HTTP proxy through the VPN. Enabling **VPN** is enough to capture eligible apps.
 
 ## Verify
 
-If a request appears with the wrong exit, check Outbound Mode, the matched rule and the selected group. If it never appears, check traffic capture, excluded apps and other VPNs. To verify the resolver, [inspect a DNS query](/en/flclash/dns#configure-dns).
+If a request appears with the wrong exit, check **Outbound**, the matched rule and the selected group. If it never appears, check traffic capture, excluded apps and other VPNs. To verify the resolver, [inspect a DNS query](/en/flclash/dns#configure-dns).
 
 ## Proxy conflicts and occupied ports
 

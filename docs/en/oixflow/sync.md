@@ -7,7 +7,7 @@ description: "iCloud sync and recovery \u2014 setup, practical steps and trouble
 For iPhone / iPad. Apple TV publishing has a separate switch.
 
 ::: tip Align versions first
-Use oixFlow 1.34 or later on every syncing device. Versions 1.33 and earlier use a different sync system.
+Use compatible versions of oixFlow and check that **iCloud Sync** is available on each device.
 :::
 
 ## Enable sync
@@ -28,7 +28,7 @@ Categories cover proxies, rules, modules, MITM, automation, settings and account
 
 ## Folders and newer data {#folder-sync}
 
-Version 1.34 introduced the current sync system; it does not support every feature added later. Node folders start with 2.1.6 (520) and belong to the **Proxies** sync category. Before using folders, install a folder-capable build on each iPhone/iPad that needs to read them.
+Node folders belong to the **Proxies** sync category. Before using folders, install a folder-capable build on each iPhone/iPad that needs to read them.
 
 On the first upgrade to a folder-capable build, devices syncing **Proxies** fetch that sync zone again. Once folder records exist in iCloud, older builds that cannot read them skip those records and report that an update is required. This does not call for deleting cloud data or adding every node again.
 

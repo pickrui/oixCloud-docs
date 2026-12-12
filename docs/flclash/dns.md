@@ -9,15 +9,15 @@ description: "DNS 覆写与网络设置的操作步骤、适用范围与常见�
 ## DNS 先保留默认
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-dns-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 配置 DNS 覆写">
-    <img src="/illustrations/flclash-dns-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 配置 DNS 覆写" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-dns-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 配置 DNS 覆写">
+    <img src="/illustrations/flclash-dns-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 配置 DNS 覆写" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
 
 1. 打开「工具 → 进阶配置 → DNS」。要更改一般网站使用的解析器，点右上「＋」，添加「域名服务器」。若已添加，直接点这一项编辑列表，填入能从当前网络访问的 DNS 地址并确认
-2. 保持这份配置启用，用测试应用访问一个之前没有查询过的有效域名。打开桌面侧栏的「DNS 查询」，窄屏或手机从「工具 → 更多 → DNS 查询」进入
-3. 找到该域名并打开记录，核对「上游解析器」。如果命中缓存，换一个新域名再测。应用使用自己的加密 DNS 时，查询可能不会出现在这里
+2. 保持这份配置启用，用测试应用访问一个之前没有查询过的有效域名。在[请求](/flclash/diagnostics#other-platforms-and-routing)页切到「DNS」
+3. 打开该域名的查询记录，查看「上游」和缓存情况。命中缓存时可能没有上游信息，可换一个新域名，或在该页菜单点「清除DNS缓存」后重试。应用使用自己的加密 DNS 时，查询可能不会出现在这里
 4. 要撤销这次修改，恢复之前的服务器列表；本次才添加的覆写项可直接移除，恢复继承
 
 应用级覆写作用于各配置的相应字段。自定义配置自己的 DNS 设置优先，脚本和域名专用策略也会影响实际结果。节点本身需要其他解析器时，见下方字段表

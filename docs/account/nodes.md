@@ -39,6 +39,17 @@ description: "节点与连接方式的操作步骤、适用范围与常见问题
 
 IXP 为云网专线接入，Fusion 系列为专线接入；「—」表示首页未列出该接入方向
 
+## 如何使用 Fusion 节点？ {#fusion-access}
+
+Pass Bronze 已包含 Fusion。先在[节点列表](https://oixcloud.com/user/node)查看当前套餐开放的线路，Fusion、Fusion Advanced 和 Fusion Premium 分别按权限显示
+
+| 使用方式 | 怎样连接 |
+| --- | --- |
+| 专用客户端 | 登录账户并刷新托管节点，选择支持 Hollow 的 Fusion 节点。若还想使用套餐内的 IXP，在[节点筛选](/account/subscriptions#设置节点筛选)中同时保留所需的 Fusion 线路和 IXP |
+| iPhone、iPad 或 Apple TV 上的兼容第三方 App | 在设备的 App 内更新订阅，只能获取提供相应 AnyTLS 入口的 Fusion 节点。使用节点列表时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作 |
+
+同名节点在两类客户端中可能使用不同入口。即使端口相同，也不要把一种客户端的协议或地址抄到另一种。网站没有显示可导入的 AnyTLS 配置，不代表专用客户端不能使用该节点。若只有某台设备找不到节点，按[该设备的客户端和平台预览](/account/subscriptions#preview-client)
+
 ## 规则、全局与直连
 
 | 模式 | 流量去向 |

@@ -7,8 +7,8 @@ description: 在 macOS 安装 oixCloud Helper，选择接入模式并连接 Surg
 oixCloud Helper 是与 Surge Mac 配合运行的代理助手，也支持本地代理端口和 Linux。它不是 iPhone / iPad 的 `.sgmodule` 模块
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-surge-zh.svg?v=20261127-3" target="_blank" rel="noopener" aria-label="Helper · 从菜单栏接入 Surge">
-    <img src="/illustrations/helper-surge-zh.svg?v=20261127-3" alt="Helper · 从菜单栏接入 Surge" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/helper-surge-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Helper · 从菜单栏接入 Surge">
+    <img src="/illustrations/helper-surge-zh.svg?v=20261213-1" alt="Helper · 从菜单栏接入 Surge" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
@@ -29,26 +29,26 @@ Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 
 1. 按上表下载启动包，或从 [最新发行页](https://github.com/pickrui/oixcloud-external-proxy-program/releases/latest) 手动选择对应的可执行文件
 2. 使用启动包时双击「启动 oixCloud.command」，首次使用选择「常驻启动」；直接下载发行页可执行文件时，按公开安装说明安装并以 `--tray` 启动
-3. 点菜单栏的 oixCloud 图标，选「登录…」。用邮箱和密码登录，或粘贴在网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)。已有账户也可点「使用 Google 登录」，在这台 Mac 的浏览器中选择相同邮箱
-4. 回到 Helper 等待节点加载。有套餐后仍看不到节点，可点「节点 → 更新节点」。刚开通套餐时也可直接这样刷新
+3. 左键点按菜单栏的 oixCloud 图标，在控制面板选「概览 → 登录」。用邮箱和密码登录，或粘贴在网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)。已有账户也可点「使用 Google 登录」，在这台 Mac 的浏览器中选择相同邮箱
+4. 登录后等待节点加载。若出现「开始使用」，可直接选接入模式并点「接入 Surge」。刚开通套餐或仍看不到节点时，点控制面板底部的刷新箭头「更新节点」
 
 登录成功后 Helper 即可获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)
 
 ## 选择接入模式
 
-在「设置 → 接入模式…」选择，默认是本地多端口映射
+在控制面板的「接入」页直接切换模式，默认是本地多端口映射。右键或按住 Control 点按菜单栏图标仍可打开原菜单
 
 | 模式 | 节点在哪里选择 | 适合的使用方式 |
 | --- | --- | --- |
 | 本地多端口映射 | Surge 的策略组 | 每个节点对应一个本地端口，由 Surge 选择或测试 |
-| 单端口 | Helper 菜单里的节点或自动选择 | 所有使用该端口的连接跟随 Helper 当前选择 |
+| 单端口 | Helper「节点」页或自动选择 | 所有使用该端口的连接跟随 Helper 当前选择 |
 
-多端口模式的 Helper 菜单会提示在 Surge 中选择节点，不会出现与单端口相同的节点选择列表
+多端口模式下，在「节点」页搜索节点名称或端口，点有效映射可复制本机地址，不会切换出口。单端口模式下，可搜索、收藏或按延迟排序，再选择节点
 
 ## 接入 Surge 并验证
 
 1. 确认 Surge Mac 已安装并可运行
-2. 在 Helper 点「客户端接入 → 接入 Surge」，确认 Surge 已切换到这份配置
+2. 在 Helper 的「概览」或「接入」页点「接入 Surge」，确认 Surge 已切换到这份配置
 3. 在 Surge 开启所需的系统代理或增强模式，首次使用先保留规则模式
 4. 多端口模式在 Surge 策略组选择节点；单端口模式在 Helper 选择节点
 5. 打开目标网站，在 Surge 的连接记录核对命中策略与出口
@@ -58,12 +58,18 @@ Helper 和 Surge 都需要保持运行。写入配置成功不一定表示 Surge
 ## 筛选、端口与日常更新
 
 1. 打开「节点 → 节点筛选」，按线路、地区或名称选择，等预览显示要保留的节点，再点「保存」。要恢复智能优选，点「恢复默认」并确认，再「保存」
-2. 保存后 Helper 会获取节点并更新映射。在网站改了筛选时，回到 Helper 点「节点 → 更新节点」。其他设备是否一起变化取决于[所用的订阅地址](/account/subscriptions)
-3. Surge 还显示旧节点时，点「客户端接入 → 重新接入 Surge」。想自动更新，可在首次手动接入后开启「节点更新后自动接入 Surge」，此选项默认关闭
+2. 保存后 Helper 会获取节点并更新映射。在网站改了筛选时，点 Helper 控制面板底部的刷新箭头。其他设备是否一起变化取决于[所用的订阅地址](/account/subscriptions)
+3. Surge 还显示旧节点时，点「接入 → 重新接入 Surge」。想自动更新，可在首次手动接入后开启「节点更新后自动接入 Surge」，此选项默认关闭
 
-更改接入模式、本地端口或局域网鉴权后，按 Helper 提示重新接入 Surge。「精简规则」在「客户端接入」中设置
+更改接入模式、本地端口或局域网鉴权后，按 Helper 提示重新接入 Surge。「精简规则」在「接入」页设置
 
 需要供其他应用或设备使用时，见 [本地端口与局域网接入](/other/helper-mapping)；服务器运行见 [Linux 与运行诊断](/other/helper-linux)
+
+## 查看流量与连接异常 {#activity}
+
+- **概览**：查看运行状态和最近 60 秒的流量趋势。点连接数进入「活动」，也可以直接切换到「活动」页
+- **活动**：在「连接」检查当前连接，「节点流量」显示本次会话的估算值，不代表套餐用量。连接失败时看「异常」中的原因、错误码和次数，同类异常可能合并显示
+- **设置 → 菜单栏显示网速**：默认关闭。开启后上方显示上传、下方显示下载，空闲时隐藏
 
 ## 连接后的设置
 
@@ -79,4 +85,4 @@ Helper 和 Surge 都需要保持运行。写入配置成功不一定表示 Surge
 | DNS、TLS、证书时间或登录门户报错 | 按具体提示检查解析、系统时间及当前网络，完成网络登录；不要跳过 HTTPS 证书校验 |
 | Token 或套餐受限 | 核对账户状态、套餐和凭据，不要把所有失败都当成节点故障 |
 
-「工具 → 诊断…」提供诊断入口；原始日志在 `~/Library/Logs/oixcloud/`，分享前检查隐私内容。更多发行说明见 [Helper 公开文档](https://github.com/pickrui/oixcloud-external-proxy-program)
+点控制面板底部的「诊断」检查当前模式；原始日志在 `~/Library/Logs/oixcloud/`，分享前检查隐私内容。更多发行说明见 [Helper 公开文档](https://github.com/pickrui/oixcloud-external-proxy-program)

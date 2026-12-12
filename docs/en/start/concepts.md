@@ -36,7 +36,7 @@ In oixFlow, the Proxy rule target follows the current proxy selection; a specifi
 | Credential | Purpose |
 | --- | --- |
 | Access Token | Goes in the client’s token sign-in field. Scripts can also use it for account API calls. The full value appears once when created or regenerated |
-| Subscription URL | Copy the full URL from [User Center → Subscription addresses](/en/start/quick-start#import-subscription) into the client’s subscription field. **Copy Token** in Subscription Management copies only part of the URL |
+| Subscription URL | Copy the full URL from [User Center → Subscription URLs](/en/start/quick-start#import-subscription) into the client’s subscription field. **Copy Token** in Subscription Management copies only part of the URL |
 | Node password | Use the authentication details from the node’s **Config Info** when adding it manually |
 
 Ending a sign-in on the website signs out every device using that credential. If a subscription URL was exposed, first identify whether it was a personal URL or the main subscription, then follow the [steps for that credential](/en/account/security#match-the-response-to-the-leak).

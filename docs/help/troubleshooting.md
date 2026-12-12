@@ -24,8 +24,8 @@ description: "连接与速度排查的操作步骤、适用范围与常见问题
 | 你看到的情况 | 下一步 |
 | --- | --- |
 | 网站密码登录失败 | 在[网站登录页](https://oixcloud.com/auth/login)使用已添加的 Passkey，或输入账户密码及已启用的两步验证码。确需找回密码时，可点「忘记密码」用邮件重置。重置会撤销所有客户端登录和 Access Token、更换主订阅地址、关闭两步验证并清除 Passkey |
-| 网站能登录，客户端提示凭据错误 | 在相应的登录框填账户密码或完整 Access Token。若已禁止客户端邮箱/密码登录，改用 Access Token 或受支持的 Google 登录。[核对登录方式](/account/client-sign-in#first-client-login) |
-| 邮箱/密码或 Google 登录的设备突然下线 | 在[已登录的客户端](https://oixcloud.com/user/token#devices)核对记录。共用一次登录的设备会一起下线，连续 180 天未使用的登录也会被清理。重新登录仍要用的设备，Apple TV 可从已重新登录的 iPhone 或 iPad [再次同步](/oixflow/apple-tv#approval) |
+| 网站能登录，客户端提示凭据错误 | 在相应的登录框填账户密码或完整 Access Token。若已禁止客户端邮箱/密码登录，改用 Access Token 或客户端支持的 Google、Apple 登录。[核对登录方式](/account/client-sign-in#first-client-login) |
+| 邮箱/密码、Google 或 Apple 登录的设备突然下线 | 在[已登录的客户端](https://oixcloud.com/user/token#devices)核对记录。共用一次登录的设备会一起下线，连续 180 天未使用的登录也会被清理。重新登录仍要用的设备，Apple TV 可从已重新登录的 iPhone 或 iPad [再次同步](/oixflow/apple-tv#approval) |
 | 用 Access Token 的设备突然下线 | 检查 Token 是否已到期、删除或重新生成。已重新生成时使用新值，到期或已删除时[新增 Token](/account/access-tokens#manual-token)，并更新使用它的设备或脚本。修改账户密码也会撤销所有客户端登录和 Access Token |
 | 客户端提示设备登记已失效 | 退出客户端再登录，成功后即可获取节点，无需另行批准 |
 | 客户端提示设备时间与服务器相差过大 | 打开系统自动校时，路由器开启 NTP 后重试 |
@@ -43,10 +43,11 @@ description: "连接与速度排查的操作步骤、适用范围与常见问题
 ### 网站有节点，订阅里找不到 {#missing-subscription}
 
 1. 在网站[节点列表](https://oixcloud.com/user/node)搜索同一名称。网站也没有时，核对「使用中」的套餐和线路权限
-2. 网站有、客户端没有时，先看接入方式。普通第三方订阅可获取有权限且格式支持的 Edge、Home ISP 及账户独享 IP，在 iPhone、iPad 和 Apple TV 上，受支持的第三方 App 还可获取部分 Fusion。其余 Fusion 节点及 CIA、IXP、GIA 等高级节点请用支持该线路的专用客户端登录。在 iPhone、iPad 或 Apple TV 上用第三方 App 时，含 Fusion 的套餐默认只下发 Fusion 节点，没有可用的才下发其他节点；要和 Fusion 同时使用 Edge、Home ISP 或独享 IP，在[节点筛选](/account/subscriptions#设置节点筛选)中同时保留这些线路；如果节点已出现却连不上，而且使用的是「节点列表」或 Shadowrocket 的「通用订阅」，请按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)检查设置
-3. 查看**这台设备实际使用的订阅**。在筛选预览中检查线路、地区和名称，保留要用的节点。oixFlow（iPhone / iPad）和 FlClash for oixCloud 在账户页点「刷新节点」。第三方客户端更新导入的地址，再选中该配置。其他客户端见[分客户端步骤](/account/subscriptions#apply-filter)
+2. 网站有、客户端没有时，先核对[接入方式](/account/nodes#fusion-access)。有 Fusion 权限时，专用客户端的智能优选可能不显示 IXP；兼容的 iPhone、iPad 或 Apple TV 第三方 App 默认优先获取 Fusion，不会同时列出 Edge 等线路
+3. 找到**这台设备实际使用的订阅**。第三方订阅需在[预览客户端](/account/subscriptions#preview-client)中选对平台和 App。要同时使用多条线路，把它们都设为「仅保留」，再核对地区、节点原名和预计保留数量
+4. 保存后[更新客户端](/account/subscriptions#apply-filter)。若第三方订阅提示「筛选后没有适用于此客户端的节点」或 HTTP 422，放宽筛选后重新保存并更新。节点已出现但连不上时，检查[对应 App 的 DNS 设置](/account/subscriptions#fusion-dns)
 
-若首次导入提示地址无效，按[复制完整订阅地址](/start/quick-start#import-subscription)重试。使用单独创建的个人地址时，先在[订阅管理](https://oixcloud.com/user/sub_manage)核对那条地址及其筛选。曾手动重置主订阅时，使用旧主地址的设备需要换上新地址，使用个人地址或托管配置的设备需要刷新节点参数。发现地址泄露时，按[泄露后的对应处理](/account/security#泄露后的对应处理)操作
+若首次导入提示地址无效，按[复制完整订阅地址](/start/quick-start#import-subscription)重试。「更换地址」后，使用旧地址的设备要换上新地址；如果还重置了账户连接凭据，所有客户端都要刷新订阅或托管配置。发现地址泄露时，按[泄露后的对应处理](/account/security#泄露后的对应处理)操作
 
 ## 显示已连接，但网页打不开
 
@@ -91,8 +92,8 @@ description: "连接与速度排查的操作步骤、适用范围与常见问题
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-diagnostics-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 运行网络自检">
-    <img src="/illustrations/flclash-diagnostics-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 运行网络自检" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-diagnostics-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 运行网络自检">
+    <img src="/illustrations/flclash-diagnostics-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 运行网络自检" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>FlClash for oixCloud 桌面界面示例 · 其他客户端按对应教程操作</figcaption>
 </figure>

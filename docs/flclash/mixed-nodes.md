@@ -9,8 +9,8 @@
 ## 加入整份第三方订阅 {#managed-subscription}
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-provider-members-zh.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 把第三方提供者加入自己的组">
-    <img src="/illustrations/flclash-provider-members-zh.svg?v=20261127-5" alt="FlClash for oixCloud · 把第三方提供者加入自己的组" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-provider-members-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 把第三方提供者加入自己的组">
+    <img src="/illustrations/flclash-provider-members-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 把第三方提供者加入自己的组" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>

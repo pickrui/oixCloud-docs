@@ -8,17 +8,11 @@ TV focuses on remote-friendly node selection and connections, not every iPhone/i
 
 ## Installation and system requirements
 
-Apple TV requires tvOS 18.0 or later, and the iPhone / iPad publishing the account and configuration must run iOS / iPadOS 18.0 or later. Using an Apple Account outside mainland China, search for oixFlow in the TV’s App Store. Check the [App Store listing](https://apps.apple.com/app/id6838819085) for availability in your region.
+Apple TV requires tvOS 18.0 or later, and the iPhone / iPad publishing the account and configuration must run iOS / iPadOS 18.0 or later.
 
-You can also install the beta with TestFlight, using the same App Store account in TestFlight on the phone or tablet and the TV:
+The [Software Center](https://oixcloud.com/client#apple) currently lists App Store and TestFlight downloads as unavailable. The iPhone/iPad IPA cannot be installed on Apple TV. If you do not have the TV app, you can [import a subscription](/en/start/quick-start#import-subscription) in a compatible third-party tvOS app and check [DNS for Fusion nodes](/en/account/subscriptions#fusion-dns).
 
-1. Install TestFlight from the App Store on Apple TV.
-2. On your iPhone or iPad, install [TestFlight](https://apps.apple.com/app/id899247664) and accept the [oixFlow beta invitation](https://testflight.apple.com/join/CfGzSk6M) with the same App Store account.
-3. Open TestFlight on the TV, select oixFlow and choose **Install**. Choose **Update** there when a new build is available.
-
-Joining requires an open slot, and the build must be unexpired and support your tvOS version.
-
-A mainland China Apple Account cannot install or update the beta directly. For the invitation and storefront options on your phone or tablet, see [Install or update with TestFlight](/en/oixflow/connect#testflight).
+The steps below apply to an Apple TV with oixFlow installed. Managed account sync requires iCloud sync support on both devices.
 
 ## Receive configuration
 
@@ -51,7 +45,7 @@ Tailscale device authorization is separate and cannot sign into the managed oixC
 
 Apple TV still signs in through **Sync to Apple TV** on the iPhone or iPad. The phone or tablet must be signed in with that switch on. Once the TV receives the sync, it can load nodes without approval, and the iPhone no longer needs to confirm it.
 
-After the TV uses an email/password or Google sign-in synced from an iPhone or iPad, it appears under that device’s entry in [Signed-in clients](/en/account/client-sign-in#signed-in-clients). Signing out that entry on the website signs out both devices. If you used a manually created Access Token, look under that token instead. To restore access, sign in again on the phone or tablet and check that **Sync to Apple TV** is enabled.
+After the TV uses an email/password, Google or Apple sign-in synced from an iPhone or iPad, it appears under that device’s entry in [Signed-in clients](/en/account/client-sign-in#signed-in-clients). Signing out that entry on the website signs out both devices. If you used a manually created Access Token, look under that token instead. To restore access, sign in again on the phone or tablet and check that **Sync to Apple TV** is enabled.
 
 <span id="routing"></span>
 

@@ -7,8 +7,8 @@ description: "Network checks and connections \u2014 setup, practical steps and t
 ## Windows / macOS network check
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-diagnostics-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Run a network self-check">
-    <img src="/illustrations/flclash-diagnostics-en.svg?v=20261127-5" alt="FlClash for oixCloud · Run a network self-check" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-diagnostics-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Run a network self-check">
+    <img src="/illustrations/flclash-diagnostics-en.svg?v=20261213-1" alt="FlClash for oixCloud · Run a network self-check" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
@@ -36,11 +36,15 @@ The system network path may still use TUN; it is not necessarily a physical dire
 
 <span id="其他平台与规则排查"></span>
 
-Open **Requests** in the desktop sidebar, or **Tools → More → Requests** on a phone or compact layout. Close the old connection, revisit the domain and open the new record to check its rule, group and exit. To verify the resolver, open **DNS queries** in the same navigation area and check **Upstream**.
+Open **Requests** in the desktop sidebar. On a phone or compact layout, check the bottom bar first, then **Tools → More → Requests**. In v0.9.5, **Connections** replaces the separate recent and running lists. DNS queries are now on the same page.
 
-Review personal data before copying reports. Include version, time, network type and reproduction steps in a [support ticket](/en/help/support), never full tokens or subscriptions in public issues.
+1. Revisit the site. Under **Connections**, select **All**, **Active** or **Failed** and search by domain. Narrow the results by app, outbound, rule, protocol or IP.
+2. Open a new record to check the matched rule, outbound and timeline. If it failed, check the cause. Use **Copy summary** in the menu if needed.
+3. Switch to [DNS](/en/flclash/dns#configure-dns) to check lookups. Review results promptly: the lists retain the last 2,000 connections and 3,000 DNS queries.
 
-On a phone, tap a log entry to see its time, level and full message. Select the text you need or use the copy button for the whole entry. Remove subscription links and account details before sharing.
+For logs, enable **Tools → General → Logs and diagnostics → Logcat**, reproduce the issue and open **Tools → More → Logs**. On a phone, tap an entry to read its time, level and full message.
+
+Redact account details, subscription URLs and tokens before sharing summaries, logs or reports. Include the version, time, network type and reproduction steps in your [support ticket](/en/help/support).
 
 ## Open the relevant fix from a result
 

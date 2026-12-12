@@ -7,8 +7,8 @@ description: "Overrides, groups and added rules \u2014 setup, practical steps an
 ## Illustrated steps
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-rules-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Add a domain suffix rule">
-    <img src="/illustrations/flclash-rules-en.svg?v=20261127-5" alt="FlClash for oixCloud · Add a domain suffix rule" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-rules-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Add a domain suffix rule">
+    <img src="/illustrations/flclash-rules-en.svg?v=20261213-1" alt="FlClash for oixCloud · Add a domain suffix rule" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
@@ -16,8 +16,8 @@ description: "Overrides, groups and added rules \u2014 setup, practical steps an
 ## Choose an override mode
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-override-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Choose a profile override mode">
-    <img src="/illustrations/flclash-override-en.svg?v=20261127-5" alt="FlClash for oixCloud · Choose a profile override mode" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/flclash-override-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Choose a profile override mode">
+    <img src="/illustrations/flclash-override-en.svg?v=20261213-1" alt="FlClash for oixCloud · Choose a profile override mode" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
