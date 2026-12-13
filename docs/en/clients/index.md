@@ -12,8 +12,8 @@ If you have not installed an app, visit the [download center](https://oixcloud.c
 | <span class="platform gi-apple">iPhone / iPad</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow](/en/oixflow/) |
 | <span class="platform gi-apple">Apple TV</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow: Apple TV setup and sync](/en/oixflow/apple-tv) |
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud](/en/flclash/) |
-| <span class="platform gi-openwrt">OpenWrt router</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/en/other/openclash) |
-| <span class="platform gi-router">Merlin router</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash) |
+| <span class="platform gi-openwrt">OpenWrt router</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/en/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash#openwrt) |
+| <span class="platform gi-router">Merlin router</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash#merlin) |
 | <span class="platform gi-apple">Mac running Surge</span> | [<span class="gi gi-helper" aria-hidden="true"></span>oixCloud Helper and Surge](/en/other/surge) |
 
 ## Downloads and system requirements {#requirements}
@@ -25,7 +25,7 @@ If you have not installed an app, visit the [download center](https://oixcloud.c
 | FlClash for oixCloud: desktop and Android | Windows 10+; macOS 13.0+; Android 9+; Linux needs a desktop and compatible runtime libraries | [Packages, architectures and compatibility builds](/en/flclash/connect#downloads) |
 | oixCloud Helper: Mac | Main builds for macOS 14+; Legacy for macOS 12 / 13 | [Downloads and Surge setup](/en/other/surge#downloads) |
 | oixCloud Helper: Linux / NAS | Docker Engine and Compose; amd64 / arm64 | [Container deployment](/en/other/helper-linux) |
-| OpenClash / oixClash: routers | Compatible OpenWrt / LuCI, or Merlin firmware with the KoolCenter software center, respectively | [OpenClash](/en/other/openclash), [oixClash platform packages](/en/other/oixclash) |
+| OpenClash / oixClash: routers | OpenClash uses OpenWrt / LuCI. oixClash supports OpenWrt with LuCI and firewall4, or Merlin with KoolCenter | [OpenClash](/en/other/openclash), [oixClash installation](/en/other/oixclash) |
 
 The [Software Center](https://oixcloud.com/client#apple) currently lists the App Store and TestFlight options for oixFlow as unavailable. The iPhone/iPad IPA is not for Apple TV. You can also [import a subscription](/en/start/quick-start#import-subscription) in a compatible third-party app, but the available [Fusion nodes](/en/account/nodes#fusion-access) may differ.
 

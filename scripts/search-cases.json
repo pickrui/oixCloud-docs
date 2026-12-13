@@ -32,6 +32,10 @@
     "targets": ["/other/surge.html"]
   },
   {
+    "terms": ["oixClash OpenWrt 安装", "oixClash OpenWrt install", "oixClash 更新插件", "oixClash update core"],
+    "targets": ["/other/oixclash.html"]
+  },
+  {
     "terms": ["oixClash 本机设置备份", "oixClash local settings backup"],
     "targets": ["/other/oixclash.html"]
   },

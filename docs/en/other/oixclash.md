@@ -1,10 +1,43 @@
 ---
-description: Install oixClash on a Merlin router, sign in, turn on the proxy and verify LAN devices
+description: Install oixClash on Merlin or OpenWrt, sign in, verify LAN access and update the plugin or core
 ---
 
 # oixClash installation and configuration
 
-For Merlin firmware with the KoolCenter software center (Merlin mods and modified stock firmware). Use the build linked by the [download center](https://oixcloud.com/client#merlin). oixClash takes over LAN devices with the configuration oixCloud delivers, so LAN devices need the correct gateway and DNS but no separate client installation. The plugin cannot import other subscriptions. The plugin page is in Chinese, so its labels below are given in Chinese with a translation.
+Sign in to oixClash with your oixCloud account. You do not need OpenClash or a subscription URL. Match the menu in your router's admin page to one of these options:
+
+| Router menu | Installation |
+| --- | --- |
+| Software Center → Offline Install | [Merlin: upload the archive without extracting it](#merlin) |
+| LuCI → System → Software | [OpenWrt: upload an IPK or run the installer](#openwrt) |
+
+**Already installed?** [Update on Merlin](#update-merlin) · [Update on OpenWrt](#update-openwrt). Disable any other transparent proxy before enabling oixClash. The plugin labels are in Chinese.
+
+## Install and connect on OpenWrt {#openwrt}
+
+Check the [latest stable release](https://github.com/pickrui/oixclash-merlin/releases/latest) for the IPK or script below. If the file is not listed, that option is not available in this release. Never upload a Merlin archive to OpenWrt.
+
+For OpenWrt 23.05, 24.10 or 25.12 with LuCI, procd and firewall4, or ImmortalWrt with the same components. Supported architectures are x86_64, AArch64 and ARMv7 with NEON, VFPv3 or VFPv4. We recommend at least 512 MB RAM. Allow space for the compressed core (about 18–24 MB) and dependencies. The first install and sign-in require internet access.
+
+**Browser only (opkg)**, typically on 23.05 and 24.10: in **System → Software**, click **Update lists**, then **Upload Package**. Choose `luci-app-oixclash_…_all.ipk` from the release and confirm the installation with its dependencies.
+
+**For apk, or if unsure**, download `oixclash-openwrt.sh` from the release, transfer it to `/tmp` on the router and run this line in the router terminal. The script picks the package. Keep signature checks enabled.
+
+```sh
+sh /tmp/oixclash-openwrt.sh
+```
+
+1. Refresh LuCI and open **Services → oixClash**. Enter your email and password or click **用令牌登录** to use a [sign-in token](/en/account/access-tokens#manual-token). Click **登录并启用** (Sign in and enable). To sign in only, uncheck **登录后启用** and click **仅登录**. Click **启用** when ready to continue.
+2. Wait for **已启用** (Enabled), then click **测试连接** (Test connection). Use a device on the main LAN to open both a direct site and a proxied site. A missing latency result for a group without a manual selector does not mean the connection is down.
+3. To exclude a device, open **设备和网络** (Devices and network), find it by name, choose **直连** (Direct) and click **保存并应用** (Save and apply). Click **关闭** (Turn off) to stop capture.
+
+By default only IPv4 TCP and DNS on `lan` are captured. Router traffic, other interfaces and IPv6 are excluded. UDP goes direct by default. To forward it, install `ip-full` and `kmod-nft-tproxy` from the matching firmware feeds before enabling UDP forwarding. Google sign-in and advanced DNS settings are Merlin-only.
+
+[Update an existing OpenWrt installation](#update-openwrt)
+
+## Install and connect on Merlin {#merlin}
+
+Use router mode, not AP or repeater mode. You need Merlin or modified stock firmware with the KoolCenter software center. Visit the [download center](https://oixcloud.com/client#router) or [latest stable release](https://github.com/pickrui/oixclash-merlin/releases/latest). Choose **`oixclash_merlin.tar.gz`** if available. No CPU selection is needed: go straight to [step 2](#_2-install-offline). If the archive is missing, the software center is older or storage is limited, use the platform packages below.
 
 ## 1. Choose the package
 
@@ -25,9 +58,9 @@ Open **软件中心** (Software Center) in the router admin page, check the plat
 
 These links follow the latest stable release. You can also download the [SHA256 checksums](https://dl.dler.io/oixclash-SHA256SUMS) to verify file integrity. If a direct link is unavailable, use the matching platform file from the [latest GitHub release](https://github.com/pickrui/oixclash-merlin/releases/latest).
 
-In-plugin updates choose the architecture automatically, including the first update from an older version. For offline installation, run `uname -m` over SSH on the router. Choose the 32-bit package for `armv7l` or `armv8l` and the 64-bit package for `aarch64`. Both packages include the core. The original `oixclash_hnd.tar.gz` link also works and requires the router to be online to fetch the matching package.
+In-plugin updates choose the architecture automatically, including the first update from an older version. Only HND platform packages require you to check the architecture. For those packages, run `uname -m` over SSH on the router. Choose the 32-bit package for `armv7l` or `armv8l` and the 64-bit package for `aarch64`. Both packages include the core. The original `oixclash_hnd.tar.gz` link also works and requires the router to be online to fetch the matching package.
 
-Use the full package for your platform for a first install or offline reinstall. Online updates prefer a lightweight package that reuses a compatible core. If the core is missing or incompatible, the updater switches to the full package. If the installer reports insufficient space, it preserves the previous version and settings. Free the amount of space shown in the log and try again. Models with 512 MB of RAM or more can use the defaults; smaller models, including 256 MB routers, can use [memory optimization](#low-memory), available from 0.0.3. In normal mode, extracting the core into RAM consumes memory in addition to the running proxy, GeoIP data and dashboard. The amount depends on the build and architecture.
+Online updates prefer a lightweight package that reuses a compatible core. If the core is missing or incompatible, the updater switches to the full package. If the installer reports insufficient space, it preserves the previous version and settings. Free the amount of space shown in the log and try again. Models with 512 MB of RAM or more can use the defaults; smaller models, including 256 MB routers, can use [memory optimization](#low-memory), available from 0.0.3. In normal mode, extracting the core into RAM consumes memory in addition to the running proxy, GeoIP data and dashboard. The amount depends on the build and architecture.
 
 ## 2. Install offline
 
@@ -46,10 +79,10 @@ If the platform does not match, the software center says so and stops; install t
   <figcaption>English reference with Chinese control names · Chinese-only plugin UI</figcaption>
 </figure>
 
-Under **oixCloud 账号** (oixCloud account), choose a sign-in method.
+On newer versions, enter your email and password or use a sign-in token and click **登录并启用** (Sign in and enable). To sign in only, uncheck **登录后自动启用** and click **仅登录**. Older versions use **登录** (Sign in) as shown above. The available methods are:
 
-- **登录令牌** (sign-in token) — paste the full [Access Token shown when you create it](/en/account/access-tokens#manual-token), then click **登录** (Sign in).
-- **邮箱和密码** (email and password) — enter your oixCloud email and password, then click **登录**. The password is used only for this sign-in.
+- **登录令牌** (sign-in token) — paste the full [Access Token shown when you create it](/en/account/access-tokens#manual-token), then use the sign-in button.
+- **邮箱和密码** (email and password) — enter your oixCloud email and password, then use the sign-in button. The password is used only for this sign-in.
 - **Google 登录** (Google sign-in) — open the plugin at the router’s LAN address or `router.asus.com`. Click **Google 登录**, allow the pop-up and choose the email of your existing oixCloud account. Keep the router page open until your account appears.
 
 After signing in, the page shows the account, plan, expiry date and traffic. The router can then load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
@@ -63,7 +96,7 @@ After signing in, the page shows the account, plan, expiry date and traffic. The
   <figcaption>English reference with Chinese control names · Chinese-only plugin UI</figcaption>
 </figure>
 
-1. Under **运行** (Run), turn on the switch and click **保存并应用** (Save and Apply).
+1. If not already running, turn on the switch under **运行** (Run). Newer versions apply saved settings immediately. On older versions click **保存并应用** (Save and Apply).
 2. Wait for the log to report a successful start. The first run also downloads GeoIP data and takes a moment.
 3. **运行状态** (Status) shows the core as running with its version. This confirms startup; verify a LAN connection in the next section.
 
@@ -75,6 +108,8 @@ Port filtering cannot identify every BT/P2P transfer; downloads on common ports 
 
 ### Small-memory routers {#low-memory}
 
+On newer versions, expand **高级设置 · 代理、DNS 与规则** for memory and network options. Find diagnostics, backups and updates under **诊断、备份与更新**.
+
 From oixClash 0.0.3, **内存优化** (Memory Optimization) turns on automatically at first installation when detected total memory is below 384 MB. Upgrades preserve an existing choice. You can also change it under **运行 → 内存优化**.
 
 1. Enable **内存优化** and click **保存并应用**. Applying settings stops the proxy before checking the configuration, so LAN traffic temporarily goes direct. If validation fails, inspect the recovery result: current versions attempt to restore the previous settings and running state. Do not assume the new settings were applied.
@@ -85,7 +120,7 @@ From oixClash 0.0.3, **内存优化** (Memory Optimization) turns on automatical
 | --- | --- |
 | Store the core and dashboard on JFFS when space permits | Reduces memory used by files but needs more flash space. The proxy process still uses RAM. |
 | Use a smaller GeoIP database | Covers only CN and a few other regions. Check matching if custom `GEOIP` rules reference other regions. |
-| Cap the core's memory | Reclaims memory early near the cap to limit peaks, which costs CPU time at that point. It does not guarantee every configuration will run on a 256 MB router. |
+| Set a soft memory target for the core | Earlier collection costs CPU time. Actual usage can exceed the target. It does not guarantee every configuration will run on a 256 MB router. |
 
 After disabling memory optimization, a core already stored on JFFS stays there. A plugin update may also keep the existing storage method.
 
@@ -93,7 +128,7 @@ After disabling memory optimization, a core already stored on JFFS stays there. 
 
 1. Let the test device use the gateway and DNS the router hands out, and turn off the browser's secure DNS before testing.
 2. Visit a site that should go direct and one that needs the proxy.
-3. Click **打开控制面板** (Open Dashboard) and check the destination, matched rule and outbound in the connection list.
+3. Click **切换节点** (Switch nodes; **打开控制面板** on older versions) (Open Dashboard) and check the destination, matched rule and outbound in the connection list.
 
 The router’s own traffic and guest networks are outside oixClash. The plugin captures IPv4 only, so devices may still connect directly over IPv6. Check the [effects of blocking IPv6 bypass](/en/other/oixclash-network#ipv6-bypass) before changing this. The website’s [IPv4 Only](/en/account/unlock#ipv4-only) affects only the remote node’s exit.
 
@@ -106,18 +141,11 @@ The router’s own traffic and guest networks are outside oixClash. The plugin c
   <figcaption>English reference with Chinese control names · Chinese-only plugin UI</figcaption>
 </figure>
 
-- **Switch nodes**: click **打开控制面板** and pick a node in a proxy group; the choice survives restarts.
+- **Switch nodes**: click **切换节点** (Switch nodes; **打开控制面板** on older versions) and pick a node in a proxy group; the choice survives restarts.
 - **Filter nodes** using **节点筛选** (Node Filter) beside the account. Preview and save on the website, then return to the plugin, click **更新节点** (Update Nodes) and check the dashboard. A running plugin also updates daily. A stopped plugin fetches nodes the next time you enable it.
 - **刷新** (Refresh) beside the account updates plan and traffic details. The node filter follows the subscription URL used by the router. [Subscriptions and filters](/en/account/subscriptions).
 
-### Update the plugin or core {#updates}
-
-Installing an update or reverting a core briefly interrupts an active proxy. Checking for updates does not install them. Choose a time when a short interruption is acceptable.
-
-- **插件更新 → 重新检查更新** (Plugin updates → Check again): read the release notes, then click **更新到 x.y.z** (Update to x.y.z). Reload the page and check the plugin version and service status.
-- **内核更新 → 检查内核更新** (Core updates → Check for core updates): follow the prompts to install manually. The plugin version stays the same. If the new core fails and a backup is available, **回退上一版内核** (Revert to previous core) restores only the core, not the plugin or settings.
-
-If the in-plugin updater cannot verify a package, or an older self-check reports missing `sha256sum`, download the matching package from this page and update through **软件中心 → 离线安装** (Software Center → Offline Install). Do not install a package with a checksum mismatch; download it again and verify SHA256.
+[Update the plugin or core on Merlin and OpenWrt](#updates)
 
 ### Back up and restore local settings {#settings-backup}
 
@@ -131,6 +159,28 @@ If applying fails, check the recovery message. For **设置恢复失败** (Setti
 
 - [Set router DNS, capture mode or active node](/en/other/oixclash-network)
 - [Edit account rules](/en/other/oixclash-rules)
+
+## Update oixClash: plugin, core or nodes {#updates}
+
+**Choose the right update.** Update the plugin for interface changes and features. Update the core for fixes to network processing or resource use. A plugin upgrade can keep the existing core. **更新节点** (Update nodes) refreshes nodes, groups and rules without upgrading either component.
+
+Connections may be interrupted. Save pending edits, export a backup and note the plugin version, core version and selected plan. Choose a time when a short interruption is acceptable.
+
+### Update on Merlin {#update-merlin}
+
+1. **Plugin:** click **检查更新** (Check for updates) by the version number, or open **诊断、备份与更新 → 插件更新 → 重新检查更新**. Review the notes, click **更新到 x.y.z** (Update to x.y.z), then refresh the page after installation.
+2. **Core:** under **内核更新** (Core updates), click **检查内核更新** and then **更新到…** if available. Checking alone does not install anything. If the new core fails and a backup is available, select **回退上一版内核** (Revert to previous core).
+3. If the old plugin cannot update online, get a full package from [Merlin installation](#merlin) and install over the old version via **软件中心 → 离线安装**. Never bypass a failed integrity check. Download again and compare the SHA256 for that release.
+
+### Update on OpenWrt {#update-openwrt}
+
+1. **Plugin:** do not uninstall first. Download the **new** `oixclash-openwrt.sh` from the [latest release](https://github.com/pickrui/oixclash-merlin/releases/latest), replace the old script in `/tmp` on the router and run `sh /tmp/oixclash-openwrt.sh`. The installer contains version-specific packages, so rerunning an old script does not upgrade the plugin. With opkg you can also [upload the new IPK in LuCI](#openwrt).
+2. **Core:** refresh LuCI, open **Services → oixClash → 高级设置 → 版本与维护** (Advanced → Versions and maintenance) and click **更新内核** (Update core). If a previous core is available, **回退内核** restores it without changing the plugin.
+3. **Sign out before reverting to an older plugin.** Older versions may ignore a team seat and use personal traffic. Rename the saved older installer to `oixclash-old.sh`, upload it to `/tmp` and run `sh /tmp/oixclash-old.sh rollback`. Do not use a version without team support for a team seat.
+
+### Check the update {#verify-update}
+
+Refresh the page and check both versions, the selected plan and enabled state. After a normal upgrade, confirm that a previously enabled service is running. If you signed out before reverting, capture stays off. Sign in again, confirm the plan and enable the service manually. Click **测试连接** (Test connection), then open a direct site and a proxied site from the main LAN. If the previous core is incompatible with your team plan, keep a compatible version rather than switching to personal traffic.
 
 ## Troubleshooting
 

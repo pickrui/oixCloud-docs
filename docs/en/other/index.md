@@ -9,6 +9,7 @@ OpenWrt and Merlin routers, plus oixCloud Helper and Surge.
 
 | I want to… | Guide |
 | --- | --- |
+| Sign in to oixClash on OpenWrt | [oixClash setup](/en/other/oixclash#openwrt) |
 | Install and connect on OpenWrt | [OpenClash setup](/en/other/openclash) |
 | Switch TUN or set router DNS on OpenWrt | [OpenClash capture and DNS](/en/other/openclash-network) |
 | Select an exit or chain nodes in OpenClash | [OpenClash groups, rules and proxy chains](/en/other/openclash-routing) |

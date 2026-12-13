@@ -12,8 +12,8 @@ description: 按设备与应用查找连接和设置教程
 | <span class="platform gi-apple">iPhone / iPad</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow](/oixflow/) |
 | <span class="platform gi-apple">Apple TV</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow：Apple TV 连接与同步](/oixflow/apple-tv) |
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud](/flclash/) |
-| <span class="platform gi-openwrt">OpenWrt 路由器</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/other/openclash) |
-| <span class="platform gi-router">Merlin 路由器</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/other/oixclash) |
+| <span class="platform gi-openwrt">OpenWrt 路由器</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/other/oixclash#openwrt) |
+| <span class="platform gi-router">Merlin 路由器</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/other/oixclash#merlin) |
 | <span class="platform gi-apple">使用 Surge 的 Mac</span> | [<span class="gi gi-helper" aria-hidden="true"></span>oixCloud Helper 与 Surge](/other/surge) |
 
 ## 下载与系统要求 {#requirements}
@@ -25,7 +25,7 @@ description: 按设备与应用查找连接和设置教程
 | FlClash for oixCloud：桌面与 Android | Windows 10+；macOS 13.0+；Android 9+；Linux 需图形环境与兼容运行库 | [安装包、架构与兼容版](/flclash/connect#downloads) |
 | oixCloud Helper：Mac | macOS 14+ 用普通版；macOS 12 / 13 用 Legacy | [下载与 Surge 接入](/other/surge#downloads) |
 | oixCloud Helper：Linux / NAS | Docker Engine 与 Compose；amd64 / arm64 | [容器部署](/other/helper-linux) |
-| OpenClash / oixClash：路由器 | 分别需要兼容的 OpenWrt / LuCI 或带 KoolCenter 软件中心的 Merlin 固件 | [OpenClash](/other/openclash)、[oixClash 平台包](/other/oixclash) |
+| OpenClash / oixClash：路由器 | OpenClash 需要兼容的 OpenWrt / LuCI；oixClash 可用带 LuCI 和 firewall4 的 OpenWrt 或带 KoolCenter 软件中心的梅林固件 | [OpenClash](/other/openclash)、[oixClash 安装方式](/other/oixclash) |
 
 oixFlow 的 App Store 和 TestFlight 入口暂不可用，以[软件中心](https://oixcloud.com/client#apple)为准。iPhone / iPad 的自签 IPA 不能用于 Apple TV。也可以在兼容的第三方 App 中[导入订阅](/start/quick-start#import-subscription)，但可用的 [Fusion 节点](/account/nodes#fusion-access)可能不同
 

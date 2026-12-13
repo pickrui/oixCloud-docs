@@ -9,6 +9,7 @@ OpenWrt 与 Merlin 路由器，以及 oixCloud Helper 与 Surge
 
 | 我想要 | 阅读教程 |
 | --- | --- |
+| 在 OpenWrt 上用账号登录 oixClash | [oixClash 安装与连接](/other/oixclash#openwrt) |
 | 在 OpenWrt 上安装和连接 | [OpenClash 安装与配置指南](/other/openclash) |
 | 切换 TUN 或设置 OpenWrt 路由器 DNS | [OpenClash 流量接管与 DNS](/other/openclash-network) |
 | 在 OpenClash 选择出口或串联节点 | [OpenClash 策略组、规则与代理链](/other/openclash-routing) |
