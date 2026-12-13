@@ -18,8 +18,8 @@ The steps below apply to an Apple TV with oixFlow installed. Managed account syn
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/apple-tv-sync-en.svg?v=20261127-3" target="_blank" rel="noopener" aria-label="Enable sync in TV settings">
-    <img src="/illustrations/apple-tv-sync-en.svg?v=20261127-3" alt="Enable sync in TV settings" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/apple-tv-sync-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Enable sync in TV settings">
+    <img src="/illustrations/apple-tv-sync-en.svg?v=20261213-2" alt="Enable sync in TV settings" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>
@@ -34,7 +34,7 @@ The TV keeps its previous local configuration for restoration when you turn sync
 
 ## Account source
 
-- **With iCloud Sync on**, sign in on the publishing iPhone or iPad. Save changes under **oixCloud → Node Filter**, or tap **Refresh Nodes**. Update third-party subscriptions under **Proxies → Servers** on that device. Choose an outbound once the new nodes appear under **Proxies** on the TV.
+- **For personal profiles with iCloud Sync on**, sign in on the publishing iPhone or iPad. Save changes under **oixCloud → Node Filter**, or tap **Refresh Nodes**. Update third-party subscriptions under **Proxies → Servers** on that device. Choose an outbound once the new nodes appear under **Proxies** on the TV.
 - **To use the TV independently**, leave **Settings → iCloud Sync** off. Under **Proxies**, select **Add**, enter a node share link or a complete compatible subscription URL, then select **Continue**. Use the update button beside the subscription heading for later updates. Managed account sign-in still goes through the phone or tablet.
 
 Tailscale device authorization is separate and cannot sign into the managed oixCloud account.
@@ -43,9 +43,20 @@ Tailscale device authorization is separate and cannot sign into the managed oixC
 
 ## Apple TV sign-in {#approval}
 
-Apple TV still signs in through **Sync to Apple TV** on the iPhone or iPad. The phone or tablet must be signed in with that switch on. Once the TV receives the sync, it can load nodes without approval, and the iPhone no longer needs to confirm it.
+Apple TV still signs in through **Sync to Apple TV** on the iPhone or iPad. The phone or tablet must be signed in with that switch on. After sign-in syncs, no further confirmation is needed on the phone. The team selection and managed team nodes stay on each device. [Select or refresh the team on the TV](#team-plan).
 
 After the TV uses an email/password, Google or Apple sign-in synced from an iPhone or iPad, it appears under that device’s entry in [Signed-in clients](/en/account/client-sign-in#signed-in-clients). Signing out that entry on the website signs out both devices. If you used a manually created Access Token, look under that token instead. To restore access, sign in again on the phone or tablet and check that **Sync to Apple TV** is enabled.
+
+## Switch team plans {#team-plan}
+
+The [team plan](/en/account/team#switch) selected on your phone does not sync to the TV. On a supported version, disconnect and select your team or **Personal** in **oixCloud → Connection plan** on the TV. Select the current seat again to refresh it. Check the nodes before reconnecting.
+
+<figure class="guide-figure">
+  <a href="/illustrations/apple-tv-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Choose or refresh a team on Apple TV">
+    <img src="/illustrations/apple-tv-team-en.svg?v=20261213-2" alt="Choose or refresh a team on Apple TV" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Interface illustration · Fictional data</figcaption>
+</figure>
 
 <span id="routing"></span>
 

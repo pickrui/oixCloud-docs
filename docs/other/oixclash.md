@@ -27,11 +27,20 @@ oixClash 直接使用 oixCloud 账号，不用安装 OpenClash，也不用复制
 sh /tmp/oixclash-openwrt.sh
 ```
 
+团队成员请先「仅登录」，[选好团队套餐](#team-plan)再启用，避免先用个人流量
+
 1. 刷新管理页，打开「服务 → oixClash」，输入邮箱和密码或点「用令牌登录」填入[登录令牌](/account/access-tokens#manual-token)，点「登录并启用」。只想登录就取消勾选「登录后启用」，点「仅登录」。准备好后再点「启用」继续
 2. 等待页面显示「已启用」，点「测试连接」。再用连接主路由的手机或电脑分别打开直连和需要代理的网站。主策略没有手动选择器时，单项测速不可用不等于断网
 3. 要让某台设备直连，展开「设备和网络」，按名称查找设备，选「直连」并「保存并应用」。页面点「关闭」可停止接管
 
 默认只接管主网络 `lan` 的 IPv4 TCP 和 DNS，不接管路由器自身、其他接口或 IPv6。UDP 默认直连，需要转发时先从当前固件的软件源安装 `ip-full` 和 `kmod-nft-tproxy`，再打开 UDP 转发。此版本不提供梅林的 Google 登录和高级 DNS 设置
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在 OpenWrt 更换套餐">
+    <img src="/illustrations/oixclash-openwrt-team-zh.svg?v=20261213-2" alt="在 OpenWrt 更换套餐" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 [已安装 OpenWrt 版？查看更新方法](#update-openwrt)
 
@@ -79,6 +88,8 @@ sh /tmp/oixclash-openwrt.sh
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
 
+团队成员请先「仅登录」，[选好团队套餐](#team-plan)再启用
+
 新版输入邮箱和密码或登录令牌，点「登录并启用」。只想登录就取消勾选「登录后自动启用」，点「仅登录」。旧版按上图点「登录」。可选方式如下：
 
 - **登录令牌**：粘贴网站[新增 Access Token](/account/access-tokens#manual-token)时显示的完整令牌
@@ -86,6 +97,22 @@ sh /tmp/oixclash-openwrt.sh
 - **Google 登录**：通过路由器的局域网地址或 `router.asus.com` 打开插件页面，点「Google 登录」，允许弹窗，选择与已有 oixCloud 账号相同的邮箱。保持原页面打开，等它显示账号信息
 
 登录后显示账号、套餐、到期时间与流量。登录成功后即可获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)
+
+### 切换团队套餐 {#team-plan}
+
+**切换[团队席位](/account/team#switch)会重新加载节点，局域网连接可能中断**。请先记下当前节点，OpenWrt 会清除原套餐缓存和节点选择
+
+- **OpenWrt**：展开「套餐与账号」，选团队席位或「个人套餐」，点「切换套餐」
+- **梅林**：在「oixCloud 账号 → 连接套餐」选团队席位或「个人」，点「切换」
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在梅林切换连接套餐">
+    <img src="/illustrations/oixclash-team-zh.svg?v=20261213-2" alt="在梅林切换连接套餐" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
+核对所选套餐和节点。若之前选了「仅登录」，先启用代理，再点「测试连接」
 
 ## 4. 开启代理
 
@@ -142,7 +169,7 @@ oixClash 0.0.3 起提供「内存优化」。首次安装时，检测到总内�
 </figure>
 
 - 切换节点：点「切换节点」（旧版为「打开控制面板」），在策略组中选择节点；选择会在重启后保留
-- **节点筛选**：点账号旁的「节点筛选」，在网站预览并保存。回到插件点「更新节点」，再到控制面板查看。插件运行时也会每天更新，未运行时会在下次开启时获取
+- **节点筛选**：团队线路由[所有者分配](/account/team#manage)。使用自己的套餐时，点账号旁的「节点筛选」，在网站预览并保存。回到插件点「更新节点」，再到控制面板查看。插件运行时也会每天更新，未运行时会在下次开启时获取
 - 账号旁的「刷新」只更新套餐、流量等账号信息。筛选随这台路由器所用的订阅地址生效，见[订阅与筛选](/account/subscriptions)
 
 [查看梅林与 OpenWrt 插件和内核更新步骤](#updates)

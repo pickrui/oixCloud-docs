@@ -4,6 +4,8 @@ description: "购买、续费与切换的操作步骤、适用范围与常见问
 
 # 购买、续费与切换
 
+购买团队套餐后，所有者可[邀请成员并管理席位](/account/team#invite)。受邀成员用自己的账户[加入团队](/account/team#join)，无需另购个人套餐
+
 ::: tip 流量用完或套餐到期时，先查套餐管理
 打开[套餐管理](https://oixcloud.com/user/bought)核对记录。两种情况都优先接续已购买且符合条件的待激活套餐。没有可接续套餐时，普通套餐在到期前用完高速流量，按[自动重置](/account/renewal#traffic-reset)设置处理，未重置则进入[低速模式](/account/low-speed)。到期后按[续费队列](/account/renewal#auto-renew)处理
 :::
@@ -34,18 +36,27 @@ description: "购买、续费与切换的操作步骤、适用范围与常见问
 :::
 
 <figure class="guide-figure">
+  <a href="/illustrations/account-team-store-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="选购团队套餐前先核对席位">
+    <img src="/illustrations/account-team-store-zh.svg?v=20261213-2" alt="选购团队套餐前先核对席位" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>示意图省略部分商品信息，付款前请核对实际订单</figcaption>
+</figure>
+
+1. 打开[套餐商店](https://oixcloud.com/user/shop)，默认显示「个人套餐」。为团队购买时，先切换到「团队套餐」，确认席位总数包含所有者。选好计费周期后，核对卡片上的实际周期、总流量、库存和总价。「折合每月」只用于比价，不代表按月扣款或重置流量
+2. 点击「购买」或「加购套餐」，在「确认购买」中核对套餐、周期与金额；有折扣代码时按 [用码步骤](/account/coupons#coupon-use) 先点「验证」，以验证后的实付金额为准。USD 仅供参考，订单确认与实际扣款以 CNY 为准
+3. 阅读购买条款和页面提示，按要求完成勾选或文字确认，再提交购买；余额不足时按提示进入收银台补款，不要连续提交多个订单
+4. 返回「套餐管理」，确认记录是「使用中」还是「待激活」，并核对剩余时间和流量；有当前套餐时，加购不会立即覆盖它
+
+<figure class="guide-figure">
   <a href="/illustrations/account-purchase-zh.svg?v=20261105-3" target="_blank" rel="noopener" aria-label="选择计费周期后核对购买订单">
     <img src="/illustrations/account-purchase-zh.svg?v=20261105-3" alt="选择计费周期后核对购买订单" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>界面示意 · 虚构数据</figcaption>
 </figure>
 
-1. 打开 [套餐商店](https://oixcloud.com/user/shop)，在列表上方选择计费周期，默认显示年付（套餐没有所选周期时，卡片会标明实际周期），核对该周期的总流量、有效期、用途、库存和总价；「折合每月」是价格参考，不代表按月扣款或每月重置流量
-2. 点击「购买」或「加购套餐」，在「确认购买」中核对套餐、周期与金额；有折扣代码时按 [用码步骤](/account/coupons#coupon-use) 先点「验证」，以验证后的实付金额为准。USD 仅供参考，订单确认与实际扣款以 CNY 为准
-3. 阅读购买条款和页面提示，按要求完成勾选或文字确认，再提交购买；余额不足时按提示进入收银台补款，不要连续提交多个订单
-4. 返回「套餐管理」，确认记录是「使用中」还是「待激活」，并核对剩余时间和流量；有当前套餐时，加购不会立即覆盖它
-
 ### 核对购买记录
+
+需要订单凭证时，点「查看账单」，可[下载或发送至邮箱](/account/receipts#send)。是否已生效请看购买记录的状态
 
 <figure class="guide-figure">
   <a href="/illustrations/account-plans-zh.svg?v=20261127-2" target="_blank" rel="noopener" aria-label="oixCloud · 购买后在这里核对生效状态">

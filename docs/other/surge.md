@@ -30,9 +30,20 @@ Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 1. 按上表下载启动包，或从 [最新发行页](https://github.com/pickrui/oixcloud-external-proxy-program/releases/latest) 手动选择对应的可执行文件
 2. 使用启动包时双击「启动 oixCloud.command」，首次使用选择「常驻启动」；直接下载发行页可执行文件时，按公开安装说明安装并以 `--tray` 启动
 3. 左键点按菜单栏的 oixCloud 图标，在控制面板选「概览 → 登录」。用邮箱和密码登录，或粘贴在网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)。已有账户也可点「使用 Google 登录」，在这台 Mac 的浏览器中选择相同邮箱
-4. 登录后等待节点加载。若出现「开始使用」，可直接选接入模式并点「接入 Surge」。刚开通套餐或仍看不到节点时，点控制面板底部的刷新箭头「更新节点」
+4. 受邀成员登录后先[选择团队套餐](#team-plan)，再等节点加载。若出现「开始使用」，可直接选接入模式并点「接入 Surge」。刚开通套餐或仍看不到节点时，点控制面板底部的刷新箭头「更新节点」
 
 登录成功后 Helper 即可获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)
+
+## 切换团队套餐 {#team-plan}
+
+左键点菜单栏图标，在「账户」选择[团队席位](/account/team#switch)或「个人套餐」。等节点更新，核对端口映射，再到「接入 → 接入 Surge」更新配置。席位不可用时不会自动改用个人套餐
+
+<figure class="guide-figure">
+  <a href="/illustrations/helper-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在 Helper 选择团队席位">
+    <img src="/illustrations/helper-team-zh.svg?v=20261213-2" alt="在 Helper 选择团队席位" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ## 选择接入模式
 
@@ -56,6 +67,8 @@ Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 Helper 和 Surge 都需要保持运行。写入配置成功不一定表示 Surge 自动切换成功；遇到提示时在 Surge 手动选择刚写入的配置
 
 ## 筛选、端口与日常更新
+
+团队线路由[所有者分配](/account/team#manage)，以下筛选步骤用于自己的套餐
 
 1. 打开「节点 → 节点筛选」，按线路、地区或名称选择，等预览显示要保留的节点，再点「保存」。要恢复智能优选，点「恢复默认」并确认，再「保存」
 2. 保存后 Helper 会获取节点并更新映射。在网站改了筛选时，点 Helper 控制面板底部的刷新箭头。其他设备是否一起变化取决于[所用的订阅地址](/account/subscriptions)

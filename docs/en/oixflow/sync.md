@@ -26,6 +26,8 @@ Use compatible versions of oixFlow and check that **iCloud Sync** is available o
 
 Categories cover proxies, rules, modules, MITM, automation, settings and accounts. The MITM category syncs rule sets; each device keeps its own certificate. Account certificates are managed separately under **Settings → MITM → MITM Certificates**. Disabling a category stops its transport without automatically deleting its local contents.
 
+Account sync does not transfer the selected team seat or its managed nodes. After signing in on another device, [select the team there](/en/oixflow/connect#team-plan).
+
 ## Folders and newer data {#folder-sync}
 
 Node folders belong to the **Proxies** sync category. Before using folders, install a folder-capable build on each iPhone/iPad that needs to read them.
@@ -53,7 +55,7 @@ Nodes and subscriptions deleted locally remain recoverable for three days. This 
 
 ## Apple TV
 
-Enable **Sync to Apple TV** on the phone/tablet and iCloud sync on TV. Nodes, subscriptions, chains, groups, rule sets and account state are shared; TV keeps its own connection/routing settings and does not receive modules. See [Apple TV](/en/oixflow/apple-tv).
+Enable **Sync to Apple TV** on the iPhone or iPad and iCloud sync on the TV. The TV receives personal nodes, subscriptions, chains, groups, rule sets and account state. It keeps its own connection and routing settings and does not receive modules. [Select and refresh managed team nodes on the TV](/en/oixflow/apple-tv#team-plan).
 
 ## Check sync in order
 

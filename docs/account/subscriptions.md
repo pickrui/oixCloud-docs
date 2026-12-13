@@ -4,16 +4,31 @@ description: 选择订阅格式、设置节点筛选、恢复默认并确认多�
 
 # 订阅与筛选
 
+受邀成员在支持的客户端[选择团队套餐](/account/team#switch)，第三方 App 请[导入团队订阅](/account/team#import)。以下订阅地址和筛选用于自己的套餐
+
 ## 先选择接入方式
 
-oixFlow、FlClash for oixCloud、集成账户入口的 OpenClash、Merlin 路由器的 oixClash 和 oixCloud Helper 可以登录账户获取托管配置。其他兼容客户端在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中所用的客户端，复制「完整配置」（Shadowrocket 为「通用订阅」），再[导入客户端](/start/quick-start#import-subscription)。[订阅管理](https://oixcloud.com/user/sub_manage)用于管理各地址与筛选，列表中的「复制 Token」只复制订阅 Token
+oixFlow、FlClash for oixCloud、集成账户入口的 OpenClash、Merlin 或 OpenWrt 上的 oixClash 和 oixCloud Helper 可以登录账户获取托管配置。其他兼容客户端在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中所用的客户端，复制「完整配置」（Shadowrocket 为「通用订阅」），再[导入客户端](/start/quick-start#import-subscription)。[订阅管理](https://oixcloud.com/user/sub_manage)用于管理各地址与筛选，列表中的「复制 Token」只复制订阅 Token
 
 「节点列表」只有节点，要由客户端已有的配置引用，不能当作完整配置直接启动。Access Token 是登录凭据，也不是订阅网址
 
 ### 格式变更或 Smart 策略组提示 {#format-warning}
 
-- **地址或引用的节点列表格式已变更**：先到[订阅管理](https://oixcloud.com/user/sub_manage)打开「主订阅 → 编辑 → 订阅加密」，检查 Age 设置。需要清除旧参数时[联系客服](/help/support)。其他未标记的地址和 DNS 模块不受影响
-- **完整配置要求支持 Smart 策略组**：若客户端不支持，可在自己的配置中引用「节点列表」，或联系客服关闭 `mihomo` 参数。需要 Fusion 时，继续核对下方 DNS 设置
+- **地址或引用的节点列表格式已变更**：在[订阅管理](https://oixcloud.com/user/sub_manage)打开「主订阅 → 编辑」，检查「可选项参数」和「订阅加密」中的 Age 设置。只移除不再需要的参数。未标记的地址和 DNS 模块不受影响
+- **完整配置要求支持 Smart 策略组**：若客户端不支持，在主订阅的「可选项参数」中移除 `mihomo=true` 和对应的分隔符，保留其他设置。也可以改用自己的配置引用「节点列表」
+
+### 修改第三方订阅的可选项参数 {#parameters}
+
+1. 在「使用 → 订阅管理」找到客户端实际使用的第三方订阅，点「编辑」。专用客户端订阅不显示这个输入框
+2. 展开「可选项参数说明」，按客户端选择需要的参数。多个参数用 `&` 连接，例如 `&tfo=true&emoji=false` 表示启用 TCP Fast Open 并隐藏节点名前的国旗。留空使用默认设置。线路、地区和名称请在「节点筛选」设置
+3. 保存的同名参数会覆盖网址中的值，并影响共用此地址的设备。核对后点「确认」，在目标 App 更新订阅并检查结果
+
+<figure class="guide-figure">
+  <a href="/illustrations/account-parameters-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="编辑第三方订阅的可选项参数">
+    <img src="/illustrations/account-parameters-zh.svg?v=20261213-2" alt="编辑第三方订阅的可选项参数" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ### 在 iPhone、iPad 或 Apple TV 上用第三方 App {#fusion-dns}
 
@@ -130,10 +145,10 @@ oixClash 使用这份账号规则，支持的插件版本可直接读取和编�
 
 | 现象 | 检查方式 |
 | --- | --- |
-| 找不到筛选入口 | 先确认账户已开通套餐并使用支持筛选的客户端。Pass Iron 也可以筛选其有权使用的节点 |
+| 找不到筛选入口 | 团队线路由所有者分配。使用自己的套餐时，请确认客户端支持筛选。Pass Iron 也可以筛选其有权使用的节点 |
 | 能预览但保存被拒绝 | 先读错误提示。若提示需要独立地址，按上方说明给当前 Token 绑定个人订阅地址 |
 | 保存后仍是旧节点 | 核对设备使用的订阅地址、同步结果，以及使用同一地址的其他设备是否改过筛选 |
 | 想保留独享 IP | 在预览中确认它被保留，不要把空筛选理解为官方客户端的全部节点 |
 | 修改 URL 的旧地区参数无效 | 官方客户端的智能订阅使用可视化筛选；已启用筛选的普通地址也会忽略旧地区、名称和模式参数 |
 
-精简规则、TCP Fast Open 等其他参数按客户端提供的入口调整。例如支持这些参数的订阅可使用 `&simplerules=true&tfo=false`；不要把不同客户端的格式或参数直接互换
+精简规则、TCP Fast Open 等请按客户端支持情况[编辑可选项参数](#parameters)

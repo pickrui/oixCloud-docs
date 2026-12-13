@@ -30,9 +30,20 @@ Download the [public launcher ZIP](https://github.com/pickrui/oixcloud-external-
 1. Download the launcher package above, or manually select the matching executable from the [latest release](https://github.com/pickrui/oixcloud-external-proxy-program/releases/latest).
 2. For the launcher package, double-click `启动 oixCloud.command` and select resident startup on first use. For a directly downloaded executable, follow the public installation guide and start it with `--tray`.
 3. Click the oixCloud menu-bar icon and choose **Overview → Sign in** in the dashboard. Use email and password, paste the [full Access Token shown when you create it](/en/account/access-tokens#manual-token), or choose **Sign in with Google**. For Google, select the email of your existing oixCloud account in a browser on this Mac.
-4. Wait for the nodes to load. If **Get started** appears, you can choose the mode and select **Apply in Surge** there. If you just activated a plan or the list is empty, click the **Refresh nodes** arrow at the bottom of the dashboard.
+4. Invited members should [select their team](#team-plan) first. Wait for nodes to load. If **Get started** appears, you can choose the mode and select **Apply in Surge** there. If you just activated a plan or the list is empty, click the **Refresh nodes** arrow at the bottom of the dashboard.
 
 Once signed in, Helper can load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
+
+## Switch team plans {#team-plan}
+
+Click the menu-bar icon and select a [team seat](/en/account/team#switch) or **Personal plan** under **Account**. Let the nodes reload, verify port mappings and select **Setup → Apply in Surge** again. Helper does not automatically fall back to your personal plan if a seat becomes unavailable.
+
+<figure class="guide-figure">
+  <a href="/illustrations/helper-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Select a team seat in Helper">
+    <img src="/illustrations/helper-team-en.svg?v=20261213-2" alt="Select a team seat in Helper" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Interface illustration · Fictional data</figcaption>
+</figure>
 
 ## Choose an integration mode
 
@@ -56,6 +67,8 @@ In mapping mode, search **Nodes** by name or port and click an active mapping to
 Keep both Helper and Surge running. A successful profile write does not necessarily mean automatic profile switching succeeded; select the written profile manually in Surge if prompted.
 
 ## Filters, ports and maintenance
+
+Team lines are [assigned by the owner](/en/account/team#manage). These filters apply to your own plan.
 
 1. Open **Nodes → Node Filter**, choose lines, regions or names, check the preview and click **Save**. To return to Smart Selection, choose **Restore Default**, confirm and click **Save**.
 2. Helper fetches nodes and updates its mappings after saving. If you edited the filter on the website, click the refresh arrow at the bottom of the Helper dashboard. Other devices follow the filter for the [subscription URL they use](/en/account/subscriptions).

@@ -29,13 +29,13 @@
 ## 充值码与到账核对 {#top-up-records}
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-top-up-records-zh.svg?v=20261105-1" target="_blank" rel="noopener" aria-label="使用充值码并核对到账记录">
-    <img src="/illustrations/account-top-up-records-zh.svg?v=20261105-1" alt="使用充值码并核对到账记录" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/account-top-up-records-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="使用充值码并核对到账记录">
+    <img src="/illustrations/account-top-up-records-zh.svg?v=20261213-2" alt="使用充值码并核对到账记录" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>界面示意 · 虚构渠道、金额与记录，示例充值码不可使用</figcaption>
 </figure>
 
-已有充值码时，打开 [充值码与充值记录](https://oixcloud.com/user/code)，在「充值码」中输入完整代码，点击「使用充值码」，成功后核对记录和余额。充值码不是 Access Token、订阅地址或支付订单号
+已有充值码时，打开 [充值码与充值记录](https://oixcloud.com/user/code)，在「充值码」中输入完整代码，点「兑换」，成功后核对记录和余额。要保存到账凭证，请[查看充值账单](/account/receipts)。充值码不是 Access Token、订阅地址或支付订单号
 
 | 遇到的情况 | 处理方式 |
 | --- | --- |

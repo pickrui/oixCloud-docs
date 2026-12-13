@@ -4,7 +4,9 @@ description: "Fair-use scoring, plan thresholds, daytime and off-peak bands, spe
 
 # Fair use
 
-Personal plans are for your own devices and must not be lent, jointly purchased, shared or resold. Team use and participant limits follow the product's stated terms. Activity from all devices on an account is combined; points and restrictions apply to the account.
+For multiple users, [assign team seats](/en/account/team#invite) instead of sharing the owner’s login or subscription.
+
+Personal plans are for your own devices and must not be lent, jointly purchased, shared or resold. Usage is combined across those devices, with points and restrictions applied to the account. On a team plan, the owner and members [share one data pool](/en/account/team#usage). The seat count limits how many people can join.
 
 Fair-use points measure request and node resource use separately from traffic allowance, account balance and benefit credits. Having traffic left does not prevent a resource-use restriction.
 

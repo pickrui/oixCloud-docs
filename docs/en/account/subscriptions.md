@@ -4,16 +4,31 @@ description: Choose a subscription format, filter nodes, restore defaults and un
 
 # Subscriptions and filters
 
+Invited members can [select a team plan](/en/account/team#switch) in supported clients or [import a team subscription](/en/account/team#import) in third-party apps. The URLs and filters below apply to your own plan.
+
 ## Choose how to connect
 
-oixFlow, FlClash for oixCloud, the integrated OpenClash build, oixClash on Merlin routers and oixCloud Helper can sign in to retrieve managed profiles. For another compatible client, open [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client, copy the **Full Profile** (the **Universal Subscription** for Shadowrocket) and [import it](/en/start/quick-start#import-subscription). Use [Subscription Management](https://oixcloud.com/user/sub_manage) to manage individual URLs and filters. **Copy Token** there copies only the subscription token.
+oixFlow, FlClash for oixCloud, the integrated OpenClash build, oixClash on Merlin or OpenWrt and oixCloud Helper can sign in to retrieve managed profiles. For another compatible client, open [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client, copy the **Full Profile** (the **Universal Subscription** for Shadowrocket) and [import it](/en/start/quick-start#import-subscription). Use [Subscription Management](https://oixcloud.com/user/sub_manage) to manage individual URLs and filters. **Copy Token** there copies only the subscription token.
 
 A **Node List** contains only nodes and must be referenced by an existing client profile. It cannot run on its own. An Access Token is a sign-in credential, not a subscription URL.
 
 ### Format changes and Smart policy group warnings {#format-warning}
 
-- **A URL or its referenced node list has changed format:** In [Subscription Management](https://oixcloud.com/user/sub_manage), open **Main Subscription → Edit → Subscription Encryption** and check the Age settings. [Contact support](/en/help/support) to clear legacy parameters. Other unmarked URLs and DNS modules are unaffected.
-- **The full profile requires Smart policy groups:** If your app does not support them, use the **Node List** in your own profile or ask support to disable the `mihomo` parameter. For Fusion, check the DNS steps below.
+- **A URL or its referenced node list has changed format:** In [Subscription Management](https://oixcloud.com/user/sub_manage), open **Main Subscription → Edit**. Check **Optional Parameters** and the Age settings under **Subscription Encryption**. Remove only unwanted parameters. Unmarked URLs and DNS modules are unaffected.
+- **The full profile requires Smart policy groups:** If your app does not support them, remove `mihomo=true` and its separator from the main subscription’s **Optional Parameters**. Keep the other settings. Alternatively, reference the **Node List** in your own profile.
+
+### Edit optional parameters for third-party subscriptions {#parameters}
+
+1. Open **Services → Subscription Management**, find the third-party subscription in use and select **Edit**. Dedicated client subscriptions do not have this field.
+2. Expand **Optional parameter guide** and choose options supported by your app. Separate parameters with `&`. For example, `&tfo=true&emoji=false` enables TCP Fast Open and hides flag icons in node names. Leave the field empty for defaults. Set lines, regions and names under **Node Filters**.
+3. Saved values override matching URL parameters for every device using this URL. Review your changes, select **Confirm**, then update the subscription in your app and check the result.
+
+<figure class="guide-figure">
+  <a href="/illustrations/account-parameters-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Edit optional subscription parameters">
+    <img src="/illustrations/account-parameters-en.svg?v=20261213-2" alt="Edit optional subscription parameters" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  </a>
+  <figcaption>Interface illustration · Fictional data</figcaption>
+</figure>
 
 ### Third-party apps on iPhone, iPad or Apple TV {#fusion-dns}
 
@@ -130,10 +145,10 @@ Saving an empty list deletes the account rules, so keep anything you need first.
 
 | Symptom | Check |
 | --- | --- |
-| No filter entry | Check that you have a plan and use a client that supports filters. Pass Iron can filter the nodes it has access to |
+| No filter entry | Team lines are assigned by the owner. For your own plan, check client support. Pass Iron can filter eligible nodes. |
 | Preview works but saving is rejected | Read the error. If it asks for a separate URL, bind the current token to a personal subscription as described above |
 | The old nodes still appear | Check the URL in use, the sync result and whether another device using the same URL edited the filters |
 | Dedicated IP absent | Confirm it is retained in the preview; an empty official-client filter does not mean every node. |
 | Old region parameters have no effect | Official smart subscriptions use visual filters; ordinary addresses with a filter also ignore legacy region, name and mode parameters. |
 
-Adjust other options, such as simplified rules and TCP Fast Open, through the client. A subscription supporting those parameters can use `&simplerules=true&tfo=false`; formats and options are not interchangeable between clients.
+For simplified rules, TCP Fast Open and similar settings, [edit optional parameters](#parameters) supported by your app.

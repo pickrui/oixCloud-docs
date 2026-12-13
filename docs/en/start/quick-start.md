@@ -9,8 +9,9 @@ Get one normal connection working before enabling advanced features.
 ## Before connecting
 
 1. Sign in to the [User Center](https://oixcloud.com/user). When registering by email, you can leave the nickname blank. Enter an invitation or email verification code if prompted.
-2. Open [Plan Management](https://oixcloud.com/user/bought). If a plan is **Active**, continue to your client. If you see only **Pending**, follow the [activation steps](/en/account/plan-changes#manual-activation).
-3. For a first purchase or after a standalone top-up, choose a plan and billing period in the [Plan Store](https://oixcloud.com/user/shop) and confirm. If you already paid through a plan’s checkout, the system will try to complete that purchase. [Check the top-up and plan records](/en/help/support#payment) before ordering again.
+2. **Invited to a team?** [Accept the invitation](/en/account/team#join) with the invited email address. On each device, [select the team](/en/account/team#switch) or [import its subscription](/en/account/team#import). You do not need a personal plan. Skip the next two steps.
+3. **Using your own plan?** Open [Plan Management](https://oixcloud.com/user/bought). If a plan is **Active**, continue to your client. If you see only **Pending**, follow the [activation steps](/en/account/plan-changes#manual-activation).
+4. For a first purchase or after a standalone top-up, choose a plan and billing period in the [Plan Store](https://oixcloud.com/user/shop) and confirm. If you already paid through a plan’s checkout, the system will try to complete that purchase. [Check the top-up and plan records](/en/help/support#payment) before ordering again.
 
 ## First sign-in to a custom client
 
@@ -18,7 +19,7 @@ Check the [system requirements](/en/clients/#requirements) and download the vers
 
 Use email and password, an Access Token or Google, depending on your client. Google requires an existing account. Supported oixFlow builds also offer [Sign in with Apple](/en/account/client-sign-in#apple-client-login). On Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from a signed-in iPhone or iPad.
 
-For an Access Token, select **New Token** in [Access Token Management](https://oixcloud.com/user/token). Copy and save the full value when it appears. It is shown once. Nodes can load as soon as you sign in. See [client sign-in](/en/account/client-sign-in#first-client-login).
+For an Access Token, select **New Token** in [Access Token Management](https://oixcloud.com/user/token). Copy and save the full value when it appears. It is shown once. After signing in, select the plan and wait for nodes to load before connecting. See [client sign-in](/en/account/client-sign-in#first-client-login).
 
 ## Choose your device
 
@@ -32,6 +33,8 @@ For an Access Token, select **New Token** in [Access Token Management](https://o
 | <span class="platform gi-apple">A Mac using Surge</span> | [<span class="gi gi-helper" aria-hidden="true"></span>Surge helper](/en/other/surge) |
 
 ## Import a subscription in another client {#import-subscription}
+
+Invited members should [import the team subscription](/en/account/team#import). The steps below are for your own plan.
 
 1. With an active plan, open **Subscription URLs** in the [User Center](https://oixcloud.com/user#subscription-details). Select your client, for example **Clash / Stash**.
 2. Select **Copy** on the **Full Profile** row (**Universal Subscription** for Shadowrocket) and paste it into a new remote subscription in your client. If the row offers **Import**, you can open the client directly. Use the **Node List** only when an existing profile needs a node source. If the URL or its node list has changed format, or your app cannot use Smart policy groups, [check the format warning](/en/account/subscriptions#format-warning) first.

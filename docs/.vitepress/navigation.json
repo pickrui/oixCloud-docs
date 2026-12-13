@@ -251,6 +251,10 @@
               "link": "/account/top-up"
             },
             {
+              "text": "充值与购买账单",
+              "link": "/account/receipts"
+            },
+            {
               "text": "虚拟货币充值与未到账反馈",
               "link": "/account/crypto-payments"
             },
@@ -275,6 +279,10 @@
               "link": "/account/benefit-credits"
             }
           ]
+        },
+        {
+          "text": "团队套餐管理",
+          "link": "/account/team"
         },
         {
           "text": "奖励链接与购买赠礼",
@@ -653,6 +661,10 @@
               "link": "/en/account/top-up"
             },
             {
+              "text": "Top-up and purchase receipts",
+              "link": "/en/account/receipts"
+            },
+            {
               "text": "Crypto top-ups and missing payments",
               "link": "/en/account/crypto-payments"
             },
@@ -677,6 +689,10 @@
               "link": "/en/account/benefit-credits"
             }
           ]
+        },
+        {
+          "text": "Team plan management",
+          "link": "/en/account/team"
         },
         {
           "text": "Reward links and purchase gifts",

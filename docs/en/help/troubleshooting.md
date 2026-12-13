@@ -10,6 +10,7 @@ Choose the closest symptom, then work through its checks. Change one condition a
 | --- | --- |
 | [Cannot sign in or no nodes appear](#cannot-sign-in-or-no-nodes-appear) | Website, account, credentials and plan validity |
 | [A website node is missing from the subscription](#missing-subscription) | Connection method, URL in use, filter preview and refresh result |
+| [Team seat or subscription unavailable](#team-access) | Signed-in account, selected plan, seat status and allowed lines |
 | [Data ran out or renewal did not happen](#plan-continuation) | Pending plans, traffic reset or renewal queue |
 | [Connected but websites do not load](#connected-but-websites-do-not-load) | Local network, traffic capture, mode and selected node |
 | [Slow speeds or high latency](#it-works-but-speed-is-low-or-latency-is-high) | High-speed allowance, restrictions and comparable node tests |
@@ -40,6 +41,18 @@ If a new-device alert is unfamiliar, check the sign-in it identifies and follow 
   <figcaption>The iPhone and Apple TV share a sign-in in this example. The router uses a separate Access Token.</figcaption>
 </figure>
 
+### Team seat or subscription unavailable {#team-access}
+
+Open [Team](https://oixcloud.com/user/team) with your own account. A missing personal plan does not mean your team access has expired. Do not leave the team to refresh it.
+
+| Symptom | Next step |
+| --- | --- |
+| No team subscription | Check the email you used and [whether you joined](/en/account/team#join). If the website shows the team but the app does not, refresh the account, check version support and [select the team on this device](/en/account/team#switch). |
+| Paused or outside the seat limit | Ask the owner to check your record. Paused members need to be resumed manually. For a lower seat limit, check the new plan and [available seats](/en/account/team#seats). |
+| Shared data depleted | Ask the owner to check [resets and the next plan](/en/account/renewal). Depletion does not remove you. Continued access depends on current permissions. |
+| Plan ended, unavailable or no allowed lines | Check both accounts and the plan expiry. Ask the owner to verify that your device supports the assigned lines. Personal filters cannot grant team access. |
+| Nodes still missing after access returns | Select or refresh the team again. In third-party apps, update the [team subscription](/en/account/team#import). If credentials were reset, import the new URL. |
+
 ### A website node is missing from the subscription {#missing-subscription}
 
 1. Search for the same name in the website’s [node list](https://oixcloud.com/user/node). If it is missing there too, check the **Active** plan and its included lines.
@@ -47,7 +60,7 @@ If a new-device alert is unfamiliar, check the sign-in it identifies and follow 
 3. Find the **URL this device uses**. For a third-party subscription, choose the correct platform and app in [Preview client](/en/account/subscriptions#preview-client). Set all the lines you want to **Keep Only**, then check the regions, original node names and expected count.
 4. Save and [refresh the client](/en/account/subscriptions#apply-filter). If a third-party subscription returns HTTP 422 or reports that no nodes match, relax the filter, save and update again. If the node appears but will not connect, check [DNS for your app](/en/account/subscriptions#fusion-dns).
 
-If a first import rejects the URL, [copy the full subscription URL](/en/start/quick-start#import-subscription) and try again. After **Replace URL**, update devices using the old URL. If you also reset account connection credentials, refresh the subscription or managed profile on every client. If a URL was exposed, follow the [steps for that type of leak](/en/account/security#match-the-response-to-the-leak).
+If a first import rejects a personal subscription URL, [copy the full subscription URL](/en/start/quick-start#import-subscription) and try again. After **Replace URL**, update devices using the old URL. If you also reset account connection credentials, refresh the subscription or managed profile on every client. If a URL was exposed, follow the [steps for that type of leak](/en/account/security#match-the-response-to-the-leak).
 
 ## Connected, but websites do not load
 

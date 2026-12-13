@@ -1,5 +1,7 @@
 # Create, rotate and revoke Access Tokens {#access-tokens}
 
+To join a team or view team subscriptions, [open Team](/en/account/team#join). You do not need to create an Access Token.
+
 ## Create an Access Token {#manual-token}
 
 An Access Token can sign in to a client or authenticate third-party clients and scripts. Its full value is shown only once, so have a safe place ready to store it.

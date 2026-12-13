@@ -27,11 +27,20 @@ For OpenWrt 23.05, 24.10 or 25.12 with LuCI, procd and firewall4, or ImmortalWrt
 sh /tmp/oixclash-openwrt.sh
 ```
 
+Team members should select **仅登录** (Sign in only), then [choose the team plan](#team-plan) before enabling the proxy to avoid using personal data.
+
 1. Refresh LuCI and open **Services → oixClash**. Enter your email and password or click **用令牌登录** to use a [sign-in token](/en/account/access-tokens#manual-token). Click **登录并启用** (Sign in and enable). To sign in only, uncheck **登录后启用** and click **仅登录**. Click **启用** when ready to continue.
 2. Wait for **已启用** (Enabled), then click **测试连接** (Test connection). Use a device on the main LAN to open both a direct site and a proxied site. A missing latency result for a group without a manual selector does not mean the connection is down.
 3. To exclude a device, open **设备和网络** (Devices and network), find it by name, choose **直连** (Direct) and click **保存并应用** (Save and apply). Click **关闭** (Turn off) to stop capture.
 
 By default only IPv4 TCP and DNS on `lan` are captured. Router traffic, other interfaces and IPv6 are excluded. UDP goes direct by default. To forward it, install `ip-full` and `kmod-nft-tproxy` from the matching firmware feeds before enabling UDP forwarding. Google sign-in and advanced DNS settings are Merlin-only.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Switch plans in oixClash on OpenWrt">
+    <img src="/illustrations/oixclash-openwrt-team-en.svg?v=20261213-2" alt="Switch plans in oixClash on OpenWrt" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>English labels for reference · The plugin interface is in Chinese</figcaption>
+</figure>
 
 [Update an existing OpenWrt installation](#update-openwrt)
 
@@ -79,6 +88,8 @@ If the platform does not match, the software center says so and stops; install t
   <figcaption>English reference with Chinese control names · Chinese-only plugin UI</figcaption>
 </figure>
 
+Team members should select **仅登录** (Sign in only), then [choose the team plan](#team-plan) before enabling the proxy.
+
 On newer versions, enter your email and password or use a sign-in token and click **登录并启用** (Sign in and enable). To sign in only, uncheck **登录后自动启用** and click **仅登录**. Older versions use **登录** (Sign in) as shown above. The available methods are:
 
 - **登录令牌** (sign-in token) — paste the full [Access Token shown when you create it](/en/account/access-tokens#manual-token), then use the sign-in button.
@@ -86,6 +97,22 @@ On newer versions, enter your email and password or use a sign-in token and clic
 - **Google 登录** (Google sign-in) — open the plugin at the router’s LAN address or `router.asus.com`. Click **Google 登录**, allow the pop-up and choose the email of your existing oixCloud account. Keep the router page open until your account appears.
 
 After signing in, the page shows the account, plan, expiry date and traffic. The router can then load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
+
+### Switch team plans {#team-plan}
+
+**Switching [team seats](/en/account/team#switch) reloads nodes and may interrupt LAN connections.** Note the current node first. OpenWrt clears the previous plan’s cache and node selection.
+
+- **OpenWrt:** Expand **套餐与账号** (Plan and account), choose a team seat or **个人套餐** (Personal plan) and select **切换套餐** (Switch plan).
+- **Merlin:** Under **oixCloud 账号 → 连接套餐** (oixCloud account → Connection plan), choose a team seat or **个人** (Personal) and select **切换** (Switch).
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Switch plans on Merlin">
+    <img src="/illustrations/oixclash-team-en.svg?v=20261213-2" alt="Switch plans on Merlin" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>English labels for reference · The plugin interface is in Chinese</figcaption>
+</figure>
+
+Verify the plan and nodes. If you signed in without enabling the proxy, enable it before selecting **测试连接** (Test connection).
 
 ## 4. Turn on the proxy
 
@@ -142,7 +169,7 @@ The router’s own traffic and guest networks are outside oixClash. The plugin c
 </figure>
 
 - **Switch nodes**: click **切换节点** (Switch nodes; **打开控制面板** on older versions) and pick a node in a proxy group; the choice survives restarts.
-- **Filter nodes** using **节点筛选** (Node Filter) beside the account. Preview and save on the website, then return to the plugin, click **更新节点** (Update Nodes) and check the dashboard. A running plugin also updates daily. A stopped plugin fetches nodes the next time you enable it.
+- **Filter nodes:** The [owner assigns team lines](/en/account/team#manage). For your own plan, use **节点筛选** (Node Filter) beside the account. Preview and save on the website, then return to the plugin, click **更新节点** (Update Nodes) and check the dashboard. A running plugin also updates daily. A stopped plugin fetches nodes the next time you enable it.
 - **刷新** (Refresh) beside the account updates plan and traffic details. The node filter follows the subscription URL used by the router. [Subscriptions and filters](/en/account/subscriptions).
 
 [Update the plugin or core on Merlin and OpenWrt](#updates)

@@ -14,7 +14,7 @@ For Linux / NAS, use the public container image `ghcr.io/pickrui/oixcloud-extern
 
 Follow the [public Docker guide](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md#english) for `compose.yaml`, `config.example.json` and the custom rules file. Copy the example to `config.json`. Set `accessToken` to the [full Access Token shown when you create it](/en/account/access-tokens#manual-token), or use `email` and `password`. Set LAN credentials separately. Allow container UID/GID `10001` to read the file and restrict other users’ access.
 
-In the Compose directory, run:
+For a team plan, run the first command in the Compose directory to pull the image, [set the membership record ID](#team-plan), then continue with configuration checks. For a personal plan, run the commands in order:
 
 ```sh
 docker compose pull
@@ -29,6 +29,18 @@ Confirm success before proceeding to each command. Configuration checks return `
 The published Compose exposes ports on all host interfaces by default. Configure LAN authentication and restrict the firewall before starting; for local use only, bind the host side of `ports` to `127.0.0.1`. Also review every fixed `listeners` address, if configured.
 
 The container loads managed nodes after it starts, without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
+
+## Switch team plans {#team-plan}
+
+To use a [team seat](/en/account/team#switch), list teams for the signed-in account before starting the service. Run this command separately from the service startup options:
+
+```sh
+docker compose run --rm --no-deps helper --config /config/config.json --teams
+```
+
+Check for a `--team-member-id` startup option first. It overrides the configuration file. Set the top-level `teamMemberID` in `config.json` to the numeric record ID, not the seat number. To switch back, remove that field and make sure the startup command does not set `--team-member-id`. For a first installation, follow the validation and startup steps above.
+
+For an existing container, validate the configuration again. **Recreating the container interrupts active connections.** When a brief interruption is acceptable, run `docker compose up -d --force-recreate helper` and refresh local subscriptions in downstream clients.
 
 ## Read back runtime status
 

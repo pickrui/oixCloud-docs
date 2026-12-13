@@ -18,8 +18,8 @@ Apple TV 需要 tvOS 18.0 或更高版本，用于发布账户与配置的 iPhon
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/apple-tv-sync-zh.svg?v=20261127-3" target="_blank" rel="noopener" aria-label="oixFlow · 在电视设置中打开同步">
-    <img src="/illustrations/apple-tv-sync-zh.svg?v=20261127-3" alt="oixFlow · 在电视设置中打开同步" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/apple-tv-sync-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="oixFlow · 在电视设置中打开同步">
+    <img src="/illustrations/apple-tv-sync-zh.svg?v=20261213-2" alt="oixFlow · 在电视设置中打开同步" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
@@ -34,16 +34,27 @@ Apple TV 需要 tvOS 18.0 或更高版本，用于发布账户与配置的 iPhon
 
 ## 账户与节点来源
 
-- **已开启 iCloud 同步**：在发布配置的 iPhone 或 iPad 登录 oixCloud，进入「oixCloud → 节点筛选」保存条件，或点「刷新节点」。第三方订阅在手机或平板的「代理 → 服务器」中更新。等电视「代理」出现新节点，再选择出口
+- **同步个人配置**：在发布配置的 iPhone 或 iPad 登录 oixCloud，进入「oixCloud → 节点筛选」保存条件，或点「刷新节点」。第三方订阅在手机或平板的「代理 → 服务器」中更新。等电视「代理」出现新节点，再选择出口
 - **单独使用电视**：保持电视「设置 → iCloud 同步」关闭，在「代理」点添加，输入节点分享链接或兼容订阅的完整网址，点「继续」。以后在该订阅标题旁点更新按钮即可。登录托管账户仍通过手机或平板同步
 
 Tailscale 账户授权是独立功能，不能用来登录 oixCloud 托管账户
 
 ## Apple TV 的登录 {#approval}
 
-Apple TV 继续通过 iPhone / iPad 的「同步到 Apple TV」登录：手机或平板需要已登录并开启这个开关，电视收到同步后即可获取节点，不需要批准，也不需要再由 iPhone 确认
+Apple TV 继续通过 iPhone / iPad 的「同步到 Apple TV」登录：手机或平板需要已登录并开启这个开关，电视收到登录状态后无需手机再次确认。团队选择和团队托管节点只保存在本机，请在[电视上单独选择或刷新团队](#team-plan)
 
 手机或平板用邮箱/密码、Google 或 Apple 登录时，电视使用这次登录后，会列在网站[已登录的客户端](/account/client-sign-in#signed-in-clients)对应记录下。点该记录的「下线」会让两端一起退出。使用手动 Access Token 时，在该 Token 下查看设备。要恢复，在手机或平板重新登录，再确认「同步到 Apple TV」仍开启
+
+## 切换团队套餐 {#team-plan}
+
+手机选中的[团队套餐](/account/team#switch)不会同步到电视。在支持团队的版本中，先断开连接，在电视的「oixCloud → 连接套餐」选择团队或「个人」。再次点已选席位可刷新，核对节点后再连接
+
+<figure class="guide-figure">
+  <a href="/illustrations/apple-tv-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在电视选择或刷新团队">
+    <img src="/illustrations/apple-tv-team-zh.svg?v=20261213-2" alt="在电视选择或刷新团队" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 <span id="routing"></span>
 

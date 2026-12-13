@@ -14,7 +14,7 @@ Use the [download center](https://oixcloud.com/client), or this fork's [latest G
 | --- | --- | --- |
 | Windows | Windows 10 or later, 64-bit | `amd64` (x64) for Intel / AMD; `arm64` for ARM devices. Use `.exe` to install or `.zip` for the portable edition. |
 | macOS | Standard builds require macOS 13.0 or later | `arm64.dmg` for Apple Silicon; `amd64.dmg` for Intel. |
-| Android | Android 9 (API 28) or later from v0.9.5 | Usually `arm64-v8a.apk`; use `armeabi-v7a.apk` for a 32-bit OS or `x86_64.apk` for x86_64 devices and emulators. |
+| Android | Android 7.0 (API 24) or later in v0.9.5 | Usually `arm64-v8a.apk`; use `armeabi-v7a.apk` for a 32-bit OS or `x86_64.apk` for x86_64 devices and emulators. |
 | Linux | 64-bit graphical desktop, glibc 2.35 or later, GTK 3 and other runtime libraries | Match `amd64` / `arm64` to `uname -m`, then choose DEB, RPM or AppImage. ARM64 RPM / AppImage packages are also available on GitHub. |
 
 ::: warning macOS 12 compatibility builds
@@ -45,11 +45,22 @@ Use the release's `SHA256SUMS` to verify a standard package or the matching `SHA
 
 1. Download FlClash for oixCloud from our download center, choose the package for your operating system and processor architecture, and sign in on the app's oixCloud page.
 2. Sign in with email and password, choose **Sign in with Google** for an existing oixCloud account, or switch to **Access Token** at the bottom of the form and paste the full token. [Google sign-in steps](/en/account/client-sign-in#google-client-login).
-3. Wait for the managed profile to download. Check that **oixCloud** is selected under **Profiles**, then choose a node or group under **Proxies**. Keep **Rule** mode for everyday use.
+3. Invited members should [select their team](#team-plan) first. Wait for the managed profile to download. Check that **oixCloud** is selected under **Profiles**, then choose a node or group under **Proxies**. Keep **Rule** mode for everyday use.
 
 A first sign-in on a new device sends an account alert. A successful sign-in gives access to nodes included in your plan. For token sign-in, [create and save the full Access Token](/en/account/access-tokens#manual-token) when it is shown on the website. To use your own subscription, go straight to [Import another subscription](/en/flclash/import-nodes#other-subscription).
 
 After a plan or filter change, select **Refresh nodes** on the **oixCloud** page. In older builds with separate **Refresh** and **Sync** actions, select **Sync**.
+
+## Switch team plans {#team-plan}
+
+Switching removes the previous managed profile and syncs a new one. Disconnect, sign in with the [account that joined the team](/en/account/team#join) and select a team or **Personal plan** directly on the **oixCloud** page. A checkmark indicates your selection. Wait for sync, verify the managed profile under **Profiles**, select a node and start. Personal node filters are hidden for teams.
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Switch plans on the account page">
+    <img src="/illustrations/flclash-team-en.svg?v=20261213-2" alt="Switch plans on the account page" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Interface illustration · Fictional data</figcaption>
+</figure>
 
 ## Capture application traffic
 

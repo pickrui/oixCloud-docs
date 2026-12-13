@@ -30,9 +30,20 @@ LuCI 插件和代理内核可单独更新。找不到新菜单时，仅更新内
 
 1. 通过路由器的局域网地址打开 LuCI，进入「服务 → OpenClash → 插件设置 → oixCloud」
 2. 用邮箱和密码登录，或选「使用 Google 登录」，允许弹窗并在其中选择已有 oixCloud 账户的邮箱。用令牌时选「Token 登录」，粘贴网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)
-3. 保持 LuCI 页面打开，等配置下载和启动完成。在「运行状态」确认当前配置为 `oixCloud.yaml`。若提示配置下载失败，回到 oixCloud 标签点「更新配置」重试
+3. 保持 LuCI 页面打开，等配置下载和启动完成。在「运行状态」确认当前配置为 `oixCloud.yaml`。若已登录但下载失败，只有团队席位的成员请先[选择团队套餐](#team-plan)；使用个人套餐时回到 oixCloud 标签点「更新配置」重试
 
 登录成功后路由器即可获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)。0.48.014 及更早的插件不区分设备，网站「已登录的客户端」里会和其他同样旧版的路由器合在一行，更新插件后重新登录即可单独列出
+
+### 切换团队套餐 {#team-plan}
+
+仅适用于带团队入口的集成版。**切换会启用所选配置并重启 OpenClash，局域网连接可能中断**。打开「oixCloud → 连接套餐」，选[团队席位](/account/team#switch)或「个人套餐」，点「切换套餐」并确认。重启后核对当前套餐和运行配置。提示内核不支持时，先更新兼容内核
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在 OpenClash 更换连接套餐">
+    <img src="/illustrations/openclash-team-zh.svg?v=20261213-2" alt="在 OpenClash 更换连接套餐" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ## 3. 选择配置并启动
 
@@ -81,7 +92,7 @@ UDP 转发开启后仍受端口范围限制。端口过滤不等于识别所有 
 </figure>
 
 - **更新托管配置**：在「插件设置 → oixCloud」点「更新配置」。如果正在运行 `oixCloud.yaml`，插件会重启并加载新配置；如果正在用其他配置或已停止，只保存文件，需要时再切换启动
-- **筛选托管节点**：在同一标签点「节点筛选」，在打开的网站预览并保存，然后回插件点「更新配置」。使用同一条订阅地址的设备在各自刷新后生效。[订阅与筛选](/account/subscriptions)
+- **筛选托管节点**：团队线路由[所有者分配](/account/team#manage)。使用自己的套餐时，在同一标签点「节点筛选」，在打开的网站预览并保存，然后回插件点「更新配置」。使用同一条订阅地址的设备在各自刷新后生效。[订阅与筛选](/account/subscriptions)
 - **更新普通订阅**：在「配置订阅」更新对应的地址，也可为该项设置自动更新时间
 - 升级插件或内核：先备份，在版本更新中分别选择对应下载入口，不要把插件升级和订阅更新混为一件事
 

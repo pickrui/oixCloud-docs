@@ -22,7 +22,7 @@ Choose a method offered on your device:
 - [Sign in with Apple](#apple-client-login) in supported oixFlow builds on iPhone or iPad.
 - An Access Token: [create one](/en/account/access-tokens#manual-token) on the website, then paste it into the client's Access Token field. Enter the token itself, not a subscription URL.
 
-After sign-in, the client can load the account’s managed nodes. On a new device, sign in again or paste your saved Access Token. You cannot copy a client sign-in credential from the website.
+After signing in, select a plan and wait for managed nodes to load. Invited members [select their team on each device](/en/account/team#switch) using their own login, not the owner’s. On a new device, sign in again or paste your saved Access Token. You cannot copy a client sign-in credential from the website.
 
 Maintained versions of oixFlow for iPhone/iPad, FlClash for oixCloud, macOS Helper, OpenClash with account integration and oixClash for Merlin offer Google sign-in. Apple TV [receives the account from an iPhone or iPad](/en/oixflow/apple-tv#approval). Linux Helper reads credentials from its [configuration file](/en/other/helper-linux).
 

@@ -10,8 +10,10 @@ description: Find help with plans, traffic, nodes, subscriptions and account sec
 | I want to… | Guide |
 | --- | --- |
 | Add funds, use a top-up code or check crediting | [Top-ups and credited funds](/en/account/top-up) |
+| View, download or email a receipt | [Top-up and purchase receipts](/en/account/receipts) |
 | Pay with cryptocurrency or report a missing payment | [Crypto top-ups](/en/account/crypto-payments) |
 | Choose a plan or check a purchase | [Plans, renewals and switching](/en/account/plans) |
+| Invite members, join a team or check shared usage | [Team plan management](/en/account/team) |
 | Manage the renewal queue or reset traffic | [Automatic renewal and traffic resets](/en/account/renewal) |
 | Upgrade or activate a queued plan now | [Upgrade, change or activate a plan](/en/account/plan-changes) |
 | Return an unused plan for account credit | [Refund a plan to balance](/en/account/refund) |

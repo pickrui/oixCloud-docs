@@ -14,7 +14,7 @@ Linux / NAS 使用公开容器镜像 `ghcr.io/pickrui/oixcloud-external-proxy-pr
 
 按[公开 Docker 教程](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md)取得 `compose.yaml`、`config.example.json` 和自定义规则文件，将示例复制为 `config.json`。在 `accessToken` 填入网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)，也可用 `email` 和 `password` 登录。局域网鉴权另行设置。让容器 UID/GID `10001` 可读，并限制其他用户访问
 
-在 Compose 所在目录执行：
+使用团队套餐时，先在 Compose 目录执行下方第一行拉取镜像，再[设置成员记录号](#team-plan)，最后从配置检查继续。使用个人套餐时依次执行：
 
 ```sh
 docker compose pull
@@ -29,6 +29,18 @@ docker compose ps
 发布的 Compose 默认将端口开放到宿主机所有接口，启动前先配置局域网鉴权并限制防火墙；仅本机使用时将 `ports` 的宿主机地址限制为 `127.0.0.1`。如果配置包含固定 `listeners`，同时核对每项监听地址
 
 容器启动后直接获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)
+
+## 切换团队套餐 {#team-plan}
+
+要用[团队席位](/account/team#switch)，请在启动服务前单独列出当前登录账户的团队记录，不要把查询命令和服务启动参数一起使用：
+
+```sh
+docker compose run --rm --no-deps helper --config /config/config.json --teams
+```
+
+启动参数 `--team-member-id` 优先于配置文件，请先核对是否有覆盖。使用团队时，在 `config.json` 顶层将 `teamMemberID` 设为目标记录的数字编号，不是席位号。切回个人时删除该字段和对应启动参数。首次安装按上方步骤检查配置并启动即可
+
+已有容器时，先重新检查配置。**重建会中断现有连接**，确认可以短暂断网后执行 `docker compose up -d --force-recreate helper`，再更新下游客户端的本地订阅
 
 ## 核对运行结果
 

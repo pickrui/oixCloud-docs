@@ -30,9 +30,20 @@ Signing in downloads and selects `oixCloud.yaml` and starts or restarts OpenClas
 
 1. Open LuCI at the router’s LAN address and go to **Services → OpenClash → Plugin Settings → oixCloud**.
 2. Sign in with email and password, or choose **Sign in with Google**, allow the pop-up and select the email of an existing oixCloud account. For **Token Login**, paste the [full Access Token shown when you create it](/en/account/access-tokens#manual-token).
-3. Keep LuCI open while the profile downloads and starts. Check that `oixCloud.yaml` is active on the status page. If the download fails, return to the oixCloud tab and select **Update Config**.
+3. Keep LuCI open while the profile downloads and starts. Check that `oixCloud.yaml` is active on the status page. If sign-in succeeds but the download fails and you only have a team seat, [switch to your team plan](#team-plan) first. For a personal plan, return to the oixCloud tab and select **Update Config**.
 
 Once signed in, the router can load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval). Plugin 0.48.014 and earlier cannot tell devices apart, so under **Signed-in clients** on the website it shares one row with other routers on the same old version. Update the plugin and sign in again to list it separately.
+
+### Switch team plans {#team-plan}
+
+Requires an integrated build with team support. **Switching activates the selected profile and restarts OpenClash, which can interrupt LAN connections.** Under **oixCloud → Connection plan**, select a [team seat](/en/account/team#switch) or **Personal plan**. Select **Switch plan** and confirm. Check the current plan and running profile after restart. If the core is incompatible, update it first.
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Switch plans in OpenClash">
+    <img src="/illustrations/openclash-team-en.svg?v=20261213-2" alt="Switch plans in OpenClash" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Interface illustration · Fictional data</figcaption>
+</figure>
 
 ## 3. Select the profile and start
 
@@ -81,7 +92,7 @@ An account card, latency result or Running status alone does not prove that devi
 </figure>
 
 - **Update the managed profile** under **Plugin Settings → oixCloud → Update Config**. If `oixCloud.yaml` is running, the plugin restarts to load the update. If another profile is active or the service is stopped, the plugin saves the file. Switch to it and start the service when needed.
-- **Filter managed nodes** with **Node Filter** on the same tab. Preview and save on the website, then return to the plugin and select **Update Config**. Devices using the same subscription URL receive the changes on their next refresh. [Subscriptions and filters](/en/account/subscriptions).
+- **Filter managed nodes:** The [owner assigns team lines](/en/account/team#manage). For your own plan, use **Node Filter** on the same tab. Preview and save on the website, then return to the plugin and select **Update Config**. Devices using the same subscription URL receive the changes on their next refresh. [Subscriptions and filters](/en/account/subscriptions).
 - **Update an ordinary subscription** under **Config Subscribe**, where you can also set the entry’s automatic update schedule.
 - Back up before plugin/core upgrades, and use the matching update control. A plugin upgrade and a subscription refresh are separate operations.
 

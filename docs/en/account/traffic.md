@@ -4,6 +4,8 @@ description: "Traffic and billing \u2014 setup, practical steps and troubleshoot
 
 # Traffic and billing
 
+Traffic on a team seat counts against the shared pool. See [team usage and member totals](/en/account/team#usage).
+
 ## How is traffic counted?
 
 Uploads and downloads both count toward usage, adjusted by the billing multiplier of the nodes your traffic passes through. Raw traffic shown in a client may therefore differ from the allowance deducted from your account. Refer to the node page and account traffic records.

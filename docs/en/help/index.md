@@ -12,6 +12,7 @@ Start with the symptom you see, then open the matching guide.
 | I want to… | Guide |
 | --- | --- |
 | Resolve sign-in, missing nodes or browsing failures | [Connection and speed troubleshooting](/en/help/troubleshooting) |
+| Resolve a paused seat, a lower seat limit or an unavailable subscription | [Troubleshoot team access](/en/help/troubleshooting#team-access) |
 | Find a node listed on the website but missing in the client | [Check the connection method, filters and refresh result](/en/help/troubleshooting#missing-subscription) |
 | Google places my dedicated IP in mainland China | [Google IP location troubleshooting](/en/account/google-ip-location) |
 | Find out why a payment has not activated a plan | [Check the top-up and plan records](/en/help/support#payment) |

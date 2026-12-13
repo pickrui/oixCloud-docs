@@ -12,6 +12,7 @@ description: 先按现象检查，再带上有效信息联系支持
 | 我想要 | 阅读教程 |
 | --- | --- |
 | 无法登录、没有节点或连接后打不开网页 | [连接与速度排查](/help/troubleshooting) |
+| 团队席位暂停、超出范围或订阅不可用 | [团队连接排查](/help/troubleshooting#team-access) |
 | 网站有节点，客户端里找不到 | [核对接入方式、筛选和刷新结果](/help/troubleshooting#missing-subscription) |
 | Google 将境外独享 IP 识别为中国大陆 | [独享 IP 防送中指南](/account/google-ip-location) |
 | 已经付款，套餐还没生效 | [分别核对充值和套餐记录](/help/support#payment) |

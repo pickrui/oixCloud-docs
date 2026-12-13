@@ -29,13 +29,13 @@ If you have already been charged, check the original order and top-up history af
 ## Top-up codes and credit verification {#top-up-records}
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-top-up-records-en.svg?v=20261105-1" target="_blank" rel="noopener" aria-label="Redeem a code and verify credited funds">
-    <img src="/illustrations/account-top-up-records-en.svg?v=20261105-1" alt="Redeem a code and verify credited funds" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-top-up-records-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Redeem a code and verify credited funds">
+    <img src="/illustrations/account-top-up-records-en.svg?v=20261213-2" alt="Redeem a code and verify credited funds" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Interface simulation · Fictional channel, amounts and records; example code cannot be redeemed</figcaption>
 </figure>
 
-If you have a top-up code, open [Top-up Code and Records](https://oixcloud.com/user/code), enter the complete code and select **Redeem Code**. Check the record and balance after success. A top-up code is not an Access Token, subscription URL or payment order number.
+If you have a top-up code, open [Top-up Code and Records](https://oixcloud.com/user/code), enter the complete code and select **Redeem**. Check the record and balance, then [view the top-up receipt](/en/account/receipts) if needed. A top-up code is not an Access Token, subscription URL or payment order number.
 
 | Situation | What to do |
 | --- | --- |

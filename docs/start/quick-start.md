@@ -9,8 +9,9 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 ## 连接前确认
 
 1. 登录[用户中心](https://oixcloud.com/user)。首次用邮箱注册时，昵称可留空，邀请码和邮箱验证码按注册页提示填写
-2. 打开[套餐管理](https://oixcloud.com/user/bought)。有「使用中」的套餐就可以继续。只有「待激活」时，按[激活说明](/account/plan-changes#manual-activation)核对能否启用
-3. 首次开通或只做过单独充值时，到[套餐商店](https://oixcloud.com/user/shop)选择套餐和周期，确认购买。如果已在套餐购买流程中付款，系统会尝试完成原购买，先[查充值记录和套餐结果](/help/support#payment)，避免重复下单
+2. **收到团队邀请**：用受邀邮箱[确认加入团队](/account/team#join)，然后在每台设备[选择团队套餐](/account/team#switch)或[导入团队订阅](/account/team#import)。无需另购个人套餐，可跳过下面两步
+3. **使用自己的套餐**：打开[套餐管理](https://oixcloud.com/user/bought)。有「使用中」的套餐就可以继续。只有「待激活」时，按[激活说明](/account/plan-changes#manual-activation)核对能否启用
+4. 首次开通或只做过单独充值时，到[套餐商店](https://oixcloud.com/user/shop)选择套餐和周期，确认购买。如果已在套餐购买流程中付款，系统会尝试完成原购买，先[查充值记录和套餐结果](/help/support#payment)，避免重复下单
 
 ## 首次登录定制客户端
 
@@ -18,7 +19,7 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 
 按客户端提供的入口使用邮箱和账户密码、Access Token 或 Google 登录。Google 只登录已有账户；支持的 oixFlow 版本还可[通过 Apple 登录](/account/client-sign-in#apple-client-login)。Apple TV 从已登录的 iPhone 或 iPad [同步账户](/oixflow/apple-tv#approval)
 
-使用 Access Token 时，到 [Access Token 管理](https://oixcloud.com/user/token)点「新增 Token」，复制并保存只显示一次的完整值。登录后即可获取节点，详见[客户端登录说明](/account/client-sign-in#first-client-login)
+使用 Access Token 时，到 [Access Token 管理](https://oixcloud.com/user/token)点「新增 Token」，复制并保存只显示一次的完整值。登录后选好套餐，等节点加载完成再连接，详见[客户端登录说明](/account/client-sign-in#first-client-login)
 
 ## 选择你的设备
 
@@ -32,6 +33,8 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 | <span class="platform gi-apple">使用 Surge 的 Mac</span> | [<span class="gi gi-helper" aria-hidden="true"></span>Surge 助手](/other/surge) |
 
 ## 其他客户端导入订阅 {#import-subscription}
+
+受邀成员请按[团队订阅导入步骤](/account/team#import)操作。下方步骤用于自己的套餐
 
 1. 有生效套餐后，在[用户中心](https://oixcloud.com/user#subscription-details)展开「订阅地址」，选中你的客户端，例如「Clash / Stash」
 2. 点「完整配置」一行的「复制」（Shadowrocket 为「通用订阅」），在客户端添加远程订阅并粘贴。有「导入」按钮时也可以直接打开客户端。「节点列表」只供已有配置引用。若提示地址或节点列表格式已变更，或不支持 Smart 策略组，先按[格式提示说明](/account/subscriptions#format-warning)处理

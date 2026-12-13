@@ -1,3 +1,9 @@
+# Team plans, receipts and subscription settings — 2026-12-13
+
+Added paired owner and member workflows, receipt downloads and manual email delivery, and third-party subscription options. Checked the maintained panel, including seat reassignment and access notices still in development. Reassignment is conditional on the controls being visible; use the cooldown shown by the deployed panel. The guides distinguish a member record from a seat number and a shared pool from a personal plan.
+
+Reviewed plan selection in oixFlow on iPhone, iPad and Apple TV, FlClash for oixCloud, Helper, oixClash on Merlin and OpenWrt, and the integrated OpenClash build. The [FlClash for oixCloud v0.9.5 release](https://github.com/pickrui/FlClash/releases/tag/v0.9.5) restores Android 7.0 through 8.1 support. The drawings are illustrative, with fictional accounts and usage. No live membership changes, billing emails or client connections were tested.
+
 # Fusion access, subscription previews and client updates — 2026-12-13
 
 Updated both languages for Fusion access on Pass Bronze, Hollow versus AnyTLS, DNS requirements and app-specific filter previews. Added an illustrated iPad example, node name language, HTTP 422 recovery and the difference between replacing one URL and resetting shared connection credentials. Checked the panel’s plan access, subscription generation, client preview, subscription forms and localized notices, including changes in progress. Recheck the deployed panel and actual third-party Fusion connectivity before publication.

@@ -42,10 +42,21 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 </figure>
 
 1. 首次启动若看到引导页，按需设置「国家/地区分流」或选「禁用」。使用托管节点选「登录 oixCloud」，自有节点选「添加自己的服务器」。也可以「直接进入主页」，稍后打开「oixCloud」账户页
-2. 默认用邮箱和密码登录，也可从底部切换到 Access Token。已有账户可选[使用 Google 登录](/account/client-sign-in#google-client-login)。若提供[通过 Apple 登录](/account/client-sign-in#apple-client-login)，首次授权前先核对邮箱，以免进入其他账户。确认套餐生效，等待托管节点加载
+2. 默认用邮箱和密码登录，也可从底部切换到 Access Token。已有账户可选[使用 Google 登录](/account/client-sign-in#google-client-login)。若提供[通过 Apple 登录](/account/client-sign-in#apple-client-login)，首次授权前先核对邮箱，以免进入其他账户。受邀成员先[选择团队套餐](#team-plan)。核对当前套餐，等待托管节点加载
 3. 在主页点当前节点卡片，[选一个节点或策略组](/oixflow/policies#choose-outbound)，保持「规则」模式并点状态卡片的电源按钮；首次连接时，按系统提示允许添加 VPN 配置
 
 登录成功后即可获取托管节点，不需要批准设备；新设备第一次登录时账户会收到提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)。要用 Access Token 登录，先在网站 [新增 Access Token](/account/access-tokens#manual-token)，完整内容只显示一次
+
+## 切换团队套餐 {#team-plan}
+
+在支持团队的版本中，用[已加入团队的账户](/account/team#join)登录。先断开 VPN，在「oixCloud → 连接套餐」选择团队，等节点刷新后再连接。团队模式下不显示个人节点筛选。切回时先断开，在同一位置选「个人」
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在这台设备上选择团队">
+    <img src="/illustrations/oixflow-team-zh.svg?v=20261213-2" alt="在这台设备上选择团队" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ## 只使用自己的节点
 

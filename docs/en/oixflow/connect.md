@@ -42,10 +42,21 @@ The Software Center currently marks both options as unavailable. Use its links w
 </figure>
 
 1. If the first-run guide appears, set **Country Routing** or choose **Disable**. Select **Sign In to oixCloud** for managed nodes or **Add Your Own Server** for your own nodes. You can also select **Continue to Home** and open the **oixCloud** account page later.
-2. Use email and password or switch to an Access Token at the bottom. Existing users can [sign in with Google](/en/account/client-sign-in#google-client-login). If [Sign in with Apple](/en/account/client-sign-in#apple-client-login) is available, check the email before first authorization to avoid signing in to a different account. Wait for the active plan and managed nodes to load.
+2. Use email and password or switch to an Access Token at the bottom. Existing users can [sign in with Google](/en/account/client-sign-in#google-client-login). If [Sign in with Apple](/en/account/client-sign-in#apple-client-login) is available, check the email before first authorization to avoid signing in to a different account. Invited members should [select their team](#team-plan) first. Check the current plan and wait for managed nodes to load.
 3. On Home, tap the current node card and [choose a node or policy group](/en/oixflow/policies#choose-outbound). Keep Rule mode selected and tap the power button in the status card. Allow the system to add a VPN configuration when prompted on your first connection.
 
 Once signed in, the app loads managed nodes without device approval. The first sign-in on a new device sends an alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval). To sign in with an Access Token, first [create one](/en/account/access-tokens#manual-token) on the website; its full value is shown only once.
+
+## Switch team plans {#team-plan}
+
+In a supported version, sign in with the [account that joined the team](/en/account/team#join). Disconnect the VPN, select the team under **oixCloud → Connection plan**, wait for the nodes to refresh and reconnect. Personal node filters are hidden for teams. To switch back, disconnect and select **Personal** in the same place.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Choose a team on this device">
+    <img src="/illustrations/oixflow-team-en.svg?v=20261213-2" alt="Choose a team on this device" width="1120" height="1120" loading="lazy">
+  </a>
+  <figcaption>Interface illustration · Fictional data</figcaption>
+</figure>
 
 ## Your own nodes
 

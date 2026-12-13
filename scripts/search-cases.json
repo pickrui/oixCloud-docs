@@ -1,5 +1,21 @@
 [
   {
+    "terms": ["充值账单", "购买账单", "查看账单", "发送至邮箱", "Receipt preview", "Email receipt"],
+    "targets": ["/account/receipts.html"]
+  },
+  {
+    "terms": ["可选项参数", "Optional Parameters", "mihomo=true"],
+    "targets": ["/account/subscriptions.html"]
+  },
+  {
+    "terms": ["团队席位或订阅不可用", "Team seat or subscription unavailable"],
+    "targets": ["/help/troubleshooting.html"]
+  },
+  {
+    "terms": ["团队套餐管理", "团队订阅", "加入团队", "邀请成员", "共享流量", "团队席位", "Team plan management", "Team subscription", "Invite a member", "Seats on cooldown", "Shared data", "调整席位"],
+    "targets": ["/account/team.html"]
+  },
+  {
     "terms": ["Fusion 节点", "Fusion AnyTLS", "Pass Bronze Fusion"],
     "targets": ["/account/nodes.html"]
   },

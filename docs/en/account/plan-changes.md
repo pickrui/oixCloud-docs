@@ -51,6 +51,8 @@ Both actions start from a purchase record. Activation immediately switches the a
 
 **Each manual switch deducts 2 hours from the current active plan**, with saved time rounded down to whole minutes and ordinary-plan data to whole GiB. If enough remains, the old plan becomes Pending. If not, it becomes Awaiting auto-renewal when auto-renewal is on, or ends otherwise. Repeated switches incur the loss again; an ended record cannot be recovered by switching back. If too little remains to keep the old plan, that period is also assessed for [benefit credits](/en/account/benefit-credits).
 
+**Team owners:** Moving to a smaller plan cuts off access for members outside the new seat range. [Check members and pending invitations by seat number](/en/account/team#seats), then refresh Plan Management after any changes before activating.
+
 1. Open [Plan Management](https://oixcloud.com/user/bought) and select **Activate** on the pending record you want to use now. Manual activation requires at least 6 hours remaining and usable data; pay-as-you-go plans do not require a stored data allowance.
 2. Read **Notice** and check whether the old plan will become Pending, await auto-renewal or end. The illustration shows only the retention case. With no active plan, there is no old plan to replace and no switching loss to deduct.
 3. Select **Confirm Switch** to use it now, or **Think Again** to cancel. Activation does not merge the two plans' data or validity; the newly active plan starts counting down its recorded remaining duration at activation.

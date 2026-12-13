@@ -14,7 +14,7 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 | --- | --- | --- |
 | Windows | Windows 10 及以上，64 位系统 | Intel / AMD 用 `amd64`（x64），ARM 设备用 `arm64`；`.exe` 为安装版，`.zip` 为便携版 |
 | macOS | 普通版要求 macOS 13.0 及以上 | Apple Silicon 用 `arm64.dmg`，Intel 用 `amd64.dmg` |
-| Android | v0.9.5 起需 Android 9（API 28）及以上 | 通常选 `arm64-v8a.apk`；32 位系统选 `armeabi-v7a.apk`，x86_64 设备或模拟器选 `x86_64.apk` |
+| Android | v0.9.5 支持 Android 7.0（API 24）及以上 | 通常选 `arm64-v8a.apk`；32 位系统选 `armeabi-v7a.apk`，x86_64 设备或模拟器选 `x86_64.apk` |
 | Linux | 64 位图形环境、glibc 2.35 及以上、GTK 3 等运行库 | 按 `uname -m` 选择 `amd64` / `arm64`，再选 `.deb`、`.rpm` 或 AppImage；ARM64 的 RPM / AppImage 可在 GitHub 发行页获取 |
 
 ::: warning macOS 12 兼容版
@@ -45,11 +45,22 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
 
 1. 从软件中心下载 FlClash for oixCloud，选择适合设备系统与架构的安装包，打开应用中的「oixCloud」页面登录
 2. 默认用邮箱和密码登录。已有 oixCloud 账户也可选「使用 Google 登录」，或在表单底部切换到 Access Token 后粘贴完整令牌。[Google 登录步骤](/account/client-sign-in#google-client-login)
-3. 等托管配置下载完成，在「配置」确认已选中 oixCloud，再到「代理」选择节点或策略组。日常使用保持「规则」模式
+3. 受邀成员先[选择团队套餐](#team-plan)。等托管配置下载完成，在「配置」确认已选中 oixCloud，再到「代理」选择节点或策略组。日常使用保持「规则」模式
 
 新设备首次登录会收到账户提醒，成功后即可使用套餐内的节点。使用 Access Token 时，在网站[新增并保存完整令牌](/account/access-tokens#manual-token)，只显示一次。只想导入自己的订阅，可直接按[普通订阅导入步骤](/flclash/import-nodes#other-subscription)操作
 
 套餐或筛选变动后，在「oixCloud」页点「刷新节点」。旧版若分开显示「刷新」和「同步」，选「同步」
+
+## 切换团队套餐 {#team-plan}
+
+切换会移除旧的托管配置并重新同步。先断开连接，用[已加入团队的账户](/account/team#join)登录，在「oixCloud」页直接点团队或「个人套餐」。勾号表示当前选择。等同步完成，在「配置」核对选中的托管配置，再选节点并启动。团队模式下不显示个人节点筛选
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在账户页切换团队套餐">
+    <img src="/illustrations/flclash-team-zh.svg?v=20261213-2" alt="在账户页切换团队套餐" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ## 让应用使用代理
 

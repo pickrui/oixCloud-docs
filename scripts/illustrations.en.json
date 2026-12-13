@@ -739,6 +739,151 @@
     }
   },
   "overrides": {
+    "account-team-overview": {
+      "团队管理 · 星河": "Team · Galaxy",
+      "已占席位": "Occupied seats",
+      "可用席位": "Available seats",
+      "本期团队用量": "Team usage this period",
+      "近 7 天共享池用量": "Shared data · last 7 days",
+      "本期成员用量前 5 名": "Top 5 members this period",
+      "设计": "Design",
+      "运营": "Operations"
+    },
+    "account-team-invite": {
+      "团队管理 · 星河": "Team · Galaxy",
+      "成员与邀请": "Members and invitations",
+      "▾  邀请成员": "▾  Invite a member",
+      "成员备注（成员可见）": "Member label (visible to the member)",
+      "设计": "Design",
+      "限速 (Mbps)": "Speed limit (Mbps)",
+      "邀请邮箱": "Invitation email addresses",
+      "可用线路": "Allowed lines",
+      "生成邀请链接": "Create invitation link",
+      "发送邮件邀请": "Email invitations"
+    },
+    "account-team-join": {
+      "团队管理": "Team",
+      "加入团队": "Join a team",
+      "邀请链接或邀请码": "Invitation link or code",
+      "确认加入": "Accept invitation",
+      "团队订阅 · 星河 · 设计  #42": "Team subscription · Galaxy · Design  #42",
+      "使用中": "Active",
+      "复制": "Copy"
+    },
+    "account-team-members": {
+      "团队管理 · 星河": "Team · Galaxy",
+      "成员与邀请": "Members and invitations",
+      "设计": "Design",
+      "使用中  ▾": "Active  ▾",
+      "筛选": "Filter",
+      "▾   #4   设计": "▾   #4   Design",
+      "使用中": "Active",
+      "成员备注（成员可见）": "Member label (visible to the member)",
+      "限速 (Mbps)": "Speed limit (Mbps)",
+      "可用线路": "Allowed lines",
+      "保存设置": "Save settings",
+      "暂停": "Pause",
+      "重置连接凭据": "Reset credentials",
+      "移除": "Remove"
+    },
+    "account-team-seats": {
+      "团队管理 · 星河": "Team · Galaxy",
+      "已占席位": "Occupied seats",
+      "可用席位": "Available seats",
+      "▾  调整席位": "▾  Reassign seats",
+      "选择成员": "Select member",
+      "#16 · 设计     ▾": "#16 · Design     ▾",
+      "目标席位": "Destination seat",
+      "#4 · 可用席位     ▾": "#4 · Available seats   ▾",
+      "调整席位": "Reassign seats"
+    },
+    "account-team-store": {
+      "购买套餐": "Buy Plan",
+      "个人套餐": "Personal",
+      "团队套餐": "Team",
+      "按量付费": "Pay as You Go",
+      "开发者套餐": "Developer",
+      "30 个席位（含主账号）": "30 seats including the owner",
+      "15 个席位（含主账号）": "15 seats including the owner",
+      "年付": "Yearly"
+    },
+    "account-parameters": {
+      "订阅管理": "Subscription Management",
+      "编辑订阅地址": "Edit Subscription URL",
+      "节点筛选  ▸": "Node Filters  ▸",
+      "可选项参数": "Optional Parameters",
+      "▸  可选项参数说明": "▸  Optional parameter guide",
+      "备注": "Note",
+      "订阅加密": "Subscription Encryption",
+      "取消": "Cancel",
+      "确认": "Confirm"
+    },
+    "account-receipt": {
+      "在线充值": "Top Up",
+      "账单预览": "Receipt preview",
+      "充值已到账": "Your top-up is complete",
+      "到账金额": "Added to balance",
+      "交易时间": "Transaction time",
+      "支付方式": "Payment method",
+      "示例渠道": "Example method",
+      "此订单还可发送 3 次": "Emails remaining for this order: 3",
+      "下载到本地": "Download",
+      "发送至邮箱": "Email receipt"
+    },
+    "oixflow-team": {
+      "连接套餐": "Connection plan",
+      "星河 · 设计 · #42": "Galaxy · Design · #42",
+      "个人": "Personal",
+      "本人本期用量": "My usage",
+      "本月": "This Month",
+      "团队共享流量": "Shared traffic"
+    },
+    "apple-tv-team": {
+      "主页": "Home",
+      "代理": "Proxies",
+      "设置": "Settings",
+      "连接套餐": "Connection plan",
+      "个人": "Personal",
+      "星河 · 设计 · #42": "Galaxy · Design · #42",
+      "刷新": "Refresh",
+      "团队共享流量": "Shared traffic",
+      "本月": "This Month",
+      "本人本期用量": "My usage"
+    },
+    "flclash-team": {
+      "个人套餐": "Personal plan",
+      "星河 · 设计 · #42": "Galaxy · Design · #42",
+      "本人本期用量 · 5 GB": "My usage this cycle · 5 GB",
+      "本人本月用量 · 8 GB": "My usage this month · 8 GB",
+      "团队共享流量": "Shared traffic"
+    },
+    "helper-team": {
+      "剩余 80%": "80% left",
+      "个人套餐": "Personal plan",
+      "星河 · 设计 · #42": "Galaxy · Design · #42",
+      "共享 20 GB / 100 GB · 本人 5 GB · 本月 8 GB": "Pool 20 GB / 100 GB · Me 5 GB · Month 8 GB"
+    },
+    "oixclash-team": {
+      "账号": "Account",
+      "连接套餐": "Connection plan",
+      "星河 · 设计 #42 · 正常": "Galaxy · Design #42 · Active",
+      "切换": "Switch",
+      "套餐": "Plan"
+    },
+    "oixclash-openwrt-team": {
+      "服务": "Services",
+      "套餐与账号": "Plan and account",
+      "刷新套餐": "Refresh plans",
+      "星河 · 设计 #42 · 正常": "Galaxy · Design #42 · Active",
+      "切换套餐": "Switch plan",
+      "退出登录": "Sign out"
+    },
+    "openclash-team": {
+      "连接套餐": "Connection plan",
+      "星河 · 设计 · #42": "Galaxy · Design · #42",
+      "切换套餐": "Switch plan",
+      "我的用量: 5 GB · 本月: 8 GB": "My usage: 5 GB · This month: 8 GB"
+    },
     "oixflow-tailscale": {
       "登录": "Login"
     },
@@ -768,14 +913,15 @@
       "实际以人民币充值，美元金额仅供参考": "Your balance is credited in CNY. USD amounts are for reference."
     },
     "account-top-up-records": {
-      "充值": "Top-up",
-      "在线支付": "Online Payment",
+      "在线充值": "Top Up",
       "前往收银台": "Go to Cashier",
       "充值码": "Top-up Code",
-      "使用充值码": "Redeem Code",
+      "兑换": "Redeem",
       "充值记录": "Top-up History",
-      "充值金额": "Top-up Amount",
-      "时间": "Date"
+      "充值金额": "Amount",
+      "充值时间": "Date",
+      "查看账单": "View receipt",
+      "账单": "Receipt"
     },
     "account-plans": {
       "使用中": "Active",
@@ -1026,6 +1172,276 @@
     }
   },
   "scenes": {
+    "account-team-overview": [
+      "Review team seats and shared data",
+      "Services → Team",
+      [
+        [
+          "Check seat counts",
+          "The owner and open invitations also count."
+        ],
+        [
+          "Check the shared pool",
+          "Usage includes the owner. This is not a per-member limit."
+        ],
+        [
+          "Compare time periods",
+          "The trend shows samples. The ranking covers this period."
+        ]
+      ]
+    ],
+    "account-team-invite": [
+      "Invite a member and choose lines",
+      "Team → Invite a member",
+      [
+        [
+          "Set a label and speed",
+          "Members see the label. Use 0 for the plan speed."
+        ],
+        [
+          "Allow compatible lines",
+          "Keep lines the member can use on their devices."
+        ],
+        [
+          "Pick one method",
+          "Copy a manual link now or send invitations by email."
+        ]
+      ]
+    ],
+    "account-team-join": [
+      "Accept an invitation and find your subscription",
+      "Team → Join a team → Team subscription",
+      [
+        [
+          "Check the invitation",
+          "Confirm the sender and signed-in email before accepting."
+        ],
+        [
+          "Check your record",
+          "Match the team, member label and record number."
+        ],
+        [
+          "Copy the URL for your app",
+          "Add it separately from your personal subscription."
+        ]
+      ]
+    ],
+    "account-team-members": [
+      "Manage a member’s access",
+      "Team → Members and invitations",
+      [
+        [
+          "Find the right member",
+          "Search by label or number and check the status."
+        ],
+        [
+          "Save changes",
+          "Review the speed limit and allowed lines first."
+        ],
+        [
+          "Pause or reset?",
+          "Pausing keeps the seat. Resetting revokes the old URL."
+        ]
+      ]
+    ],
+    "account-team-seats": [
+      "Reassign a seat before changing plans",
+      "Team → Reassign seats",
+      [
+        [
+          "Select a member",
+          "Seat 16 exceeds the new limit of 15."
+        ],
+        [
+          "Choose a destination",
+          "Seat 4 is free here. An occupied destination swaps members."
+        ],
+        [
+          "Check before confirming",
+          "Refresh Plan Management and review the affected seats again."
+        ]
+      ]
+    ],
+    "account-team-store": [
+      "Check seats before buying a team plan",
+      "Plan Store → Team",
+      [
+        [
+          "Switch categories",
+          "The store opens on Personal."
+        ],
+        [
+          "Count the owner",
+          "Here, 15 seats cover the owner and 14 invitees."
+        ],
+        [
+          "Review each plan",
+          "Check the period, data, stock and total price too."
+        ]
+      ]
+    ],
+    "account-parameters": [
+      "Edit optional subscription parameters",
+      "Subscription Management → Main Subscription → Edit",
+      [
+        [
+          "Keep only what you need",
+          "Separate options with & or leave blank for defaults."
+        ],
+        [
+          "Check app support",
+          "Remove mihomo for apps without Smart support."
+        ],
+        [
+          "Confirm and refresh",
+          "Other devices sharing the URL are affected too."
+        ]
+      ]
+    ],
+    "account-receipt": [
+      "Preview, download or email a receipt",
+      "Top-up History or Plan Management → View receipt",
+      [
+        [
+          "Check the transaction",
+          "A top-up does not prove a plan is active."
+        ],
+        [
+          "Save the HTML file",
+          "Open it in a browser. Downloads do not use email credits."
+        ],
+        [
+          "Verify the address",
+          "Up to three emails per order, to your verified address only."
+        ]
+      ]
+    ],
+    "oixflow-team": [
+      "Choose a team on this device",
+      "oixCloud → Connection plan",
+      [
+        [
+          "Disconnect first",
+          "Open the plan menu on the account page."
+        ],
+        [
+          "Match the name and ID",
+          "Select your team or switch back to Personal."
+        ],
+        [
+          "Check nodes and usage",
+          "Your usage and the team pool are shown separately. Wait for nodes to load."
+        ]
+      ]
+    ],
+    "apple-tv-team": [
+      "Choose or refresh a team on Apple TV",
+      "Apple TV → oixCloud → Connection plan",
+      [
+        [
+          "Open the account tab",
+          "Sync sign-in from your phone or tablet first."
+        ],
+        [
+          "Choose a plan",
+          "Disconnect before choosing a team or Personal."
+        ],
+        [
+          "Refresh the selected seat",
+          "Select the same row again to refresh nodes on the TV."
+        ]
+      ]
+    ],
+    "flclash-team": [
+      "Switch plans on the account page",
+      "oixCloud → Plan list",
+      [
+        [
+          "Disconnect first",
+          "Switching syncs a new managed profile."
+        ],
+        [
+          "Select the team row",
+          "Check the name, label and checkmark on the right."
+        ],
+        [
+          "Check usage and pool",
+          "Wait for the profile and nodes to sync before starting."
+        ]
+      ]
+    ],
+    "helper-team": [
+      "Select a team seat in Helper",
+      "Menu-bar icon → Account",
+      [
+        [
+          "Open Account",
+          "Click the menu-bar icon, then select Account."
+        ],
+        [
+          "Select the team",
+          "Check its name, ID and shared usage."
+        ],
+        [
+          "Reapply in Surge",
+          "Check nodes and port mappings, then open Setup."
+        ]
+      ]
+    ],
+    "oixclash-team": [
+      "Switch plans on Merlin",
+      "Merlin → oixCloud account → Connection plan",
+      [
+        [
+          "Verify the account",
+          "Sign in with the account that accepted the invitation."
+        ],
+        [
+          "Pick the plan",
+          "Match the name, label and record ID."
+        ],
+        [
+          "Expect an interruption",
+          "Switch, wait for nodes to load and check proxy status."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-team": [
+      "Switch plans in oixClash on OpenWrt",
+      "Services → oixClash → Plan and account",
+      [
+        [
+          "Verify the current plan",
+          "Refresh plans if needed."
+        ],
+        [
+          "Select the team",
+          "The record ID is not the seat number."
+        ],
+        [
+          "Select a node again",
+          "Switching clears the previous cache and node selection."
+        ]
+      ]
+    ],
+    "openclash-team": [
+      "Switch plans in OpenClash",
+      "Plugin Settings → oixCloud → Connection plan",
+      [
+        [
+          "Use an integrated build",
+          "Sign in on the oixCloud tab."
+        ],
+        [
+          "Check the record",
+          "Choose the right team and record ID."
+        ],
+        [
+          "Switching restarts the plugin",
+          "Allow for an interruption and verify the active profile."
+        ]
+      ]
+    ],
     "oixflow-login": [
       "Sign in to your account",
       "oixCloud → Sign In",
@@ -1741,8 +2157,8 @@
           "Use the same Apple Account. Synced nodes replace the local nodes on the TV."
         ],
         [
-          "Update on the phone",
-          "Update mirrored subscriptions on the publishing device, then choose an outbound on TV."
+          "Personal or team?",
+          "Update personal profiles on your phone. Select a team on the TV itself."
         ]
       ]
     ],
@@ -2108,7 +2524,7 @@
     ],
     "account-top-up-records": [
       "Redeem a code and verify credited funds",
-      "Website → Top-up",
+      "Website → Top Up",
       [
         [
           "Open the cashier to pay",

@@ -4,6 +4,8 @@ description: "Plans, renewals and switching \u2014 setup, practical steps and tr
 
 # Plans, renewals and switching
 
+After purchasing a team plan, [invite members and manage seats](/en/account/team#invite). Invited members [join with their own accounts](/en/account/team#join) and do not need a personal plan.
+
 ::: tip Check Plan Management when data runs out or a plan expires
 Open [Plan Management](https://oixcloud.com/user/bought) and check the records. In either case, the next eligible prepaid plan takes priority. If none is queued and an ordinary plan runs out of high-speed data before expiry, its [automatic traffic reset](/en/account/renewal#traffic-reset) settings apply. Without a reset it enters [low-speed mode](/en/account/low-speed). At expiry, the [renewal queue](/en/account/renewal#auto-renew) applies.
 :::
@@ -34,18 +36,27 @@ New orders that actually receive purchase-gift credits do not support self-servi
 :::
 
 <figure class="guide-figure">
+  <a href="/illustrations/account-team-store-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Check seats before buying a team plan">
+    <img src="/illustrations/account-team-store-en.svg?v=20261213-2" alt="Check seats before buying a team plan" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Plan details omitted · Check your order before paying</figcaption>
+</figure>
+
+1. Open the [Plan Store](https://oixcloud.com/user/shop). It defaults to **Personal**. To buy for a team, select **Team** first and check the seat count, which includes the owner. Choose a billing period, then verify the actual period, total data, availability and total price on the card. The monthly equivalent is for comparison, not a monthly charge or data reset.
+2. Select **Buy** or **Add Plan**. In **Confirm Purchase**, check the plan, billing period and price. If using a coupon, follow the [code steps](/en/account/coupons#coupon-use), select **Verify** and check the resulting Total Due. USD is a reference only; confirmation and actual charges use CNY.
+3. Read the terms and any plan-specific notices, complete the requested checkbox or typed acknowledgement, then confirm. Follow checkout for any shortfall instead of submitting several orders.
+4. Return to **Plan Management** and check **Active** or **Pending**, Time Left and Data Left. Adding a plan does not immediately replace an existing one.
+
+<figure class="guide-figure">
   <a href="/illustrations/account-purchase-en.svg?v=20261105-3" target="_blank" rel="noopener" aria-label="Check the billing period and purchase total">
     <img src="/illustrations/account-purchase-en.svg?v=20261105-3" alt="Check the billing period and purchase total" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Interface simulation · Fictional data</figcaption>
 </figure>
 
-1. Open the [plan store](https://oixcloud.com/user/shop), choose a billing period above the list. Yearly is shown first (if a plan does not offer the selected period, its card shows the one it actually uses), and check its total data allowance, validity, intended use, stock and total price. The monthly equivalent is a price comparison, not monthly billing or a monthly traffic reset.
-2. Select **Buy** or **Add Plan**. In **Confirm Purchase**, check the plan, billing period and price. If using a coupon, follow the [code steps](/en/account/coupons#coupon-use), select **Verify** and check the resulting Total Due. USD is a reference only; confirmation and actual charges use CNY.
-3. Read the terms and any plan-specific notices, complete the requested checkbox or typed acknowledgement, then confirm. Follow checkout for any shortfall instead of submitting several orders.
-4. Return to **Plan Management** and check **Active** or **Pending**, Time Left and Data Left. Adding a plan does not immediately replace an existing one.
-
 ### Check purchased records
+
+Select **View receipt** to [download or email a copy](/en/account/receipts#send). Check the purchase record’s status to see whether the plan is active.
 
 <figure class="guide-figure">
   <a href="/illustrations/account-plans-en.svg?v=20261127-2" target="_blank" rel="noopener" aria-label="Check plan status after purchase">
