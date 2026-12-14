@@ -12,8 +12,8 @@ If you have not installed an app, visit the [download center](https://oixcloud.c
 | <span class="platform gi-apple">iPhone / iPad</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow](/en/oixflow/) |
 | <span class="platform gi-apple">Apple TV</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow: Apple TV setup and sync](/en/oixflow/apple-tv) |
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud](/en/flclash/) |
-| <span class="platform gi-openwrt">OpenWrt router</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/en/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash#openwrt) |
-| <span class="platform gi-router">Merlin router</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash#merlin) |
+| <span class="platform gi-openwrt">OpenWrt router</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/en/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-openwrt) |
+| <span class="platform gi-router">Merlin router</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-merlin) |
 | <span class="platform gi-apple">Mac running Surge</span> | [<span class="gi gi-helper" aria-hidden="true"></span>oixCloud Helper and Surge](/en/other/surge) |
 
 ## Downloads and system requirements {#requirements}
@@ -25,7 +25,7 @@ If you have not installed an app, visit the [download center](https://oixcloud.c
 | FlClash for oixCloud: desktop and Android | Windows 10+; macOS 13.0+; Android 7.0+; Linux needs a desktop and compatible runtime libraries | [Packages, architectures and compatibility builds](/en/flclash/connect#downloads) |
 | oixCloud Helper: Mac | Main builds for macOS 14+; Legacy for macOS 12 / 13 | [Downloads and Surge setup](/en/other/surge#downloads) |
 | oixCloud Helper: Linux / NAS | Docker Engine and Compose; amd64 / arm64 | [Container deployment](/en/other/helper-linux) |
-| OpenClash / oixClash: routers | OpenClash uses OpenWrt / LuCI. oixClash supports OpenWrt with LuCI and firewall4, or Merlin with KoolCenter | [OpenClash](/en/other/openclash), [oixClash installation](/en/other/oixclash) |
+| OpenClash / oixClash: routers | OpenClash uses OpenWrt / LuCI. oixClash supports OpenWrt with LuCI and firewall4 or compatible firewall3, or Merlin with KoolCenter | [OpenClash](/en/other/openclash), [oixClash installation](/en/other/oixclash) |
 
 The [Software Center](https://oixcloud.com/client#apple) currently lists the App Store and TestFlight options for oixFlow as unavailable. The iPhone/iPad IPA is not for Apple TV. You can also [import a subscription](/en/start/quick-start#import-subscription) in a compatible third-party app, but the available [Fusion nodes](/en/account/nodes#fusion-access) may differ.
 
@@ -34,12 +34,12 @@ The [Software Center](https://oixcloud.com/client#apple) currently lists the App
 | I want to… | Guide |
 | --- | --- |
 | Get started | [Your first connection](/en/start/quick-start) |
-| Import my own subscription URL | [oixFlow](/en/oixflow/import-nodes#third-party-subscription) · [FlClash for oixCloud](/en/flclash/import-nodes#other-subscription) · [OpenClash](/en/other/openclash#import-url) |
+| Import my own subscription URL | [oixFlow](/en/oixflow/import-nodes#third-party-subscription) · [FlClash for oixCloud](/en/flclash/import-nodes#other-subscription) · [OpenClash](/en/other/openclash#import-url) · [oixClash OpenWrt](/en/other/oixclash-openwrt#subscription) · [oixClash Merlin](/en/other/oixclash-merlin#subscription) |
 | Filter or refresh managed oixCloud nodes | [Find the controls for each client](/en/account/subscriptions#apply-filter) |
 | Import a subscription into another compatible client | [Subscriptions and filters](/en/account/subscriptions) |
-| Switch modes or enable a system proxy, VPN or TUN | [iPhone / iPad](/en/oixflow/connect#capture-mode) · [Apple TV](/en/oixflow/apple-tv#capture-dns) · [FlClash for oixCloud](/en/flclash/capture#mode) · [OpenClash](/en/other/openclash-network#capture-mode) · [oixClash](/en/other/oixclash-network#capture-mode) · [Surge Mac](/en/other/surge-routing#capture-mode) |
-| Change DNS and verify the resolver | [iPhone / iPad](/en/oixflow/dns#configure-dns) · [Apple TV](/en/oixflow/apple-tv#capture-dns) · [FlClash for oixCloud](/en/flclash/dns#configure-dns) · [OpenClash](/en/other/openclash-network#configure-dns) · [oixClash](/en/other/oixclash-network#configure-dns) · [Surge Mac](/en/other/surge-routing#configure-dns) |
-| Choose a node or switch groups | [iPhone / iPad](/en/oixflow/policies#choose-outbound) · [Apple TV](/en/oixflow/apple-tv#routing) · [FlClash for oixCloud](/en/flclash/proxies#choose-outbound) · [OpenClash](/en/other/openclash-routing#routing) · [oixClash](/en/other/oixclash-network#routing) · [Helper with Surge](/en/other/surge-routing#routing) |
+| Switch modes or enable a system proxy, VPN or TUN | [iPhone / iPad](/en/oixflow/connect#capture-mode) · [Apple TV](/en/oixflow/apple-tv#capture-dns) · [FlClash for oixCloud](/en/flclash/capture#mode) · [OpenClash](/en/other/openclash-network#capture-mode) · [oixClash OpenWrt](/en/other/oixclash-openwrt#network) · [oixClash Merlin](/en/other/oixclash-network#capture-mode) · [Surge Mac](/en/other/surge-routing#capture-mode) |
+| Change DNS and verify the resolver | [iPhone / iPad](/en/oixflow/dns#configure-dns) · [Apple TV](/en/oixflow/apple-tv#capture-dns) · [FlClash for oixCloud](/en/flclash/dns#configure-dns) · [OpenClash](/en/other/openclash-network#configure-dns) · [oixClash OpenWrt](/en/other/oixclash-openwrt#network) · [oixClash Merlin](/en/other/oixclash-network#configure-dns) · [Surge Mac](/en/other/surge-routing#configure-dns) |
+| Choose a node or switch groups | [iPhone / iPad](/en/oixflow/policies#choose-outbound) · [Apple TV](/en/oixflow/apple-tv#routing) · [FlClash for oixCloud](/en/flclash/proxies#choose-outbound) · [OpenClash](/en/other/openclash-routing#routing) · [oixClash OpenWrt](/en/other/oixclash-openwrt#status) · [oixClash Merlin](/en/other/oixclash-network#routing) · [Helper with Surge](/en/other/surge-routing#routing) |
 | Route a website | [oixFlow](/en/oixflow/routing#website-rule) · [FlClash for oixCloud](/en/flclash/rules#website-rule) · [OpenClash router rules](/en/other/openclash-routing#routing-rules) · [oixClash account rules](/en/other/oixclash-rules#routing-rules) · [Surge profile](/en/other/surge-routing#routing-rules) |
 | Create a proxy chain | [oixFlow](/en/oixflow/proxy-chains#create-chain) · [FlClash for oixCloud](/en/flclash/proxy-chains#create-chain) · [OpenClash](/en/other/openclash-routing#create-chain) · [Internal relays for managed nodes](/en/account/relay#internal-relay) |
 | Understand nodes, groups and traffic capture | [Core concepts](/en/start/concepts) |

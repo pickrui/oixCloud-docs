@@ -66,7 +66,7 @@ description: 生成团队 Token 免注册连接，或邀请网站账户加入团
 | oixFlow | [iPhone / iPad](/oixflow/connect#team-plan) 或 [Apple TV](/oixflow/apple-tv#team-plan) 的「oixCloud → 连接套餐」 |
 | FlClash for oixCloud | [oixCloud 账户页](/flclash/connect#team-plan)的套餐列表 |
 | oixCloud Helper | [macOS 控制面板](/other/surge#team-plan)的「账户」或[Linux / NAS（Docker）](/other/helper-linux#team-plan) |
-| 路由器 | [oixClash 的 OpenWrt 和梅林入口](/other/oixclash#team-plan)或[集成账户的 OpenClash](/other/openclash#team-plan) |
+| 路由器 | [oixClash OpenWrt](/other/oixclash-openwrt#team-plan) · [oixClash Merlin](/other/oixclash-merlin#team-plan)或[集成账户的 OpenClash](/other/openclash#team-plan) |
 
 oixFlow 和 FlClash for oixCloud 请先断开再切换。选择后等节点刷新，核对当前套餐和实际启用的配置，再连接。只更改个人节点筛选不会改变团队授权。找不到选择入口时，先确认网页已显示有效席位，再检查所用版本是否支持团队套餐
 

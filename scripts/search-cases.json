@@ -48,12 +48,16 @@
     "targets": ["/other/surge.html"]
   },
   {
-    "terms": ["oixClash OpenWrt 安装", "oixClash OpenWrt install", "oixClash 更新插件", "oixClash update core"],
+    "terms": ["oixClash OpenWrt 安装", "oixClash OpenWrt install", "oixClash OpenWrt Fake-IP", "oixClash OpenWrt 设备管理", "oixClash firewall3", "OpenWrt 独立订阅", "OpenWrt independent subscription"],
+    "targets": ["/other/oixclash-openwrt.html"]
+  },
+  {
+    "terms": ["oixClash 更新插件", "oixClash update core"],
     "targets": ["/other/oixclash.html"]
   },
   {
-    "terms": ["oixClash 本机设置备份", "oixClash local settings backup"],
-    "targets": ["/other/oixclash.html"]
+    "terms": ["oixClash 本机设置备份", "oixClash local settings backup", "梅林 独立订阅", "Merlin independent subscription"],
+    "targets": ["/other/oixclash-merlin.html"]
   },
   {
     "terms": ["oixClash 阻止 IPv6 绕过", "oixClash Block IPv6 bypass"],
@@ -734,7 +738,7 @@
       "内存优化"
     ],
     "targets": [
-      "/other/oixclash.html"
+      "/other/oixclash-merlin.html"
     ]
   },
   {
@@ -775,7 +779,7 @@
       "oixClash slower than phone"
     ],
     "targets": [
-      "/other/oixclash.html"
+      "/other/oixclash-merlin.html"
     ]
   },
   {

@@ -206,7 +206,15 @@
           "collapsed": true,
           "items": [
             {
-              "text": "oixClash 流量接管、DNS 与节点选择",
+              "text": "OpenWrt 安装与配置",
+              "link": "/other/oixclash-openwrt"
+            },
+            {
+              "text": "梅林安装与配置",
+              "link": "/other/oixclash-merlin"
+            },
+            {
+              "text": "梅林接管、DNS 与节点选择",
               "link": "/other/oixclash-network"
             },
             {
@@ -616,7 +624,15 @@
           "collapsed": true,
           "items": [
             {
-              "text": "oixClash traffic capture, DNS and node selection",
+              "text": "OpenWrt setup",
+              "link": "/en/other/oixclash-openwrt"
+            },
+            {
+              "text": "Merlin setup",
+              "link": "/en/other/oixclash-merlin"
+            },
+            {
+              "text": "Merlin capture, DNS and nodes",
               "link": "/en/other/oixclash-network"
             },
             {

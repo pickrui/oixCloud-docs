@@ -10,6 +10,8 @@ const english = process.argv.includes('--en')
 const translations = JSON.parse(readFileSync(new URL('./illustrations.en.json', import.meta.url), 'utf8'))
 let drawingUI = false
 let currentScene
+const isLuCI = scene => scene.client === 'oixclash' && scene.id.startsWith('openwrt-')
+const isMerlin = scene => scene.client === 'oixclash' && !isLuCI(scene)
 const isPhoneScene = scene => scene?.client === 'oixflow' || ['android','android-vpn'].includes(scene?.id)
 const hasChinese = s => /[\u4e00-\u9fff]/.test(s)
 function ui(s) {
@@ -25,7 +27,7 @@ const E = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceA
 const R = (x,y,w,h,c='#fff',r=12,stroke='none') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${stroke}"/>`
 const T = (x,y,s,z=20,c='#202124',weight=400,anchor='start',maxWidth) => {
  const original = String(s), text = ui(original)
- const bilingual = english && drawingUI && currentScene.client === 'oixclash' && hasChinese(original)
+ const bilingual = english && drawingUI && isMerlin(currentScene) && hasChinese(original)
  const phone = isPhoneScene(currentScene)
  if (english && drawingUI && !maxWidth) maxWidth = anchor === 'start' ? (phone ? 480 : 1060) - x : undefined
  const size = english && maxWidth ? Math.min(z, z * maxWidth / Math.max(1,textWidth(text,z))) : z
@@ -271,23 +273,39 @@ const oxRow=(y,label,h=53)=>R(239,y,811,h,'#465960',0,'#293b44')+R(239,y,164,h,'
 const oxButton=(x,y,w,label,n)=>R(x,y,w,36,'#17272e',7,'#637980')+T(x+w/2,y+24,label,16,'#fff',600,'middle',english?w-14:undefined)+(n?mark(x,y,w,36,n):'')
 const oxCheck=(x,y,on=true)=>R(x,y,17,17,on?'#2ba5d0':'#fff',2)+(on?`<path d="M${x+3} ${y+9}l4 4 7-10" fill="none" stroke="#fff" stroke-width="2"/>`:'')
 
-add('oixclash','login','登录 oixCloud 账号','软件中心 → oixClash → oixCloud 账号',[
- ['选择登录方式','可用登录令牌、邮箱密码或下方的 Google 登录'],['粘贴完整令牌','在网站新增 Access Token 时复制完整内容'],['登录后再启用','确认套餐信息，开启后到页面底部保存并应用']
-],()=>merlin('登录后，主局域网设备使用 oixCloud 的节点和分流规则')+oxHead(239,'oixCloud 账号')+oxRow(272,'登录方式')+circ(425,298,8,'#fff')+circ(425,298,4,'#169ccb')+T(443,304,'登录令牌',18,'#fff')+circ(592,298,8,'#fff')+T(610,304,'邮箱和密码',18,'#fff')+mark(415,282,english?400:335,32,1)+oxRow(325,'登录令牌',81)+R(420,344,600,41,'#263941',1,'#8ba1a9')+T(434,371,'在 oixCloud 网站新增 Access Token 后粘贴',18,'#aebfc7')+badge(1018,343,2)+oxRow(406,'',53)+oxButton(420,414,105,'登录',3)+oxButton(550,414,176,'Google 登录')+oxRow(459,'',73)+T(421,497,'Google 登录仅限已注册的 oixCloud 账号',17,'#cfdae0')+T(242,737,'示例为未登录状态，令牌输入框尚未填写',16,'#c8d7dd'))
+add('oixclash','login','登录 oixCloud 账号','软件中心 → oixClash → 配置来源',[
+ ['选择登录方式','用邮箱、令牌或 Google 登录'],
+ ['粘贴完整令牌','可使用个人或团队 Token，不要分享'],
+ ['先核对套餐','用网站账号加入团队时取消自动启用，点仅登录']
+],()=>merlin('oixCloud')+oxHead(239,'配置来源')
+ +oxRow(272,'登录方式',71)+circ(425,308,8,'#fff')+T(445,314,'邮箱和密码',18,'#fff')+circ(672,308,8,'#fff')+circ(672,308,4,'#169ccb')+T(691,314,'登录令牌',18,'#fff')+mark(414,284,451,48,1)
+ +oxRow(343,'登录令牌',82)+R(420,359,600,48,'#263941',3,'#8ba1a9')+T(434,390,'粘贴个人或团队 Access Token',18,'#cfdae0')+mark(420,359,600,48,2)
+ +oxRow(425,'',150)+oxCheck(425,451)+T(456,467,'登录后自动启用，按已保存的设置接管局域网',17,'#fff',400,'start',552)+mark(418,440,601,47,3)
+ +oxButton(422,510,209,'登录并启用')+oxButton(659,510,190,'Google 登录')
+ +T(422,626,'Google 登录仅限已注册的 oixCloud 账号',17,'#cfdae0'))
 
-add('oixclash','filter','筛选后更新路由器节点','软件中心 → oixClash → oixCloud 账号',[
+add('oixclash','filter','筛选后更新路由器节点','软件中心 → oixClash → 配置来源',[
  ['打开节点筛选','在账号旁打开网站，预览要保留的节点并保存'],
  ['回插件更新节点','运行时点页面底部的更新节点，未运行时下次开启会获取'],
  ['区分账号刷新','账号旁的刷新只更新套餐与流量']
 ],()=>merlin('登录后，主局域网设备使用 oixCloud 的节点和分流规则')
- +oxHead(246,'oixCloud 账号')+oxRow(279,'账号',78)+T(422,325,'reader@example.com',19,'#fff')
+ +oxHead(246,'配置来源')+oxRow(279,'账号',78)+T(422,325,'reader@example.com',19,'#fff')
  +T(655,324,'刷新',17,'#8bddf2')+badge(709,299,3)+T(754,324,'节点筛选',17,'#8bddf2')+badge(870,299,1)
  +oxRow(357,'套餐')+T(422,391,'Pass Silver',18,'#fff')+oxRow(410,'流量')+T(422,444,'18 GB / 200 GB',18,'#fff')
  +T(640,530,'⋮',31,'#c8d7dd',500,'middle')+oxButton(361,599,185,'保存并应用')+oxButton(568,599,173,'更新节点',2)+oxButton(762,599,132,'自检'))
 
-add('oixclash','running','开启代理与内存优化','软件中心 → oixClash → 运行',[
- ['打开开关并保存','等运行状态显示运行中，再验证局域网连接'],['核对常用端口与 UDP','非常用端口默认直连，按需求调整后再验证'],['内存优化位于下方','设备策略、DNS 和自定义规则在后，页末保存并应用']
-],()=>merlin('已登录：reader@example.com  ·  示例套餐')+oxHead(239,'运行')+oxRow(272,'开启')+toggle(421,284,true)+T(502,304,'插件版本：0.0.14',17,'#e2ecf0')+T(733,304,'检查更新',16,'#41b6d5')+oxButton(923,280,112,'查看日志')+badge(474,282,1)+oxRow(325,'运行状态')+T(421,357,'运行中  ·  内核 alpha-oix-示例  ·  UDP 已转发',17,'#b7e46e')+oxRow(378,'节点切换')+oxButton(421,386,150,'打开控制面板')+oxRow(431,'仅代理常用端口',83)+oxCheck(421,449)+T(450,464,'仅接管常用端口，其他端口直连',17,'#fff')+T(421,496,'游戏或语音需非常用端口时，可按需关闭',16,'#dce6eb')+badge(1017,443,2)+oxRow(514,'UDP 转发')+oxCheck(421,532)+T(450,547,'将符合端口设置的 UDP 流量交给代理',16,'#fff')+oxRow(567,'屏蔽 QUIC')+oxCheck(421,585,false)+T(450,600,'未开启 UDP 转发时建议开启',17,'#fff')+oxRow(620,'内存优化',90)+oxCheck(421,639)+T(450,652,'适合小内存设备',17,'#fff')+T(421,684,'本机内存 256MB  ·  内核在 JFFS 上运行',16,'#b7e46e')+badge(1017,631,3)+T(242,737,'向下查看设备、DNS 与自定义规则；在页面底部「保存并应用」',16,'#c8d7dd'))
+add('oixclash','running','开启代理与内存优化','软件中心 → oixClash → 运行 / 高级设置',[
+ ['启用已保存的设置','确认运行中，再用局域网设备验证'],
+ ['测试主策略','点切换节点打开控制面板'],
+ ['按需开启内存优化','在高级设置调整后点保存并应用']
+],()=>merlin('oixCloud')+oxHead(239,'运行')
+ +oxRow(272,'开启',64)+toggle(421,291,true)+mark(415,281,86,45,1)
+ +oxRow(336,'运行状态',63)+T(421,375,'运行中',18,'#b7e46e',600)
+ +oxRow(399,'主策略',77)+T(422,443,'Proxy  ·  Auto',18,'#fff')+oxButton(630,419,173,'测试连接')+oxButton(831,419,173,'切换节点')+mark(620,409,394,55,2)
+ +oxHead(500,'高级设置 · 代理、DNS 与规则')
+ +oxRow(533,'仅代理常用端口')+oxCheck(421,551)
+ +oxRow(586,'UDP 转发')+oxCheck(421,604,false)
+ +oxRow(639,'内存优化',75)+oxCheck(421,665)+T(457,680,'本机内存 256MB  ·  内核在 JFFS 上运行',16,'#b7e46e')+mark(413,650,580,53,3))
 
 add('oixclash','rules','读取并保存账号规则','软件中心 → oixClash → 自定义规则',[
  ['先读取面板规则','读取会替换未保存的草稿，先保留需要的内容'],['每行一条规则','具体域名排在域名后缀之前，先匹配的规则生效'],['保存并检查结果','保存影响同账号其他客户端，再验证新连接']
@@ -1067,23 +1085,67 @@ add('helper','team','在 Helper 选择团队席位','菜单栏 oixCloud → 账�
  +circ(326,576,12,'#2475db')+check(318,569,'#fff')+T(357,581,'星河 · 设计 · #42',18,'#33435e',600)
  +T(357,614,'共享 20 GB / 100 GB · 本人 5 GB · 本月 8 GB',15,'#536b89')+mark(304,548,508,87,2))
 
-add('oixclash','team','在梅林切换连接套餐','梅林 → oixCloud 账号 → 连接套餐',[
+add('oixclash','team','在梅林切换连接套餐','梅林 → 配置来源 → 连接套餐',[
  ['先确认登录账户','使用领取团队席位的账户登录'],
  ['选择目标套餐','按名称、备注和编号辨认团队'],
  ['确认可以短暂中断','点切换后重新加载节点，再检查代理状态']
-],()=>merlin('oixCloud')+oxHead(256,'oixCloud 账号')
+],()=>merlin('oixCloud')+oxHead(256,'配置来源')
  +oxRow(289,'账号',74)+T(432,334,'reader@example.com',18,'#fff')+mark(421,301,399,46,1)
  +oxRow(363,'连接套餐',98)+R(425,385,441,53,'#263941',4,'#8ca0a7')+T(444,419,'星河 · 设计 #42 · 正常',18,'#fff',500,'start',360)+T(833,419,'▾',20,'#fff')+mark(425,385,441,53,2)
  +T(937,418,'切换',18,'#96dfff',600,'middle')+mark(887,385,100,53,3)
  +oxRow(461,'套餐',75)+T(432,505,'Team',18,'#fff'))
 
+const luciHeader=()=>R(30,130,1060,653,'#eef2f7',14)+R(30,130,1060,58,'#26394f',12)
+ +T(70,168,'OpenWrt',24,'#fff',650)+T(248,169,'服务',17,'#fff')+T(365,168,'oixClash',18,'#fff')
+ +T(116,252,'oixClash',28,'#20354c',650)+T(955,249,english?'English':'简体中文',16,'#446787',500,'end')
+const luciCard=(x,y,w,h)=>R(x,y,w,h,'#fff',16,'#d6dfe6')
+add('oixclash','openwrt-subscription','在 OpenWrt 导入独立订阅','LuCI → 服务 → oixClash → 运行状态',[
+ ['展开导入表单','停用服务，退出账号后再导入'],
+ ['只选一种来源','填写名称，使用公网 HTTPS 地址或本地文件'],
+ ['选中后手动启用','导入后点使用，再开启总开关']
+],()=>luciHeader()+luciCard(116,293,886,449)
+ +T(152,349,'独立订阅',24,'#24374e',650)
+ +R(151,379,814,75,'#f3f6fb',10)+T(179,424,'示例配置',19,'#32445e',600)+webButton(773,396,156,'使用',3)
+ +T(163,514,'▾  导入订阅或托管配置',20,'#304e79',600)+mark(149,480,503,51,1)
+ +['订阅名称','HTTPS 订阅地址','本地订阅文件'].map((v,i)=>R(159+i*269,567,253,53,'#fafbfd',7,'#cfd9e5')+T(174+i*269,600,v,17,'#576983')).join('')
+ +mark(149,555,815,77,2)+webButton(159,659,237,'导入订阅'))
+
+add('oixclash','subscription','在梅林导入独立订阅','软件中心 → oixClash → 配置来源',[
+ ['展开独立订阅','停用服务并退出账号，再展开导入表单'],
+ ['填写名称和来源','公网 HTTPS 地址和本地文件二选一'],
+ ['选择配置','导入后点使用，再到运行开启代理']
+],()=>merlin('oixCloud')+oxHead(239,'配置来源')+oxRow(272,'独立订阅',462)
+ +T(432,328,'示例配置',18,'#fff',600)+oxButton(802,299,187,'使用',3)
+ +L(426,367,1017,367,'#78909a')+T(438,415,'▾  导入订阅或托管配置',19,'#c3e8ff',600)+mark(425,381,493,51,1)
+ +['订阅名称','HTTPS 订阅地址','本地订阅文件'].map((v,i)=>R(438,469+i*57,549,47,'#263941',4,'#8ca0a7')+T(455,499+i*57,v,17,'#e2eaee')).join('')
+ +mark(425,458,575,183,2)+oxButton(438,666,245,'导入订阅'))
+
+add('oixclash','openwrt-login','在 OpenWrt 登录','LuCI → 服务 → oixClash',[
+ ['选择登录方式','填邮箱密码，或点用令牌登录'],
+ ['决定是否启用','要先选团队套餐时取消勾选'],
+ ['确认登录','也可用已注册的 Google 账户登录']
+],()=>luciHeader()+luciCard(210,293,700,444)+T(260,349,'登录 oixCloud',25,'#24374e',650)
+ +['邮箱','密码'].map((v,i)=>R(260,380+i*66,600,48,'#f9fafc',8,'#cfd9e5')+T(278,411+i*66,v,17,'#67798a')).join('')
+ +oxCheck(263,525)+T(296,540,'登录后启用，按已保存的设置接管局域网',17,'#3b5066')+mark(255,512,610,43,2)
+ +webButton(260,580,285,'登录并启用',3)+R(575,580,285,40,'#ecf2ff',7)+T(717,606,'用令牌登录',17,'#345eb4',600,'middle')+mark(575,580,285,40,1)
+ +R(260,649,600,46,'#fff',9,'#cfd9e5')+T(560,679,'使用 Google 登录',18,'#364763',600,'middle'))
+
+add('oixclash','openwrt-status','查看运行状态与主策略','LuCI → 服务 → oixClash',[
+ ['确认运行状态','总开关打开后等待内核启动'],
+ ['检查主策略','选择节点后测试连接'],
+ ['核对模式','日常选规则，修改后保存并应用']
+],()=>luciHeader()+luciCard(116,300,886,196)
+ +toggle(157,338,true)+T(244,359,'Mihomo · 运行中',19,'#19785a',600)+mark(146,327,354,48,1)+webButton(795,332,169,'更新节点')
+ +L(153,397,960,397)+T(155,452,'主策略',18,'#2b405a',600)+R(327,421,229,46,'#eef3f9',8)+T(346,450,'Proxy   ·   Auto     ▾',17,'#394b5a')
+ +webButton(597,425,158,'切换节点')+webButton(789,425,175,'测试连接',2)
+ +luciCard(116,525,886,192)+T(155,590,'DNS 模式',18,'#2b405a',600)+T(155,664,'代理模式',18,'#2b405a',600)
+ +[['Redir-Host','Fake-IP'],['规则','全局','直连']].map((row,i)=>row.map((label,j)=>R(341+j*195,560+i*74,182,45,j?'#f3f5f9':'#e1edff',8)+T(432+j*195,589+i*74,label,17,j?'#536577':'#265ba8',600,'middle')).join('')).join('')+mark(332,550,590,139,3))
+
 add('oixclash','openwrt-team','在 OpenWrt 更换套餐','服务 → oixClash → 套餐与账号',[
  ['核对当前套餐','需要时先刷新套餐列表'],
  ['选择团队席位','不要把记录号当成席位号'],
  ['切换后重新选节点','旧套餐缓存和节点选择会被清除']
-],()=>R(30,130,1060,653,'#f4f6f8',14)+R(30,130,1060,58,'#2b3b4c',12)
- +T(70,168,'OpenWrt',24,'#fff',650)+T(248,169,'服务',17,'#fff')+T(365,168,'oixClash',18,'#fff')
- +T(117,265,'oixClash',31,'#263749',650)+R(117,302,886,404,'#fff',13,'#d6dfe6')
+],()=>luciHeader()+luciCard(117,302,886,404)
  +T(154,361,'套餐与账号',23,'#2f475f',650)+T(154,442,'Team',22,'#314860',650)+T(336,442,'20 GB / 100 GB',18,'#61758a')+webButton(736,397,207,'刷新套餐',1)
  +L(150,474,962,474)+R(156,506,535,58,'#fff',6,'#b9c8d7')+T(175,544,'星河 · 设计 #42 · 正常',18,'#334760')+T(661,541,'▾',18,'#445368')+mark(156,506,535,58,2)
  +webButton(736,516,207,'切换套餐',3)+T(154,642,'退出登录',17,'#bf5149',600))
@@ -1108,10 +1170,10 @@ for(const original of scenes){
  const phone=isPhoneScene(sc)
  const h=english?(phone?1120:1100):(phone?982:975)
  const brand=['oixflow','apple-tv'].includes(sc.client)?'oixFlow':['account','start'].includes(sc.client)?'oixCloud':sc.client==='openclash'?'OpenClash':sc.client==='metacubexd'?'MetaCubeXD':sc.client==='helper'?'oixCloud Helper':sc.client==='oixclash'?'oixClash':'FlClash for oixCloud'
- const description=english?(sc.client==='oixclash'?'English reference with bilingual labels for the Chinese-only plugin UI; fictional data, not a screenshot.':'English interface simulation based on maintained client labels; fictional data, not a screenshot. Layout varies by OS, platform and theme.'):'按维护版本的菜单与表单绘制，非客户端截图；中文界面与虚构数据；界面细节随系统、平台与主题变化'
+ const description=english?(isMerlin(sc)?'English reference with bilingual labels for the Chinese-only plugin UI; fictional data, not a screenshot.':'English interface simulation based on maintained client labels; fictional data, not a screenshot. Layout varies by OS, platform and theme.'):'按维护版本的菜单与表单绘制，非客户端截图；中文界面与虚构数据；界面细节随系统、平台与主题变化'
  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="${h}" viewBox="0 0 1120 ${h}" role="img" aria-labelledby="title desc"><title id="title">${E(brand+' · '+sc.title)}</title><desc id="desc">${E(description)}</desc><g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',Arial,sans-serif">`
- const platform=sc.client==='metacubexd'?'MetaCubeXD · OpenClash / oixClash':sc.client==='account'?(english?'oixCloud · Website':'oixCloud · 网站'):sc.client==='apple-tv'?'oixFlow · Apple TV':sc.client==='openclash'?'OpenClash · OpenWrt / LuCI':sc.client==='oixflow'?'oixFlow · iPhone / iPad':sc.client==='helper'?('oixCloud Helper · '+(sc.id==='linux'?'Linux / Docker':'macOS')):sc.client==='start'?(english?'oixCloud · Architecture & Concepts':'oixCloud · 架构与概念'):sc.client==='oixclash'?('oixClash · '+(sc.id==='openwrt-team'?'OpenWrt':english?'Merlin router':'Merlin 路由器')):'FlClash for oixCloud'+(isPhoneScene(sc)?' · Android':english?' · Desktop':' · 桌面端')
- s+=R(0,0,1120,h,'#f3f5f8',0)+T(34,38,platform,18,'#697386',600)+T(1085,38,english?(sc.client==='oixclash'?'English guide · Chinese-only plugin UI':'Illustration · Fictional data'):'操作示意 · 虚构数据',16,'#788392',500,'end')+T(34,87,sc.title,31,'#263245',700)
+ const platform=sc.client==='metacubexd'?'MetaCubeXD · OpenClash / oixClash':sc.client==='account'?(english?'oixCloud · Website':'oixCloud · 网站'):sc.client==='apple-tv'?'oixFlow · Apple TV':sc.client==='openclash'?'OpenClash · OpenWrt / LuCI':sc.client==='oixflow'?'oixFlow · iPhone / iPad':sc.client==='helper'?('oixCloud Helper · '+(sc.id==='linux'?'Linux / Docker':'macOS')):sc.client==='start'?(english?'oixCloud · Architecture & Concepts':'oixCloud · 架构与概念'):sc.client==='oixclash'?('oixClash · '+(isLuCI(sc)?'OpenWrt':english?'Merlin router':'Merlin 路由器')):'FlClash for oixCloud'+(isPhoneScene(sc)?' · Android':english?' · Desktop':' · 桌面端')
+ s+=R(0,0,1120,h,'#f3f5f8',0)+T(34,38,platform,18,'#697386',600)+T(1085,38,english?(isMerlin(sc)?'English guide · Chinese-only plugin UI':'Illustration · Fictional data'):'操作示意 · 虚构数据',16,'#788392',500,'end')+T(34,87,sc.title,31,'#263245',700)
  drawingUI=true
  s+=sc.draw()
  if(sc.client==='account')s+='</g>'

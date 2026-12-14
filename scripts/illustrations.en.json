@@ -410,7 +410,6 @@
     },
     "oixclash": {
       "UDP 转发": "UDP forwarding",
-      "oixCloud 账号": "oixCloud account",
       "仅代理常用端口": "Common ports only",
       "仅接管常用端口，其他端口直连": "Capture common ports only; other ports go direct",
       "保存到面板并更新": "Save to panel and update",
@@ -473,7 +472,24 @@
       "收起 DNS 设置": "Collapse DNS settings",
       "使用自定义 DNS": "Use custom DNS",
       "直连 DNS": "Direct DNS",
-      "代理 DNS": "Proxy DNS"
+      "代理 DNS": "Proxy DNS",
+      "粘贴个人或团队 Access Token": "Paste a personal or team Access Token",
+      "登录后自动启用，按已保存的设置接管局域网": "Enable LAN routing with saved settings after sign-in",
+      "登录并启用": "Sign in and enable",
+      "主策略": "Main policy",
+      "切换节点": "Switch nodes",
+      "测试连接": "Test connection",
+      "高级设置 · 代理、DNS 与规则": "Advanced settings · Proxy, DNS and rules",
+      "运行中": "Running",
+      "配置来源": "Configuration source",
+      "独立订阅": "Independent subscriptions",
+      "示例配置": "Example profile",
+      "使用": "Use",
+      "▾  导入订阅或托管配置": "▾  Import subscription or hosted configuration",
+      "订阅名称": "Subscription name",
+      "HTTPS 订阅地址": "HTTPS subscription URL",
+      "本地订阅文件": "Local subscription file",
+      "导入订阅": "Import subscription"
     },
     "apple-tv": {
       "设置": "Settings",
@@ -871,8 +887,8 @@
     },
     "oixclash-openwrt-team": {
       "服务": "Services",
-      "套餐与账号": "Plan and account",
-      "刷新套餐": "Refresh plans",
+      "套餐与账号": "Account",
+      "刷新套餐": "Refresh plan",
       "星河 · 设计 #42 · 正常": "Galaxy · Design #42 · Active",
       "切换套餐": "Switch plan",
       "退出登录": "Sign out"
@@ -1168,6 +1184,30 @@
       "收到付款后自动购买未完成的通知": "Notice received: Automatic purchase was not completed",
       "我已按「用户指南」完成配置与排查": "I have followed the User Guide to complete setup and troubleshooting.",
       "提交服务单": "Submit Ticket"
+    },
+    "oixclash-openwrt-login": {
+      "服务": "Services",
+      "登录 oixCloud": "Sign in to oixCloud",
+      "邮箱": "Email",
+      "密码": "Password",
+      "登录后启用，按已保存的设置接管局域网": "Enable LAN routing with saved settings after sign-in",
+      "登录并启用": "Sign in & enable",
+      "用令牌登录": "Use a token",
+      "使用 Google 登录": "Sign in with Google"
+    },
+    "oixclash-openwrt-status": {
+      "服务": "Services",
+      "Mihomo · 运行中": "Mihomo · Running",
+      "更新节点": "Update nodes",
+      "切换节点": "Switch node",
+      "DNS 模式": "DNS mode",
+      "代理模式": "Proxy mode",
+      "规则": "Rule",
+      "全局": "Global",
+      "直连": "Direct"
+    },
+    "oixclash-openwrt-subscription": {
+      "服务": "Services"
     }
   },
   "scenes": {
@@ -1389,7 +1429,7 @@
     ],
     "oixclash-team": [
       "Switch plans on Merlin",
-      "Merlin → oixCloud account → Connection plan",
+      "Merlin → Configuration source → Connection plan",
       [
         [
           "Verify the account",
@@ -1407,7 +1447,7 @@
     ],
     "oixclash-openwrt-team": [
       "Switch plans in oixClash on OpenWrt",
-      "Services → oixClash → Plan and account",
+      "Services → oixClash → Account",
       [
         [
           "Verify the current plan",
@@ -2055,37 +2095,37 @@
     ],
     "oixclash-login": [
       "Sign in to oixClash",
-      "Software Center → oixClash → oixCloud account",
+      "Software Center → oixClash → Configuration source",
       [
         [
-          "Choose how to sign in",
-          "Use an Access Token, email and password, or the Google sign-in button below."
+          "Choose a method",
+          "Use email, a token or Google."
         ],
         [
-          "Paste the full token",
-          "Copy the full Access Token when you create it on the website."
+          "Paste a token",
+          "Use a personal or team token. Keep it private."
         ],
         [
-          "Enable after sign-in",
-          "Check the plan, enable the plugin, then save and apply at the page bottom."
+          "Check the plan",
+          "For a website invitation, clear automatic activation and sign in only."
         ]
       ]
     ],
     "oixclash-running": [
-      "Enable proxying and optimize memory",
-      "Software Center → oixClash → Run",
+      "Enable the proxy and check memory settings",
+      "Software Center → oixClash → Run / Advanced settings",
       [
         [
-          "Enable, then save and apply",
-          "Wait for Running status, then verify a LAN connection."
+          "Enable the proxy",
+          "Wait for Running, then test a LAN device."
         ],
         [
-          "Check common ports and UDP",
-          "Uncommon ports go direct by default. Adjust only as needed and retest."
+          "Test the policy",
+          "Switch nodes opens the dashboard."
         ],
         [
-          "Find memory optimization below",
-          "Device policies, DNS and custom rules follow. Save and apply at the bottom."
+          "Optimize memory",
+          "Adjust advanced settings, then save and apply."
         ]
       ]
     ],
@@ -2831,18 +2871,36 @@
       "Preview Fusion and Edge on iPad",
       "Subscription Management → Edit → Node Filters",
       [
-        ["Select the platform and app", "For Stash on iPad, choose Clash / Stash in the Apple device group."],
-        ["Keep both lines", "Set Edge and Fusion to Keep Only. Check the expected count."],
-        ["Check the nodes", "Confirm and update in the app. Devices using the same URL share these filters."]
+        [
+          "Select the platform and app",
+          "For Stash on iPad, choose Clash / Stash in the Apple device group."
+        ],
+        [
+          "Keep both lines",
+          "Set Edge and Fusion to Keep Only. Check the expected count."
+        ],
+        [
+          "Check the nodes",
+          "Confirm and update in the app. Devices using the same URL share these filters."
+        ]
       ]
     ],
     "account-subscription-reset": [
       "Replace an exposed subscription URL",
       "Subscription Management → Third-Party Client Subscriptions → Replace URL",
       [
-        ["Check the affected URL", "Here it is named Phone. Other subscription URLs stay the same."],
-        ["Reset credentials too", "Replacing the URL alone does not disable downloaded profiles."],
-        ["Confirm the change", "Replace the old URL wherever it is used, then refresh every client."]
+        [
+          "Check the affected URL",
+          "Here it is named Phone. Other subscription URLs stay the same."
+        ],
+        [
+          "Reset credentials too",
+          "Replacing the URL alone does not disable downloaded profiles."
+        ],
+        [
+          "Confirm the change",
+          "Replace the old URL wherever it is used, then refresh every client."
+        ]
       ]
     ],
     "account-reward-link": [
@@ -2901,7 +2959,7 @@
     ],
     "oixclash-filter": [
       "Filter and update router nodes",
-      "Software Center → oixClash → oixCloud account",
+      "Software Center → oixClash → Configuration source",
       [
         [
           "Open Node Filter",
@@ -3148,6 +3206,78 @@
         [
           "Enable Enhanced Mode",
           "Approve the system prompt and check the app in Surge’s request list."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-login": [
+      "Sign in on OpenWrt",
+      "LuCI → Services → oixClash",
+      [
+        [
+          "Choose a method",
+          "Enter an email and password or select Use a token."
+        ],
+        [
+          "Auto activation",
+          "Clear the checkbox to select a team first."
+        ],
+        [
+          "Sign in",
+          "Google sign-in is also available for existing accounts."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-status": [
+      "Check service status and the main policy",
+      "LuCI → Services → oixClash",
+      [
+        [
+          "Check status",
+          "Turn on the switch and wait for the core."
+        ],
+        [
+          "Test the policy",
+          "Pick a node and test the connection."
+        ],
+        [
+          "Check modes",
+          "Use Rule for daily traffic. Save and apply changes."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-subscription": [
+      "Import an independent subscription on OpenWrt",
+      "LuCI → Services → oixClash → Overview",
+      [
+        [
+          "Open the form",
+          "Stop the service and sign out before importing."
+        ],
+        [
+          "Pick one source",
+          "Enter a name and use a public HTTPS URL or a local file."
+        ],
+        [
+          "Select a profile",
+          "After importing, select Use and turn on the service."
+        ]
+      ]
+    ],
+    "oixclash-subscription": [
+      "Import an independent subscription on Merlin",
+      "Software Center → oixClash → Configuration source",
+      [
+        [
+          "Open the form",
+          "Stop the service and sign out before importing."
+        ],
+        [
+          "Pick one source",
+          "Enter a name and use a public HTTPS URL or a local file."
+        ],
+        [
+          "Select a profile",
+          "After importing, select Use and turn on the service."
         ]
       ]
     ]

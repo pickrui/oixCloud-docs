@@ -6,6 +6,8 @@
 
 oixClash 0.0.2 起可在插件的「自定义规则」中编辑网站上的同一份 [账号规则](https://oixcloud.com/user/rule)，账号规则排在默认规则之前。保存会影响使用这份规则的其他客户端；清空后保存会删除整份账号规则，操作前先保留需要的内容
 
+[OpenWrt](/other/oixclash-openwrt#network) 在 LuCI 顶部点「自定义规则」，桌面端可展开编辑；[梅林](/other/oixclash-merlin) 先展开「高级设置 · 代理、DNS 与规则」，下图以梅林为例。团队 Token 不提供个人账号规则编辑，独立订阅不参与账号规则同步
+
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-rules-zh.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="oixClash · 账号自定义规则">
     <img src="/illustrations/oixclash-rules-zh.svg?v=20261127-4" alt="oixClash · 账号自定义规则" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
@@ -13,10 +15,10 @@ oixClash 0.0.2 起可在插件的「自定义规则」中编辑网站上的同�
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
 
-1. 登录后点击「读取面板规则」，确认显示「已读取面板规则，可编辑后保存」
+1. 先备份未保存的草稿，再点「读取面板规则」。OpenWrt 显示「已同步」和字节数，梅林显示「已读取面板规则，可编辑后保存」
 2. 每行写一条标准 Surge 格式的规则，无需 `rules:` 或行首短横线；`#` 或 `//` 开头的行是注释。策略填写 `DIRECT`、`REJECT` 或配置中已有的策略组名称
-3. 点击「保存到面板并更新」，查看日志：插件运行中会更新并检查配置；插件未运行时，在下次开启时获取并检查
-4. 用局域网设备建立新连接，在控制面板核对命中规则和出口
+3. 点击「保存到面板并更新」，检查结果提示：插件运行中会更新并检查配置；插件未运行时，在下次开启时获取并检查
+4. 确认处于规则模式，用局域网设备重新访问目标网站，验证是否按预期连接或拒绝。梅林还可点「切换节点」，在控制面板的「连接」核对命中规则和出口
 
 ```text
 DOMAIN,ads.example.com,REJECT

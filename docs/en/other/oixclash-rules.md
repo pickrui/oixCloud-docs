@@ -6,6 +6,8 @@
 
 From oixClash 0.0.2, **自定义规则** (Custom Rules) edits the same [account rules](https://oixcloud.com/user/rule) as the website. These rules precede the defaults. Saving affects other clients that use this account rule list. Saving an empty editor deletes the entire account list, so keep a copy of anything you need first.
 
+On [OpenWrt](/en/other/oixclash-openwrt#network), select **Custom rules** at the top of LuCI. You can expand the editor on desktop. On [Merlin](/en/other/oixclash-merlin), expand **高级设置 · 代理、DNS 与规则** (Advanced settings). The illustration shows Merlin. Team tokens cannot edit personal account rules. Independent subscriptions do not sync account rules.
+
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-rules-en.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="oixClash · Read and save shared account rules">
     <img src="/illustrations/oixclash-rules-en.svg?v=20261127-4" alt="oixClash · Read and save shared account rules" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
@@ -13,10 +15,10 @@ From oixClash 0.0.2, **自定义规则** (Custom Rules) edits the same [account 
   <figcaption>English reference with Chinese control names · Chinese-only plugin UI</figcaption>
 </figure>
 
-1. Sign in and click **读取面板规则** (Read Panel Rules). Wait until the status confirms that the rules are ready to edit.
+1. Copy any unsaved draft first. On OpenWrt, click **Load rules** and check for **Synced** and a byte count. On Merlin, select **读取面板规则** (Read Panel Rules) and wait for the ready message.
 2. Enter one standard Surge-format rule per line, without `rules:` or a leading dash. Lines starting with `#` or `//` are comments. Use `DIRECT`, `REJECT`, or a policy group that exists in the configuration.
-3. Click **保存到面板并更新** (Save to Panel and Update), then read the log. A running plugin updates and checks the configuration; a stopped plugin fetches and checks it when next enabled.
-4. Make a new connection from a LAN device and verify the matched rule and outbound in the dashboard.
+3. Select **Save & update** on OpenWrt or **保存到面板并更新** (Save to Panel and Update) on Merlin. Check the result. A running plugin updates and checks the configuration; a stopped plugin fetches and checks it when next enabled.
+4. In Rule mode, revisit the site from a LAN device and check whether it connects or is blocked as expected. On Merlin, select **切换节点** (Switch nodes) and check the matched rule and outbound in **Connections**.
 
 ```text
 DOMAIN,ads.example.com,REJECT

@@ -66,7 +66,7 @@ These steps apply only to website accounts. Joining does not replace your person
 | oixFlow | **oixCloud → Connection plan** on [iPhone / iPad](/en/oixflow/connect#team-plan) or [Apple TV](/en/oixflow/apple-tv#team-plan) |
 | FlClash for oixCloud | The plan list on the [oixCloud account page](/en/flclash/connect#team-plan) |
 | oixCloud Helper | **Account** in the [macOS dashboard](/en/other/surge#team-plan) or [Linux / NAS (Docker)](/en/other/helper-linux#team-plan) |
-| Routers | [oixClash on OpenWrt or Merlin](/en/other/oixclash#team-plan) or [OpenClash with account integration](/en/other/openclash#team-plan) |
+| Routers | [oixClash OpenWrt](/en/other/oixclash-openwrt#team-plan) · [oixClash Merlin](/en/other/oixclash-merlin#team-plan) or [OpenClash with account integration](/en/other/openclash#team-plan) |
 
 Disconnect before switching in oixFlow or FlClash for oixCloud. Wait for nodes to refresh, verify the selected plan and active profile, then connect. Personal node filters do not change team permissions. If no selector appears, check that your seat is active on the website and that your client version supports team plans.
 

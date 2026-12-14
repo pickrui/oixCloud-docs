@@ -51,6 +51,12 @@
     "openclash-core": ["kernel-update", "在线更新内核", "手动上传与替换内核", "online-core-update", "manual-core-replacement-via-ssh"]
   },
   "other/oixclash": {
+    "oixclash-openwrt": ["openwrt", "update-openwrt"],
+    "oixclash-merlin": [
+      "merlin", "low-memory", "settings-backup", "update-merlin",
+      "_1-选择安装包", "_2-离线安装", "_3-登录-oixcloud", "_4-开启代理", "_5-用局域网设备验证", "_6-节点、筛选与更新", "连接后的设置", "常见问题",
+      "_1-choose-the-package", "_2-install-offline", "_3-sign-in-to-oixcloud", "_4-turn-on-the-proxy", "_5-verify-with-a-lan-device", "_6-nodes-filters-and-updates", "after-the-first-connection", "troubleshooting"
+    ],
     "oixclash-network": ["capture-mode", "configure-dns", "routing"],
     "oixclash-rules": ["_7-编辑账号自定义规则", "routing-rules", "_7-edit-account-custom-rules"]
   },
