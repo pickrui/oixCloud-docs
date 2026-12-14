@@ -13,7 +13,7 @@ description: 按当前任务查找套餐、流量、节点、订阅与账户安�
 | 查看、下载或发送充值与购买账单 | [账单管理](/account/receipts) |
 | 用虚拟货币付款或反馈未到账 | [虚拟货币充值](/account/crypto-payments) |
 | 选购套餐或查看购买记录 | [购买、续费与切换](/account/plans) |
-| 邀请成员、加入团队或核对共享流量 | [团队套餐管理](/account/team) |
+| 生成团队 Token、邀请成员或核对共享流量 | [团队套餐管理](/account/team) |
 | 设置续费队列或自动重置流量 | [自动续费与流量重置](/account/renewal) |
 | 升级套餐或立即使用待激活套餐 | [升级、更换与手动激活](/account/plan-changes) |
 | 将从未使用的套餐退回余额 | [退款至余额](/account/refund) |

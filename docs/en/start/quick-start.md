@@ -8,6 +8,8 @@ Get one normal connection working before enabling advanced features.
 
 ## Before connecting
 
+Received a [team token](/en/account/team#token) or [team subscription URL](/en/account/team#import)? Sign in directly in a supported client or import the URL. Skip the registration and purchase steps below.
+
 1. Sign in to the [User Center](https://oixcloud.com/user). When registering by email, you can leave the nickname blank. Enter an invitation or email verification code if prompted.
 2. **Invited to a team?** [Accept the invitation](/en/account/team#join) with the invited email address. On each device, [select the team](/en/account/team#switch) or [import its subscription](/en/account/team#import). You do not need a personal plan. Skip the next two steps.
 3. **Using your own plan?** Open [Plan Management](https://oixcloud.com/user/bought). If a plan is **Active**, continue to your client. If you see only **Pending**, follow the [activation steps](/en/account/plan-changes#manual-activation).

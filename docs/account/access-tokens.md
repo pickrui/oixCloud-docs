@@ -1,6 +1,6 @@
 # 创建、更新与停用 Access Token {#access-tokens}
 
-只想加入团队或查看团队订阅？[打开团队管理](/account/team#join)，无需新增 Access Token
+本页管理个人凭据。收到[团队 Token](/account/team#token)可直接在支持的客户端登录；收到邀请链接请[确认加入](/account/team#join)。两种情况都无需新增个人 Token
 
 ## 新增 Access Token {#manual-token}
 

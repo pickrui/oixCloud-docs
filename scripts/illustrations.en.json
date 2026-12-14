@@ -752,14 +752,13 @@
     "account-team-invite": {
       "团队管理 · 星河": "Team · Galaxy",
       "成员与邀请": "Members and invitations",
-      "▾  邀请成员": "▾  Invite a member",
-      "成员备注（成员可见）": "Member label (visible to the member)",
+      "▾  添加成员": "▾  Add member",
+      "成员备注": "Member label",
       "设计": "Design",
       "限速 (Mbps)": "Speed limit (Mbps)",
-      "邀请邮箱": "Invitation email addresses",
       "可用线路": "Allowed lines",
-      "生成邀请链接": "Create invitation link",
-      "发送邮件邀请": "Email invitations"
+      "生成团队 Token": "Generate team token",
+      "▸  改用网站账号邀请": "▸  Invite a website account instead"
     },
     "account-team-join": {
       "团队管理": "Team",
@@ -1191,20 +1190,20 @@
       ]
     ],
     "account-team-invite": [
-      "Invite a member and choose lines",
-      "Team → Invite a member",
+      "Add a member and generate a team token",
+      "Team → Add member",
       [
         [
           "Set a label and speed",
-          "Members see the label. Use 0 for the plan speed."
+          "Label the seat. Use 0 for the plan speed."
         ],
         [
           "Allow compatible lines",
           "Keep lines the member can use on their devices."
         ],
         [
-          "Pick one method",
-          "Copy a manual link now or send invitations by email."
+          "Generate a team token",
+          "Send it privately. No website account is needed."
         ]
       ]
     ],

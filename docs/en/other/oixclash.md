@@ -27,7 +27,7 @@ For OpenWrt 23.05, 24.10 or 25.12 with LuCI, procd and firewall4, or ImmortalWrt
 sh /tmp/oixclash-openwrt.sh
 ```
 
-Team members should select **仅登录** (Sign in only), then [choose the team plan](#team-plan) before enabling the proxy to avoid using personal data.
+Members who joined with website accounts should select **仅登录** (Sign in only), then [choose the team plan](#team-plan) before enabling the proxy to avoid using personal data.
 
 1. Refresh LuCI and open **Services → oixClash**. Enter your email and password or click **用令牌登录** to use a [sign-in token](/en/account/access-tokens#manual-token). Click **登录并启用** (Sign in and enable). To sign in only, uncheck **登录后启用** and click **仅登录**. Click **启用** when ready to continue.
 2. Wait for **已启用** (Enabled), then click **测试连接** (Test connection). Use a device on the main LAN to open both a direct site and a proxied site. A missing latency result for a group without a manual selector does not mean the connection is down.
@@ -88,7 +88,7 @@ If the platform does not match, the software center says so and stops; install t
   <figcaption>English reference with Chinese control names · Chinese-only plugin UI</figcaption>
 </figure>
 
-Team members should select **仅登录** (Sign in only), then [choose the team plan](#team-plan) before enabling the proxy.
+Members who joined with website accounts should select **仅登录** (Sign in only), then [choose the team plan](#team-plan) before enabling the proxy.
 
 On newer versions, enter your email and password or use a sign-in token and click **登录并启用** (Sign in and enable). To sign in only, uncheck **登录后自动启用** and click **仅登录**. Older versions use **登录** (Sign in) as shown above. The available methods are:
 
@@ -99,6 +99,8 @@ On newer versions, enter your email and password or use a sign-in token and clic
 After signing in, the page shows the account, plan, expiry date and traffic. The router can then load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
 
 ### Switch team plans {#team-plan}
+
+With a [team token](/en/account/team#token), use **用令牌登录** on OpenWrt or **登录令牌** on Merlin. Check the nodes before enabling the proxy. No plan selection is needed. The switching steps below apply only to website accounts.
 
 **Switching [team seats](/en/account/team#switch) reloads nodes and may interrupt LAN connections.** Note the current node first. OpenWrt clears the previous plan’s cache and node selection.
 

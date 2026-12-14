@@ -4,7 +4,7 @@ description: "购买、续费与切换的操作步骤、适用范围与常见问
 
 # 购买、续费与切换
 
-购买团队套餐后，所有者可[邀请成员并管理席位](/account/team#invite)。受邀成员用自己的账户[加入团队](/account/team#join)，无需另购个人套餐
+购买团队套餐后，所有者可生成[团队 Token](/account/team#token)让成员免注册连接，也可[邀请成员用自己的网站账户加入](/account/team#account-invite)。两种方式都占用席位，成员无需另购个人套餐
 
 ::: tip 流量用完或套餐到期时，先查套餐管理
 打开[套餐管理](https://oixcloud.com/user/bought)核对记录。两种情况都优先接续已购买且符合条件的待激活套餐。没有可接续套餐时，普通套餐在到期前用完高速流量，按[自动重置](/account/renewal#traffic-reset)设置处理，未重置则进入[低速模式](/account/low-speed)。到期后按[续费队列](/account/renewal#auto-renew)处理

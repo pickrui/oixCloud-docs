@@ -36,6 +36,8 @@ Once signed in, Helper can load managed nodes without device approval. The first
 
 ## Switch team plans {#team-plan}
 
+With a [team token](/en/account/team#token), paste it in Helper under **Overview → Sign in** and wait for nodes to refresh before applying in Surge. No plan selection is needed. The switching steps below apply only to website accounts.
+
 Click the menu-bar icon and select a [team seat](/en/account/team#switch) or **Personal plan** under **Account**. Let the nodes reload, verify port mappings and select **Setup → Apply in Surge** again. Helper does not automatically fall back to your personal plan if a seat becomes unavailable.
 
 <figure class="guide-figure">

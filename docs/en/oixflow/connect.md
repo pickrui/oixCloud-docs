@@ -49,6 +49,8 @@ Once signed in, the app loads managed nodes without device approval. The first s
 
 ## Switch team plans {#team-plan}
 
+With a [team token](/en/account/team#token), choose **Access Token** to sign in directly to your seat. No plan selection is needed. The switching steps below apply only to website accounts.
+
 In a supported version, sign in with the [account that joined the team](/en/account/team#join). Disconnect the VPN, select the team under **oixCloud → Connection plan**, wait for the nodes to refresh and reconnect. Personal node filters are hidden for teams. To switch back, disconnect and select **Personal** in the same place.
 
 <figure class="guide-figure">

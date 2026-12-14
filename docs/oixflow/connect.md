@@ -49,6 +49,8 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 
 ## 切换团队套餐 {#team-plan}
 
+**[团队 Token](/account/team#token)**：选「Access Token」登录，直接使用该席位。无需切换套餐，以下切换步骤仅适用于网站账户
+
 在支持团队的版本中，用[已加入团队的账户](/account/team#join)登录。先断开 VPN，在「oixCloud → 连接套餐」选择团队，等节点刷新后再连接。团队模式下不显示个人节点筛选。切回时先断开，在同一位置选「个人」
 
 <figure class="guide-figure">

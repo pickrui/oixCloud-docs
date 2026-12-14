@@ -36,6 +36,8 @@ LuCI 插件和代理内核可单独更新。找不到新菜单时，仅更新内
 
 ### 切换团队套餐 {#team-plan}
 
+以下步骤适用于网站账户。只有团队 Token 时，请向所有者索取 [Clash 团队订阅地址](/account/team#import)，不要把 Token 当作订阅地址
+
 仅适用于带团队入口的集成版。**切换会启用所选配置并重启 OpenClash，局域网连接可能中断**。打开「oixCloud → 连接套餐」，选[团队席位](/account/team#switch)或「个人套餐」，点「切换套餐」并确认。重启后核对当前套餐和运行配置。提示内核不支持时，先更新兼容内核
 
 <figure class="guide-figure">

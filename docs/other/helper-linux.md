@@ -14,7 +14,7 @@ Linux / NAS 使用公开容器镜像 `ghcr.io/pickrui/oixcloud-external-proxy-pr
 
 按[公开 Docker 教程](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md)取得 `compose.yaml`、`config.example.json` 和自定义规则文件，将示例复制为 `config.json`。在 `accessToken` 填入网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)，也可用 `email` 和 `password` 登录。局域网鉴权另行设置。让容器 UID/GID `10001` 可读，并限制其他用户访问
 
-使用团队套餐时，先在 Compose 目录执行下方第一行拉取镜像，再[设置成员记录号](#team-plan)，最后从配置检查继续。使用个人套餐时依次执行：
+免注册成员请先[配置团队 Token](#team-plan)，再按顺序执行下方命令。用网站账户加入团队时，先在 Compose 目录执行下方第一行拉取镜像，再[设置成员记录号](#team-plan)，最后从配置检查继续。使用个人套餐时依次执行：
 
 ```sh
 docker compose pull
@@ -31,6 +31,8 @@ docker compose ps
 容器启动后直接获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)
 
 ## 切换团队套餐 {#team-plan}
+
+**[团队 Token](/account/team#token)**：在 `config.json` 的 `accessToken` 填入团队 Token，不设 `teamMemberID` 或 `--team-member-id`，跳过团队查询。无需切换套餐，以下切换步骤仅适用于网站账户
 
 要用[团队席位](/account/team#switch)，请在启动服务前单独列出当前登录账户的团队记录，不要把查询命令和服务启动参数一起使用：
 

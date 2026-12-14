@@ -53,6 +53,8 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
 
 ## 切换团队套餐 {#team-plan}
 
+**[团队 Token](/account/team#token)**：在 oixCloud 登录页选「Access Token」，登录后等待托管配置下载。无需切换套餐，以下切换步骤仅适用于网站账户
+
 切换会移除旧的托管配置并重新同步。先断开连接，用[已加入团队的账户](/account/team#join)登录，在「oixCloud」页直接点团队或「个人套餐」。勾号表示当前选择。等同步完成，在「配置」核对选中的托管配置，再选节点并启动。团队模式下不显示个人节点筛选
 
 <figure class="guide-figure">

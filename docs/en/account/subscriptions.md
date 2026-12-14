@@ -4,7 +4,7 @@ description: Choose a subscription format, filter nodes, restore defaults and un
 
 # Subscriptions and filters
 
-Invited members can [select a team plan](/en/account/team#switch) in supported clients or [import a team subscription](/en/account/team#import) in third-party apps. The URLs and filters below apply to your own plan.
+Sign in directly with a [team token](/en/account/team#token) in supported clients. If you joined with a website account, [select your team](/en/account/team#switch). In third-party apps, [import a team subscription](/en/account/team#import). The URLs and filters below apply to your own plan.
 
 ## Choose how to connect
 

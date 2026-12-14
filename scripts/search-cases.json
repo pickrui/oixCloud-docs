@@ -12,7 +12,7 @@
     "targets": ["/help/troubleshooting.html"]
   },
   {
-    "terms": ["团队套餐管理", "团队订阅", "加入团队", "邀请成员", "共享流量", "团队席位", "Team plan management", "Team subscription", "Invite a member", "Seats on cooldown", "Shared data", "调整席位"],
+    "terms": ["团队套餐管理", "团队 Token", "Generate team token", "团队订阅", "加入团队", "邀请成员", "共享流量", "团队席位", "Team plan management", "Team subscription", "Invite a member", "Seats on cooldown", "Shared data", "调整席位"],
     "targets": ["/account/team.html"]
   },
   {

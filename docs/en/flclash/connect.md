@@ -53,6 +53,8 @@ After a plan or filter change, select **Refresh nodes** on the **oixCloud** page
 
 ## Switch team plans {#team-plan}
 
+With a [team token](/en/account/team#token), choose **Access Token** on the oixCloud sign-in screen and wait for the managed profile to download. No plan selection is needed. The switching steps below apply only to website accounts.
+
 Switching removes the previous managed profile and syncs a new one. Disconnect, sign in with the [account that joined the team](/en/account/team#join) and select a team or **Personal plan** directly on the **oixCloud** page. A checkmark indicates your selection. Wait for sync, verify the managed profile under **Profiles**, select a node and start. Personal node filters are hidden for teams.
 
 <figure class="guide-figure">

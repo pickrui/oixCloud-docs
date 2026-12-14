@@ -4,7 +4,9 @@
 
 ## 登录、退出与访问令牌
 
-官方客户端的登录凭据分为两类，均可在 [Access Token 管理](https://oixcloud.com/user/token) 页面查看：
+收到[团队 Token](/account/team#token)时，在支持的客户端选「Access Token」登录，无需选择套餐。遗失或泄露时请团队所有者重置，不在个人账户中管理
+
+网站账户的登录凭据分为两类，均可在 [Access Token 管理](https://oixcloud.com/user/token) 页面查看：
 
 | 区块 | 列出的内容 | 有效期 |
 | --- | --- | --- |

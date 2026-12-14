@@ -1,6 +1,6 @@
 # Create, rotate and revoke Access Tokens {#access-tokens}
 
-To join a team or view team subscriptions, [open Team](/en/account/team#join). You do not need to create an Access Token.
+This page covers personal credentials. Sign in directly with a [team token](/en/account/team#token) in a supported client, or [accept an invitation link](/en/account/team#join). Neither requires creating a personal token.
 
 ## Create an Access Token {#manual-token}
 

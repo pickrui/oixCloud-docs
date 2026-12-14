@@ -43,7 +43,9 @@ If a new-device alert is unfamiliar, check the sign-in it identifies and follow 
 
 ### Team seat or subscription unavailable {#team-access}
 
-Open [Team](https://oixcloud.com/user/team) with your own account. A missing personal plan does not mean your team access has expired. Do not leave the team to refresh it.
+**Signed in with a [team token](/en/account/team#token)?** No plan list is needed. For paused or unavailable access, ask the owner to check the seat and plan. Have the owner [reset a lost or exposed token](/en/account/team#manage). After a reset, use the new token or URL. Removed members need a new seat assignment.
+
+**Joined with a website account?** Open [Team](https://oixcloud.com/user/team). A missing personal plan does not mean your team access has expired. Do not leave the team to refresh it.
 
 | Symptom | Next step |
 | --- | --- |

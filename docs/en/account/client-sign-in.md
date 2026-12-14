@@ -4,7 +4,9 @@
 
 ## Sign-in, sign-out, and Access Tokens
 
-Official client credentials appear in two sections of [Access Token Management](https://oixcloud.com/user/token):
+With a [team token](/en/account/team#token), choose **Access Token** in a supported client. No plan selection is needed. Ask the owner to reset a lost or exposed token. It is not managed in your personal account.
+
+Website account credentials appear in two sections of [Access Token Management](https://oixcloud.com/user/token):
 
 | Section | What it lists | Expiry |
 | --- | --- | --- |

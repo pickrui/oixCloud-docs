@@ -36,6 +36,8 @@ Once signed in, the router can load managed nodes without device approval. The f
 
 ### Switch team plans {#team-plan}
 
+These steps apply to website accounts. If you only have a team token, ask the owner for a [Clash team subscription URL](/en/account/team#import). The token itself is not a subscription URL.
+
 Requires an integrated build with team support. **Switching activates the selected profile and restarts OpenClash, which can interrupt LAN connections.** Under **oixCloud → Connection plan**, select a [team seat](/en/account/team#switch) or **Personal plan**. Select **Switch plan** and confirm. Check the current plan and running profile after restart. If the core is incompatible, update it first.
 
 <figure class="guide-figure">

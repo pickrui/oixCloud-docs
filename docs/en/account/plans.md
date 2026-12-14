@@ -4,7 +4,7 @@ description: "Plans, renewals and switching \u2014 setup, practical steps and tr
 
 # Plans, renewals and switching
 
-After purchasing a team plan, [invite members and manage seats](/en/account/team#invite). Invited members [join with their own accounts](/en/account/team#join) and do not need a personal plan.
+Owners can generate a [team token](/en/account/team#token) for access without registration or [invite a website account](/en/account/team#account-invite). Both methods use a seat. Members do not need personal plans.
 
 ::: tip Check Plan Management when data runs out or a plan expires
 Open [Plan Management](https://oixcloud.com/user/bought) and check the records. In either case, the next eligible prepaid plan takes priority. If none is queued and an ordinary plan runs out of high-speed data before expiry, its [automatic traffic reset](/en/account/renewal#traffic-reset) settings apply. Without a reset it enters [low-speed mode](/en/account/low-speed). At expiry, the [renewal queue](/en/account/renewal#auto-renew) applies.

@@ -36,6 +36,8 @@ Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 
 ## 切换团队套餐 {#team-plan}
 
+**[团队 Token](/account/team#token)**：在 Helper「概览 → 登录」粘贴 Token，等节点刷新后接入 Surge。无需切换套餐，以下切换步骤仅适用于网站账户
+
 左键点菜单栏图标，在「账户」选择[团队席位](/account/team#switch)或「个人套餐」。等节点更新，核对端口映射，再到「接入 → 接入 Surge」更新配置。席位不可用时不会自动改用个人套餐
 
 <figure class="guide-figure">

@@ -49,6 +49,8 @@ After the TV uses an email/password, Google or Apple sign-in synced from an iPho
 
 ## Switch team plans {#team-plan}
 
+With a [team token](/en/account/team#token), sign in on iPhone or iPad, enable **Sync to Apple TV** and turn on iCloud sync on the TV. Once signed in, refresh nodes under **Connection plan → Team member**. No plan selection is needed. The switching steps below apply only to website accounts.
+
 The [team plan](/en/account/team#switch) selected on your phone does not sync to the TV. On a supported version, disconnect and select your team or **Personal** in **oixCloud → Connection plan** on the TV. Select the current seat again to refresh it. Check the nodes before reconnecting.
 
 <figure class="guide-figure">

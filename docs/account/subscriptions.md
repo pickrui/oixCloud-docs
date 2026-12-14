@@ -4,7 +4,7 @@ description: 选择订阅格式、设置节点筛选、恢复默认并确认多�
 
 # 订阅与筛选
 
-受邀成员在支持的客户端[选择团队套餐](/account/team#switch)，第三方 App 请[导入团队订阅](/account/team#import)。以下订阅地址和筛选用于自己的套餐
+收到[团队 Token](/account/team#token)可直接登录支持的客户端，用网站账户加入的成员请[选择团队套餐](/account/team#switch)。第三方 App 请[导入团队订阅](/account/team#import)。以下地址和筛选用于自己的套餐
 
 ## 先选择接入方式
 

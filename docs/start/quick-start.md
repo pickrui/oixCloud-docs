@@ -8,6 +8,8 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 
 ## 连接前确认
 
+收到[团队 Token](/account/team#token)或[团队订阅地址](/account/team#import)？直接登录支持的客户端或导入订阅，跳过以下注册和购买步骤
+
 1. 登录[用户中心](https://oixcloud.com/user)。首次用邮箱注册时，昵称可留空，邀请码和邮箱验证码按注册页提示填写
 2. **收到团队邀请**：用受邀邮箱[确认加入团队](/account/team#join)，然后在每台设备[选择团队套餐](/account/team#switch)或[导入团队订阅](/account/team#import)。无需另购个人套餐，可跳过下面两步
 3. **使用自己的套餐**：打开[套餐管理](https://oixcloud.com/user/bought)。有「使用中」的套餐就可以继续。只有「待激活」时，按[激活说明](/account/plan-changes#manual-activation)核对能否启用

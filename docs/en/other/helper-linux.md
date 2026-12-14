@@ -14,7 +14,7 @@ For Linux / NAS, use the public container image `ghcr.io/pickrui/oixcloud-extern
 
 Follow the [public Docker guide](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md#english) for `compose.yaml`, `config.example.json` and the custom rules file. Copy the example to `config.json`. Set `accessToken` to the [full Access Token shown when you create it](/en/account/access-tokens#manual-token), or use `email` and `password`. Set LAN credentials separately. Allow container UID/GID `10001` to read the file and restrict other users’ access.
 
-For a team plan, run the first command in the Compose directory to pull the image, [set the membership record ID](#team-plan), then continue with configuration checks. For a personal plan, run the commands in order:
+For token access, [configure the team token](#team-plan) and run the commands in order. If you joined with a website account, run the first command in the Compose directory to pull the image, [set the membership record ID](#team-plan), then continue with configuration checks. For a personal plan, run the commands in order:
 
 ```sh
 docker compose pull
@@ -31,6 +31,8 @@ The published Compose exposes ports on all host interfaces by default. Configure
 The container loads managed nodes after it starts, without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
 
 ## Switch team plans {#team-plan}
+
+With a [team token](/en/account/team#token), set `accessToken` in `config.json`, omit both `teamMemberID` and `--team-member-id` and skip the team lookup. No plan selection is needed. The switching steps below apply only to website accounts.
 
 To use a [team seat](/en/account/team#switch), list teams for the signed-in account before starting the service. Run this command separately from the service startup options:
 
