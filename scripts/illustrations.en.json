@@ -1139,7 +1139,8 @@
       "节点筛选": "Node Filters",
       "清除筛选": "Clear Filters",
       "预览客户端": "Preview client",
-      "预计保留": "Expected",
+      "第三方客户端": "Third-party clients",
+      "预计保留": "Kept",
       "线路": "Lines",
       "节点预览": "Node Preview",
       "确认": "Confirm"
@@ -2868,16 +2869,16 @@
       ]
     ],
     "account-subscription-preview": [
-      "Preview Fusion and Edge on iPad",
+      "Preview Fusion and Edge together",
       "Subscription Management → Edit → Node Filters",
       [
         [
-          "Select the platform and app",
-          "For Stash on iPad, choose Clash / Stash in the Apple device group."
+          "Select Third-party clients",
+          "The preview combines apps. Update in your app to see its nodes."
         ],
         [
           "Keep both lines",
-          "Set Edge and Fusion to Keep Only. Check the expected count."
+          "Set Edge and Fusion to Keep Only. Check the Kept count."
         ],
         [
           "Check the nodes",

@@ -32,7 +32,7 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud 首次连接](/flclash/connect) |
 | <span class="platform gi-openwrt">OpenWrt 路由器</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/other/oixclash-openwrt) |
 | <span class="platform gi-router">Merlin 路由器</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/other/oixclash-merlin) |
-| <span class="platform gi-apple">使用 Surge 的 Mac</span> | [<span class="gi gi-helper" aria-hidden="true"></span>Surge 助手](/other/surge) |
+| <span class="platform gi-apple">使用 Surge 的 Mac</span> | [直接导入 AnyTLS Fusion](/other/surge#native-fusion) · [<span class="gi gi-helper" aria-hidden="true"></span>oixCloud Helper](/other/surge#downloads) |
 
 ## 其他客户端导入订阅 {#import-subscription}
 
@@ -42,7 +42,7 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 2. 点「完整配置」一行的「复制」（Shadowrocket 为「通用订阅」），在客户端添加远程订阅并粘贴。有「导入」按钮时也可以直接打开客户端。「节点列表」只供已有配置引用。若提示地址或节点列表格式已变更，或不支持 Smart 策略组，先按[格式提示说明](/account/subscriptions#format-warning)处理
 3. 在目标设备的 App 内更新并选中配置。普通订阅支持有权限且格式兼容的 Edge、Home ISP 和独享 IP。CIA、托管 IXP 和 GIA 请用专用客户端登录
 
-**想用 Fusion？** 在 iPhone、iPad 或 Apple TV 上，兼容的第三方 App 可获取[部分 Fusion 节点](/account/nodes#fusion-access)。使用 Shadowrocket 的「通用订阅」或只导入「节点列表」时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作。更新后只看到 Fusion，想同时保留 Edge 或家宽时，先[按客户端预览并调整筛选](/account/subscriptions#preview-client)
+**想用 Fusion？** [Surge Mac](/other/surge#native-fusion) 和 iPhone、iPad、Apple TV 上的兼容第三方 App 可获取[部分 Fusion 节点](/account/nodes#fusion-access)。使用 Shadowrocket 的「通用订阅」或只导入「节点列表」时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作。更新后只看到 Fusion，想同时保留 Edge 或家宽时，先[预览并调整筛选](/account/subscriptions#preview-client)
 
 <figure class="guide-figure">
   <a href="/illustrations/account-dashboard-subscription-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="在用户中心选中 Clash / Stash，复制完整配置">

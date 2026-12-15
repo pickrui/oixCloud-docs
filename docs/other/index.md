@@ -17,7 +17,8 @@ OpenWrt 与 Merlin 路由器，以及 oixCloud Helper 与 Surge
 | 在 Merlin 上安装和连接 | [oixClash 安装与配置指南](/other/oixclash-merlin) |
 | 在 Merlin 路由器设置 DNS 或选择节点 | [oixClash 网络设置](/other/oixclash-network) |
 | 在 OpenWrt 或梅林编辑账户规则 | [oixClash 账号自定义规则](/other/oixclash-rules) |
-| 使用 Helper 接入 Surge | [oixCloud Helper 与 Surge](/other/surge) |
+| 在 Surge Mac 使用 Fusion，不安装 Helper | [直接导入 AnyTLS Fusion](/other/surge#native-fusion) |
+| 使用 Helper 接入 Surge | [oixCloud Helper 与 Surge](/other/surge#downloads) |
 | 用 Surge Mac 接管流量或设置网站出口 | [Surge Mac 网络与分流设置](/other/surge-routing) |
 | 区分 Helper 端口并接入局域网设备 | [Helper 本地端口与局域网接入](/other/helper-mapping) |
 | 在 Linux 或容器内运行 Helper | [Helper Linux 与运行诊断](/other/helper-linux) |

@@ -1,3 +1,7 @@
+# AnyTLS Fusion in Surge Mac — 2026-12-15
+
+Checked the [Surge AnyTLS requirements](https://manual.nssurge.com/policies/anytls.html), the [Software Center](https://oixcloud.com/client#surge) and the panel’s subscription and team settings. The paired guides distinguish direct imports from Helper profiles and explain when a node list needs the DNS module. The filter illustrations now show the combined third-party preview, not a device-specific list. No live account or end-to-end connection was tested.
+
 # Team plans, receipts and subscription settings — 2026-12-13
 
 Added paired owner and member workflows, receipt downloads and manual email delivery, and third-party subscription options. Checked the maintained panel, including seat reassignment and access notices still in development. Reassignment is conditional on the controls being visible; use the cooldown shown by the deployed panel. The guides distinguish a member record from a seat number and a shared pool from a personal plan.

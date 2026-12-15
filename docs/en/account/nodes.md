@@ -46,9 +46,10 @@ Pass Bronze now includes Fusion. Check the [node list](https://oixcloud.com/user
 | Connection method | What to do |
 | --- | --- |
 | Dedicated client | Sign in, refresh managed nodes and select a Fusion node that supports Hollow. To keep using IXP if your plan includes it, [keep both IXP and the Fusion lines you want](/en/account/subscriptions#configure-a-filter). |
+| Surge Mac 6.4.3 or later | [Import the subscription directly in Surge Mac](/en/other/surge#native-fusion) to use Fusion nodes that support AnyTLS without Helper. The full profile includes DNS settings. For a node list, see the [DNS module instructions](/en/account/subscriptions#fusion-dns). |
 | Compatible third-party app on iPhone, iPad or Apple TV | Refresh the subscription in the app on that device. Only Fusion nodes with a compatible AnyTLS entry are available. For node lists, follow the [DNS steps for your app](/en/account/subscriptions#fusion-dns). |
 
-The same node name can refer to different entry points in these clients. Even if the ports match, do not copy the protocol or address from one to the other. A node without an importable AnyTLS configuration on the website may still work in a dedicated client. If it is missing on just one device, [preview its client and platform](/en/account/subscriptions#preview-client).
+The same node name can refer to different entry points in these clients. Even if the ports match, do not copy the protocol or address from one to the other. A node without an importable AnyTLS configuration on the website may still work in a dedicated client. If it is missing on just one device, [preview the filters for that type of client](/en/account/subscriptions#preview-client).
 
 ## Rule, Global, and Direct modes
 

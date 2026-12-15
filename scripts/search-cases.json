@@ -44,6 +44,10 @@
     "targets": ["/flclash/diagnostics.html"]
   },
   {
+    "terms": ["Surge Mac AnyTLS Fusion"],
+    "targets": ["/other/surge.html#native-fusion"]
+  },
+  {
     "terms": ["Helper 菜单栏显示网速", "Helper Show speed in menu bar"],
     "targets": ["/other/surge.html"]
   },

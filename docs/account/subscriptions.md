@@ -30,9 +30,9 @@ oixFlow、FlClash for oixCloud、集成账户入口的 OpenClash、Merlin 或 Op
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
 
-### 在 iPhone、iPad 或 Apple TV 上用第三方 App {#fusion-dns}
+### 第三方客户端的 Fusion DNS 设置 {#fusion-dns}
 
-请直接在目标设备的 App 中更新订阅。面板根据实际发起更新的客户端和平台提供[兼容的 Fusion 节点](/account/nodes#fusion-access)，用浏览器下载或在 Mac 上更新同一地址，结果可能不同。节点已经出现却连不上时，先核对导入方式：
+请直接在 [Surge Mac](/other/surge#native-fusion) 或 iPhone、iPad、Apple TV 上的兼容 App 中更新订阅。用浏览器或订阅转换工具获取同一地址，可能缺少[兼容的 Fusion 节点](/account/nodes#fusion-access)。节点已经出现却连不上时，先核对导入方式：
 
 - **默认完整配置**：已包含所需的 DNS 设置，不用另外安装模块。若自行改过 Clash 模板或关闭了配置中的 DNS，先换回默认完整配置再更新
 - **Shadowrocket 通用订阅，或 Loon、Stash、Surge 节点列表**：在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中对应客户端，在「DNS 模块」一行点「导入」，或点「复制」后在 App 中添加。Loon 中这一行叫「DNS 插件」；Stash 的「DNS 覆写」在「Clash / Stash」页。若 Stash 已配置独立节点 DNS，请关闭该设置，或改用默认完整配置
@@ -45,23 +45,22 @@ DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示。�
 ## 网站节点列表能看到的节点，在客户端代理列表里找不到 {#missing-nodes}
 
 1. 在 [节点列表](https://oixcloud.com/user/node) 确认当前账户能看到目标节点。网站也找不到时，先核对已激活套餐和线路权限
-2. 打开**这台设备实际使用的订阅**。在网站[按客户端预览](#preview-client)，核对线路、地区和名称条件，检查该节点是否被保留。使用默认智能订阅时，在下方「空筛选与恢复默认」查看套餐的默认线路
+2. 打开**这台设备实际使用的订阅**。在网站[按客户端类型预览](#preview-client)，核对线路、地区和名称条件，检查该节点是否被保留。使用默认智能订阅时，在下方「空筛选与恢复默认」查看套餐的默认线路
 3. 在 oixFlow（iPhone / iPad）或 FlClash for oixCloud 的「oixCloud」账户页点「刷新节点」。旧版 FlClash for oixCloud 分开显示「刷新」和「同步」时，选「同步」。普通订阅客户端则更新已导入的地址，并选中更新后的配置
 4. 回到客户端节点列表搜索同一名称。仍然缺少时，记录客户端版本、订阅格式以及节点是否出现在预览中，提交服务单时隐藏完整订阅地址
 
-普通第三方订阅支持有权限且格式兼容的 **Edge、Home ISP 和独享 IP**。在 iPhone、iPad 和 Apple TV 上，兼容的第三方 App 还可获取部分 Fusion 节点。CIA、托管 [IXP](/account/ixp) 和 GIA 请用支持对应线路的专用客户端登录
+普通第三方订阅支持有权限且格式兼容的 **Edge、Home ISP 和独享 IP**。Surge Mac 和 iPhone、iPad、Apple TV 上的兼容第三方 App 还可获取部分 Fusion 节点。CIA、托管 [IXP](/account/ixp) 和 GIA 请用支持对应线路的专用客户端登录
 
-### 在网页按客户端预览 {#preview-client}
+### 在网页按客户端类型预览 {#preview-client}
 
 1. 打开[订阅管理](https://oixcloud.com/user/sub_manage)，找到正在使用的地址，点「编辑 → 节点筛选」
-2. 编辑第三方订阅时，在「预览客户端」里选平台和 App。例如，在 iPad 使用 Stash，就选「iPhone / iPad / Apple TV」下的「Clash / Stash」，不要选「其他平台」下的 Clash。专用客户端订阅直接按专用客户端预览
-3. 检查「预计保留」及目标节点。想同时使用 Fusion 和 Edge，就把两条线路都设为「仅保留」；需要家宽时也选 ISP。再检查地区和名称是否排除了目标节点
-4. **预览只用于查看和保存检查，不会更改订阅格式，也不会给不同设备单独保存筛选**。若手机和电脑共用同一地址，保存前分别切换预览，确认两边都有可用节点。需要不同筛选时，分别使用不同地址
-5. 选回实际使用的客户端，点「确认」，再按[各客户端的步骤](#apply-filter)更新订阅
+2. 使用 Surge Mac 等第三方 App 时，在「预览客户端」中选「第三方客户端」。预览汇总各 App 可用的节点，**单个 App 可能只收到其中一部分**。专用客户端订阅无需选择
+3. 将需要的线路分别设为「仅保留」。Fusion、Fusion (Advanced) 和 Fusion (Premium) 要按需逐项选择，想同时使用 Edge 或 Home ISP 也要选中对应线路。核对「预计保留」数量，检查地区和名称条件是否排除了目标节点
+4. 点「确认」，在[实际使用的客户端中更新订阅](#apply-filter)，核对目标节点。**所有使用同一地址的设备共用筛选条件**，需要不同筛选时请使用不同地址
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-subscription-preview-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="按 iPad 的 Clash / Stash 预览并同时保留 Fusion 与 Edge">
-    <img src="/illustrations/account-subscription-preview-zh.svg?v=20261213-1" alt="按 iPad 的 Clash / Stash 预览并同时保留 Fusion 与 Edge" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/account-subscription-preview-zh.svg?v=20261215-1" target="_blank" rel="noopener" aria-label="预览第三方客户端的节点并同时保留 Fusion 与 Edge">
+    <img src="/illustrations/account-subscription-preview-zh.svg?v=20261215-1" alt="预览第三方客户端的节点并同时保留 Fusion 与 Edge" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>筛选预览示意 · 省略其他字段，节点为虚构示例</figcaption>
 </figure>
@@ -94,7 +93,7 @@ DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示。�
 | oixClash | 点账号旁的「节点筛选」，网站保存后回插件点「更新节点」。插件未运行时会在下次开启时获取 |
 | 普通订阅客户端 | 更新所导入的那条订阅地址，并确认选中了新配置 |
 
-「名称包含」和「名称排除」按**节点原名**匹配，支持不区分大小写的正则表达式，例如 `香港|日本`。预览中的搜索只用于查找，不会改变筛选。保存自定义筛选前，确认所选客户端至少保留一个可用节点
+「名称包含」和「名称排除」按**节点原名**匹配，支持不区分大小写的正则表达式，例如 `香港|日本`。预览中的搜索只用于查找，不会改变筛选。保存自定义筛选前，确认所选客户端类型至少保留一个可用节点
 
 图解见 [oixFlow](/oixflow/proxies#更新与筛选) 和 [FlClash for oixCloud](/flclash/profiles#托管订阅选项)
 
@@ -107,7 +106,7 @@ DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示。�
 | 地址用途 | 没有自定义条件时 |
 | --- | --- |
 | 官方客户端的智能订阅 | 按套餐下发智能优选的默认线路：<br>• **含 Fusion 的套餐**：有权限的 Fusion 系列，有 GIA 权限时还包括 GIA（不含独享 IP 和 Home ISP）<br>• **有 CIA／IXP 但无 Fusion 的套餐**：CIA + IXP（不含独享 IP 和 Home ISP）<br>• **仅含 Edge 的套餐**：Edge、允许默认下发的 Home ISP 及账户独享 IP<br>仅当上述默认集合为空时，才回退到有权限且允许默认下发的节点 |
-| 普通个人订阅地址 | 返回该订阅格式下账户有权限且允许默认下发的节点，不再附加自定义筛选。在 iPhone、iPad 和 Apple TV 的兼容第三方 App 中，含 Fusion 的套餐默认只下发兼容的 Fusion 节点，没有可用的 Fusion 节点时才回退到前述节点 |
+| 普通个人订阅地址 | 默认返回套餐允许、格式兼容且可默认下发的节点。套餐含 Fusion 时，[兼容的第三方客户端](#fusion-dns)默认只获取可用的 Fusion 节点，没有兼容节点时才回退到其他默认线路 |
 
 在 oixFlow、FlClash for oixCloud 或 macOS Helper 中，点「恢复默认」并确认会清空当前筛选草稿。要把已保存的自定义筛选改回智能优选，还需点「保存」并等待托管节点更新
 
@@ -115,13 +114,13 @@ DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示。�
 
 ## 将 Home ISP 加入订阅 {#home-isp}
 
-静态和动态 Home ISP 都按节点控制默认下发。含 CIA、IXP、Fusion 或 GIA 的套餐通常优选自己的线路。若默认线路没有可用节点，回退结果可能包含账户有权使用且已开启默认下发的 Home ISP。其他 Home ISP 需要手动保留 ISP 线路
+静态和动态 Home ISP 都按节点控制默认下发。含 CIA、IXP、Fusion 或 GIA 的套餐通常优选自己的线路。若默认线路没有可用节点，回退结果可能包含账户有权使用且已开启默认下发的 Home ISP。要使用其他家宽节点，请手动保留 Home ISP 线路
 
-1. 在当前订阅地址的节点筛选中找到线路 **ISP**，设为「仅保留」；需要其他线路时，一并将它们设为「仅保留」
+1. 在网页的「节点筛选」中将 **Home ISP** 设为「仅保留」，其他需要的线路也要一起设为「仅保留」
 2. 按需结合地区和名称筛选，等待预览完成，确认目标节点及保留数量
-3. 保存并更新客户端订阅，重新选择节点连接；静态与动态家宽均属于 ISP，Edge 是另一条线路
+3. 保存并更新客户端订阅，重新选择节点连接；静态与动态家宽均属于 Home ISP，Edge 是另一条线路
 
-仅按地区或名称筛选不会自动加入这类节点。恢复默认后，未默认下发的 ISP 会再次从结果中移除。中继与代理链配置步骤见 [Home ISP 使用指南](/account/home-isp)，节点的路由资格见[流量路由限制](/account/home-isp#isp-routing)
+仅按地区或名称筛选不会自动加入这类节点。恢复默认后，未默认下发的 Home ISP 会再次从结果中移除。中继与代理链配置步骤见 [Home ISP 使用指南](/account/home-isp)，节点的路由资格见[流量路由限制](/account/home-isp#isp-routing)
 
 ## 哪些设备会一起改变？
 

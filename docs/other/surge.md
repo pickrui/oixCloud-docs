@@ -1,10 +1,28 @@
 ---
-description: 在 macOS 安装 oixCloud Helper，选择接入模式并连接 Surge
+description: 在 Surge Mac 直接导入 AnyTLS Fusion 订阅，或安装 oixCloud Helper 接入托管节点
 ---
 
 # oixCloud Helper 与 Surge
 
-oixCloud Helper 是与 Surge Mac 配合运行的代理助手，也支持本地代理端口和 Linux。它不是 iPhone / iPad 的 `.sgmodule` 模块
+使用 AnyTLS Fusion 时可[直接导入订阅](#native-fusion)。使用托管 IXP 等专用线路时，请安装 [oixCloud Helper](#downloads)
+
+## 在 Surge Mac 直接使用 AnyTLS Fusion {#native-fusion}
+
+套餐包含 Fusion 时，[Surge Mac 6.4.3 及以上版本](https://manual.nssurge.com/policies/anytls.html)可以直接使用提供 AnyTLS 入口的 Fusion 节点，**无需安装 Helper**
+
+1. 按套餐选择订阅地址：
+   - **个人套餐**：打开[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)，选「Surge → 完整配置」，点「导入」或复制地址到 Surge 添加远程配置。若提示[格式已变更](/account/subscriptions#format-warning)，先检查主订阅设置
+   - **团队席位**：在 Surge 中添加[团队的 Surge 订阅地址](/account/team#import)，不要使用个人地址
+2. 在 Surge Mac 中更新并选中这份配置。用浏览器、订阅转换工具或其他 Mac 客户端获取订阅，可能看不到 Fusion 节点
+3. 点菜单栏的 Surge 图标，在「Proxy」策略组中选择 Fusion 节点。[开启系统代理或增强模式](/other/surge-routing#capture-mode)后，访问一个使用该组的网站，在请求列表核对实际使用的节点
+
+**完整配置无需额外安装 DNS 模块**。如果自己的配置只引用「节点列表」，请在「订阅地址 → Surge → DNS 模块」点「导入」，再到 Surge 启用[该模块](/account/subscriptions#fusion-dns)，以便解析 Fusion 托管域名
+
+**只看到 Fusion？** 个人订阅默认只显示兼容的 Fusion 节点，没有可用节点时才回退到其他线路。想同时使用 Edge 或 Home ISP，请在[节点筛选](/account/subscriptions#preview-client)中将所需的 Fusion 档位和其他线路逐项设为「仅保留」，确认后回到 Surge 更新
+
+## oixCloud Helper 下载与系统要求 {#downloads}
+
+oixCloud Helper 在本机连接托管节点，Surge 通过 Helper 的本地代理端口转发流量。它也支持 Linux，不是 iPhone / iPad 的 `.sgmodule` 模块
 
 <figure class="guide-figure">
   <a href="/illustrations/helper-surge-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Helper · 从菜单栏接入 Surge">
@@ -12,8 +30,6 @@ oixCloud Helper 是与 Surge Mac 配合运行的代理助手，也支持本地�
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
-
-## 下载与系统要求 {#downloads}
 
 Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 
@@ -66,7 +82,7 @@ Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 4. 多端口模式在 Surge 策略组选择节点；单端口模式在 Helper 选择节点
 5. 打开目标网站，在 Surge 的连接记录核对命中策略与出口
 
-Helper 和 Surge 都需要保持运行。写入配置成功不一定表示 Surge 自动切换成功；遇到提示时在 Surge 手动选择刚写入的配置
+使用 Helper 生成的配置时，Helper 和 Surge 都需要保持运行。写入配置成功不一定表示 Surge 自动切换成功；遇到提示时在 Surge 手动选择刚写入的配置
 
 ## 筛选、端口与日常更新
 

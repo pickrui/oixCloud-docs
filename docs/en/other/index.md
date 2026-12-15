@@ -17,7 +17,8 @@ OpenWrt and Merlin routers, plus oixCloud Helper and Surge.
 | Install and connect on Merlin | [oixClash setup](/en/other/oixclash-merlin) |
 | Set DNS or select a node on Merlin | [oixClash networking](/en/other/oixclash-network) |
 | Edit account rules on OpenWrt or Merlin | [Account rules in oixClash](/en/other/oixclash-rules) |
-| Connect Surge through Helper | [oixCloud Helper and Surge](/en/other/surge) |
+| Use Fusion in Surge Mac without Helper | [Import AnyTLS Fusion directly](/en/other/surge#native-fusion) |
+| Connect Surge through Helper | [oixCloud Helper and Surge](/en/other/surge#downloads) |
 | Capture traffic or choose a website’s outbound on Surge Mac | [Surge Mac networking and routing](/en/other/surge-routing) |
 | Understand Helper ports and connect LAN devices | [Helper local ports and LAN access](/en/other/helper-mapping) |
 | Run Helper on Linux or in a container | [Helper on Linux and runtime diagnostics](/en/other/helper-linux) |

@@ -58,8 +58,8 @@ description: "连接与速度排查的操作步骤、适用范围与常见问题
 ### 网站有节点，订阅里找不到 {#missing-subscription}
 
 1. 在网站[节点列表](https://oixcloud.com/user/node)搜索同一名称。网站也没有时，核对「使用中」的套餐和线路权限
-2. 网站有、客户端没有时，先核对[接入方式](/account/nodes#fusion-access)。有 Fusion 权限时，专用客户端的智能优选可能不显示 IXP；兼容的 iPhone、iPad 或 Apple TV 第三方 App 默认优先获取 Fusion，不会同时列出 Edge 等线路
-3. 找到**这台设备实际使用的订阅**。第三方订阅需在[预览客户端](/account/subscriptions#preview-client)中选对平台和 App。要同时使用多条线路，把它们都设为「仅保留」，再核对地区、节点原名和预计保留数量
+2. 网站有该节点时，核对[接入方式](/account/nodes#fusion-access)。套餐含 Fusion 时，专用客户端的智能优选可能不显示 IXP；[Surge Mac](/other/surge#native-fusion) 和 iPhone、iPad、Apple TV 上的兼容第三方 App 如果能获取 Fusion 节点，默认不显示 Edge 等其他线路
+3. 找到**这台设备实际使用的订阅**，按[客户端类型预览](/account/subscriptions#preview-client)。第三方预览是多个 App 的汇总。把需要的线路都设为「仅保留」，再核对地区、节点原名和预计保留数量
 4. 保存后[更新客户端](/account/subscriptions#apply-filter)。若第三方订阅提示「筛选后没有适用于此客户端的节点」或 HTTP 422，放宽筛选后重新保存并更新。节点已出现但连不上时，检查[对应 App 的 DNS 设置](/account/subscriptions#fusion-dns)
 
 个人订阅首次导入提示地址无效时，按[复制完整订阅地址](/start/quick-start#import-subscription)重试。「更换地址」后，使用旧地址的设备要换上新地址；如果还重置了账户连接凭据，所有客户端都要刷新订阅或托管配置。发现地址泄露时，按[泄露后的对应处理](/account/security#泄露后的对应处理)操作

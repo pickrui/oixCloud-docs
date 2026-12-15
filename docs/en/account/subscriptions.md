@@ -30,9 +30,9 @@ A **Node List** contains only nodes and must be referenced by an existing client
   <figcaption>Interface illustration · Fictional data</figcaption>
 </figure>
 
-### Third-party apps on iPhone, iPad or Apple TV {#fusion-dns}
+### Fusion DNS for third-party apps {#fusion-dns}
 
-Update the subscription directly in the app on the target device. The service uses the requesting app and platform to select [compatible Fusion nodes](/en/account/nodes#fusion-access). Downloading the same URL in a browser or refreshing it on a Mac can give different results. If a node appears but will not connect, check how you imported it:
+Update the subscription directly in [Surge Mac](/en/other/surge#native-fusion) or a compatible app on iPhone, iPad or Apple TV. A browser or subscription converter may omit [compatible Fusion nodes](/en/account/nodes#fusion-access). If a node appears but will not connect, check how you imported it:
 
 - **Default full profile:** The required DNS settings are included. No separate module is needed. If you edited the Clash template or disabled DNS in the profile, switch back to the default full profile and update it.
 - **Shadowrocket’s Universal Subscription, or the Node List in Loon, Stash or Surge:** In [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client. On the **DNS Module** row, select **Import**, or select **Copy** and add it in the app. In Loon, look for **DNS Plugin**. For Stash, use **DNS Override** on the **Clash / Stash** tab. If you configured a custom proxy-server DNS resolver in Stash, disable that setting or switch to the default full profile.
@@ -45,23 +45,22 @@ This DNS setting in third-party apps applies only to managed Fusion domains. The
 ## A node appears in the website’s node list but is missing from the client’s proxy list {#missing-nodes}
 
 1. Search for the node in your account’s [node list](https://oixcloud.com/user/node). If it is missing there too, check the active plan and the lines it includes.
-2. Open the **subscription this device uses**. [Preview the client](#preview-client) on the website and check whether the line, region and name filters keep the node. For a default smart subscription, check which lines your plan receives by default in the section below.
+2. Open the **subscription this device uses**. [Preview the filters by client type](#preview-client) on the website and check whether the line, region and name filters keep the node. For a default smart subscription, check which lines your plan receives by default in the section below.
 3. On the **oixCloud** account page, select **Refresh Nodes** in oixFlow on iPhone or iPad, or **Refresh nodes** in FlClash for oixCloud. In older FlClash for oixCloud builds with separate **Refresh** and **Sync** actions, select **Sync**. In an ordinary subscription client, update the imported URL and select the updated profile.
 4. Search for the same name again in the client. If it is still missing, include the client version, subscription format and whether the node appeared in the preview when contacting support. Keep the full subscription URL private.
 
-Ordinary third-party subscriptions can include **Edge, Home ISP and dedicated IPs**, subject to plan and format. Some Fusion nodes also work on the Apple devices above. For CIA, managed [IXP](/en/account/ixp) and GIA, sign in to a dedicated client that supports the line.
+Ordinary third-party subscriptions can include **Edge, Home ISP and dedicated IPs**, subject to plan and format. Some Fusion nodes also work in Surge Mac and compatible apps on iPhone, iPad and Apple TV. For CIA, managed [IXP](/en/account/ixp) and GIA, sign in to a dedicated client that supports the line.
 
-### Preview a specific client on the website {#preview-client}
+### Preview filters by client type {#preview-client}
 
 1. In [Subscription Management](https://oixcloud.com/user/sub_manage), find the URL in use and open **Edit → Node Filters**.
-2. For a third-party subscription, choose the platform and app under **Preview client**. For Stash on iPad, select **Clash / Stash** under **iPhone / iPad / Apple TV**, not Clash under **Other platforms**. Dedicated client subscriptions already preview dedicated clients.
-3. Check the **Expected** count and look for the node you want. To use Fusion and Edge together, set both lines to **Keep Only**. Include ISP for home broadband. Check that the region and name conditions do not exclude the node.
-4. **The selection is for preview and validation only. It does not change the format or save a separate filter per device.** If a phone and computer share a URL, preview both before saving. Use separate URLs for different filters.
-5. Switch back to the client you use, select **Confirm**, then [refresh the subscription in your client](#apply-filter).
+2. For Surge Mac and other third-party apps, set **Preview client** to **Third-party clients**. The preview combines results across apps. **Your app may receive only a subset.** Dedicated client subscriptions skip this step.
+3. Set each line you want to **Keep Only**. Select **Fusion**, **Fusion (Advanced)** and **Fusion (Premium)** separately as needed. Include **Edge** or **Home ISP** if you want those lines too. Check the **Kept** count and make sure the region and name filters haven’t excluded your nodes.
+4. Select **Confirm**, then [update the subscription in your app](#apply-filter) and look for the nodes you want. **Devices sharing a URL share its filters.** Use separate URLs for different filters.
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-subscription-preview-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Preview Clash / Stash on iPad and keep both Fusion and Edge">
-    <img src="/illustrations/account-subscription-preview-en.svg?v=20261213-1" alt="Preview Clash / Stash on iPad and keep both Fusion and Edge" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-subscription-preview-en.svg?v=20261215-1" target="_blank" rel="noopener" aria-label="Preview third-party clients and keep both Fusion and Edge">
+    <img src="/illustrations/account-subscription-preview-en.svg?v=20261215-1" alt="Preview third-party clients and keep both Fusion and Edge" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Filter preview with other fields omitted · Fictional nodes</figcaption>
 </figure>
@@ -94,7 +93,7 @@ If a custom filter leaves no compatible nodes when a third-party app updates, yo
 | oixClash | Select **节点筛选** (Node Filter) beside the account. Save on the website, then select **更新节点** (Update Nodes) in the plugin. A stopped plugin fetches the update the next time you enable it. |
 | Other subscription clients | Update the imported address and confirm the updated profile is selected. |
 
-**Name Includes** and **Name Excludes** match the **original node name** using case-insensitive regular expressions. For example, `香港|日本` matches either term. Searching the preview only locates entries. Before saving a custom filter, check that it keeps at least one compatible node for the selected client.
+**Name Includes** and **Name Excludes** match the **original node name** using case-insensitive regular expressions. For example, `香港|日本` matches either term. Searching the preview only locates entries. Before saving a custom filter, check that it keeps at least one compatible node for the selected client type.
 
 See the illustrations for [oixFlow](/en/oixflow/proxies#update-and-filter) and [FlClash for oixCloud](/en/flclash/profiles#managed-options).
 
@@ -107,7 +106,7 @@ In [Subscription Management](https://oixcloud.com/user/sub_manage), set **Node n
 | Address type | Without custom conditions |
 | --- | --- |
 | Official-client smart subscription | Uses Smart Selection's default lines by plan:<br>• **Plans with Fusion**: eligible Fusion lines, plus GIA if included (without dedicated IPs or Home ISP)<br>• **CIA / IXP without Fusion**: CIA + IXP (without dedicated IPs or Home ISP)<br>• **Plans with Edge only**: Edge, Home ISP nodes eligible for default inclusion and the account's dedicated IPs<br>Only if that default set is empty does it fall back to permitted nodes eligible for default inclusion. |
-| Ordinary personal subscription URL | Returns permitted nodes eligible for default inclusion in that subscription format, without an additional custom filter. In compatible third-party apps on iPhone, iPad and Apple TV, plans with Fusion receive only compatible Fusion nodes by default. Only if none is available does it fall back to those nodes. |
+| Ordinary personal subscription URL | Returns nodes eligible by default for your plan and format. If your plan includes Fusion, [compatible third-party apps](#fusion-dns) receive only compatible Fusion nodes. They fall back to other default lines if none are available. |
 
 In oixFlow, FlClash for oixCloud and macOS Helper, confirming **Restore default** clears the draft. To replace a saved custom filter with Smart Selection, select **Save** and wait for the managed nodes to update.
 
@@ -115,13 +114,13 @@ Resetting does not increase plan permissions or make every node compatible with 
 
 ## Include Home ISP nodes {#home-isp}
 
-Default inclusion is set per Home ISP node, whether static or dynamic. Plans with CIA, IXP, Fusion or GIA normally prefer their own lines. If none of the default lines has an available node, the fallback can include eligible Home ISP nodes marked for default inclusion. To include other eligible Home ISP nodes, explicitly retain the ISP line.
+Default inclusion is set per Home ISP node, whether static or dynamic. Plans with CIA, IXP, Fusion or GIA normally prefer their own lines. If none of the default lines has an available node, the fallback can include eligible Home ISP nodes marked for default inclusion. To include other eligible Home ISP nodes, explicitly retain the Home ISP line.
 
-1. Find the **ISP** line in the current subscription address's node filter and set it to **Only**. Set any other lines you want to **Only** as well.
+1. Under **Node Filters** on the website, set **Home ISP** and any other lines you want to **Keep Only**.
 2. Add region or name conditions as needed, wait for the preview and check the intended nodes and retained count.
-3. Save, update the client subscription and select a node again. Static and dynamic home-broadband nodes both belong to ISP; Edge is a separate line.
+3. Save, update the client subscription and select a node again. Static and dynamic home-broadband nodes both belong to Home ISP; Edge is a separate line.
 
-Region or name filters alone do not add these nodes. Restoring defaults removes ISP nodes excluded by default again. See the [Home ISP user guide](/en/account/home-isp) for relay and proxy chain setup, and [traffic routing restrictions](/en/account/home-isp#isp-routing) for node eligibility.
+Region or name filters alone do not add these nodes. Restoring defaults removes Home ISP nodes that are not included by default. See the [Home ISP user guide](/en/account/home-isp) for relay and proxy chain setup, and [traffic routing restrictions](/en/account/home-isp#isp-routing) for node eligibility.
 
 ## Which devices share a filter?
 

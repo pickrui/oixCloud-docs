@@ -12,14 +12,14 @@ Owners connect with the account that purchased the plan and assign seats under *
 | Team subscription URL | [Import it in a third-party app](#import). Do not paste it into a sign-in field. |
 | Invitation link or code | [Accept the invitation](#join) with your own website account, then [select the team](#switch) on each device. You do not need a personal plan. |
 
-## Add members and assign seats {#invite}
+## Add members and assign team seats {#invite}
 
 Check the seat count in the Plan Store before buying, then refer to your current order and the Team page. **The owner counts as one seat.** If **Add member** is missing, check available seats. Paused members, unexpired invitations and seats on cooldown all count as occupied.
 
 ### Generate a team token (default) {#token}
 
 1. Verify the owner’s account email first. Under **Members and invitations → Add member**, enter a recognizable label. Set the speed limit in Mbps or enter `0` to use the plan speed. It cannot exceed the plan limit and does not set a data quota.
-2. Select at least one option under **Allowed lines**. For third-party apps on Android, computers or routers, keep **Edge / Home ISP** selected rather than allowing only Fusion.
+2. Select at least one option under **Allowed lines**. If members also use third-party apps that do not support Fusion, keep **Edge / Home ISP** selected rather than allowing only Fusion.
 3. Select **Generate team token**. **The full token and URLs appear only when generated or reset.** Copy the token or expand **Subscription links for third-party apps** and copy the appropriate URL. Send it privately to the intended member. Each token occupies one seat and must not be shared between people.
 4. The member signs in with **Access Token** in a supported client and waits for nodes to load. The token connects directly to that seat and allows usage checks, not account management or plan switching. If lost, ask the owner to [reset the token](#manage).
 
@@ -76,7 +76,7 @@ Disconnect before switching in oixFlow or FlClash for oixCloud. Wait for nodes t
 2. Use the URL for Clash, Surge, Loon, Quantumult X or Shadowrocket. Add a separate remote subscription in the app, paste the team URL and save it under the team name.
 3. Update and select the team profile or nodes. To switch back, select your original profile or nodes without deleting the team subscription.
 
-Members can use only Edge / Home ISP and Fusion lines allowed by the plan and owner. Only compatible third-party apps on iPhone, iPad or Apple TV can receive Fusion entries. Seats exclude CIA, IXP and GIA and do not inherit the owner's dedicated IP or personal relays.
+Members can use only Edge / Home ISP and Fusion lines allowed by the plan and owner. Update the team’s Surge profile directly in [Surge Mac 6.4.3 or later](/en/other/surge#native-fusion) to get Fusion nodes that support AnyTLS. Compatible third-party apps on iPhone, iPad or Apple TV can also receive some Fusion nodes. Seats exclude CIA, IXP and GIA and do not inherit the owner's dedicated IP or personal relays.
 
 ## Pause, resume or remove a member {#manage}
 

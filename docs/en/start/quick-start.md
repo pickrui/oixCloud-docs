@@ -32,7 +32,7 @@ For an Access Token, select **New Token** in [Access Token Management](https://o
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud setup](/en/flclash/connect) |
 | <span class="platform gi-openwrt">OpenWrt router</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/en/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-openwrt) |
 | <span class="platform gi-router">Merlin router</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-merlin) |
-| <span class="platform gi-apple">A Mac using Surge</span> | [<span class="gi gi-helper" aria-hidden="true"></span>Surge helper](/en/other/surge) |
+| <span class="platform gi-apple">A Mac using Surge</span> | [Import AnyTLS Fusion directly](/en/other/surge#native-fusion) · [<span class="gi gi-helper" aria-hidden="true"></span>oixCloud Helper](/en/other/surge#downloads) |
 
 ## Import a subscription in another client {#import-subscription}
 
@@ -42,7 +42,7 @@ Invited members should [import the team subscription](/en/account/team#import). 
 2. Select **Copy** on the **Full Profile** row (**Universal Subscription** for Shadowrocket) and paste it into a new remote subscription in your client. If the row offers **Import**, you can open the client directly. Use the **Node List** only when an existing profile needs a node source. If the URL or its node list has changed format, or your app cannot use Smart policy groups, [check the format warning](/en/account/subscriptions#format-warning) first.
 3. Update and select the profile in the app on the target device. Ordinary subscriptions can include Edge, Home ISP and your dedicated IPs, subject to plan and format. For CIA, managed IXP and GIA, sign in to a dedicated client.
 
-**Want to use Fusion?** Compatible third-party apps on iPhone, iPad and Apple TV can receive [some Fusion nodes](/en/account/nodes#fusion-access). If you use Shadowrocket’s **Universal Subscription** or import only a **Node List**, follow the [DNS steps for your app](/en/account/subscriptions#fusion-dns). If you see only Fusion and want to keep Edge or Home ISP too, [preview your client and adjust the filter](/en/account/subscriptions#preview-client).
+**Want to use Fusion?** [Surge Mac](/en/other/surge#native-fusion) and compatible third-party apps on iPhone, iPad and Apple TV can receive [some Fusion nodes](/en/account/nodes#fusion-access). If you use Shadowrocket’s **Universal Subscription** or import only a **Node List**, follow the [DNS steps for your app](/en/account/subscriptions#fusion-dns). If you see only Fusion and want to keep Edge or Home ISP too, [preview and adjust your filters](/en/account/subscriptions#preview-client).
 
 <figure class="guide-figure">
   <a href="/illustrations/account-dashboard-subscription-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Select Clash / Stash in the User Center and copy the full profile">
