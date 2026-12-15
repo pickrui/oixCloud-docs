@@ -15,7 +15,9 @@ OpenWrt 与 Merlin 路由器，以及 oixCloud Helper 与 Surge
 | 在 OpenClash 选择出口或串联节点 | [OpenClash 策略组、规则与代理链](/other/openclash-routing) |
 | 为 OpenClash 更换或更新 oix 内核 | [更换与更新 oix 内核](/other/openclash-core) |
 | 在 Merlin 上安装和连接 | [oixClash 安装与配置指南](/other/oixclash-merlin) |
-| 在 Merlin 路由器设置 DNS 或选择节点 | [oixClash 网络设置](/other/oixclash-network) |
+| 在 oixClash 设置 TUN、访客网、DNS 或 WebRTC 防泄漏 | [oixClash 网络设置](/other/oixclash-network) |
+| 在 OpenWrt 或梅林测速、检测流媒体 | [oixClash 网络工具](/other/oixclash#tools) |
+| 在 oixClash 合并订阅、添加本机规则 | [独立订阅](/other/oixclash-subscriptions) |
 | 在 OpenWrt 或梅林编辑账户规则 | [oixClash 账号自定义规则](/other/oixclash-rules) |
 | 在 Surge Mac 使用 Fusion，不安装 Helper | [直接导入 AnyTLS Fusion](/other/surge#native-fusion) |
 | 使用 Helper 接入 Surge | [oixCloud Helper 与 Surge](/other/surge#downloads) |

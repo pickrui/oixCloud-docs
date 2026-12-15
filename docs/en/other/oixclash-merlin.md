@@ -98,6 +98,8 @@ Available from v0.0.51. **Changing sources interrupts the proxy.** Make sure you
 - **Refresh:** Remote subscriptions default to daily updates. Only the active source updates automatically while running. Failed refreshes keep the last saved profile. Select **更新订阅** (Refresh subscription) for a manual update. Reimport local files.
 - **Return to your account:** Stop the service, select **切回 oixCloud** (Switch to oixCloud) and sign in again. Independent subscriptions do not sync account plans, node filters or account rules. Settings backups exclude subscription URLs and node credentials.
 
+From v0.0.52 with a matching core, [filter or merge subscriptions](/en/other/oixclash-subscriptions#merge), add [local priority rules](/en/other/oixclash-subscriptions#local-rules) or attach a [remote rule set](/en/other/oixclash-subscriptions#remote-rules). Importing a profile still does not load external providers embedded in its YAML.
+
 ## 4. Turn on the proxy
 
 <span id="_4-开启代理"></span>
@@ -113,9 +115,9 @@ Available from v0.0.51. **Changing sources interrupts the proxy.** Make sure you
 2. Wait for the log to report a successful start. The first run also downloads GeoIP data and takes a moment.
 3. **运行状态** (Status) shows the core as running with its version. This confirms startup; verify a LAN connection in the next section.
 
-oixClash captures main-LAN DNS and eligible TCP according to device and port settings. From 0.0.14, **高级设置 → 仅代理常用端口** (Advanced settings → Common ports only) is enabled by default: common web/mail destination ports are captured and other ports go direct. An existing disabled setting is preserved.
+By default, oixClash captures main-LAN DNS and eligible TCP according to device and port settings. From 0.0.14, **高级设置 → 仅代理常用端口** (Advanced settings → Common ports only) is enabled by default: common web/mail destination ports are captured and other ports go direct. An existing disabled setting is preserved.
 
-For a game, call or other service using uncommon ports, disable **仅代理常用端口** if needed and save. UDP also requires **UDP 转发** (UDP forwarding); verify after the status reports it active. Without UDP forwarding, keep **屏蔽 QUIC** (Block QUIC) on for browser TCP fallback.
+For a game, call or other service using uncommon ports, disable **仅代理常用端口** if needed and save. TUN enables UDP automatically. In Standard mode, UDP requires **UDP 转发** (UDP forwarding); verify after the status reports it active. Without UDP forwarding, keep **屏蔽 QUIC** (Block QUIC) on for browser TCP fallback.
 
 Port filtering cannot identify every BT/P2P transfer; downloads on common ports can still use the proxy. Device bypass, DNS capture and QUIC blocking retain their own settings, so the UDP switch alone does not establish capture. QUIC blocking does not affect private networks such as the LAN or a VPN.
 
@@ -147,7 +149,7 @@ Under **设备管理 → 展开设备列表** (Device management → Expand devi
 2. Visit a site that should go direct and one that needs the proxy.
 3. Click **切换节点** (Switch nodes; **打开控制面板** on older versions) (Open Dashboard) and check the destination, matched rule and outbound in the connection list.
 
-The router’s own traffic and guest networks are outside oixClash. The plugin captures IPv4 only, so devices may still connect directly over IPv6. Check the [effects of blocking IPv6 bypass](/en/other/oixclash-network#ipv6-bypass) before changing this. The website’s [IPv4 Only](/en/account/unlock#ipv4-only) affects only the remote node’s exit.
+The router’s own traffic is not captured. Standard mode covers only the main LAN over IPv4. For guest networks or IPv6 proxying, use [TUN](/en/other/oixclash-network#tun). [Blocking IPv6 bypass](/en/other/oixclash-network#ipv6-bypass) restricts IPv6 instead of proxying it. For browser STUN requests, see [WebRTC leak protection](/en/other/oixclash-network#webrtc). The website’s [IPv4 Only](/en/account/unlock#ipv4-only) affects only the remote node’s exit.
 
 ## 6. Nodes, filters and updates
 
@@ -160,6 +162,7 @@ The router’s own traffic and guest networks are outside oixClash. The plugin c
   <figcaption>English reference with Chinese control names · Chinese-only plugin UI</figcaption>
 </figure>
 
+- [Network tools](/en/other/oixclash#tools): next to **主策略**, open **网络工具** to test nodes, [check streaming](/en/other/oixclash#streaming) or [inspect live connections](/en/other/oixclash#connections)
 - **Switch nodes**: click **切换节点** (Switch nodes; **打开控制面板** on older versions) and pick a node in a proxy group; the choice survives restarts.
 - **Filter nodes:** The [owner assigns team lines](/en/account/team#manage). For your own plan, use **节点筛选** (Node Filter) beside the account. Preview and save on the website, then return to the plugin, click **更新节点** (Update Nodes) and check the dashboard. A running plugin also updates daily. A stopped plugin fetches nodes the next time you enable it.
 - **刷新** (Refresh) beside the account updates plan and traffic details. The node filter follows the subscription URL used by the router. [Subscriptions and filters](/en/account/subscriptions).
@@ -193,7 +196,7 @@ Connections may be interrupted. Save pending edits, export a backup and note the
 2. **Core:** under **内核更新** (Core updates), click **检查内核更新** and then **更新到…** if available. Checking alone does not install anything. If the new core fails and a backup is available, select **回退上一版内核** (Revert to previous core).
 3. If the old plugin cannot update online, get a full package from [Merlin installation](#merlin) and install over the old version via **软件中心 → 离线安装**. Never bypass a failed integrity check. Download again and compare the SHA256 for that release.
 
-Silent automatic updates are on by default, even when the proxy is off. Installation is attempted only between 02:00 and 05:00 router time when combined LAN upload and download averages below 64 KiB/s in each of five consecutive minutes. It waits if the panel is in use or traffic cannot be checked. Clear the option to keep notifications but require manual installation.
+Silent automatic updates are on by default, even when the proxy is off. Between 02:00 and 05:00 router time, combined upload and download across the main LAN and all managed guest networks must average below 64 KiB/s in each of five consecutive minutes. The router checks again after downloading. Panel activity, missing traffic data or a change of interfaces postpones installation. Turn the option off to keep notifications but require manual confirmation.
 
 **Sign out before reverting to an older plugin.** A version without team support could use personal data instead.
 
@@ -214,7 +217,7 @@ Refresh the page and check both versions, the selected plan and enabled state. A
 | Not enough memory; the core cannot start | Enable memory optimization, close unneeded plugins, then click **保存并应用**. After a memory failure, the watchdog retries every 30 minutes. |
 | Memory optimization is on, but the core is still extracted to RAM | Check JFFS space and the plugin log, free flash space, then save again. Enabling the option alone does not confirm a successful move. |
 | The in-plugin updater cannot verify a package | Download the package for your platform and install it offline; do not skip integrity verification. |
-| UDP forwarding does not take effect | Click **自检** (Self-check) and look at the TPROXY and policy routing items; firmware without support only loses UDP, TCP stays proxied |
+| UDP forwarding fails in Standard mode | Click **自检** (Self-check) and look at the TPROXY and policy routing items; firmware without support only loses UDP, TCP stays proxied |
 | Conflict with fancyss or MerlinClash | Turn off the other proxy plugin; only one can run |
 | The router runs but a device still misbehaves | Check the device's gateway, DNS and IPv6, then the dashboard's connection list |
 | The same node is slower through the router than on a phone or computer | • **Check the core architecture**: Click **自检** (Self-check) and check the core—64-bit hnd models should show **使用 arm64 内核** (using the arm64 core); to switch from armv7, install the HND 64-bit package offline. 32-bit models are limited by the CPU.<br>• **Check port filtering**: Speed tests on uncommon ports go direct, so turn off **仅代理常用端口** (Common ports only) temporarily before comparing |

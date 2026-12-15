@@ -56,6 +56,18 @@
     "targets": ["/other/oixclash-openwrt.html"]
   },
   {
+    "terms": ["oixClash 访客网", "oixClash guest interfaces", "oixClash 双栈", "oixClash WebRTC"],
+    "targets": ["/other/oixclash-network.html"]
+  },
+  {
+    "terms": ["oixClash 动态合并", "oixClash linked profile", "oixClash 本机优先规则", "oixClash remote rule set"],
+    "targets": ["/other/oixclash-subscriptions.html"]
+  },
+  {
+    "terms": ["oixClash 流媒体检测", "oixClash check streaming", "oixClash 实时连接", "oixClash live connections"],
+    "targets": ["/other/oixclash.html"]
+  },
+  {
     "terms": ["oixClash 更新插件", "oixClash update core"],
     "targets": ["/other/oixclash.html"]
   },

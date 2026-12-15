@@ -214,8 +214,12 @@
               "link": "/other/oixclash-merlin"
             },
             {
-              "text": "梅林接管、DNS 与节点选择",
+              "text": "TUN、访客网、DNS 与节点",
               "link": "/other/oixclash-network"
+            },
+            {
+              "text": "独立订阅合并与本机规则",
+              "link": "/other/oixclash-subscriptions"
             },
             {
               "text": "oixClash 账号自定义规则",
@@ -632,8 +636,12 @@
               "link": "/en/other/oixclash-merlin"
             },
             {
-              "text": "Merlin capture, DNS and nodes",
+              "text": "TUN, guests, DNS and nodes",
               "link": "/en/other/oixclash-network"
+            },
+            {
+              "text": "Independent subscriptions and rules",
+              "link": "/en/other/oixclash-subscriptions"
             },
             {
               "text": "Edit account rules in oixClash",

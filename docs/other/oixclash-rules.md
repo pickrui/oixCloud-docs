@@ -8,6 +8,8 @@ oixClash 0.0.2 起可在插件的「自定义规则」中编辑网站上的同�
 
 [OpenWrt](/other/oixclash-openwrt#network) 在 LuCI 顶部点「自定义规则」，桌面端可展开编辑；[梅林](/other/oixclash-merlin) 先展开「高级设置 · 代理、DNS 与规则」，下图以梅林为例。团队 Token 不提供个人账号规则编辑，独立订阅不参与账号规则同步
 
+如果使用独立订阅，请在该订阅旁打开[本机优先规则](/other/oixclash-subscriptions#local-rules)，下方的账号编辑器不会修改独立配置
+
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-rules-zh.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="oixClash · 账号自定义规则">
     <img src="/illustrations/oixclash-rules-zh.svg?v=20261127-4" alt="oixClash · 账号自定义规则" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">

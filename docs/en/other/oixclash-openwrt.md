@@ -10,7 +10,7 @@ You need LuCI and procd on x86_64, AArch64 or ARMv7 with NEON, VFPv3 or VFPv4. C
 
 ### Check firewall requirements {#firewall}
 
-| Firewall | Default TCP and DNS | Extra packages for UDP forwarding or Fake-IP |
+| Firewall | Default TCP and DNS | Extra packages for UDP or Fake-IP in Standard mode |
 | --- | --- | --- |
 | firewall4 (common from 22.03) | `fw4`, `nft` | `ip-full`, `kmod-nft-tproxy` |
 | firewall3 (from v0.0.51, opkg only, based on 21.02.7) | `fw3`, legacy 1.8 `iptables` and `iptables-restore`, `iptables-mod-extra` | `ip-full`, `iptables-mod-tproxy` |
@@ -80,11 +80,15 @@ Available from v0.0.51. **Changing sources interrupts the proxy.** Make sure you
 - **Refresh:** Remote subscriptions default to daily updates. Only the active source updates automatically while running. Failed refreshes keep the last saved profile. Select **Refresh subscription** for a manual update. Reimport local files.
 - **Return to your account:** Stop the service, select **Switch to oixCloud** and sign in again. Independent subscriptions do not sync account plans, node filters or account rules. Settings backups exclude subscription URLs and node credentials.
 
+From v0.0.52 with a matching core, [filter or merge subscriptions](/en/other/oixclash-subscriptions#merge), add [local priority rules](/en/other/oixclash-subscriptions#local-rules) or attach a [remote rule set](/en/other/oixclash-subscriptions#remote-rules). Importing a profile still does not load external providers embedded in its YAML.
+
 ## Verify the connection and main policy {#status}
 
 1. Check that the core is running. Select **Main policy** or the node switcher, choose a node and run **Test connection**.
 2. Try a direct and a proxied site from a main LAN device. Direct mode skips proxy latency. An unavailable latency test alone does not mean you are offline if the main policy is not a manual selector.
-3. In account mode, the plan bar shows remaining data. The 60-second charts include direct traffic through the LAN interface and are not billing records.
+3. In account mode, the plan bar shows remaining data. The 60-second charts include direct traffic on the main LAN and managed guest interfaces and are not billing records.
+
+Open [Network tools](/en/other/oixclash#tools) at the top to test nodes, [check streaming without switching](/en/other/oixclash#streaming) or [inspect live connections by device](/en/other/oixclash#connections).
 
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-openwrt-status-en.svg?v=20261214" target="_blank" rel="noopener" aria-label="Check service status, policy and modes">
@@ -97,9 +101,11 @@ Available from v0.0.51. **Changing sources interrupts the proxy.** Make sure you
 
 By default, only IPv4 TCP and DNS on `lan` are captured. The router itself, other interfaces and IPv6 are excluded. Note current settings first. **Save & apply** can briefly interrupt connections.
 
+Under **Devices → Interception**, [set up TUN, dual stack or guest networks](/en/other/oixclash-network#tun). Backups do not migrate the interception mode or guest interfaces. For browser STUN requests, see [WebRTC leak protection](/en/other/oixclash-network#webrtc).
+
 - **Devices:** Find a device by name or IP and choose Direct to exclude it. Verify the filter before bulk changes: matching offline devices are included.
 - **Proxy mode:** Use Rule for everyday traffic. In account mode, [edit account rules](/en/other/oixclash-rules) if needed. Global does not include excluded devices. Direct keeps DNS settings active. Turn off the main switch to stop capture.
-- **DNS mode:** Redir-Host returns real addresses by default. For Fake-IP, install the [packages for your firewall](#firewall) and enable UDP forwarding first. Reconnect devices or clear their DNS cache after applying.
+- **DNS mode:** Redir-Host returns real addresses by default. For Fake-IP in Standard mode, install the [packages for your firewall](#firewall) and enable UDP forwarding first. TUN enables UDP automatically. Reconnect devices or clear their DNS cache after applying.
 - **Custom DNS:** Enter one to four comma-separated addresses per group. Use HTTPS URLs with a path for proxy DNS. Direct DNS also accepts IPv4 or IPv4:port.
 - **IPv6 bypass protection:** Enabling this blocks access to external IPv6-only services for affected devices. It does not proxy IPv6. Device exceptions match by MAC address.
 
@@ -113,6 +119,6 @@ Export saved settings under **Backups**. Portable backups retain device policies
 2. **Core:** Select **Check for core updates → Download & install core**. Use the rollback option if a backup is available. The reverted build will not be silently reinstalled.
 3. In account mode, **Update nodes** only refreshes nodes, groups and rules. Use it after changing personal node filters on the website.
 
-Silent automatic updates are on by default, even when the proxy is off. Installation is attempted only between 02:00 and 05:00 router time when combined LAN upload and download averages below 64 KiB/s in each of five consecutive minutes. It waits if the panel is in use or traffic cannot be checked. Clear the option to keep notifications but require manual installation.
+Silent automatic updates are on by default, even when the proxy is off. Between 02:00 and 05:00 router time, combined upload and download across the main LAN and all managed guest networks must average below 64 KiB/s in each of five consecutive minutes. The router checks again after downloading. Panel activity, missing traffic data or a change of interfaces postpones installation. Turn the option off to keep notifications but require manual confirmation.
 
 **Sign out before rolling back the plugin** to avoid accidental use of personal data. Upload the retained older script as `/tmp/oixclash-old.sh` and run `sh /tmp/oixclash-old.sh rollback`. Keep signature checks enabled. Sign in again, verify plan support, enable manually and [test the connection](#status).

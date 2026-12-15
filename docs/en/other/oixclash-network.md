@@ -1,22 +1,59 @@
-# oixClash on Merlin: traffic capture, DNS and node selection {#oixclash-network}
+# oixClash: traffic capture, DNS and node selection {#oixclash-network}
 
-For LuCI, see [OpenWrt devices and networking](/en/other/oixclash-openwrt#network).
+OpenWrt and Merlin default to Standard mode, which captures only main-LAN IPv4 traffic. To proxy IPv6 or include guest networks, see [TUN settings](#tun). For browser STUN requests, see [WebRTC leak protection](#webrtc).
 
 ## Switch modes and verify LAN capture {#capture-mode}
 
-Under **运行** (Run), turn on **开启** (Enable). Wait for the service to resume. Open **运行 → 主策略 → 切换节点** (Run → Main policy → Switch nodes). In MetaCubeXD go to **Config → Core Config → Running Mode** and choose **Rule**, **Global** or **Direct**. Use Rule for per-site routing. Revisit a site from an included device and find its new record by device IP or hostname in **Connections** to check the exit.
+Proxy mode determines how the core routes requests. Interception determines which traffic reaches the core. Choose Rule for per-site routing. Even Global mode does not override device exclusions.
 
-This plugin uses the router firewall to capture LAN traffic and generates a profile with TUN off. Devices can use it through their gateway without setting a system proxy or enabling TUN in the dashboard. If a request is missing, check device policies, the gateway, common ports and the mainland IP bypass option.
+- **OpenWrt:** Choose the proxy mode on the [Overview page](/en/other/oixclash-openwrt#network), then save and apply.
+- **Merlin:** Under **运行** (Run), turn on **开启** (Enable). Wait for the service to resume. Open **运行 → 主策略 → 切换节点** (Run → Main policy → Switch nodes). In MetaCubeXD go to **Config → Core Config → Running Mode** and choose **Rule**, **Global** or **Direct**.
 
-**高级设置 → 大陆 IP 直连** (Advanced settings → Direct mainland IPs) is on by default. Apart from exceptions such as Play Store connections, the router forwards these requests without sending them through the core. Neither Global mode nor account rules apply to them. To send them through the core, clear the option, save and test a new connection.
+Revisit a site from a managed device. Filter [Live connections](/en/other/oixclash#connections) by device IP or domain to check the outbound. If a request is missing, check device policies and the default gateway. You do not need to configure a system proxy on each device or enable TUN separately in MetaCubeXD.
+
+On Merlin, **高级设置 → 大陆 IP 直连** (Advanced settings → Direct mainland IPs) is on by default and matches only IPv4. Apart from exceptions such as Play Store connections, the router forwards these requests without sending them through the core. Neither Global mode nor account rules apply to them. To send them through the core, clear the option, save and test a new connection.
 
 ### Block IPv6 bypass {#ipv6-bypass}
 
-This option is off by default. **Affected devices lose access to external IPv6-only services when it is on.** Devices set to direct by MAC address are exempt. IPv6 rules cannot distinguish devices by IPv4 address, so use MAC addresses for per-device settings.
+Standard and TUN · IPv4 do not proxy IPv6. Blocking IPv6 bypass is off by default and cannot be combined with dual-stack interception. **Affected devices lose access to external IPv6-only services when it is on.** Devices set to direct by MAC address are exempt. IPv6 rules cannot distinguish devices by IPv4 address, so use MAC addresses for per-device settings.
 
-To keep IPv6 enabled on the router, select **高级设置 → 阻止 IPv6 绕过** (Advanced settings → Block IPv6 bypass), then **保存并应用** (Save and apply). Check status for rule errors, disconnect and reconnect the device to the network and verify IPv4 capture with a new connection. This blocks external IPv6 connections rather than proxying them.
+On OpenWrt, select **Devices → Block IPv6 bypass**. On Merlin, select **高级设置 → 阻止 IPv6 绕过** (Advanced settings → Block IPv6 bypass). Save and apply. Check status for rule errors, disconnect and reconnect the device to the network and verify IPv4 capture with a new connection. This blocks external IPv6 connections rather than proxying them.
+
+## Enable TUN, dual-stack IPv6 and guest networks {#tun}
+
+[Check both versions](/en/other/oixclash#updates) and verify the main LAN works first. **Switching interception restarts the core and interrupts connections.** Back up your settings and work from a main-LAN device.
+
+- **Standard** (标准模式): captures IPv4 TCP and DNS on the main LAN only. UDP is optional.
+- **TUN · IPv4**: captures IPv4 TCP, UDP and DNS on the main LAN and selected guest networks.
+- **Dual stack**: adds IPv6 TCP, UDP and DNS on those networks. Choose **TUN · Dual stack** on OpenWrt or **TUN · IPv4 + IPv6** on Merlin.
+
+TUN requires a working `/dev/net/tun`, full iproute2 (`ip-full` on OpenWrt), IPv4 forwarding, policy routing and firewall support. It enables UDP automatically without Standard mode’s TPROXY requirement. Dual stack also needs IPv6 forwarding, an IPv6 default route, a valid IPv6 address on each managed interface, IPv6 firewall support and IPv6 NAT. The plugin does not install these dependencies for you.
+
+1. On **OpenWrt**, open **Services → oixClash → Devices → Interception**. On **Merlin**, expand **高级设置 → 接管方式** (Advanced settings → Interception). Before choosing dual stack, replace individual IPv4 addresses in both proxy and direct lists with MAC addresses and turn off IPv6 bypass blocking.
+2. Leave **Guest interfaces** (访客网接口) blank for the main LAN only. **Include only networks already allowed online and isolated by the firmware.** Enter up to three active bridge or VLAN device names, each with its own private IPv4 address. Separate names with spaces, e.g. `br-guest br-iot` on OpenWrt or `br1 br2` on Merlin. Do not enter SSIDs, logical network names, uplinks or bridge members.
+3. Save and apply. On OpenWrt, confirming a TUN or guest change starts the service. On Merlin, turn on **开启** (Enable) too. Check status and test from the main LAN and each selected guest network. Test IPv6 separately for dual stack. Confirm guests still cannot access protected LAN resources.
+
+Guests share the main LAN’s device policies. The plugin does not create guest networks or capture the router’s own traffic or unselected networks. The core now sends the selected traffic, so retest access restrictions, parental controls and multi-WAN policies. On Merlin, the common-port, QUIC and mainland IP settings still apply.
+
+### If applying fails or you want to return to Standard {#tun-recovery}
+
+- Missing capabilities prevent the change without replacing saved settings. If the trial fails, the plugin reverts the change and attempts to restore the previous service. Verify recovery before retrying.
+- On OpenWrt, use **Check TUN routing** and reconnect with saved settings if needed. On Merlin, **重建接管规则** (Rebuild capture rules) restarts the service if it detects faulty TUN rules.
+- Choose **Standard** and review the UDP switch before saving. If OpenWrt lacks Standard mode UDP components, switch back to Redir-Host and turn off UDP forwarding. Backups do not migrate interception mode or guest interfaces. Select them again on a replacement router.
+
+## WebRTC leak protection {#webrtc}
+
+Off by default. **If the firewall cannot identify STUN, compatibility mode restricts public UDP for the affected IP family. This can disrupt games, calls and QUIC.** To restore normal behavior, turn the option off and save.
+
+1. Verify that the browser’s device uses the proxy. Use MAC addresses for individual devices in both the proxy and direct lists.
+2. Enable **Devices → WebRTC leak protection** on OpenWrt or **高级设置 → WebRTC 防泄漏** on Merlin. Save and apply. Check status for active public UDP STUN blocking, compatibility mode or an inactive warning.
+3. End active calls, reopen the browser and repeat the WebRTC Leak Test. If the website itself still shows your ISP address, check routing rules and IPv6 interception separately.
+
+This does not disable browser WebRTC or hide local interface addresses. It does not protect direct devices, the router itself or traffic while the service is stopped.
 
 ## Set DNS on this router {#configure-dns}
+
+For OpenWrt, follow the [LuCI DNS steps](/en/other/oixclash-openwrt#network). The steps below are for Merlin.
 
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-dns-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="Custom direct and proxy DNS fields and the Merlin save button">
@@ -31,6 +68,8 @@ To keep IPv6 enabled on the router, select **高级设置 → 阻止 IPv6 绕过
 4. To restore the subscription’s DNS, clear **使用自定义 DNS** and save. The router retains your entries for later use.
 
 ## Choose a node, policy group or relay entry {#routing}
+
+On both platforms, [Network tools → Nodes & policies](/en/other/oixclash#tools) lets you switch nodes in manual groups without opening the dashboard. The steps below use MetaCubeXD on Merlin.
 
 <figure class="guide-figure">
   <a href="/illustrations/metacubexd-groups-en.svg?v=20261127-5" target="_blank" rel="noopener" aria-label="Choose a node in the MetaCubeXD dashboard opened by oixClash">

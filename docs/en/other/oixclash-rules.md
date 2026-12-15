@@ -8,6 +8,8 @@ From oixClash 0.0.2, **自定义规则** (Custom Rules) edits the same [account 
 
 On [OpenWrt](/en/other/oixclash-openwrt#network), select **Custom rules** at the top of LuCI. You can expand the editor on desktop. On [Merlin](/en/other/oixclash-merlin), expand **高级设置 · 代理、DNS 与规则** (Advanced settings). The illustration shows Merlin. Team tokens cannot edit personal account rules. Independent subscriptions do not sync account rules.
 
+Using an independent subscription? Open [Local priority rules](/en/other/oixclash-subscriptions#local-rules) on that profile instead. The account editor below does not change independent profiles.
+
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-rules-en.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="oixClash · Read and save shared account rules">
     <img src="/illustrations/oixclash-rules-en.svg?v=20261127-4" alt="oixClash · Read and save shared account rules" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">

@@ -10,7 +10,7 @@
 
 ### 检查防火墙与依赖 {#firewall}
 
-| 防火墙 | 默认 TCP 和 DNS 所需组件 | UDP 转发或 Fake-IP 另需 |
+| 防火墙 | 默认 TCP 和 DNS 所需组件 | 标准模式下 UDP 转发或 Fake-IP 另需 |
 | --- | --- | --- |
 | firewall4（22.03 起常见） | `fw4`、`nft` | `ip-full`、`kmod-nft-tproxy` |
 | firewall3（v0.0.51 起支持，仅 opkg，按 21.02.7 适配） | `fw3`、1.8 legacy 版 `iptables` 和 `iptables-restore`、`iptables-mod-extra` | `ip-full`、`iptables-mod-tproxy` |
@@ -80,11 +80,15 @@ sh /tmp/oixclash-openwrt.sh
 - **更新**：远程订阅默认每日更新，仅运行中的当前来源会自动刷新。失败时保留上次保存的配置，也可点「更新订阅」。本地文件需重新导入
 - **切回账号**：先停用服务，点「切回 oixCloud」再登录。独立订阅不使用账号套餐、节点筛选或账号规则同步，设置备份不包含订阅地址和节点凭据
 
+v0.0.52 起，配套内核支持[筛选和合并订阅](/other/oixclash-subscriptions#merge)、[本机优先规则](/other/oixclash-subscriptions#local-rules)和[远程规则集](/other/oixclash-subscriptions#remote-rules)。远程规则集需单独绑定，不会自动加载第三方 YAML 引用的提供器
+
 ## 检查连接和主策略 {#status}
 
 1. 在「运行状态」确认内核运行中，点「主策略」或「切换节点」选节点，再点「测试连接」
 2. 用主局域网设备分别打开直连和代理网站。直连模式不测代理延迟，主策略不是手动选择组时，单项测速不可用不等于断网
-3. 账号模式下，套餐进度条表示剩余额度。下方 60 秒图表统计局域网接口流量，包含直连流量，不是套餐账单
+3. 账号模式下，套餐进度条表示剩余额度。下方 60 秒图表统计主网与已接管访客网接口的流量，包含直连流量，不是套餐账单
+
+顶部的[网络工具](/other/oixclash#tools)可以测速、[不切换节点检测流媒体](/other/oixclash#streaming)，也能按设备[查看实时连接](/other/oixclash#connections)
 
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-openwrt-status-zh.svg?v=20261214" target="_blank" rel="noopener" aria-label="核对运行状态、主策略与模式">
@@ -97,9 +101,11 @@ sh /tmp/oixclash-openwrt.sh
 
 默认仅接管主网络 `lan` 的 IPv4 TCP 和 DNS，不代理路由器自身、其他接口或 IPv6。修改前记下原设置，点「保存并应用」时可能短暂中断连接
 
+在「设备管理 → 接管方式」可[开启 TUN、双栈或访客网](/other/oixclash-network#tun)。接管方式与访客接口不随备份迁移。浏览器暴露公网地址时，请另查 [WebRTC 防泄漏](/other/oixclash-network#webrtc)
+
 - **设备管理**：按名称或 IP 查找设备，选「直连」可让该设备不经代理。批量操作会影响当前筛选结果中的离线设备，请先核对范围
 - **代理模式**：日常选「规则」，账号模式下可[编辑账号规则](/other/oixclash-rules)。全局模式不接管已排除的设备。「直连」仍保留 DNS 等设置，要停止接管请关闭总开关
-- **DNS 模式**：默认 Redir-Host 返回真实地址。使用 Fake-IP 前，按[防火墙类型](#firewall)安装对应组件，并开启 UDP 转发。应用后重连设备或清理 DNS 缓存
+- **DNS 模式**：默认 Redir-Host 返回真实地址。在标准模式使用 Fake-IP 前，按[防火墙类型](#firewall)安装对应组件，并开启 UDP 转发；TUN 会自动开启 UDP。应用后重连设备或清理 DNS 缓存
 - **自定义 DNS**：每组填 1–4 个地址，用逗号分隔。代理组用带路径的 HTTPS 地址，直连组也可填 IPv4 或 IPv4:端口
 - **IPv6 防绕过**：开启后受影响设备不能访问外部纯 IPv6 服务，并非代理 IPv6。设备例外按 MAC 匹配
 
@@ -113,6 +119,6 @@ sh /tmp/oixclash-openwrt.sh
 2. **更新内核**：「检查内核更新 → 下载并安装内核」。有备份时可「回退内核」，回退的构建不会再被静默装回
 3. **更新节点**：账号模式下只同步节点、策略组和规则，不改变插件或内核版本。网页修改个人节点筛选后也要更新节点
 
-「静默自动更新」默认开启，关闭代理不等于关闭自动更新。按路由器当地时间，只有在 02:00–05:00 且主局域网连续 5 分钟每分钟平均上下行合计都低于 64 KiB/s 时才尝试安装。正在操作面板或无法确认流量时会暂缓。取消勾选后仍会检查并提醒，安装需手动确认
+「静默自动更新」默认开启，关闭代理不等于关闭自动更新。仅在路由器当地时间 02:00–05:00，主网和已接管访客网的上下行流量合计连续 5 分钟每分钟平均都低于 64 KiB/s 时才尝试安装，下载后还会复查。正在操作面板、接口变化或流量未知时暂缓。取消勾选后仍会检查并提醒，安装需手动确认
 
 **回退旧插件前先退出登录**，否则旧版可能改用个人流量。将保留的旧版安装脚本上传为 `/tmp/oixclash-old.sh`，执行 `sh /tmp/oixclash-old.sh rollback`。不要关闭签名校验。回退后重新登录，确认版本支持所需套餐，再手动启用并[验证连接](#status)
