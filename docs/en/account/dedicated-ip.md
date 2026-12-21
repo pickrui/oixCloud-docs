@@ -57,17 +57,21 @@ When the plan expires, dedicated-IP use pauses and the address stays assigned un
 
 ### Auto-renewal {#ip-auto-renewal}
 
+The table below applies once billing switches to renewal at expiry. If [clause 1.9 of the Terms of Service](https://oixcloud.com/tos#section-tos-dedicated-ip) still lists an earlier billing window, top up or turn off auto-renewal before that window starts.
+
 | Item | Rule |
 | --- | --- |
-| Attempt window | Within 24 hours before IP expiry |
+| First attempt | At IP expiry, with no early charge |
 | Extension | 30 days; the system does not automatically increase billed months |
 | Charge conditions | An active plan, enough available funds for rent and any [deposit](#ip-deposit) top-up, and a node providing normal service; rent uses the current product price |
-| Conditions not met | Charges pause, the setting stays on, and retries continue until expiry |
+| Conditions not met | Auto-renewal stays on. The system retries before reclaiming the IP |
 
-::: warning Check the renewal result before expiry
-Expand the node card's IP list and enable **Auto Renewal** beside the address. Enabling it does not charge immediately; disabling it leaves the current expiry unchanged. The IP and plan renew separately, with no funds reserved for plan renewal. Check funds and renewal results for both.
+::: warning Check your balance before expiry
+Expand the node card's IP list and enable **Auto Renewal** beside the address. Enabling it does not trigger a charge. Disabling it leaves the current expiry unchanged. If the plan and IP expire together, the system processes the plan first, then checks the IP. They are billed separately and no funds are reserved. Keep enough funds for both renewals and any deposit top-up.
 
-After expiry, renewal is attempted once more before reclaim. During node maintenance, renewal charges pause and the address stays visible with a maintenance label. An IP expiring during maintenance is held for up to 14 days, with a notification. Renewal is attempted when the node recovers; the IP is reclaimed if renewal fails or maintenance lasts beyond that grace period.
+If renewal fails, check your balance and plan status promptly. To stop retries, turn off auto-renewal on the website while you still hold the IP. This prevents a charge when you add funds or the node returns to service.
+
+During node maintenance, renewal charges pause and the address stays visible with a maintenance label. An IP expiring during maintenance is held for up to 14 days, with a notification. Renewal is attempted when the node recovers; the IP is reclaimed if renewal fails or maintenance lasts beyond that grace period.
 :::
 
 ### Deposit and abuse fees {#ip-deposit}
