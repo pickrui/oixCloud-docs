@@ -28,6 +28,10 @@
     "targets": ["/account/subscriptions.html"]
   },
   {
+    "terms": ["oixFlow Bundle ID", "自签包名", "provisioning profile"],
+    "targets": ["/oixflow/connect.html#bundle-id"]
+  },
+  {
     "terms": ["oixFlow 自签 IPA", "oixFlow self-signing"],
     "targets": ["/oixflow/connect.html"]
   },

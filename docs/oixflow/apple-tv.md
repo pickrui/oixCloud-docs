@@ -13,8 +13,9 @@ Apple TV 需要 tvOS 18.0 或更高版本，用于发布账户与配置的 iPhon
 ### 自签安装电视版 {#self-sign}
 
 1. 从[软件中心](https://oixcloud.com/client#apple)下载 Apple TV 专用的 `oixFlow-TV.ipa`，导入支持 tvOS 的签名工具。续签前保留原 App，沿用原签名团队、两个包名和应用组
-2. 选择自己的有效证书，保留 VPN 扩展。为主 App 和扩展分别选择匹配各自 Bundle ID 且支持 Packet Tunnel 的 tvOS 描述文件。**两者必须获准使用同一个 App Group（应用组）**
-3. 点「签名」，再安装到 Apple TV。已有旧版时覆盖安装，若提示先卸载，请暂停并核对签名设置。首次连接时允许添加 VPN 配置
+2. 选中自己的有效证书，打开 **tvOS 描述文件**详情。把主 App 的 Bundle ID 填入 oixFlow 的包名栏，保留 VPN 扩展，核对扩展自己的 Bundle ID 和描述文件。只有一个输入框时，填主 App 的包名，确认工具能为扩展单独匹配描述文件。[查看完整 App ID 与包名的对照示例](./connect#bundle-id)
+3. 确认两份 tvOS 描述文件都允许 Packet Tunnel，且**主 App 和 VPN 扩展获准使用同一个 App Group（应用组）**。缺少任一权限时先更换匹配的描述文件
+4. 点「签名」，再安装到 Apple TV。已有自签版时覆盖安装，若提示先卸载，请暂停并核对签名设置。首次连接时允许添加 VPN 配置
 
 若签名不支持 iCloud，请使用下文的手动导入方式。没有合适的签名时，也可在兼容的 tvOS 第三方 App 中[导入订阅](/start/quick-start#import-subscription)，并核对 [Fusion 节点的 DNS 设置](/account/subscriptions#fusion-dns)
 

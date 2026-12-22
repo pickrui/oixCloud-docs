@@ -16,9 +16,29 @@ oixFlow removed Sign in with Apple in version 1.0 (37). If you previously used o
 
 **Before you update or renew a signature, keep the installed app and [back up your routing configuration](./sync#configuration-history).** Save subscription details, node files and script sources separately. Record DNS and other settings. Use the original signing team, the same Bundle IDs for the app and VPN extension, and the existing App Group. Turn off options that randomize IDs or remove extensions. If asked to uninstall, stop and check the signing settings.
 
-1. In the Software Center, select **Download IPA for self-signing** for iPhone / iPad. Select **Import** in your signing tool and choose `oixFlow.ipa`.
-2. Choose your valid certificate and **keep the VPN extension**. Give the app and the VPN extension separate provisioning profiles. Each profile must match the corresponding Bundle ID and allow Packet Tunnel. Use the same [App Group](https://developer.apple.com/documentation/xcode/configuring-app-groups) for both so that the VPN extension can read automation scripts.
-3. Select **Sign**, then **Install**. Install over the existing app. If you see a second icon, keep the original app and check the Bundle IDs.
+#### Which Bundle ID should I use for self-signing? {#bundle-id}
+
+Select your valid signing certificate in the signing tool and open the provisioning profile details. **The app and VPN extension have different Bundle IDs.** If the tool assigns them automatically, check both before signing.
+
+- **Main app** — Copy the `Bundle ID` from the app’s provisioning profile into the oixFlow Bundle ID field. If there is only one field, use the main app’s ID and check that the tool assigns a separate profile to the VPN extension.
+- **VPN extension** — Keep the extension and check its own profile and Bundle ID in the extension settings. Both profiles must allow Packet Tunnel under Network Extensions.
+
+If the tool also lists a widget or Apple Watch app, each one you keep needs its own Bundle ID and provisioning profile. Do not reuse the VPN profile or remove all extensions to skip these items.
+
+If you only see the full `application-identifier`, remove the [App ID prefix](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles) and the first dot. These are examples only. Use the values in your own profiles.
+
+| Target | application-identifier in the profile | Bundle ID to enter |
+| --- | --- | --- |
+| Main app | `ABCDE12345.com.example.flow` | `com.example.flow` |
+| VPN extension | `ABCDE12345.com.example.flow.NetworkExtension` | `com.example.flow.NetworkExtension` |
+
+If the field already says `Bundle ID`, keep the initial `com.`. If you only see a certificate name or a wildcard (`*`), or the extension profile is missing, obtain matching profiles first. Avoid guessing the extension suffix or entering the same ID twice. Never share private keys, passwords or complete provisioning profiles.
+
+#### Sign, install and verify {#sign-install}
+
+1. In the [Software Center](https://oixcloud.com/client#apple), select **Download IPA for self-signing** for iPhone / iPad. Select **Import** in your signing tool and choose `oixFlow.ipa`.
+2. [Check both IDs and profiles](#bundle-id) and **keep the VPN extension**. Give the app and extension the same [App Group](https://developer.apple.com/documentation/xcode/configuring-app-groups) when possible so that the VPN extension can read automation scripts.
+3. Select **Sign**, then **Install**. Install over your existing self-signed copy. If you see a second icon, keep the original app and check the Bundle IDs.
 4. If prompted, enable **Settings → Privacy & Security → [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)**, restart and confirm. Open oixFlow and allow it to add a VPN configuration on first connection.
 5. Quit and reopen oixFlow. Check your nodes, modules, scripts, individual DNS settings and Configuration History. If the issue only occurs after a device restart, restart, unlock and check again.
 

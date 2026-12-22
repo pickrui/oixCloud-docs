@@ -13,8 +13,9 @@ Apple TV requires tvOS 18.0 or later, and the iPhone / iPad publishing the accou
 ### Sign and install the TV app {#self-sign}
 
 1. Download `oixFlow-TV.ipa` for Apple TV from the [Software Center](https://oixcloud.com/client#apple) and import it into a tvOS signing tool. For renewals, keep the installed app and reuse the signing team, both Bundle IDs and the existing App Group.
-2. Choose your valid certificate and keep the VPN extension. Choose separate tvOS profiles that match the respective Bundle IDs and allow Packet Tunnel. **Both the app and its extension must be entitled to the same App Group.**
-3. Select **Sign**, then install on Apple TV. Install over the existing app. If prompted to uninstall, stop and check your signing settings. Allow the VPN configuration on first connection.
+2. Select your valid certificate and open the **tvOS provisioning profiles**. Enter the main app’s Bundle ID for oixFlow. Keep the VPN extension and check its own Bundle ID and profile. If there is only one field, enter the main app’s ID and check that the tool assigns a separate extension profile. [See examples of full App IDs and Bundle IDs](./connect#bundle-id).
+3. Check that both tvOS profiles allow Packet Tunnel and **both targets are entitled to the same App Group**. If either capability is missing, obtain matching profiles before signing.
+4. Select **Sign**, then install on Apple TV. Install over your existing self-signed copy. If prompted to uninstall, stop and check your signing settings. Allow the VPN configuration on first connection.
 
 If the signature lacks iCloud support, use manual import below. Without a suitable signature you can also [import a subscription](/en/start/quick-start#import-subscription) in a compatible third-party tvOS app and check [DNS for Fusion nodes](/en/account/subscriptions#fusion-dns).
 

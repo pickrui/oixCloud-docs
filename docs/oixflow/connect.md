@@ -16,9 +16,29 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 
 **升级或续签时，请保留旧 App，先[备份分流配置](./sync#configuration-history)，另存订阅、节点和脚本源文件，并记录 DNS 与其他设置**。沿用原签名团队、主 App 和 VPN 扩展各自的包名（Bundle ID）及原有的 App Group，关闭随机修改包名和「移除扩展」选项。若工具要求先卸载，请暂停并核对签名设置
 
-1. 在软件中心选择 iPhone / iPad 版「下载自签 IPA」，打开自签工具，点「导入」并选中 `oixFlow.ipa`
-2. 选择自己的有效证书，**保留 VPN 扩展**。主 App 和扩展分别选用匹配各自包名、支持 Packet Tunnel 的描述文件。建议两者共用同一个 [App Group（应用组）](https://developer.apple.com/documentation/xcode/configuring-app-groups)，以便 VPN 扩展读取自动化脚本
-3. 点「签名」，完成后点「安装」。已有旧版时直接覆盖安装，看到第二个图标请先核对包名，保留原 App
+#### 自签包名（Bundle ID）填哪个？ {#bundle-id}
+
+在签名工具中选中自己的有效证书，打开「描述文件」（Provisioning Profile）详情。**主 App 和 VPN 扩展各用一个包名**。如果工具已自动匹配，核对下面两项即可
+
+- **主 App**：在主 App 的描述文件里找到 `Bundle ID`，原样填入 oixFlow 的「包名」栏。只有一个包名输入框时，先填这一项，再确认工具会为 VPN 扩展单独匹配描述文件
+- **VPN 扩展**：保留扩展，在扩展设置中核对它自己的描述文件和包名。两份描述文件都要允许 Network Extensions 中的 Packet Tunnel
+
+如果工具还列出小组件或 Apple Watch App，保留的每一项也需要各自的包名和描述文件。不要套用 VPN 扩展的描述文件，也不要为跳过这些项目而移除所有扩展
+
+如果详情只显示完整的 `application-identifier`，去掉第一个点及其前面的 [App ID 前缀](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)。下表只演示读法，请以自己的描述文件为准
+
+| 签名对象 | 描述文件中的 application-identifier | 填入 Bundle ID |
+| --- | --- | --- |
+| 主 App | `ABCDE12345.com.example.flow` | `com.example.flow` |
+| VPN 扩展 | `ABCDE12345.com.example.flow.NetworkExtension` | `com.example.flow.NetworkExtension` |
+
+已经显示 `Bundle ID` 时保留开头的 `com.`。如果只看到证书名称、通配符 `*`，或缺少扩展描述文件，请先取得匹配的描述文件。不要猜扩展后缀或把主 App 的包名填两次。请勿向他人发送证书私钥、密码或完整描述文件
+
+#### 签名、安装与检查 {#sign-install}
+
+1. 在[软件中心](https://oixcloud.com/client#apple)选择 iPhone / iPad 版「下载自签 IPA」，打开自签工具，点「导入」并选中 `oixFlow.ipa`
+2. 按[上面的示例](#bundle-id)核对两个包名和描述文件，**保留 VPN 扩展**。建议让主 App 和扩展共用同一个 [App Group（应用组）](https://developer.apple.com/documentation/xcode/configuring-app-groups)，以便 VPN 扩展读取自动化脚本
+3. 点「签名」，完成后点「安装」。已有自签版时直接覆盖安装，看到第二个图标请先核对包名，保留原 App
 4. 如系统提示，打开「设置 → 隐私与安全性 → [开发者模式](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)」，重启后确认。打开 oixFlow，首次连接时允许添加 VPN 配置
 5. 退出并重新打开 oixFlow，核对节点、模块、脚本、DNS 各项设置和「配置历史」。如重启后才出现异常，请重启设备、解锁后再检查一次
 
