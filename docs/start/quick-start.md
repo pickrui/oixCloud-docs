@@ -44,6 +44,8 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 
 **想用 Fusion？** [Surge Mac](/other/surge#native-fusion) 和 iPhone、iPad、Apple TV 上的兼容第三方 App 可获取[部分 Fusion 节点](/account/nodes#fusion-access)。使用 Shadowrocket 的「通用订阅」或只导入「节点列表」时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作。更新后只看到 Fusion，想同时保留 Edge 或家宽时，先[预览并调整筛选](/account/subscriptions#preview-client)
 
+仅在 **Shadowrocket** 中启用 **oix DNS 模块** 后，才需要[将延迟测试方法从 ICMP 改为 CONNECT](/account/subscriptions#shadowrocket-connect)
+
 <figure class="guide-figure">
   <a href="/illustrations/account-dashboard-subscription-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="在用户中心选中 Clash / Stash，复制完整配置">
     <img src="/illustrations/account-dashboard-subscription-zh.svg?v=20261213-1" alt="在用户中心选中 Clash / Stash，复制完整配置" width="1120" height="975" loading="lazy">

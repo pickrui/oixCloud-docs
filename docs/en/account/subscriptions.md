@@ -42,6 +42,13 @@ The DNS module appears only if your plan includes Fusion and a module is availab
 
 This DNS setting in third-party apps applies only to managed Fusion domains. The app may query both encrypted and plaintext DNS servers in parallel for these domains. Not every lookup is encrypted.
 
+### Shadowrocket connectivity tests with the oix DNS module {#shadowrocket-connect}
+
+If you enable the **oix DNS module** (listed as **oixCloud DNS**) in Shadowrocket, the default **ICMP** method cannot test nodes in bulk. Switch to **CONNECT** after enabling the module. If the module is off, leave your settings unchanged.
+
+1. Open **Settings** and set the ping method to **CONNECT**. Pressing and holding **Connectivity Test** on the Home tab changes the method for one test only.
+2. Go back to **Home** and tap **Connectivity Test**. Reachable nodes show their latency in milliseconds (ms).
+
 ## A node appears in the website’s node list but is missing from the client’s proxy list {#missing-nodes}
 
 1. Search for the node in your account’s [node list](https://oixcloud.com/user/node). If it is missing there too, check the active plan and the lines it includes.

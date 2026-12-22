@@ -44,6 +44,8 @@ Invited members should [import the team subscription](/en/account/team#import). 
 
 **Want to use Fusion?** [Surge Mac](/en/other/surge#native-fusion) and compatible third-party apps on iPhone, iPad and Apple TV can receive [some Fusion nodes](/en/account/nodes#fusion-access). If you use Shadowrocket’s **Universal Subscription** or import only a **Node List**, follow the [DNS steps for your app](/en/account/subscriptions#fusion-dns). If you see only Fusion and want to keep Edge or Home ISP too, [preview and adjust your filters](/en/account/subscriptions#preview-client).
 
+In **Shadowrocket**, [change the ping method from ICMP to CONNECT](/en/account/subscriptions#shadowrocket-connect) only if you enable the **oix DNS module**.
+
 <figure class="guide-figure">
   <a href="/illustrations/account-dashboard-subscription-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Select Clash / Stash in the User Center and copy the full profile">
     <img src="/illustrations/account-dashboard-subscription-en.svg?v=20261213-1" alt="Select Clash / Stash in the User Center and copy the full profile" width="1120" height="1100" loading="lazy">

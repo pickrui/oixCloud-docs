@@ -4,6 +4,10 @@
     "targets": ["/account/receipts.html"]
   },
   {
+    "terms": ["Shadowrocket oix DNS", "Shadowrocket 批量测速", "延迟测试方法", "Shadowrocket CONNECT", "Shadowrocket ping method", "Shadowrocket Connectivity Test"],
+    "targets": ["/account/subscriptions.html#shadowrocket-connect"]
+  },
+  {
     "terms": ["可选项参数", "Optional Parameters", "mihomo=true"],
     "targets": ["/account/subscriptions.html"]
   },

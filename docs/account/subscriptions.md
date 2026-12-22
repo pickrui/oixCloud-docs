@@ -42,6 +42,13 @@ DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示。�
 
 第三方 App 的这项 DNS 设置仅用于 Fusion 托管域名。解析这些域名时，客户端可能同时向加密和明文 DNS 服务器发起查询，并非所有查询都经过加密
 
+### Shadowrocket 启用 oix DNS 模块后的测速设置 {#shadowrocket-connect}
+
+在 Shadowrocket 中启用 **oix DNS 模块**（模块名为 **oixCloud DNS**）后，默认的 **ICMP** 无法批量测速，请先改用 **CONNECT**。未启用该模块时无需更改
+
+1. 打开「设置 → 延迟测试方法」，选择 **CONNECT**。长按首页的「连通性测试」只会临时切换一次
+2. 回到首页，点「连通性测试」。可用节点旁会显示以毫秒（ms）为单位的延迟
+
 ## 网站节点列表能看到的节点，在客户端代理列表里找不到 {#missing-nodes}
 
 1. 在 [节点列表](https://oixcloud.com/user/node) 确认当前账户能看到目标节点。网站也找不到时，先核对已激活套餐和线路权限
