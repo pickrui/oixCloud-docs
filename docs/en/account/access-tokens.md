@@ -34,11 +34,11 @@ Regenerating also sends an alert by email and, if linked, Telegram. Expired toke
 
 ## Disable client email/password sign-in {#token-only}
 
-1. Confirm that the clients you need support Google or Apple sign-in, or prepare an [Access Token](#manual-token).
+1. Confirm that the clients you need support Google sign-in, or prepare an [Access Token](#manual-token).
 2. On [Access Token Management](https://oixcloud.com/user/token), expand **Client sign-in and security tips**, enable **Disable email/password sign-in for clients**, and wait for the saved confirmation.
-3. Client/API email/password sign-in is then rejected. Signed-in devices, existing Access Tokens, website sign-in and supported Google or Apple sign-in remain available.
+3. Client/API email/password sign-in is then rejected. Signed-in devices, existing Access Tokens, website sign-in and supported Google sign-in and legacy Apple sign-in remain available.
 
-While it is on, sign in to new devices with an Access Token or, where supported, Google or Apple; you do not need to turn the option off for a new device. Older pages may label this option **Access Token only**. Its actual scope is email/password sign-in.
+While it is on, sign in to new devices with an Access Token or, where supported, Google; you do not need to turn the option off for a new device. Older pages may label this option **Access Token only**. Its actual scope is email/password sign-in.
 
 <span id="停用设备或-token"></span>
 

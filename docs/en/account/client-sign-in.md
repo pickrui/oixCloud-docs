@@ -23,10 +23,9 @@ Choose a method offered on your device:
 
 - Email and password.
 - **Sign in with Google**, if the client offers it. See [Sign in to a client with Google](#google-client-login).
-- [Sign in with Apple](#apple-client-login) in supported oixFlow builds on iPhone or iPad.
-- An Access Token: [create one](/en/account/access-tokens#manual-token) on the website, then paste it into the client's Access Token field. Enter the token itself, not a subscription URL.
+- [Create a personal Access Token](/en/account/access-tokens#manual-token) or use your existing [team token](/en/account/team#token) directly. Paste the full token in **Access Token**. Subscription URLs do not work here.
 
-After signing in, select a plan and wait for managed nodes to load. Invited members [select their team on each device](/en/account/team#switch) using their own login, not the owner’s. On a new device, sign in again or paste your saved Access Token. You cannot copy a client sign-in credential from the website.
+With a team token, wait for nodes to load without choosing a plan. With a personal account, select a plan and wait for managed nodes to load. Invited members [select their team on each device](/en/account/team#switch) using their own login, not the owner’s. On a new device, sign in again or paste your saved Access Token. You cannot copy a client sign-in credential from the website.
 
 Maintained versions of oixFlow for iPhone/iPad, FlClash for oixCloud, macOS Helper, OpenClash with account integration and oixClash for Merlin offer Google sign-in. Apple TV [receives the account from an iPhone or iPad](/en/oixflow/apple-tv#approval). Linux Helper reads credentials from its [configuration file](/en/other/helper-linux).
 
@@ -67,7 +66,7 @@ Open [Access Token Management → Signed-in clients](https://oixcloud.com/user/t
 
 To sign out every device at once, [change your password](/en/account/security#change-password).
 
-## Sign in to oixFlow with Apple {#apple-client-login}
+## Sign in with Apple on older oixFlow builds {#apple-client-login}
 
 oixFlow removed this option in version 1.0 (37). If Apple was your only sign-in method, confirm access to the original account with email and password or an Access Token before updating or renewing your signature.
 

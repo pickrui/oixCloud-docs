@@ -39,6 +39,10 @@ Helper and FlClash for oixCloud have different requirements and packages.
 | 14 or later | `oixcloud-external-proxy-program-amd64` | Intel |
 | 12 / 13 | `oixcloud-external-proxy-program-legacy` | Universal: Apple Silicon and Intel |
 
+::: warning Upgrading from v0.1.6 or earlier
+The older updater and launcher cannot verify the new macOS Helper signature introduced in v0.1.7. Right-click the menu bar icon and quit Helper. **Signing out clears automatic port mappings.** Keep the original configuration path, device ID and data directory. Use the original installation method once with a fresh launcher ZIP, Homebrew upgrade or manual replacement before using the built-in updater again. See [migration steps](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#migrating-from-older-versions).
+:::
+
 Download the [public launcher ZIP](https://github.com/pickrui/oixcloud-external-proxy-program/archive/refs/heads/main.zip), extract it and run `启动 oixCloud.command`. The launcher selects the current release file for your OS and architecture. Alternatively, follow the [public installation guide](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/configuration.md#english) for Homebrew or manual installation. macOS 11 is unsupported. Legacy has not been fully verified on physical hardware. The current stable Surge Mac also requires macOS 12.0 or later; use the [Surge website](https://nssurge.com/) to download and the [official update feed](https://nssurge.com/mac/latest/appcast-signed.xml) to check its minimum OS.
 
 ## Install and sign in
@@ -112,7 +116,7 @@ For other apps and devices, see [Local ports and LAN access](/en/other/helper-ma
 | --- | --- |
 | Local configuration service not ready | Wait for sign-in/node retrieval; check port conflicts and Helper's operation feedback. |
 | Profile written but not switched | Select the generated profile in Surge and check capture settings. |
-| Older version fails in Global mode | Return to Rule mode and reapply in Surge, then update Helper. Adding ordinary DIRECT rules does not fix a loop in Global mode. |
+| Older version fails in Global mode | Return to Rule mode and reapply in Surge, then update Helper. For v0.1.6 or earlier, follow the migration steps above first. Adding ordinary DIRECT rules does not fix a loop in Global mode. |
 | DNS, TLS, certificate-time or captive-portal error | Follow the specific message, check DNS/time/network and complete network sign-in. Do not bypass HTTPS certificate validation. |
 | Token or plan restricted | Check account state, plan and credentials rather than assuming every error is a node outage. |
 

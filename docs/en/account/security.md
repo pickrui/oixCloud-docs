@@ -35,7 +35,7 @@ Before changing your password, confirm you can update the affected devices:
 3. Sign in to the website again if prompted and sign in again on the clients you still use. Create new Access Tokens where you need them, and update devices using the old main subscription URL.
 4. Add the Passkeys you still need again. With account sync enabled, check the resulting sign-in state on other devices and Apple TV.
 
-If client email/password sign-in is disabled, use an Access Token or, where supported, Google or Apple sign-in; see the [sign-in restriction guidance](/en/account/access-tokens#token-only). Also check each leaked item separately; personal subscription URLs and other items still need the actions in the table below.
+If client email/password sign-in is disabled, use an Access Token or, where supported, Google sign-in; see the [sign-in restriction guidance](/en/account/access-tokens#token-only). Also check each leaked item separately; personal subscription URLs and other items still need the actions in the table below.
 
 ## Add and manage Passkeys {#passkey}
 

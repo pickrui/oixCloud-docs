@@ -76,6 +76,22 @@
     "targets": ["/other/oixclash-subscriptions.html"]
   },
   {
+    "terms": ["oixClash IPv6 解析分流", "OpenWrt Fake-IP 过滤", "oixClash Direct IPv6 DNS", "OpenWrt Fake-IP filter"],
+    "targets": ["/other/oixclash-network.html"]
+  },
+  {
+    "terms": ["oixClash 运行日志", "oixClash 修复内核", "oixClash runtime logs", "oixClash repair core"],
+    "targets": ["/other/oixclash.html"]
+  },
+  {
+    "terms": ["oixClash 覆写模块", "oixClash 远程覆写", "oixClash override modules", "oixClash remote overrides"],
+    "targets": ["/other/oixclash-overrides.html"]
+  },
+  {
+    "terms": ["oixClash 绕过目标 IP", "订阅绕过 IP", "oixClash destination IP and port bypass", "Subscribe to a bypass list"],
+    "targets": ["/other/oixclash-bypass.html"]
+  },
+  {
     "terms": ["oixClash 流媒体检测", "oixClash check streaming", "oixClash 实时连接", "oixClash live connections"],
     "targets": ["/other/oixclash.html"]
   },

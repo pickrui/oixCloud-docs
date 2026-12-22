@@ -109,9 +109,15 @@ v0.0.52 起，配套内核支持[筛选和合并订阅](/other/oixclash-subscrip
 - **自定义 DNS**：每组填 1–4 个地址，用逗号分隔。代理组用带路径的 HTTPS 地址，直连组也可填 IPv4 或 IPv4:端口
 - **IPv6 防绕过**：开启后受影响设备不能访问外部纯 IPv6 服务，并非代理 IPv6。设备例外按 MAC 匹配
 
+需要通过 IPv6 直连 NAS，查看[IPv6 解析分流](/other/oixclash-network#ipv6-dns)。只想给部分域名返回真实 IP，查看[Fake-IP 过滤](/other/oixclash-network#fake-ip-filter)
+
 ## 备份与更新 {#update-openwrt}
 
-在「设置备份」导出已保存设置。跨平台备份保留设备策略、备注和 UDP 开关，本机备份还包含模式、DNS 和 IPv6 设置。均不迁移账号、节点或启用状态。导入后核对草稿，再点「保存并应用」。备份可能含设备地址，请勿公开
+在「设置备份」导出已保存设置。跨平台备份保留设备策略、备注和 UDP 开关，本机备份还包含模式、DNS、IPv6 设置、绕过地址及覆写模块快照。跨平台迁移覆写需另行[导出已保存的覆写](/other/oixclash-overrides#snapshot)。均不迁移账号、节点或启用状态。导入后核对草稿，再点「保存并应用」。备份可能含设备地址，请勿公开
+
+下载或启动失败时，先[查看运行日志](/other/oixclash#runtime-logs)，必要时[手动上传或修复内核](/other/oixclash#core-upload)
+
+使用覆写时，回退插件或内核前先[导出快照并移除旧版不支持的订阅](/other/oixclash-overrides#rollback)。升级后强制刷新管理页，若仍提示「覆写数据损坏」，请保留原数据，勿清空草稿
 
 **安装可能短暂断网**。点顶部版本号或打开「版本与维护」：
 

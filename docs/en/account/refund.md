@@ -1,8 +1,8 @@
 # Refund a plan to your balance {#refund}
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-refund-en.svg?v=20261105-5" target="_blank" rel="noopener" aria-label="Check the amount before refunding to balance">
-    <img src="/illustrations/account-refund-en.svg?v=20261105-5" alt="Check the amount before refunding to balance" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/account-refund-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="Check the amount before refunding to balance">
+    <img src="/illustrations/account-refund-en.svg?v=20261223-2" alt="Check the amount before refunding to balance" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation · Fictional plan and amounts</figcaption>
 </figure>

@@ -226,6 +226,14 @@
               "link": "/other/oixclash-subscriptions"
             },
             {
+              "text": "本机与远程覆写模块",
+              "link": "/other/oixclash-overrides"
+            },
+            {
+              "text": "绕过目标 IP 与端口",
+              "link": "/other/oixclash-bypass"
+            },
+            {
               "text": "oixClash 账号自定义规则",
               "link": "/other/oixclash-rules"
             }
@@ -654,6 +662,14 @@
             {
               "text": "Independent subscriptions and rules",
               "link": "/en/other/oixclash-subscriptions"
+            },
+            {
+              "text": "Local and remote overrides",
+              "link": "/en/other/oixclash-overrides"
+            },
+            {
+              "text": "Bypass IPs and ports",
+              "link": "/en/other/oixclash-bypass"
             },
             {
               "text": "Edit account rules in oixClash",

@@ -1,8 +1,8 @@
 # 退款至账户余额 {#refund}
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-refund-zh.svg?v=20261105-5" target="_blank" rel="noopener" aria-label="退款前确认金额与套餐结束">
-    <img src="/illustrations/account-refund-zh.svg?v=20261105-5" alt="退款前确认金额与套餐结束" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/account-refund-zh.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="退款前确认金额与套餐结束">
+    <img src="/illustrations/account-refund-zh.svg?v=20261223-2" alt="退款前确认金额与套餐结束" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>界面示意 · 虚构套餐与数值</figcaption>
 </figure>

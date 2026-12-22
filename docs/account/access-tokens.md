@@ -34,11 +34,11 @@ Token 丢失或怀疑泄露时可以重新生成：备注、有效期和订阅�
 
 ## 禁止客户端邮箱/密码登录 {#token-only}
 
-1. 先确认需要使用的客户端能用 Google 或 Apple 登录，或已经准备好 [Access Token](#manual-token)
+1. 先确认需要使用的客户端能用 Google 登录，或已经准备好 [Access Token](#manual-token)
 2. 在 [Access Token 管理](https://oixcloud.com/user/token) 展开「客户端登录方式与安全提示」，开启「禁止客户端使用邮箱/密码登录」，等待保存成功
-3. 此后客户端和 API 的邮箱/密码登录被拒绝；已登录的设备、现有 Access Token、网站登录和受支持的 Google 或 Apple 登录继续有效
+3. 此后客户端和 API 的邮箱/密码登录被拒绝；已登录的设备、现有 Access Token、网站登录和受支持的 Google 登录及旧版 Apple 登录继续有效
 
-开启后，新设备改用 Access Token 或客户端支持的 Google、Apple 登录，不需要为新设备临时关闭这个选项。旧页面可能把这个选项标为「仅允许 Access Token」，它实际限制的是邮箱/密码方式
+开启后，新设备改用 Access Token 或客户端支持的 Google 登录，不需要为新设备临时关闭这个选项。旧页面可能把这个选项标为「仅允许 Access Token」，它实际限制的是邮箱/密码方式
 
 <span id="stop-a-device-or-token"></span>
 

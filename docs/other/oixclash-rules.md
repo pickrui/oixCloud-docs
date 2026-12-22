@@ -10,6 +10,8 @@ oixClash 0.0.2 起可在插件的「自定义规则」中编辑网站上的同�
 
 如果使用独立订阅，请在该订阅旁打开[本机优先规则](/other/oixclash-subscriptions#local-rules)，下方的账号编辑器不会修改独立配置
 
+只想改当前路由器，或使用团队 Token 时，可用[本机覆写模块](/other/oixclash-overrides#rules)。规则模式下，启用模块的 `+rules` 先于账号规则匹配
+
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-rules-zh.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="oixClash · 账号自定义规则">
     <img src="/illustrations/oixclash-rules-zh.svg?v=20261127-4" alt="oixClash · 账号自定义规则" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">

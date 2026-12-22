@@ -60,23 +60,25 @@ Select **Save Current Version**. History covers routing rules, policy groups, ne
 **Export an encrypted file**
 
 1. Open **Encrypted Backup**. Enter and confirm a password of at least 12 characters.
-2. Leave **Full Backup** on and select **Export Backup**. This also saves personal nodes, chains, folders, node subscriptions, rule sources, scripts and modules.
+2. Leave **Full Backup** on and select **Export Backup**. This also saves eligible personal nodes, chains, folders, node subscriptions, rule sources, scripts and modules.
 3. Save the `.oixbackup` file to Files or iCloud Drive. Keep the password separately. The file may contain proxy credentials and subscription links. Keep it private.
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-full-backup-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Export a full backup before switching devices or signing again">
-    <img src="/illustrations/oixflow-full-backup-en.svg?v=20261223-1" alt="Export a full backup before switching devices or signing again" width="1120" height="1120" loading="lazy">
+  <a href="/illustrations/oixflow-full-backup-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="Export a full backup before switching devices or signing again">
+    <img src="/illustrations/oixflow-full-backup-en.svg?v=20261223-2" alt="Export a full backup before switching devices or signing again" width="1120" height="1120" loading="lazy">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
-The file contains the current configuration. It excludes the version list, sign-in state, managed nodes, Tailscale nodes and device keys. Record other app preferences separately. Turn off **Full Backup** to export a routing-only file for older versions. The new version can import older files and keeps local settings for categories they lack.
+The file contains the current configuration. It excludes the version list, sign-in state, managed nodes, Tailscale nodes and device keys. **A chain that directly references even one excluded node is omitted in full.** Folders keep only exportable members and may be empty. Before migrating, note the nodes in each affected chain, their order and any other app preferences.
+
+Turn off **Full Backup** to export a routing-only file for older versions. The new version can import older files and keeps local settings for categories they lack.
 
 **Choose what to restore**
 
 1. Select a version, or open **Encrypted Backup**, enter the original password and select **Import Backup** to choose a file.
 2. Review the differences and turn off categories you want to keep unchanged. **Current Version** means there are no changes. Selected routing and settings will be replaced. Personal items merge by ID, preserving other local items. Changes may sync to your other devices.
-3. Select **Restore** and confirm. New or replaced scripts and modules start disabled. Automatic updates for imported subscriptions start off. Review these items before enabling them. Reopen the app and verify the result before retiring your old device.
+3. Select **Restore** and confirm. New or replaced scripts and modules start disabled. Automatic updates for imported subscriptions start off. Review these items before enabling them. Reopen the app and check folder members, add any missing nodes, rebuild omitted chains in the original order and verify the exit before retiring your old device.
 
 <figure class="guide-figure">
   <a href="/illustrations/oixflow-restore-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Review changes by category before restoring">
@@ -94,6 +96,8 @@ Nodes and subscriptions deleted locally remain recoverable for three days. This 
 ## Apple TV
 
 Enable **Sync to Apple TV** on the iPhone or iPad and iCloud sync on the TV. The TV receives personal nodes, subscriptions, chains, groups, rule sets and account state. It keeps its own connection and routing settings and does not receive modules. [Select and refresh managed team nodes on the TV](/en/oixflow/apple-tv#team-plan).
+
+See the [Apple TV guide](/en/oixflow/apple-tv).
 
 ## Check sync in order
 

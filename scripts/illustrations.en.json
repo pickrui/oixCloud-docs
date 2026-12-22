@@ -202,7 +202,6 @@
       "DNS 查询": "DNS queries",
       "WebDAV配置": "WebDAV configuration",
       "交互式登录": "Interactive",
-      "仅恢复配置文件": "Restore configuration files only",
       "代理": "Proxies",
       "代理链": "Proxy chain",
       "仪表盘": "Dashboard",
@@ -400,7 +399,9 @@
       "失败": "Failed",
       "时间线": "Timeline",
       "信息": "Info",
-      "代理节点": "Proxy node"
+      "代理节点": "Proxy node",
+      "选择性恢复": "Select what to restore",
+      "恢复应用设置以外的所有数据": "Restore everything except app settings"
     },
     "helper": {
       "●   Finder   文件   编辑   显示   前往   窗口": "●   Finder   File   Edit   View   Go   Window",
@@ -570,7 +571,24 @@
       "标准模式": "Standard",
       "TUN · 双栈": "TUN · Dual stack",
       "访客网接口": "Guest interfaces",
-      "服务": "Services"
+      "服务": "Services",
+      "覆写模块": "Overrides",
+      "本机覆写模块": "Local override modules",
+      "新增模块": "Add module",
+      "新增远程订阅": "Add remote module",
+      "启用模块": "Enable module",
+      "移除模块": "Remove module",
+      "绕过目标 IP": "Bypass destination IPs",
+      "订阅绕过 IP": "Subscribe to a bypass list",
+      "HTTPS 原文地址": "Raw HTTPS URL",
+      "更新间隔（分钟）": "Update interval (minutes)",
+      "信任内网 HTTP 来源": "Trust this LAN HTTP source",
+      "保存并启用后下载模块": "Save and enable to download the module",
+      "覆写与绕过": "Overrides and exclusions",
+      "展开覆写模块": "Expand override modules",
+      "收起覆写模块": "Collapse modules",
+      "导出已保存的覆写": "Export saved overrides",
+      "导入覆写文件": "Import override file"
     },
     "apple-tv": {
       "设置": "Settings",
@@ -1351,6 +1369,46 @@
     },
     "oixclash-openwrt-tun": {
       "保存并应用": "Save & apply"
+    },
+    "oixclash-openwrt-module": {
+      "保存并应用": "Save & apply"
+    },
+    "oixclash-openwrt-feed": {
+      "保存并应用": "Save & apply"
+    },
+    "oixclash-openwrt-bypass": {
+      "保存并应用": "Save & apply"
+    },
+    "oixclash-openwrt-dns-filter": {
+      "DNS 模式": "DNS mode",
+      "设备管理": "Devices",
+      "IPv6 解析分流": "Direct IPv6 DNS",
+      "Fake-IP 过滤": "Fake-IP filter",
+      "保存并应用": "Save & apply"
+    },
+    "oixclash-openwrt-logs": {
+      "运行状态": "Overview",
+      "运行日志": "Runtime logs",
+      "收起日志": "Close logs",
+      "全部": "All",
+      "信息": "Info",
+      "警告": "Warning",
+      "错误": "Error",
+      "复制日志": "Copy logs",
+      "下载日志": "Download logs",
+      "清空日志": "Clear logs",
+      "服务已启动": "Service started",
+      "域名解析失败": "Domain lookup failed",
+      "网络请求超时": "Network request timed out"
+    },
+    "oixclash-merlin-core-upload": {
+      "诊断、备份与更新": "Diagnostics, backups and updates",
+      "内核更新": "Core update",
+      "检查内核更新": "Check for core updates",
+      "回退上一版内核": "Roll back to previous core",
+      "自动下载失败时，可在本机下载对应内核，24 小时内上传原始 .gz 文件": "If the download fails, upload the matching .gz within 24 hours.",
+      "下载对应内核": "Download matching core",
+      "上传并安装": "Upload and install"
     }
   },
   "scenes": {
@@ -2102,11 +2160,11 @@
         ],
         [
           "Check Restore strategy",
-          "Compatible updates matching records. Override removes content absent from the backup."
+          "Compatible may update matching profiles. Override removes items absent from the backup."
         ],
         [
-          "Then choose the restore scope",
-          "After choosing Restore, select configuration files only or all data."
+          "Choose a restore scope",
+          "Choose specific items, keep app settings or restore everything."
         ]
       ]
     ],
@@ -2115,16 +2173,16 @@
       "Backup and Restore → Restore",
       [
         [
-          "Restore configuration files only",
-          "Restore profiles, scripts and rules while keeping app settings."
+          "Select what to restore",
+          "Selected items always merge using Compatible."
+        ],
+        [
+          "Keep app settings",
+          "Apply the chosen strategy to all other data."
         ],
         [
           "Restore all data",
-          "Also apply the backup’s application and network settings."
-        ],
-        [
-          "The strategy still applies",
-          "Scope and Compatible/Override strategy are independent choices."
+          "Review the changes first. App and network settings are included."
         ]
       ]
     ],
@@ -2587,12 +2645,12 @@
           "Run syntax check to ensure permissions (UID 10001) and formatting are valid before starting."
         ],
         [
-          "Start container and verify ports",
+          "Check the mapped ports",
           "Run docker compose up -d and verify mapped ports and container status."
         ],
         [
           "Check the last refresh",
-          "Read the node and mapping counts, then connect through a retained node."
+          "Use the container command to check node and mapping counts, then test a node."
         ]
       ]
     ],
@@ -2853,8 +2911,8 @@
       "Website → Plan Management → Refund to balance",
       [
         [
-          "Check it has never been used",
-          "The button requires eligible period, state and paid amount."
+          "Check eligibility",
+          "Any billing cycle. Check plan type, status, payment and gifts."
         ],
         [
           "Read the consequences",
@@ -2930,7 +2988,7 @@
         ],
         [
           "Read the outcome",
-          "This example earns 5 credits. With no pending plan, proxy service stops."
+          "No next plan? Service stops and all waiting renewals end."
         ],
         [
           "Confirm permanent loss",
@@ -3578,7 +3636,7 @@
         ],
         [
           "Keep Full Backup on",
-          "Include personal nodes, scripts and modules."
+          "Chains that directly reference excluded nodes are skipped entirely."
         ],
         [
           "Export the backup",
@@ -3632,11 +3690,11 @@
         ],
         [
           "Check the total",
-          "This example includes one month of rent and a deposit. Check your own quote."
+          "Only your account balance can cover the deposit. Commission cannot."
         ],
         [
           "Review before paying",
-          "Check auto-renewal and read the terms. Confirming charges your balance immediately."
+          "Auto Renewal starts checked. Uncheck it for a single term."
         ]
       ]
     ],
@@ -3812,7 +3870,7 @@
         ],
         [
           "Enter one rule per line",
-          "The example routes example.com and its subdomains directly."
+          "Local rules run only if no override rule matches."
         ],
         [
           "Save and verify",
@@ -3871,6 +3929,150 @@
         [
           "Save and apply",
           "The service restarts. Test IPv6 and guest isolation separately."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-module": [
+      "Add a local override on OpenWrt",
+      "Services → oixClash → Overrides → Local override modules",
+      [
+        [
+          "Add a module",
+          "Name it and enable it. List order determines priority."
+        ],
+        [
+          "Enter a rule",
+          "Replace the domain. Module rules run first in Rule mode."
+        ],
+        [
+          "Review before applying",
+          "Device and network drafts are saved at the same time."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-feed": [
+      "Subscribe to a remote module on OpenWrt",
+      "Services → oixClash → Overrides → Add remote module",
+      [
+        [
+          "Add a remote module",
+          "Review the raw file, including its routing and DNS settings."
+        ],
+        [
+          "Set URL and interval",
+          "Use public HTTPS by default. Enter 0 for manual updates only."
+        ],
+        [
+          "Enable and save",
+          "Check the download result and test a new connection."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-bypass": [
+      "Subscribe to a bypass list on OpenWrt",
+      "Services → oixClash → Overrides → Subscribe to a bypass list",
+      [
+        [
+          "Add an address list",
+          "Use only IPs and networks. Manual entries stay in place."
+        ],
+        [
+          "Set the interval",
+          "The default is 1440 minutes. Enter 0 for manual updates only."
+        ],
+        [
+          "Apply and verify",
+          "Downloaded entries merge with manual and module entries. Duplicates are removed."
+        ]
+      ]
+    ],
+    "oixclash-merlin-bypass": [
+      "Bypass servers or networks on Merlin",
+      "Software Center → oixClash → Advanced settings → Overrides and exclusions",
+      [
+        [
+          "Enter real destinations",
+          "Use one real server IP or network per line."
+        ],
+        [
+          "Subscribe if needed",
+          "Use the same address list on multiple routers."
+        ],
+        [
+          "Review and apply",
+          "Reconnect to the destination from a managed device."
+        ]
+      ]
+    ],
+    "oixclash-merlin-snapshot": [
+      "Transfer an override snapshot on Merlin",
+      "Software Center → oixClash → Advanced settings → Overrides and exclusions → Local override modules",
+      [
+        [
+          "Keep modules open",
+          "Save the changes you want to transfer before exporting."
+        ],
+        [
+          "Export saved overrides",
+          "Record URLs and intervals separately. Check disabled modules and comments."
+        ],
+        [
+          "Import replaces drafts",
+          "Back up the receiving router first. Check the draft before applying."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-dns-filter": [
+      "Adjust DNS responses on OpenWrt",
+      "Services → oixClash → Devices → DNS mode",
+      [
+        [
+          "Select Fake-IP",
+          "Standard mode requires UDP forwarding and the firewall packages."
+        ],
+        [
+          "Direct IPv6 DNS",
+          "Enable this to return real IPv6 addresses for direct domains."
+        ],
+        [
+          "Add filter entries",
+          "One domain per line. Routing rules still apply."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-logs": [
+      "Inspect runtime logs on OpenWrt",
+      "Services → oixClash → Overview → Runtime logs",
+      [
+        [
+          "Filter by level",
+          "Start with errors, then select All for context."
+        ],
+        [
+          "Compare timestamps",
+          "Scroll up to pause and check events around the incident."
+        ],
+        [
+          "Download results",
+          "Review before sharing. Save needed entries before clearing."
+        ]
+      ]
+    ],
+    "oixclash-merlin-core-upload": [
+      "Upload the core manually on Merlin",
+      "Software Center → oixClash → Diagnostics, backups and updates → Core update",
+      [
+        [
+          "Check for updates",
+          "Upload within 24 hours of the check. Check again after rebooting."
+        ],
+        [
+          "Get the matching core",
+          "Keep the .gz file intact and retain its name."
+        ],
+        [
+          "Upload and install",
+          "Expect a brief interruption. Verify the version and test a connection."
         ]
       ]
     ]

@@ -32,7 +32,7 @@ These steps apply to iPhone/iPad builds that offer **New Folder**. The node pick
 4. Long-press a folder and choose **Edit** to rename it, add members or drag members into order. Use **Reorder Proxies** to change the order of folders.
 5. Expand the folder to verify its members and order, then check the selected outbound on Home. Organizing folders does not itself switch the connection.
 
-Folders organize standalone nodes, not nodes inside subscriptions. They are neither policy groups nor proxy chains. Each node appears in only one folder.
+Folders under **Servers** hold standalone nodes only. A node can belong to one folder, and nodes inside subscriptions cannot be moved into it. Create separate folders under **Chains** for proxy chains. Nodes and chains cannot share a folder.
 
 ::: info Deleting a folder is different from deleting nodes
 **Deleting a folder keeps its nodes**, returning them to the ungrouped list. Removing a member in the editor also only takes it out of the folder. Deleting a node itself is a separate action; check rule references first. Folders sync through the **Proxies** category; see [sync compatibility](/en/oixflow/sync#folder-sync).

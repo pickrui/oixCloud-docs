@@ -6,13 +6,17 @@ Linux / NAS 使用公开容器镜像 `ghcr.io/pickrui/oixcloud-external-proxy-pr
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-linux-zh.svg?v=20261127-3" target="_blank" rel="noopener" aria-label="oixCloud Helper · Linux / Docker Helper 运行与状态检查">
-    <img src="/illustrations/helper-linux-zh.svg?v=20261127-3" alt="oixCloud Helper · Linux / Docker Helper 运行与状态检查" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/helper-linux-zh.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="oixCloud Helper · Linux / Docker Helper 运行与状态检查">
+    <img src="/illustrations/helper-linux-zh.svg?v=20261223-2" alt="oixCloud Helper · Linux / Docker Helper 运行与状态检查" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
 
 按[公开 Docker 教程](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md)取得 `compose.yaml`、`config.example.json` 和自定义规则文件，将示例复制为 `config.json`。在 `accessToken` 填入网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)，也可用 `email` 和 `password` 登录。局域网鉴权另行设置。让容器 UID/GID `10001` 可读，并限制其他用户访问
+
+::: warning 启动前限制访问
+默认 Compose 向宿主机所有接口发布端口。先设置 `lanAuth` 并限制防火墙，逐项检查固定 `listeners`。仅本机使用时把 `ports` 的宿主机地址限制为 `127.0.0.1`。这不会改变容器内的默认监听地址 `0.0.0.0:6172`
+:::
 
 免注册成员请先[配置团队 Token](#team-plan)，再按顺序执行下方命令。用网站账户加入团队时，先在 Compose 目录执行下方第一行拉取镜像，再[设置成员记录号](#team-plan)，最后从配置检查继续。使用个人套餐时依次执行：
 
@@ -25,8 +29,6 @@ docker compose ps
 ```
 
 逐条确认成功后再执行下一条。配置检查返回 `0` 表示通过、`2` 表示配置问题，不会登录账户。端口诊断只在临时容器内短暂绑定后释放，不会检查宿主机端口冲突，也不会验证上游网络或防火墙；启动后还需确认容器状态与实际连接
-
-发布的 Compose 默认将端口开放到宿主机所有接口，启动前先配置局域网鉴权并限制防火墙；仅本机使用时将 `ports` 的宿主机地址限制为 `127.0.0.1`。如果配置包含固定 `listeners`，同时核对每项监听地址
 
 容器启动后直接获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)
 
@@ -46,14 +48,14 @@ docker compose run --rm --no-deps helper --config /config/config.json --teams
 
 ## 核对运行结果
 
-保持进程运行，在另一个终端检查：
+在宿主机的 Compose 目录另开终端，先查 HTTP 服务，再通过容器内命令查看运行状态
 
 ```sh
 curl --fail http://127.0.0.1:6172/health
-curl --fail http://127.0.0.1:6172/status
+docker compose exec helper oixcloud-external-proxy-program --action status
 ```
 
-`/health` 返回 `ok` 仅表示 HTTP 服务存活。`/status` 显示版本、模式、运行时长、最近刷新、节点与映射数量、就绪状态和绑定错误；`ready` 不代表所有节点都已测通，也不会触发订阅刷新
+`/health` 返回 `ok` 仅表示 HTTP 服务存活。`--action status` 显示版本、模式、运行时长、最近刷新、节点与映射数量、就绪状态和绑定错误；`ready` 不代表所有节点都已测通，也不会触发订阅刷新
 
 ### 在哪里选择节点和设置规则 {#routing}
 
@@ -86,13 +88,14 @@ curl --fail http://127.0.0.1:6172/status
 
 1. 在网站[订阅管理](https://oixcloud.com/user/sub_manage)编辑容器实际使用的订阅地址，或在使用**同一条地址**的 macOS Helper 调整筛选。手动 Access Token 可在网站的[订阅配置](/account/subscriptions)核对绑定
 2. 保存后，在使用 Helper 的客户端重新获取本地配置或节点列表。短时间重复请求可能沿用最近 30 秒的成功结果；映射模式也会在后台定期更新
-3. 用 `/status` 查看 `lastSuccessAt`、`nodeCount` 和 `mappingCount`，再连接一个保留的节点。读取状态只显示上次结果
+3. 用 `--action status` 查看 `lastSuccessAt`、`nodeCount` 和 `mappingCount`，再连接一个保留的节点。读取状态只显示上次结果
 
 | 现象 | 核对 |
 | --- | --- |
 | 配置检查失败 | 字段格式、端口范围、路径；保留错误原文 |
 | HTTP 正常但没有映射 | 账户与套餐、保留节点数、`listeners: []`、固定节点名称与端口冲突 |
-| 非回环 `/status` 返回 403 | 是否已配置局域网鉴权并随请求提交正确凭据 |
+| HTTP `/status` 返回 403 | 容器监听非回环地址且未配置 `lanAuth`，仅在宿主机绑定回环地址仍会被拒绝。可用上面的容器命令查看 |
+| HTTP `/status` 返回 401 | 已配置 `lanAuth`，请求须提供正确的局域网用户名和密码 |
 | TCP 可用但 UDP 失败 | UDP 端口发布、宣告地址、防火墙及客户端来源是否可达 |
 | 节点域名解析或 TLS 失败 | 当前网络 DNS、系统时间、登录门户及完整错误，不要通过关闭证书校验绕过 |
 

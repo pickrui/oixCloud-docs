@@ -57,14 +57,18 @@ While at low speed, adding an eligible queued plan causes automatic switching fi
   <figcaption>Two purchases of the same plan with example prices</figcaption>
 </figure>
 
+::: warning Check the price before removing a renewal
+The [Terms of Service](https://oixcloud.com/tos) say that turning renewal off forfeits the original price and cannot be reversed. To keep that price, leave the record in the queue. If the panel and terms disagree, contact support before removing any records.
+:::
+
 1. Open [Plan Management](https://oixcloud.com/user/bought) and turn on **Renewal queue** for the purchase you want to renew. New purchases start with it off. Purchases with the same plan type, tier, node permissions and billing period can share a queue. **Team plans must also have the same seat count.** New entries go last.
-2. In **Renewal queue**, check the **Preferred** record and its price. Drag records, use the up or down arrow key, or select **Sort cheapest first** to sort once at current prices. Select **Remove** to stop renewing one record. Empty the queue to stop all automatic renewals.
+2. In **Renewal queue**, check the **Preferred** record and its price. Drag records, use the up or down arrow key, or select **Sort cheapest first** to sort once at current prices. Select **Remove** to stop renewing one record. Empty the queue to stop automatic plan renewals. Turn off dedicated IP renewals and automatic traffic resets separately.
 3. Team owners should check the next pending plan first, then the preferred renewal. If the next plan has fewer seats, [review the affected seats](/en/account/team#seats) in advance.
 4. Keep enough balance, including commission, to cover the price. Joining normally saves immediately. If service has expired, no pending plan can take over and this record becomes the first eligible purchase, the panel asks you to confirm any nonzero charge. It can be collected at the next scheduled check.
 
 **Purchased plans run first.** At expiry, the system skips ineligible records and tries the first eligible renewal. If funds fall short, it does not charge a cheaper backup. A successful renewal keeps its priority and other records wait. Check the new active record for its expiry and data allowance.
 
-A queued renewal displaced by a pending plan shows **Awaiting auto-renewal**. Removing it leaves active service and purchased plans intact. An eligible record can rejoin until it ends. To buy the next period in advance, add a plan from the store at the current purchase price.
+A queued renewal displaced by a pending plan shows **Awaiting auto-renewal**. Removing it leaves active service and purchased plans intact. Ended records cannot rejoin. If the panel still offers to add an unexpired record, check eligibility and the displayed price again. To buy the next period in advance, add a plan from the store at the current purchase price.
 
 ## Automatic traffic reset {#traffic-reset}
 

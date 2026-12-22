@@ -6,13 +6,17 @@ For Linux / NAS, use the public container image `ghcr.io/pickrui/oixcloud-extern
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-linux-en.svg?v=20261127-3" target="_blank" rel="noopener" aria-label="oixCloud Helper · Run and diagnose Helper on Linux or Docker">
-    <img src="/illustrations/helper-linux-en.svg?v=20261127-3" alt="oixCloud Helper · Run and diagnose Helper on Linux or Docker" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/helper-linux-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="oixCloud Helper · Run and diagnose Helper on Linux or Docker">
+    <img src="/illustrations/helper-linux-en.svg?v=20261223-2" alt="oixCloud Helper · Run and diagnose Helper on Linux or Docker" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>
 
 Follow the [public Docker guide](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md#english) for `compose.yaml`, `config.example.json` and the custom rules file. Copy the example to `config.json`. Set `accessToken` to the [full Access Token shown when you create it](/en/account/access-tokens#manual-token), or use `email` and `password`. Set LAN credentials separately. Allow container UID/GID `10001` to read the file and restrict other users’ access.
+
+::: warning Restrict access before starting
+Compose publishes ports on all host interfaces by default. Configure `lanAuth`, restrict the firewall and check each fixed `listeners` address. For local use, bind the host side of `ports` to `127.0.0.1`. This leaves the container listening on `0.0.0.0:6172` by default.
+:::
 
 For token access, [configure the team token](#team-plan) and run the commands in order. If you joined with a website account, run the first command in the Compose directory to pull the image, [set the membership record ID](#team-plan), then continue with configuration checks. For a personal plan, run the commands in order:
 
@@ -25,8 +29,6 @@ docker compose ps
 ```
 
 Confirm success before proceeding to each command. Configuration checks return `0` for success or `2` for configuration problems, without signing in. Port diagnostics briefly bind and release ports inside the temporary container; they do not check host port conflicts, upstream connectivity or the firewall. Verify container status and a real connection after startup.
-
-The published Compose exposes ports on all host interfaces by default. Configure LAN authentication and restrict the firewall before starting; for local use only, bind the host side of `ports` to `127.0.0.1`. Also review every fixed `listeners` address, if configured.
 
 The container loads managed nodes after it starts, without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
 
@@ -46,14 +48,14 @@ For an existing container, validate the configuration again. **Recreating the co
 
 ## Read back runtime status
 
-With the process running, use another terminal:
+Open another terminal in the Compose directory on the host. Check HTTP health, then query the running instance inside the container.
 
 ```sh
 curl --fail http://127.0.0.1:6172/health
-curl --fail http://127.0.0.1:6172/status
+docker compose exec helper oixcloud-external-proxy-program --action status
 ```
 
-`ok` from `/health` only means the HTTP service is alive. `/status` reports version, mode, uptime, last refresh, node/mapping counts, readiness and binding errors. `ready` does not prove every upstream node works, and reading status does not refresh subscriptions.
+`ok` from `/health` only means the HTTP service is alive. `--action status` reports version, mode, uptime, last refresh, node/mapping counts, readiness and binding errors. `ready` does not prove every upstream node works, and reading status does not refresh subscriptions.
 
 ### Where to choose nodes and set rules {#routing}
 
@@ -86,13 +88,14 @@ If a `/clash` subscription via a published Docker port or LAN returns nodes but 
 
 1. In [Subscription Management](https://oixcloud.com/user/sub_manage), edit the URL the container actually uses, or change the filter in macOS Helper using **that same URL**. For a manually created Access Token, check its [subscription binding](/en/account/subscriptions).
 2. Save, then fetch the local profile or node list again in the client using Helper. Repeated requests can reuse a successful result for 30 seconds. Mapping mode also refreshes periodically in the background.
-3. Read `lastSuccessAt`, `nodeCount` and `mappingCount` under `/status`, then connect through a retained node. Reading status shows the last result.
+3. Read `lastSuccessAt`, `nodeCount` and `mappingCount` with `--action status`, then connect through a retained node. Reading status shows the last result.
 
 | Symptom | Check |
 | --- | --- |
 | Configuration check fails | Field format, port ranges and paths; retain the original error. |
 | HTTP works but no mappings | Account/plan, retained nodes, `listeners: []`, exact fixed node names and port conflicts. |
-| Non-loopback `/status` returns 403 | Configured LAN authentication and supplied credentials. |
+| HTTP `/status` returns 403 | The container listens on a non-loopback address without `lanAuth`. A host-only port binding does not change this. Use the container command above. |
+| HTTP `/status` returns 401 | With `lanAuth` configured, supply the correct LAN username and password. |
 | TCP works but UDP fails | UDP publication, advertised address, firewall and client reachability. |
 | Node DNS or TLS fails | Current DNS, system time, captive portal and full error; do not bypass certificate validation. |
 

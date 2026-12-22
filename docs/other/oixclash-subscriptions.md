@@ -32,9 +32,9 @@
 
 ## 只给这份订阅添加本机优先规则 {#local-rules}
 
-在规则模式下按 **本机优先规则 → 远程规则集 → 订阅规则** 的顺序匹配。前两项只对当前编辑的这份配置生效，不同步到账号，也不能让已排除的设备重新经过代理
+规则模式下按 **[启用的覆写模块](/other/oixclash-overrides#rules) `+rules` → 本机优先规则 → 远程规则集 → 原订阅规则** 顺序匹配，命中即停止。模块作用于这台路由器，本机优先规则和远程规则集仅属于当前配置。以上规则都不会让已排除的设备重新经过代理
 
-1. 点订阅旁的「本机优先规则」，每行写一条。下例让 `example.com` 及其子域名直连，其余请求仍按后续规则处理
+1. 点订阅旁的「本机优先规则」，每行写一条。若前面的覆写规则未命中，下例让 `example.com` 及其子域名直连，其余请求仍按后续规则处理
 2. 点「保存本机规则」。使用这份配置时，从受管设备重新访问目标网站，在[实时连接](/other/oixclash#connections)核对出口
 
 ```text
@@ -44,8 +44,8 @@ DOMAIN-SUFFIX,example.com,DIRECT
 最多 128 条、8192 字节，不接受 `MATCH`。**清空后保存会删除这份配置的本机规则**。刷新订阅时会保留本机规则；若引用的策略组已消失，先改为有效的组名，再重试更新
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixclash-openwrt-local-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="只为选中的订阅保存本机优先规则">
-    <img src="/illustrations/oixclash-openwrt-local-zh.svg?v=20261223-1" alt="只为选中的订阅保存本机优先规则" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/oixclash-openwrt-local-zh.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="只为选中的订阅保存本机优先规则">
+    <img src="/illustrations/oixclash-openwrt-local-zh.svg?v=20261223-2" alt="只为选中的订阅保存本机优先规则" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
@@ -73,4 +73,4 @@ payload:
 
 支持 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR` 和 `IP-CIDR6`。IP 规则可加 `no-resolve`。不能直接填完整订阅、脚本或嵌套提供器
 
-如果回退内核后已有配置能运行，却不能编辑或刷新，请先检查内核版本。保存过动态合并或远程规则集后，不支持这些功能的旧内核会暂停所有独立订阅的编辑和刷新，请更新内核，不必删除订阅
+独立订阅模式下，若已保存动态合并或远程规则集，新版插件会取消切换到不支持这些功能的内核。确需切换时，先停用服务并切回 oixCloud。若回退后已有配置仍能运行，但所有独立订阅都无法编辑或刷新，请保留订阅并更新配套内核

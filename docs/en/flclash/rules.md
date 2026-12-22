@@ -96,4 +96,4 @@ Those recognized connections use the local network's exit and can expose its pub
 
 Refresh script options manually when needed, check unsaved inputs, and review additions, changes and removals in the preview. Resolve missing-script or application errors before applying again.
 
-Restored scripts need inspection and manual enabling. A successful profile restore does not mean its script is already affecting routing. See [backup and restore](/en/flclash/backup).
+Restored profiles do not link to scripts automatically. Inspect the script and select it again under **Profiles → profile menu → Override → Standard → Override script**. Verify routing afterward. See [backup and restore](/en/flclash/backup).

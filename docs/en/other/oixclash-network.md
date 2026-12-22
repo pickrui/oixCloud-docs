@@ -2,6 +2,8 @@
 
 OpenWrt and Merlin default to Standard mode, which captures only main-LAN IPv4 traffic. To proxy IPv6 or include guest networks, see [TUN settings](#tun). For browser STUN requests, see [WebRTC leak protection](#webrtc).
 
+To reach a server directly, [bypass a destination IP or port](/en/other/oixclash-bypass). To use a specific resolver or return real IPs for internal domains, [override DNS and hosts](/en/other/oixclash-overrides#dns).
+
 ## Switch modes and verify LAN capture {#capture-mode}
 
 Proxy mode determines how the core routes requests. Interception determines which traffic reaches the core. Choose Rule for per-site routing. Even Global mode does not override device exclusions.
@@ -80,6 +82,31 @@ For OpenWrt, follow the [LuCI DNS steps](/en/other/oixclash-openwrt#network). Th
 2. Under **直连 DNS** (Direct DNS), enter an IPv4 address with an optional port, or an HTTPS URL. **代理 DNS** (Proxy DNS) accepts HTTPS URLs and sends queries through the `Proxy` group. Omit the `#Proxy` suffix. Each field takes one to four addresses separated by commas.
 3. Select **保存并应用** (Save and apply). Once running, select **自检** (Self-check). On an included device, query a fresh domain using the router as its DNS server. To confirm a particular upstream, check that domain in the resolver’s own query records. **面板下发的 DNS** always shows the subscription’s original values.
 4. To restore the subscription’s DNS, clear **使用自定义 DNS** and save. The router retains your entries for later use.
+
+### Return IPv6 addresses for direct domains {#ipv6-dns}
+
+For direct IPv6 access to a NAS, enable **Direct IPv6 DNS** even in Standard mode. This option is off by default and requires v0.0.53 or later with a matching core. It affects DNS requests captured by oixClash. Proxying IPv6 traffic still requires [dual-stack TUN](#tun).
+
+1. Choose Rule mode. Add `DOMAIN,nas.example.com,DIRECT` to the `+rules` list of an [override module](/en/other/oixclash-overrides#rules) or the rules for your source. Replace the domain with your NAS hostname. Check for earlier matches.
+2. On OpenWrt, turn on **Direct IPv6 DNS** under **Devices**. On Merlin, open **高级设置 → DNS 设置 → 展开 DNS 设置** and check **仅直连域名解析 IPv6** (Resolve IPv6 only for direct domains). Review other drafts and save and apply.
+3. Reconnect a managed device or clear its DNS cache. Query the router’s DNS for the NAS hostname’s AAAA record. Expect a real IPv6 address if the upstream has one. Test a proxied domain and expect no AAAA result. Rejected domains also return no IPv6 addresses. IPv4 resolution stays unchanged.
+
+Direct access to public IPv6 destinations requires IPv6 connectivity. **Turning off [bypass protection](#ipv6-bypass) allows direct external IPv6 traffic.** Do so only if you accept this effect. For unexpected answers, check the mode, policy group and any separate DNS on the device. With protocol-specific rules, both TCP and UDP must go direct for an IPv6 answer.
+
+### Extend the Fake-IP filter on OpenWrt {#fake-ip-filter}
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-dns-filter-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="Choose Fake-IP on OpenWrt and distinguish Direct IPv6 DNS from domain filtering">
+    <img src="/illustrations/oixclash-openwrt-dns-filter-en.svg?v=20261223-2" alt="Choose Fake-IP on OpenWrt and distinguish Direct IPv6 DNS from domain filtering" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+1. Under **Devices → DNS mode**, choose `Fake-IP`. In Standard mode, first install the [firewall-specific components](/en/other/oixclash-openwrt#firewall) and enable UDP forwarding.
+2. Enter one domain per line in **Fake-IP filter**, up to 2048 characters. `nas.example.com` matches that name alone. `+.example.org` matches the base domain and all subdomains. Select **Save & apply**.
+3. Reconnect the device and resolve the names again. Matches should return real addresses. **Filtering does not force a direct connection.** Rules still route new connections. Clearing the field keeps built-in filters. Redir-Host retains the custom list but pauses it. Local backups include the list.
+
+If **Traffic sniffing** is available, normally leave it on **Auto**. Limited resources at startup can reduce sniffing and affect domain rules. Check that the device uses router DNS before adjusting this option and testing new connections.
 
 ## Choose a node, policy group or relay entry {#routing}
 

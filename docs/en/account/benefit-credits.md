@@ -13,15 +13,15 @@ A paid traffic reset during the period, a refunded record or a plan that was nev
 
 ## End an active plan early {#end-plan}
 
-**Confirming permanently forfeits the remaining time and data, gives no refund and removes this record from the renewal queue.** The next pending plan starts immediately if available. Otherwise, proxy service stops.
+**Confirming permanently forfeits the current plan’s remaining time and data without a refund and removes it from the renewal queue.** The next eligible pending plan starts immediately. **If none is available, proxy service stops and all other records awaiting auto-renewal end too. They cannot rejoin the queue.**
 
 1. In [Plan Management](https://oixcloud.com/user/bought), find the **Active** record and select **End early**.
 2. Check the credits shown (possibly zero) and which plan starts next, or whether service will stop. To proceed, select **End plan and claim credits**.
 3. Check the active plan in Plan Management and your credit balance in the Benefits Center.
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-end-plan-en.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="Credits and service status in the early termination confirmation">
-    <img src="/illustrations/account-end-plan-en.svg?v=20261127-1" alt="Credits and service status in the early termination confirmation" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-end-plan-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="Credits and service status in the early termination confirmation">
+    <img src="/illustrations/account-end-plan-en.svg?v=20261223-2" alt="Credits and service status in the early termination confirmation" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Example with no pending plan to activate</figcaption>
 </figure>

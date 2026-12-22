@@ -19,9 +19,10 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 
 先核对[系统要求](/clients/#requirements)，从[软件中心](https://oixcloud.com/client)下载适合设备的版本。iPhone / iPad 可查看 [oixFlow 自签安装](/oixflow/connect#self-sign)，不方便自签时也可以[在第三方 App 导入订阅](#import-subscription)
 
-按客户端提供的入口使用邮箱和账户密码、Access Token 或 Google 登录。Google 只登录已有账户；支持的 oixFlow 版本还可[通过 Apple 登录](/account/client-sign-in#apple-client-login)。Apple TV 从已登录的 iPhone 或 iPad [同步账户](/oixflow/apple-tv#approval)
+按客户端提供的入口使用邮箱和账户密码、Access Token 或 Google 登录。Google 只登录已有账户。曾用 Apple 登录的用户请先查看[旧版 oixFlow 登录说明](/account/client-sign-in#apple-client-login)。Apple TV 从已登录的 iPhone 或 iPad [同步账户](/oixflow/apple-tv#approval)
 
-使用 Access Token 时，到 [Access Token 管理](https://oixcloud.com/user/token)点「新增 Token」，复制并保存只显示一次的完整值。登录后选好套餐，等节点加载完成再连接，详见[客户端登录说明](/account/client-sign-in#first-client-login)
+- 个人账户使用 Access Token 时，在 [Access Token 管理](https://oixcloud.com/user/token)点「新增 Token」，保存只显示一次的完整值。登录后选择套餐，等节点加载完成再连接
+- 已收到[团队 Token](/account/team#token)时，直接在支持的客户端用它登录，等节点加载即可。无需新增个人 Token 或选择套餐，详见[客户端登录说明](/account/client-sign-in#first-client-login)
 
 ## 选择你的设备
 

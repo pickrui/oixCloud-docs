@@ -56,25 +56,25 @@ When the plan expires, dedicated-IP use pauses and the address stays assigned un
 :::
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-ip-checkout-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Review the dedicated IP term and total before buying">
-    <img src="/illustrations/account-ip-checkout-en.svg?v=20261223-1" alt="Review the dedicated IP term and total before buying" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-ip-checkout-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="Review the dedicated IP term and total before buying">
+    <img src="/illustrations/account-ip-checkout-en.svg?v=20261223-2" alt="Review the dedicated IP term and total before buying" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
 ### Auto-renewal {#ip-auto-renewal}
 
-The table below applies once billing switches to renewal at expiry. If [clause 1.9 of the Terms of Service](https://oixcloud.com/tos#section-tos-dedicated-ip) still lists an earlier billing window, top up or turn off auto-renewal before that window starts.
+**Auto Renewal is checked by default for a new IP.** For a single term, uncheck it before confirming. For existing addresses, expand the node’s IP list and change **Auto Renewal** for each address separately. Clearing the plan renewal queue leaves IP renewals on their own schedules. See [section 1.9 of the Terms of Service](https://oixcloud.com/tos#section-tos-dedicated-ip) for billing timing.
 
 | Item | Rule |
 | --- | --- |
 | First attempt | At IP expiry, with no early charge |
 | Extension | 30 days; the system does not automatically increase billed months |
-| Charge conditions | An active plan, enough available funds for rent and any [deposit](#ip-deposit) top-up, and a node providing normal service; rent uses the current product price |
+| Charge conditions | The plan must be active and the node in service. The account balance must cover any [deposit](#ip-deposit) top-up. The remaining balance plus commission must cover the current monthly rent. |
 | Conditions not met | Auto-renewal stays on. The system retries before reclaiming the IP |
 
 ::: warning Check your balance before expiry
-Expand the node card's IP list and enable **Auto Renewal** beside the address. Enabling it does not trigger a charge. Disabling it leaves the current expiry unchanged. If the plan and IP expire together, the system processes the plan first, then checks the IP. They are billed separately and no funds are reserved. Keep enough funds for both renewals and any deposit top-up.
+Enabling it does not trigger a charge. Disabling it leaves the current expiry unchanged. If the plan and IP expire together, the system processes the plan first, then checks the IP. They are billed separately and no funds are reserved. Keep enough funds for both renewals and any deposit top-up.
 
 If renewal fails, check your balance and plan status promptly. To stop retries, turn off auto-renewal on the website while you still hold the IP. This prevents a charge when you add funds or the node returns to service.
 
@@ -91,10 +91,11 @@ During node maintenance, renewal charges pause and the address stays visible wit
 ### Deposit and abuse fees {#ip-deposit}
 
 Some dedicated IP products require a deposit, one per IP, to guarantee that the IP is not abused. The amount appears in the product list and the purchase dialog; click or tap the deposit chip in the product list for details.
+For example, a ¥30 rental with a ¥20 deposit costs ¥50. With ¥10 in your account balance and ¥40 in commission, you still need to add ¥10 to cover the deposit.
 
 | Item | Rule |
 | --- | --- |
-| Collection | Charged with the rent on a new purchase (except an order of 6 months or more); the dialog's total includes it. If your balance is short, the dialog shows how much to top up |
+| Collection | The purchase total includes any deposit due. Only the account balance can pay a deposit or top-up. Rent uses the remaining balance first, then commission. |
 | Waiver | • **6+ months at once**: Buying or renewing 6 months or more at once needs no deposit for that order, and any deposit already paid stays held.<br>• **12 months cumulative**: Once the same IP has 12 months paid in total (new purchases and manual and automatic renewals all count), no deposit is needed at all—any deposit already paid goes toward the renewal that reaches 12 months, and any amount above the rent returns to your account balance.<br>The renewal dialog shows the months paid so far, the amount applied and what you actually pay |
 | Top-up | If verified abuse forfeits the deposit or a product change leaves it below the requirement, the next manual or automatic renewal that does not qualify for a waiver tops it up; the renewal dialog shows the amount |
 | Where to see it | Each dedicated IP card in the node list shows its current deposit; reclaimed IPs show the amount awaiting return and the expected date at the top of the node list's Exclusive IP page |
@@ -118,7 +119,7 @@ Do not send bulk email, scan ports, run P2P/BitTorrent downloads or access unaut
 
 ## Verify a dedicated-IP purchase
 
-1. Click **Buy**, choose the months and check the expiry and total. Read the term and [deposit rules](#ip-deposit) before confirming; submission charges immediately and assigns one address.
+1. Click **Buy**, choose the months and check the expiry and total. For a single term, uncheck **Auto Renewal**. Read the term and [deposit rules](#ip-deposit) before confirming; submission charges immediately and assigns one address.
 2. Check the assigned address and expiry, confirm the address is retained in the [subscription filter](/en/account/subscriptions) preview, then refresh the client configuration.
 3. Select the IP, establish a new connection and verify the exit in your actual application.
 

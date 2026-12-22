@@ -1,6 +1,6 @@
 # Use managed and third-party nodes together {#managed-mix}
 
-Standalone nodes, third-party subscriptions and the oixCloud managed subscription can coexist in the proxy list. You do not need to insert another provider's nodes into the managed subscription. Add the third-party source as described above, keep the managed subscription, and open the group named after the subscription in Home's node picker and select the outbound you want.
+Standalone nodes, third-party subscriptions and the oixCloud managed subscription can coexist in the proxy list. You do not need to insert another provider's nodes into the managed subscription. [Import the third-party source](/en/oixflow/import-nodes), keep the managed subscription, and open the node picker on Home. Find subscription nodes by subscription name and standalone nodes under **Other Nodes** or their folder. Expand any collapsed group and select the outbound.
 
 In Rule mode, the Home selection handles traffic targeting **Proxy**. Rules explicitly targeting a node, group, Direct or Reject keep their own destinations. Adding a third-party node to the list does not automatically send every website through it.
 
@@ -9,15 +9,15 @@ If you use the built-in **Best Available** group, check **Include All Proxies** 
 ## Use a third-party outbound for selected websites {#route-third-party}
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-rules-en.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="Route example.com to a policy group containing a third-party node">
-    <img src="/illustrations/oixflow-rules-en.svg?v=20261127-4" alt="Route example.com to a policy group containing a third-party node" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-rules-en.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="Route example.com to a group with only third-party nodes">
+    <img src="/illustrations/oixflow-rules-en.svg?v=20261127-4" alt="Route example.com to a group with only third-party nodes" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
 1. On Home, select your usual managed node or a group containing only managed members, and keep **Rule** mode.
 2. Open **Proxies → Policies → Routing Rules → + → Add Rule**, choose **Domain Suffix** and enter the actual destination, such as `example.com`.
-3. Target the imported third-party node directly, or choose a group containing third-party nodes, and save.
+3. Target a specific third-party node or a group with **only third-party nodes** and save. A mixed group could select a managed node.
 4. Make a new request to the destination. In **Activity → Requests**, confirm the matched rule and third-party outbound. Check that a destination without an exception still follows the original routing.
 
 Enter a hostname rather than a complete page URL. A simple website exception does not need a proxy chain. Other traffic follows the remaining rules and Final Route; source priority and [network profiles](/en/oixflow/networks) can also affect the result. See [routing rules](/en/oixflow/routing) for diagnosis.

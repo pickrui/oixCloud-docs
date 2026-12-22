@@ -32,9 +32,9 @@ Daily refresh for a linked profile is off by default. If enabled, it fetches rem
 
 ## Add local priority rules to one profile {#local-rules}
 
-Rule mode checks **local priority rules → remote rule set → subscription rules** in that order. The first two apply only to the edited profile. They do not sync to your account or override device exclusions.
+Rule mode uses the first match in **[enabled override modules](/en/other/oixclash-overrides#rules) `+rules` → local priority rules → remote rule set → original subscription rules**. Modules apply across this router. Local priority rules and the remote rule set belong to this profile only. None can override device exclusions.
 
-1. Open **Local priority rules** (本机优先规则) next to the subscription. Enter one rule per line. This example sends `example.com` and its subdomains directly. Other requests continue to the next rules.
+1. Open **Local priority rules** (本机优先规则) next to the subscription. Enter one rule per line. If no module rule matches, this example sends `example.com` and its subdomains directly. Other requests continue to the next rules.
 2. Select **Save local rules** (保存本机规则). With this profile active, revisit the site from a managed device and check its outbound under [Live connections](/en/other/oixclash#connections).
 
 ```text
@@ -44,8 +44,8 @@ DOMAIN-SUFFIX,example.com,DIRECT
 Limit: 128 rules and 8,192 bytes. `MATCH` is not allowed. **Saving an empty list removes this profile’s local rules.** They otherwise survive refreshes. If a referenced group disappears, change the target to a valid group before retrying the refresh.
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixclash-openwrt-local-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Save local priority rules for one profile">
-    <img src="/illustrations/oixclash-openwrt-local-en.svg?v=20261223-1" alt="Save local priority rules for one profile" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/oixclash-openwrt-local-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="Save local priority rules for one profile">
+    <img src="/illustrations/oixclash-openwrt-local-en.svg?v=20261223-2" alt="Save local priority rules for one profile" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
@@ -73,4 +73,4 @@ payload:
 
 Supported types: `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `IP-CIDR` and `IP-CIDR6`. IP rules may include `no-resolve`. Full profiles, scripts and nested providers are not supported.
 
-If profiles still run after a core rollback but you cannot edit or refresh them, check the core version. An older core without support for saved linked profiles or remote rule sets pauses editing and refreshes for all independent subscriptions. Update the core rather than deleting subscriptions.
+In independent mode, newer plugins cancel a switch to an incompatible core when linked profiles or remote rule sets are saved. If you must switch, stop the service and return to oixCloud first. If existing profiles still run after a rollback but all independent subscriptions are locked for editing and refresh, keep them and update to a compatible core.

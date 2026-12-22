@@ -1,5 +1,5 @@
 ---
-description: "备份、恢复与 WebDAV的操作步骤、适用范围与常见问题"
+description: "选择性恢复配置、比较兼容与覆盖策略，在本机或 WebDAV 备份和迁移数据"
 ---
 
 # 备份、恢复与 WebDAV
@@ -9,8 +9,8 @@ description: "备份、恢复与 WebDAV的操作步骤、适用范围与常见�
 ## 先备份当前数据
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-backup-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 备份与恢复入口">
-    <img src="/illustrations/flclash-backup-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 备份与恢复入口" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-backup-zh.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 备份与恢复入口">
+    <img src="/illustrations/flclash-backup-zh.svg?v=20261223-2" alt="FlClash for oixCloud · 备份与恢复入口" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
@@ -22,29 +22,28 @@ description: "备份、恢复与 WebDAV的操作步骤、适用范围与常见�
 ## 选择恢复策略与范围
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-restore-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 选择恢复范围">
-    <img src="/illustrations/flclash-restore-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 选择恢复范围" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/flclash-restore-zh.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 选择恢复范围">
+    <img src="/illustrations/flclash-restore-zh.svg?v=20261223-2" alt="FlClash for oixCloud · 选择恢复范围" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
 
-恢复有两个独立选择，先确认页面上的「恢复策略」，再点本地或 WebDAV 恢复
-
-| 恢复策略 | 对现有配置的影响 |
-| --- | --- |
-| 兼容 | 合并备份中的配置、脚本与规则；相同记录会被备份内容更新，并非全部跳过 |
-| 覆盖 | 用备份替换配置、脚本与规则，当前有而备份没有的内容会被移除 |
-
-随后选择恢复范围：
-
-| 恢复范围 | 行为 |
-| --- | --- |
-| 仅恢复配置文件 | 恢复配置及关联脚本、规则等，保留当前应用设置 |
-| 恢复所有数据 | 同时应用备份里的应用与网络设置；之前选择的兼容或覆盖策略仍决定配置数据的处理 |
-
-::: info 兼容策略也会更新数据
-不要把「兼容」理解为不会替换任何设置。选择「恢复所有数据」仍会应用备份中的应用设置。恢复后先核对当前配置、覆写、端口、接管方式和节点选择，再验证连接
+::: warning 先检查哪些数据会被替换或删除
+替换或删除配置会清除该配置的本地历史、分流模块、网络场景、临时规则、筛选收藏、关注的应用、节点收藏和最近使用记录。先保留当前备份，在最后的确认页逐项核对
 :::
+
+1. 在「选项 → 恢复策略」选择「兼容」或「覆盖」。兼容会合并数据，同 ID 的配置可能被更新，同 ID 的脚本会保留原件并将导入项另存。覆盖会替换配置、脚本、规则、自定义节点、模块、资源和图标集等，备份中没有的项目会被移除
+2. 本地恢复先选范围，再选备份文件。WebDAV 恢复先按设备和时间选记录，再选范围
+
+| 恢复范围 | 会改变什么 |
+| --- | --- |
+| 选择性恢复 | **始终按兼容策略合并**，即使上一步选了覆盖。逐个勾选配置，随配置恢复其附加规则。全局规则、脚本、自定义节点、资源和设置等需另选，未选的项目保留 |
+| 恢复应用设置以外的所有数据 | 按所选策略恢复配置、脚本和规则等，保留本机应用设置 |
+| 恢复所有数据 | 按所选策略恢复数据，同时应用备份里的应用及网络设置，即使策略为兼容 |
+
+选择性恢复勾选后点右上角 ✓「预览」。所有范围都要在「确认恢复范围」核对来源、策略、新增、替换、删除和同名冲突，确认无误再点「恢复」
+
+恢复的配置不会自动关联脚本。检查脚本内容后，到「配置 → 目标配置菜单 → 覆写 → 标准 → 覆写脚本」重新选择。核对端口、接管方式与节点后再测试连接
 
 ## 使用 WebDAV
 

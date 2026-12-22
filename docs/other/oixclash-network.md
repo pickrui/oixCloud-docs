@@ -2,6 +2,8 @@
 
 OpenWrt 与梅林默认都是标准模式，只接管主网设备的 IPv4 流量。想代理 IPv6 或加入访客网，请看 [TUN 设置](#tun)；只想阻止 WebRTC 探测公网地址，请看 [WebRTC 防泄漏](#webrtc)
 
+让指定服务器直连，请用[绕过目标 IP 或端口](/other/oixclash-bypass)。给内网域名单独指定解析器或返回真实 IP，请用[覆写 DNS 和 Hosts](/other/oixclash-overrides#dns)
+
 ## 切换模式并验证设备接管 {#capture-mode}
 
 「代理模式」决定进入内核的请求如何分流，「接管方式」决定哪些流量进入内核。日常按网站分流时选「规则」。即使选「全局」，也不会接管被排除的设备
@@ -80,6 +82,31 @@ OpenWrt 请按 [LuCI 的 DNS 设置](/other/oixclash-openwrt#network)操作。�
 2. 「直连 DNS」可填 IPv4 地址（可带端口）或 HTTPS 地址；「代理 DNS」填 HTTPS 地址，由 `Proxy` 组发送，无需手加 `#Proxy`。每栏可填 1 至 4 个地址，用英文逗号分隔
 3. 点「保存并应用」，等状态恢复后点「自检」。选择接管范围内的设备，以路由器为 DNS 解析一个新域名。想验证具体上游时，使用能查看查询记录的解析器核对该域名。「面板下发的 DNS」一直显示订阅原值
 4. 要恢复面板设置，取消勾选「使用自定义 DNS」再保存。原来输入的地址会保留，方便以后再用
+
+### 让直连域名返回 IPv6 地址 {#ipv6-dns}
+
+只想用 IPv6 直连 NAS，可以在标准模式下开启「IPv6 解析分流」，无需切到双栈 TUN。此功能从 v0.0.53 起提供，默认关闭，需要配套内核。它只影响 oixClash 接管的 DNS 查询，代理 IPv6 流量仍需[双栈 TUN](#tun)
+
+1. 选择规则模式，在[覆写模块](/other/oixclash-overrides#rules)的 `+rules` 列表或对应来源的规则中加入 `DOMAIN,nas.example.com,DIRECT`，换成 NAS 的实际域名，确保前面的规则不会先命中
+2. OpenWrt 在「设备管理」开启「IPv6 解析分流」。梅林在「高级设置 → DNS 设置 → 展开 DNS 设置」勾选「仅直连域名解析 IPv6」。确认其他草稿后点「保存并应用」
+3. 在受接管设备上重连网络或清除 DNS 缓存，用路由器 DNS 查询 NAS 域名的 AAAA 记录。上游有记录时应返回真实 IPv6 地址。再测试一个命中代理规则的域名，预期无 AAAA 结果。拒绝的域名也不返回 IPv6 地址，IPv4 解析方式不变
+
+公网 IPv6 直连还需要可用的 IPv6 网络。**关闭[防绕过](#ipv6-bypass)会允许设备直接访问外部 IPv6 地址**，仅在接受这一影响时关闭。若解析与预期不同，先检查代理模式、策略组选择和设备是否另用其他 DNS。按协议分流时，TCP 和 UDP 都直连才返回 IPv6 地址
+
+### OpenWrt 追加 Fake-IP 过滤域名 {#fake-ip-filter}
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-dns-filter-zh.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="在 OpenWrt 选择 Fake-IP，区分 IPv6 解析分流和域名过滤">
+    <img src="/illustrations/oixclash-openwrt-dns-filter-zh.svg?v=20261223-2" alt="在 OpenWrt 选择 Fake-IP，区分 IPv6 解析分流和域名过滤" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
+1. 打开「设备管理 → DNS 模式」，选 `Fake-IP`。标准模式先按[防火墙类型](/other/oixclash-openwrt#firewall)装好相关组件并开启 UDP 转发
+2. 在「Fake-IP 过滤」每行写一个域名，最多 2048 个字符。`nas.example.com` 只匹配这个域名，`+.example.org` 同时匹配本域和所有子域。点「保存并应用」
+3. 重连设备后重新解析，命中项应返回真实地址。**过滤不会强制直连**，新连接仍按规则分流。清空手填内容仍保留内置列表，切回 Redir-Host 会保留手填内容并暂停使用。本机备份会保存这份列表
+
+若页面还显示「流量嗅探」，通常保留「自动」。启动时资源紧张可能减少嗅探，影响依赖域名的规则。先检查设备是否使用路由器 DNS，再按需调整并用新连接验证
 
 ## 选择节点、策略组或中继入口 {#routing}
 

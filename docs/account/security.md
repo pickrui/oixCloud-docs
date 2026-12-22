@@ -35,7 +35,7 @@ description: "账户与令牌安全的操作步骤、适用范围与常见问题
 3. 按提示重新登录网站，在仍需使用的客户端重新登录；需要 Access Token 时重新新增，并更新使用旧主订阅地址的设备
 4. 重新添加仍需使用的 Passkey；开启账户同步时，检查其他设备和 Apple TV 的登录结果
 
-若禁止了客户端邮箱/密码登录，改用 Access Token 或客户端支持的 Google、Apple 登录，见 [登录限制说明](/account/access-tokens#token-only)。改密码不能替代逐项核对泄露内容，个人订阅地址等仍按下方对应表处理
+若禁止了客户端邮箱/密码登录，改用 Access Token 或客户端支持的 Google 登录，见 [登录限制说明](/account/access-tokens#token-only)。改密码不能替代逐项核对泄露内容，个人订阅地址等仍按下方对应表处理
 
 ## 添加和管理 Passkey {#passkey}
 

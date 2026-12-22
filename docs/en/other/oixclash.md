@@ -13,6 +13,8 @@ Choose the guide that matches your router's menus. The packages are not intercha
 
 Already installed? [Set up TUN and guest networks](/en/other/oixclash-network#tun) · [Check WebRTC protection](/en/other/oixclash-network#webrtc) · [Check streaming](#streaming) · [Merge subscriptions](/en/other/oixclash-subscriptions#merge)
 
+For this router only, [add an override module](/en/other/oixclash-overrides), [subscribe to remote overrides](/en/other/oixclash-overrides#remote), [bypass destinations or ports](/en/other/oixclash-bypass) or [transfer a snapshot](/en/other/oixclash-overrides#snapshot).
+
 ## Choose a configuration source {#source}
 
 - **oixCloud account or team token:** Sign in to use managed nodes. Team members should [check their sign-in method](#team-plan) first.
@@ -22,14 +24,41 @@ Already installed? [Set up TUN and guest networks](/en/other/oixclash-network#tu
 
 Sign in directly with a [team token](/en/account/team#token). No plan selection is needed. If you joined with a website account, disable automatic activation at sign-in and select your team on [OpenWrt](/en/other/oixclash-openwrt#team-plan) or [Merlin](/en/other/oixclash-merlin#team-plan).
 
+Usage refreshes automatically while the service runs. A dash indicates unavailable data. Check the selected plan before assuming zero usage.
+
+- **OpenWrt** — **Overview** shows pool usage and **Your usage today**. For your usage this period, open **Account** and check **Your usage** with a team token or a selected team. Automatic refresh stops with the service. Use **Refresh plan** to update manually.
+- **Merlin** — The **流量** (Traffic) row shows the shared pool and your own usage this period. Look for **本人本期** with a team token or **本期我用了** with a website account and a team selected.
+
 ## Update the oixClash plugin, core or nodes {#updates}
 
-**Upgrading from an earlier release?** Back up first, then update the plugin. Reload the page and check for a core update too: upgrading the plugin can leave the old core installed. TUN, network tools and subscription merging require plugin v0.0.52 or later and a compatible core (`alpha-oix-c6be295` for this release). Updating nodes alone does not add these features.
+**Back up before upgrading.** Update the plugin, then check the core against the [release notes](https://github.com/pickrui/oixclash-merlin/releases/latest). Installing a plugin can leave the old core in place. Install the matching core and hard-refresh the admin page. Updating nodes alone does not add features.
+
+Minimum plugin versions are v0.0.52 for TUN, network tools and subscription merging, v0.0.56 for local overrides, v0.0.58 for remote HTTPS modules and v0.0.64 for LAN HTTP sources and bypass list subscriptions. Each feature also requires a compatible core.
 
 Update the plugin for interface changes or the core for network fixes. In account mode, update nodes to sync nodes, groups and rules. Refresh independent subscriptions separately or reimport local files. Save edits and back up first. Installation can briefly interrupt connections.
 
 - [OpenWrt: Maintenance](/en/other/oixclash-openwrt#update-openwrt)
 - [Merlin: Diagnostics, backups and updates](/en/other/oixclash-merlin#update-merlin)
+
+### Upload or repair the core manually {#core-upload}
+
+If the router cannot download the core, use a computer or phone to get the original `.gz` for its architecture. **Keep the original name and compression. A plugin archive will not work here. Installation briefly interrupts proxy service.** Save and back up first. If the stored core is missing or damaged, repair it before rebooting even if the copy in memory still runs.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-merlin-core-upload-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="Check for a core update on Merlin, download the matching archive and upload it">
+    <img src="/illustrations/oixclash-merlin-core-upload-en.svg?v=20261223-2" alt="Check for a core update on Merlin, download the matching archive and upload it" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+- **OpenWrt** — For an installed core, open **Maintenance → Check for core updates**. If an update or repair is available, select **Download the matching .gz file** in the dialog. For first installation, select **Install core manually** at the top. This uses the bundled manifest by default. Select **Check again** for an expired link. Select **Upload core**, choose the file and confirm.
+- **Merlin** — Expand **诊断、备份与更新 → 内核更新** (Diagnostics, backups and updates → Core update). Select **检查内核更新 → 下载对应内核** (Check for core updates → Download matching core). Select **上传并安装** (Upload and install), choose the original file and confirm.
+
+When using an online check, upload within 24 hours of the successful check. Check again after a router restart, expiry or version change. For a verification failure, get the file specified by the page again. Keep verification enabled.
+
+For **Repair core** (修复内核), you can reinstall a matching file of the same version. This keeps existing rollback and skipped-build records. [Check the installation](#verify-update). If an older plugin cannot repair the core, use the offline path below.
+
+**For an offline plugin upgrade too**, on OpenWrt put the original `.gz` matching this release’s manifest and architecture in a `core/` folder beside `oixclash-openwrt.sh`, then follow the [script installation steps](/en/other/oixclash-openwrt#install). On Merlin use the universal or platform-specific full package for [offline installation](/en/other/oixclash-merlin). An upgrade checks core log redaction support and may keep a compatible core.
 
 ## Check the update {#verify-update}
 
@@ -82,3 +111,21 @@ Open **Live connections** (实时连接), revisit the site from the device and f
 </figure>
 
 This view samples every three seconds while open. It shows up to 96 devices and 36 active connections visible to the core. Filters cover only returned data. Estimated rates are not billing figures. **Activity** (操作记录) keeps up to 100 tool actions. Like favorites and latency results, these last only for this tools session.
+
+## Inspect runtime logs {#runtime-logs}
+
+From v0.0.55, both account mode and independent subscriptions show service starts and stops, configuration changes, updates and common connection failures. Use **Runtime logs** to investigate startup failures. The network tools activity list tracks actions taken on the tools page.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-logs-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="Filter runtime logs on OpenWrt and download the current results">
+    <img src="/illustrations/oixclash-openwrt-logs-en.svg?v=20261223-2" alt="Filter runtime logs on OpenWrt and download the current results" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+1. On OpenWrt, select **Runtime logs** on **Overview**. On Merlin, select **运行日志** next to the **运行** switch. Check the latest startup failure first, then events around the incident.
+2. While visible, the viewer refreshes about every two seconds. Scrolling up pauses it. Filter by **Error** (错误) or **Warning** (警告). Return to all levels for context and select **Resume** (继续刷新).
+3. **Copy logs** (复制日志) and **Download logs** (下载日志) include **only the current filter results**. Select all levels for context. The viewer keeps up to 100 recent redacted events. Review the content before sharing.
+4. For repeated OpenWrt disconnects, compare the system boot ID and uptime before and after. A changed ID indicates a router restart. With the same ID and continuous uptime, check core exits, control interface issues and network failures first. A missing shutdown notification alone cannot explain a restart.
+
+**Save any records you need before clearing.** **Clear logs** (清空日志) removes the log and last startup failure. On OpenWrt it also clears diagnostic summaries saved across restarts. Keep a copy before changing accounts, plans or subscription sources too.

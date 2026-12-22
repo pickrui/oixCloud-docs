@@ -39,6 +39,10 @@ Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 | 14 及以上 | `oixcloud-external-proxy-program-amd64` | Intel |
 | 12 / 13 | `oixcloud-external-proxy-program-legacy` | 通用版，支持 Apple Silicon 与 Intel |
 
+::: warning 从 v0.1.6 或更早版本升级
+macOS Helper 从 v0.1.7 起更换签名，旧更新器和启动器无法验证。右键菜单栏图标，选「退出 oixCloud Helper」，**不要点「注销」，否则会清除自动端口映射**。保留原配置路径、设备标识和数据目录，按原方式重新下载启动包 ZIP、用 Homebrew 升级或手动替换一次，再使用内置更新。详见[旧版迁移步骤](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#从旧版迁移)
+:::
+
 推荐下载 [公开启动包 ZIP](https://github.com/pickrui/oixcloud-external-proxy-program/archive/refs/heads/main.zip)，解压后运行 `启动 oixCloud.command`，启动器会按系统和架构选择当前发行文件。也可按 [公开安装说明](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/configuration.md) 使用 Homebrew 或手动安装。macOS 11 不受支持；Legacy 尚未经过充分实机验证。Surge Mac 当前稳定版也要求 macOS 12.0 及以上，下载见 [Surge 官网](https://nssurge.com/)，系统下限见 [官方更新源](https://nssurge.com/mac/latest/appcast-signed.xml)
 
 ## 安装和登录
@@ -112,7 +116,7 @@ Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 | --- | --- |
 | 本机配置服务未就绪 | 等待登录与节点获取，检查端口占用及 Helper 的操作反馈 |
 | 配置已写入但未自动切换 | 在 Surge 手动选择生成的配置，再检查接管设置 |
-| 切换全局模式后旧版本失效 | 先回到规则模式并重新接入 Surge，再更新 Helper；全局模式下增加普通 DIRECT 规则不能修复代理回环 |
+| 切换全局模式后旧版本失效 | 先回到规则模式并重新接入 Surge，再更新 Helper。v0.1.6 及更早版本须先按上方步骤迁移；全局模式下增加普通 DIRECT 规则不能修复代理回环 |
 | DNS、TLS、证书时间或登录门户报错 | 按具体提示检查解析、系统时间及当前网络，完成网络登录；不要跳过 HTTPS 证书校验 |
 | Token 或套餐受限 | 核对账户状态、套餐和凭据，不要把所有失败都当成节点故障 |
 

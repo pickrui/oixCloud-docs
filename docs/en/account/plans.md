@@ -20,7 +20,7 @@ Open [Plan Management](https://oixcloud.com/user/bought) and check the records. 
 | Automatically restore speed when traffic runs out | [Turn on automatic traffic reset](/en/account/renewal#traffic-reset) | Enable in the purchase record and ensure balance covers the reset price |
 | Raise an active quarterly, semiannual or annual tier | [Upgrade](/en/account/plan-changes#upgrade) when eligible, keeping the billing period | Price difference, fee, remaining validity and resulting allowance |
 | Prefer a different record at renewal | Add the eligible purchase [to the renewal queue](/en/account/renewal#auto-renew) and reorder it | Check the Preferred record and its price |
-| Stop all automatic renewal charges | [Remove all renewal records](/en/account/renewal#auto-renew) | The renewal queue is empty. Purchased pending plans still run in order |
+| Stop automatic plan renewals | [Remove all renewal records](/en/account/renewal#auto-renew) | The renewal queue is empty. Purchased pending plans still run in order |
 | Add funds | [Make a top-up or redeem a code](/en/account/top-up) | Check the top-up record and balance |
 | Pay with cryptocurrency | [Check the network and amount](/en/account/crypto-payments) | Report a missing payment from the original order |
 | Apply a discount | [Verify or apply a coupon](/en/account/coupons) | Check the amount due and the renewal quote |

@@ -109,9 +109,15 @@ Under **Devices → Interception**, [set up TUN, dual stack or guest networks](/
 - **Custom DNS:** Enter one to four comma-separated addresses per group. Use HTTPS URLs with a path for proxy DNS. Direct DNS also accepts IPv4 or IPv4:port.
 - **IPv6 bypass protection:** Enabling this blocks access to external IPv6-only services for affected devices. It does not proxy IPv6. Device exceptions match by MAC address.
 
+See [Direct IPv6 DNS](/en/other/oixclash-network#ipv6-dns) for a NAS or [Fake-IP filter](/en/other/oixclash-network#fake-ip-filter) for individual domains.
+
 ## Backups and updates {#update-openwrt}
 
-Export saved settings under **Backups**. Portable backups retain device policies, notes and the UDP switch. Local backups also include modes, DNS and IPv6 settings. Neither transfers accounts, nodes or the enabled state. Review the imported draft before **Save & apply**. Keep backups private as they may contain device addresses.
+Export saved settings under **Backups**. Portable backups retain device policies, notes and the UDP switch. Local backups also include modes, DNS, IPv6 settings, bypass destinations and module snapshots. To transfer overrides across platforms, [export them separately](/en/other/oixclash-overrides#snapshot). Neither transfers accounts, nodes or the enabled state. Review the imported draft before **Save & apply**. Keep backups private as they may contain device addresses.
+
+If download or startup fails, [check runtime logs](/en/other/oixclash#runtime-logs) or [upload and repair the core](/en/other/oixclash#core-upload).
+
+Before rolling back the plugin or core, [export overrides and remove incompatible subscriptions](/en/other/oixclash-overrides#rollback). Hard-refresh the admin page after upgrading. If it still reports corrupt overrides, preserve the data and leave the draft intact.
 
 **Installation can briefly interrupt connections.** Click a version at the top or open **Maintenance**:
 

@@ -19,9 +19,10 @@ Received a [team token](/en/account/team#token) or [team subscription URL](/en/a
 
 Check the [system requirements](/en/clients/#requirements) and download the version for your device from the [Software Center](https://oixcloud.com/client). On iPhone or iPad, you can [sign and install the oixFlow IPA](/en/oixflow/connect#self-sign) or [import a subscription in another app](#import-subscription).
 
-Use email and password, an Access Token or Google, depending on your client. Google requires an existing account. Supported oixFlow builds also offer [Sign in with Apple](/en/account/client-sign-in#apple-client-login). On Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from a signed-in iPhone or iPad.
+Use email and password, an Access Token or Google, depending on your client. Google requires an existing account. If you previously signed in with Apple, see [older oixFlow builds](/en/account/client-sign-in#apple-client-login). On Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from a signed-in iPhone or iPad.
 
-For an Access Token, select **New Token** in [Access Token Management](https://oixcloud.com/user/token). Copy and save the full value when it appears. It is shown once. After signing in, select the plan and wait for nodes to load before connecting. See [client sign-in](/en/account/client-sign-in#first-client-login).
+- For a personal Access Token, select **New Token** in [Access Token Management](https://oixcloud.com/user/token). Save the full value shown once. After signing in, choose your plan and wait for nodes to load before connecting.
+- Already have a [team token](/en/account/team#token)? Use it directly in a supported client and wait for nodes to load. Skip personal token creation and plan selection. See [client sign-in](/en/account/client-sign-in#first-client-login).
 
 ## Choose your device
 

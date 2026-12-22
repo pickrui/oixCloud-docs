@@ -1,6 +1,6 @@
 # 混用托管节点与第三方节点 {#managed-mix}
 
-独立节点、第三方订阅与 oixCloud 托管订阅可以同时保存在代理列表中，不需要把另一家的节点写进托管订阅。按前面的步骤添加第三方来源后，保留已有托管订阅，在主页节点选择器中点开以订阅名称命名的分组，选择需要的出口
+独立节点、第三方订阅与 oixCloud 托管订阅可以同时保存在代理列表中，不需要把另一家的节点写进托管订阅。按[节点导入指南](/oixflow/import-nodes)添加第三方来源后，保留已有托管订阅，在主页节点选择器中按订阅名称查找订阅节点。独立节点在「其他节点」或所在文件夹中，分组折叠时先点开，再选择出口
 
 规则模式下，主页的选择用于路由目标为「代理」的流量；明确指定节点、策略组、直连或拒绝的规则仍按各自目标处理。只把第三方节点加入列表，不会自动把所有网站都改走该节点
 
@@ -9,15 +9,15 @@
 ## 只让指定网站走第三方出口 {#route-third-party}
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-rules-zh.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="为 example.com 设置域名尾缀规则，选择含第三方节点的策略组">
-    <img src="/illustrations/oixflow-rules-zh.svg?v=20261127-4" alt="为 example.com 设置域名尾缀规则，选择含第三方节点的策略组" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-rules-zh.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="为 example.com 设置域名尾缀规则，选择仅含第三方节点的策略组">
+    <img src="/illustrations/oixflow-rules-zh.svg?v=20261127-4" alt="为 example.com 设置域名尾缀规则，选择仅含第三方节点的策略组" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
 
 1. 在主页选择日常使用的托管节点或仅含托管成员的策略组，保持「规则」模式
 2. 打开「代理 → 策略 → 路由规则 → ＋ → 添加规则」，选择「域名尾缀」，填写实际目标域名，例如 `example.com`
-3. 将路由目标直接设为已添加的第三方节点，或设为包含第三方节点的策略组，保存规则
+3. 将目标设为指定的第三方节点，或**只含第三方节点**的策略组，保存规则。混合组也可能选中托管节点
 4. 新建目标请求，在「活动 → 请求」的详情中确认命中该规则、出口为第三方节点；再检查一个未设例外的目标仍按原有分流处理
 
 不要把完整网页 URL 填入域名字段，也不必为简单的网站例外创建代理链。未命中例外的流量继续按其他规则和兜底路由处理；规则优先级和 [网络预设](/oixflow/networks) 也可能影响实际结果，排查见 [分流规则](/oixflow/routing)

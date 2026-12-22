@@ -1,5 +1,5 @@
 ---
-description: "Backups, restore and WebDAV \u2014 setup, practical steps and troubleshooting"
+description: "Select profiles to restore, compare Compatible and Override, and migrate data using local or WebDAV backups."
 ---
 
 # Backups, restore and WebDAV
@@ -9,8 +9,8 @@ Open **Tools → Backup and Restore**.
 ## Back up current data first
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-backup-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Back up before restoring">
-    <img src="/illustrations/flclash-backup-en.svg?v=20261213-1" alt="FlClash for oixCloud · Back up before restoring" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-backup-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Back up before restoring">
+    <img src="/illustrations/flclash-backup-en.svg?v=20261223-2" alt="FlClash for oixCloud · Back up before restoring" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
@@ -22,29 +22,28 @@ Create a local backup before major changes or restoring another backup, save it 
 ## Choose strategy and scope
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-restore-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Choose the restore scope">
-    <img src="/illustrations/flclash-restore-en.svg?v=20261213-1" alt="FlClash for oixCloud · Choose the restore scope" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/flclash-restore-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Choose the restore scope">
+    <img src="/illustrations/flclash-restore-en.svg?v=20261223-2" alt="FlClash for oixCloud · Choose the restore scope" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
 
-These are two separate choices. First check **Restore Strategy** on the page, then start local or WebDAV restore.
-
-| Strategy | Effect on existing configuration |
-| --- | --- |
-| Compatible | Merges profiles, scripts and rules; matching records are updated from the backup, not skipped |
-| Override | Replaces profiles, scripts and rules; existing content absent from the backup is removed |
-
-Then select a scope:
-
-| Scope | Behavior |
-| --- | --- |
-| Restore configuration files only | Restores profiles and associated scripts/rules while keeping current app settings |
-| Restore all data | Also applies backed-up app and network settings; the chosen strategy still controls configuration-data merging or replacement |
-
-::: info Compatible can still replace data
-Compatible does not mean that nothing is replaced. Restore all data still applies the backup's app settings. Check the active profile, overrides, ports, capture settings and node selection before verifying a connection.
+::: warning Check what will be replaced or deleted
+Replacing or deleting a profile clears its local history, routing modules, network scenarios, temporary rules, saved filters, tracked apps, favorite nodes and recent selections. Keep a current backup and review the changes before confirming.
 :::
+
+1. Under **Options → Restore strategy**, choose **Compatible** or **Override**. Compatible merges data and may update profiles with matching IDs. If a script ID matches, it keeps the original and saves the imported script separately. Override replaces profiles, scripts, rules, custom nodes, modules, resources and icon sets. Items missing from the backup are removed.
+2. For local restores, choose the scope before selecting the file. For WebDAV, choose a backup by device and time first, then the scope.
+
+| Scope | Effect |
+| --- | --- |
+| Select what to restore | **Always uses Compatible**, even if you chose Override. Select individual profiles with their attached rules. Select global rules, scripts, custom nodes, resources and settings separately. Unselected items stay in place. |
+| Restore everything except app settings | Restore profiles, scripts, rules and other data using the selected strategy. Keep local app settings. |
+| Restore all data | Use the selected strategy and apply the saved app and network settings, even with Compatible. |
+
+For a selective restore, tap ✓ **Preview** after choosing items. For every scope, check the source, strategy, additions, replacements, deletions and name conflicts under **Review changes** before selecting **Restore**.
+
+Restored profiles do not link to scripts automatically. Inspect the script, then select it again under **Profiles → profile menu → Override → Standard → Override script**. Check ports, traffic capture and node selection before testing a connection.
 
 ## WebDAV
 

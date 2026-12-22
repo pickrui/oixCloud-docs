@@ -171,7 +171,7 @@ The router’s own traffic is not captured. Standard mode covers only the main L
 
 ### Back up and restore local settings {#settings-backup}
 
-1. Under **本机设置备份** (Local settings backup), select **导出已保存设置** (Export saved settings). The file includes switches, device policies, notes and DNS, not account credentials, LAN proxy credentials or account rules.
+1. Under **本机设置备份** (Local settings backup), select **导出已保存设置** (Export saved settings). The file includes switches, device policies, notes, DNS, bypass destinations and [module snapshots](/en/other/oixclash-overrides#snapshot), not account credentials, LAN proxy credentials or account rules.
 2. Preserve any unsaved edits first. Select **导入备份文件** (Import backup), review the differences and select **载入为草稿** (Load as draft). This replaces the draft without changing the running proxy.
 3. Check the draft, click **保存并应用** (Save and apply) and verify service status and device traffic. If saved settings cannot be read, wait for the automatic retry rather than configuring from the displayed defaults.
 
@@ -189,6 +189,10 @@ If applying fails, check the recovery message. For **设置恢复失败** (Setti
 **Choose the right update.** Update the plugin for interface changes and features. Update the core for fixes to network processing or resource use. A plugin upgrade can keep the existing core. In account mode, **更新节点** (Update nodes) refreshes nodes, groups and rules without upgrading either component.
 
 Connections may be interrupted. Save pending edits, export a backup and note the plugin version, core version and selected plan. Choose a time when a short interruption is acceptable.
+
+If download or startup fails, [check runtime logs](/en/other/oixclash#runtime-logs) or [upload and repair the core](/en/other/oixclash#core-upload).
+
+Before rolling back the plugin or core, [export overrides and remove incompatible subscriptions](/en/other/oixclash-overrides#rollback). Hard-refresh the admin page after upgrading. If it still reports corrupt overrides, preserve the data and leave the draft intact.
 
 ### Update on Merlin {#update-merlin}
 

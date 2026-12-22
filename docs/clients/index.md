@@ -41,6 +41,7 @@ oixFlow 的 App Store 和 TestFlight 入口暂不可用，以[软件中心](http
 | 更改 DNS 并确认解析器 | [iPhone / iPad](/oixflow/dns#configure-dns) · [Apple TV](/oixflow/apple-tv#capture-dns) · [FlClash for oixCloud](/flclash/dns#configure-dns) · [OpenClash](/other/openclash-network#configure-dns) · [oixClash OpenWrt](/other/oixclash-openwrt#network) · [oixClash Merlin](/other/oixclash-network#configure-dns) · [Surge Mac](/other/surge-routing#configure-dns) |
 | 选择节点或切换策略组 | [iPhone / iPad](/oixflow/policies#choose-outbound) · [Apple TV](/oixflow/apple-tv#routing) · [FlClash for oixCloud](/flclash/proxies#choose-outbound) · [OpenClash](/other/openclash-routing#routing) · [oixClash OpenWrt](/other/oixclash-openwrt#status) · [oixClash Merlin](/other/oixclash-network#routing) · [Surge Mac](/other/surge-routing#routing) |
 | 给网站指定出口 | [oixFlow](/oixflow/routing#website-rule) · [FlClash for oixCloud](/flclash/rules#website-rule) · [OpenClash 本机规则](/other/openclash-routing#routing-rules) · [oixClash 账号规则](/other/oixclash-rules#routing-rules) · [Surge 配置](/other/surge-routing#routing-rules) |
+| 只改路由器的规则或绕过目标服务器 | [oixClash 覆写模块](/other/oixclash-overrides) · [绕过目标 IP 与端口](/other/oixclash-bypass) |
 | 设置代理链 | [oixFlow](/oixflow/proxy-chains#create-chain) · [FlClash for oixCloud](/flclash/proxy-chains#create-chain) · [OpenClash](/other/openclash-routing#create-chain) · [托管节点内部中继](/account/relay#内部中继) |
 | 区分节点、策略组与流量接管 | [基础概念](/start/concepts) |
 | 排查已连接但无法访问 | [连接与速度排查](/help/troubleshooting) |
