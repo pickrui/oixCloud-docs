@@ -14,12 +14,19 @@
 
 节点卡片上的「仅允许云厂 BGP 网络连入」指的是 **IXP 入口地址**。普通家宽和移动网络无法直连它。先确认目标节点的接入点支持这台云主机的网络和地域，仅凭 VPS 标有「BGP」无法判断
 
+<figure class="guide-figure">
+  <a href="/illustrations/start-ixp-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="分清前置机监听端口和 IXP 节点端口">
+    <img src="/illustrations/start-ixp-zh.svg?v=20261223-1" alt="分清前置机监听端口和 IXP 节点端口" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  </a>
+  <figcaption>关系示意 · 示例数据</figcaption>
+</figure>
+
 **1. 在网站找到节点参数**
 
 打开[节点列表](https://oixcloud.com/user/node)，选 **IXP**，点目标节点卡片上的 **配置信息**。在弹出的 AnyTLS 窗口看两处
 
-- 在 **服务器地址** 中复制 **IPv4 (IXP)**。如果前置机支持 IPv6，也可复制页面提供的 **IPv6 (IXP)**。GOST 用这里单列的 IXP 地址
-- 在 **认证与传输** 中记下 **端口**，它是 GOST 的目标端口。**密码和 SNI** 留给手机或电脑上的 AnyTLS 客户端
+- 在 **连接入口** 中复制 **IPv4 (IXP)**。如果前置机支持 IPv6，也可复制页面提供的 **IPv6 (IXP)**。GOST 用这里单列的 IXP 地址
+- 在同一区块记下 **端口**，它是 GOST 的目标端口。「认证与传输」中的 **密码和 SNI** 留给手机或电脑上的 AnyTLS 客户端
 
 若弹窗提示「这个节点暂未提供连接配置」或没有 IXP 地址，可回到[托管节点](#ixp-access)。如果 AnyTLS 客户端就运行在受支持的云主机上，可以直接用上述参数连接。从手机或电脑经这台云主机接入，再继续下面两步
 

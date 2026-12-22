@@ -49,11 +49,18 @@
 | 独立租期 | 独立计费和计时，可以超过套餐期限 |
 | 起算时间 | 新购从购买时起算；未到期续费从原到期时间延长，已到期但尚未回收时从续费时起算 |
 | 购买与手动续费月数 | 单次最多 12 个月；新购还须满足商品显示的最低月数，手动续费可选 1 个月起 |
-| 计费月 | 每月固定 30 天，窗口显示「本次到期时间（UTC+8）」 |
+| 计费月 | 每月固定 30 天，窗口显示「到期时间（UTC+8）」 |
 
 ::: warning 套餐到期不会暂停 IP 租期
 套餐到期后暂停使用独享 IP，地址保留至自身到期，但租期不暂停、不顺延。恢复有效套餐后，可继续使用尚未到期的 IP；已回收的地址不保证能够重新购买
 :::
+
+<figure class="guide-figure">
+  <a href="/illustrations/account-ip-checkout-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="购买独享 IP 前核对租期与应付金额">
+    <img src="/illustrations/account-ip-checkout-zh.svg?v=20261223-1" alt="购买独享 IP 前核对租期与应付金额" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ### 自动续费 {#ip-auto-renewal}
 
@@ -73,6 +80,13 @@
 
 节点维护期间不扣费续费，页面保留地址并标注维护中；期间到期的 IP 最多保留 14 天并发送通知，节点恢复后尝试续费，未续上或满 14 天仍未恢复则回收
 :::
+
+<figure class="guide-figure">
+  <a href="/illustrations/account-ip-renew-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="在 IP 列表中分别管理续费">
+    <img src="/illustrations/account-ip-renew-zh.svg?v=20261223-1" alt="在 IP 列表中分别管理续费" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ### 保证金与滥用费用 {#ip-deposit}
 

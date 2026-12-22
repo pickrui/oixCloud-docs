@@ -28,6 +28,13 @@ description: 如何减少 Google 误判独享 IP 地区的风险，在电脑和�
 2. 查看**搜索结果页最底部**的地区和位置来源。若来源是设备、账号中的家庭或工作地址，或过去的活动，它们都可能影响结果。Google 也可能用 Cookie 保留上次的设备位置约 6 小时
 3. 如果来源是**「根据您的 IP 地址」**，而显示的地区仍是中国大陆，再向 Google 反馈。仅凭 YouTube Premium 或 Gemini 无法使用，不能确定 IP 的地区标注
 
+<figure class="guide-figure">
+  <a href="/illustrations/account-google-region-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="对照面板检测与 Google 搜索页的位置来源">
+    <img src="/illustrations/account-google-region-zh.svg?v=20261223-1" alt="对照面板检测与 Google 搜索页的位置来源" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>面板检测与 Google 搜索结果对照示意</figcaption>
+</figure>
+
 ## 第三步：趁仍持有 IP 时申请纠正 {#report}
 
 保持连接该独享出口，登录 [Google IP 地区纠正表单](https://support.google.com/websearch/workflow/9308722)，如实填写出口的实际国家或地区并提交。Google 表示更新可能超过一个月，建议发现误判时尽早反馈

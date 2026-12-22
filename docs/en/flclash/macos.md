@@ -39,6 +39,13 @@ flclash-macos-amd64.dmg
 Stop installing that file. Do not restore it from the Trash or try to open it anyway. Include the macOS version, chip, installer filename, download channel and exact alert text in a [support ticket](https://oixcloud.com/user/ticket). Crop screenshots to the alert and hide personal details. Leave out download links with query parameters, tokens and subscription URLs.
 :::
 
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-macos-alerts-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Identify the macOS alert before proceeding">
+    <img src="/illustrations/flclash-macos-alerts-en.svg?v=20261223-1" alt="Identify the macOS alert before proceeding" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Alert summaries · Wording varies by macOS version</figcaption>
+</figure>
+
 ### The developer cannot be verified or Apple cannot check the app for malware {#open-anyway}
 
 These alerts mean Apple could not verify the app. Only allow this specific app if you trust the source, have checked the file and accept the risks of running software that Apple has not notarized.
@@ -46,6 +53,13 @@ These alerts mean Apple could not verify the app. Only allow this specific app i
 1. Try to open **FlClash for oixCloud** from **Applications**. Dismiss the verification alert with **Done** or **Cancel**.
 2. Within about an hour, open **Apple menu → System Settings → Privacy & Security**. Scroll down to **Security**.
 3. Check that the blocked app is **FlClash for oixCloud**. Click **Open Anyway**, authenticate on your Mac if prompted and confirm that you want to open it.
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-macos-open-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Open only after checking the source and file">
+    <img src="/illustrations/flclash-macos-open-en.svg?v=20261223-1" alt="Open only after checking the source and file" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 If **Open Anyway** is missing, check the exact message. If more than an hour has passed, try opening the app once more from **Applications**. On a Mac managed by work or school, contact the administrator. If the option is still missing, [contact support](/en/help/support) and leave system protections enabled.
 

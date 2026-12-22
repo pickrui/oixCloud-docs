@@ -43,12 +43,26 @@ description: 在梅林或 OpenWrt 安装 oixClash，登录启用、验证局域�
 2. 点「测速」测单个节点的延迟，或点「测速筛选结果」依次测试普通节点。测速不是下载带宽测试，也不会替你切换节点
 3. 点「切换」，确认显示「当前使用」，再从受管设备新建连接。若网站仍走旧出口，先查[实时连接](#connections)中的命中规则；切换主策略不会改变其他组的选择
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-tools-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="在网络工具中切换节点">
+    <img src="/illustrations/oixclash-openwrt-tools-zh.svg?v=20261223-1" alt="在网络工具中切换节点" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 ### 流媒体检测 {#streaming}
 
 - **测策略组**：进入「流媒体」，先核对「检测策略组」。这里会沿用之前选中的组；要测主策略，请选 `Proxy`，再点「检测服务」或「检测全部服务」
 - **比较其他节点**：在「节点与策略」找到目标节点，点卡片上的「流媒体检测」，核对组名和节点名后再检测。不会切换当前节点。「停止检测」会停止后续请求
 
 检测仅访问 Netflix、YouTube Premium、Disney+ 和 Prime Video 的公开页面，不登录账号。地区和测试片目仅供参考，不能证明会员权限或实际播放情况；结果为「暂无法判断」时，请在对应应用中验证
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-streaming-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="核对要检测的策略组与流媒体结果">
+    <img src="/illustrations/oixclash-openwrt-streaming-zh.svg?v=20261223-1" alt="核对要检测的策略组与流媒体结果" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ### 检查网站、DNS 和出口 IP {#checks}
 
@@ -59,5 +73,12 @@ description: 在梅林或 OpenWrt 安装 oixClash，登录启用、验证局域�
 ### 核对实时连接 {#connections}
 
 打开「实时连接」，让设备重新访问目标网站，按设备 IP 或域名筛选，核对规则和出口。**断开会中断该条连接，应用可能自动重连**；只在确定目标后点「断开」并确认。分享截图前遮住设备地址和域名
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-live-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="用实时连接核对域名、规则与出口">
+    <img src="/illustrations/oixclash-openwrt-live-zh.svg?v=20261223-1" alt="用实时连接核对域名、规则与出口" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 仅此页打开时每 3 秒采样，最多显示 96 台设备和 36 条内核可见的活动连接。筛选限于已返回的数据，速率估算不是套餐用量。「操作记录」最多保留最近 100 条工具操作，和收藏、测速结果一样只在本次工具页有效

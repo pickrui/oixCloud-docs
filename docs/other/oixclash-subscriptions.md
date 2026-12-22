@@ -17,6 +17,13 @@
 | 生成副本 | 固定为当前节点，原订阅变化后需要重新生成 |
 | 动态合并 | 选 1–3 份来源，不能嵌套动态合并。创建时用已保存的节点，点「更新订阅」时重新下载远程来源，本地来源仍用路由器保存的节点 |
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-merge-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="筛选节点并选择合并方式">
+    <img src="/illustrations/oixclash-openwrt-merge-zh.svg?v=20261223-1" alt="筛选节点并选择合并方式" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 每次生成占用 1 个名额，合计最多 8 份配置。每份合并结果最多 1000 个节点、1 MiB。列表中可「重命名」；用量和到期时间仅在服务商提供相应信息时显示，以最近一次成功更新为准
 
 动态合并的每日更新默认关闭。单独开启后，只要该合并配置正在运行，即使原订阅已关闭每日更新，也会重新获取远程节点。任一来源下载或校验失败时保留原配置
@@ -36,12 +43,26 @@ DOMAIN-SUFFIX,example.com,DIRECT
 
 最多 128 条、8192 字节，不接受 `MATCH`。**清空后保存会删除这份配置的本机规则**。刷新订阅时会保留本机规则；若引用的策略组已消失，先改为有效的组名，再重试更新
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-local-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="只为选中的订阅保存本机优先规则">
+    <img src="/illustrations/oixclash-openwrt-local-zh.svg?v=20261223-1" alt="只为选中的订阅保存本机优先规则" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 ## 绑定远程规则集 {#remote-rules}
 
 每份配置可绑定一个可信的公网 HTTPS 规则集，包括本地导入和合并配置。**替换会覆盖上一份规则集**，请先保留原地址。不要公开带有访问凭据的链接
 
 1. 点「远程规则集」，输入地址，在本机选择匹配后的策略 `Proxy`、`DIRECT` 或 `REJECT`
 2. 点「下载并应用」，核对列表里的规则数量和策略。规则集随该配置刷新；「移除规则集」只删除它带来的规则
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-remote-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="绑定远程规则集并选择匹配策略">
+    <img src="/illustrations/oixclash-openwrt-remote-zh.svg?v=20261223-1" alt="绑定远程规则集并选择匹配策略" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 支持 classical 纯文本（每行一条）或只含 `payload` 列表的 YAML，最多 2048 条、128 KiB。规则只写匹配条件，不写策略。示例：
 

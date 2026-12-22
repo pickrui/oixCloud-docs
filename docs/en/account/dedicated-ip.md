@@ -49,11 +49,18 @@ On the website, sign in and open [Node list → Exclusive IP](https://oixcloud.c
 | Independent term | Billed and timed separately; the IP may outlast the plan |
 | Start time | A purchase starts when bought; renewal extends from the existing expiry, or from renewal time if expired but not yet reclaimed |
 | Purchase and manual-renewal term | At most 12 months per operation; a new purchase must meet the product minimum, while manual renewal starts at one month |
-| Billing month | Exactly 30 days; the dialog shows the resulting expiry in UTC+8 |
+| Billing month | Exactly 30 days; the dialog shows **Expiry (UTC+8)** |
 
 ::: warning Plan expiry does not pause the IP term
 When the plan expires, dedicated-IP use pauses and the address stays assigned until its own expiry. Its term keeps running, with no pause or extension. Restore an active plan to resume using an unexpired IP. Once reclaimed, the same address is not guaranteed to be available to buy again.
 :::
+
+<figure class="guide-figure">
+  <a href="/illustrations/account-ip-checkout-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Review the dedicated IP term and total before buying">
+    <img src="/illustrations/account-ip-checkout-en.svg?v=20261223-1" alt="Review the dedicated IP term and total before buying" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 ### Auto-renewal {#ip-auto-renewal}
 
@@ -73,6 +80,13 @@ If renewal fails, check your balance and plan status promptly. To stop retries, 
 
 During node maintenance, renewal charges pause and the address stays visible with a maintenance label. An IP expiring during maintenance is held for up to 14 days, with a notification. Renewal is attempted when the node recovers; the IP is reclaimed if renewal fails or maintenance lasts beyond that grace period.
 :::
+
+<figure class="guide-figure">
+  <a href="/illustrations/account-ip-renew-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Manage renewal for each dedicated IP">
+    <img src="/illustrations/account-ip-renew-en.svg?v=20261223-1" alt="Manage renewal for each dedicated IP" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 ### Deposit and abuse fees {#ip-deposit}
 

@@ -17,6 +17,13 @@ To combine subscriptions or filter a single one, make sure you have a free profi
 | Create snapshot (生成副本) | Keeps the current nodes. Create another snapshot to pick up source changes. |
 | Linked profile (动态合并) | Choose 1–3 sources, excluding other linked profiles. Creation uses saved nodes. **Refresh subscription** (更新订阅) fetches remote sources again and reads local nodes from the router. |
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-merge-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Filter nodes and choose how to merge">
+    <img src="/illustrations/oixclash-openwrt-merge-en.svg?v=20261223-1" alt="Filter nodes and choose how to merge" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 Each new profile takes one of eight slots. A merged profile can contain up to 1,000 nodes and must fit within 1 MiB. Use **Rename** (重命名) in the list. Usage and expiry appear only if supplied by the provider and reflect the last successful refresh.
 
 Daily refresh for a linked profile is off by default. If enabled, it fetches remote sources while the linked profile is active and running, even if daily refresh is off on those sources. A failed download or validation keeps the previous profile.
@@ -36,12 +43,26 @@ DOMAIN-SUFFIX,example.com,DIRECT
 
 Limit: 128 rules and 8,192 bytes. `MATCH` is not allowed. **Saving an empty list removes this profile’s local rules.** They otherwise survive refreshes. If a referenced group disappears, change the target to a valid group before retrying the refresh.
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-local-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Save local priority rules for one profile">
+    <img src="/illustrations/oixclash-openwrt-local-en.svg?v=20261223-1" alt="Save local priority rules for one profile" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 ## Attach a remote rule set {#remote-rules}
 
 Each profile, including a local import or a merged profile, can use one trusted public HTTPS rule set. **Replacing it overwrites the previous set.** Keep the old address privately. Do not share links containing credentials.
 
 1. Select **Remote rule set** (远程规则集), enter the URL and choose the match policy on the router: `Proxy`, `DIRECT` or `REJECT`.
 2. Select **Download and apply** (下载并应用). Check the rule count and policy in the list. The set refreshes with the profile. **Remove rule set** (移除规则集) removes only the rules it supplied.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-remote-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Attach a remote rule set and select its policy">
+    <img src="/illustrations/oixclash-openwrt-remote-en.svg?v=20261223-1" alt="Attach a remote rule set and select its policy" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 Use classical plain text (one rule per line) or YAML containing only a `payload` list, up to 2,048 entries and 128 KiB. Include match conditions only, not the policy. Example:
 

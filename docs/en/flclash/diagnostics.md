@@ -42,6 +42,13 @@ Open **Requests** in the desktop sidebar. On a phone or compact layout, check th
 2. Open a new record to check the matched rule, outbound and timeline. If it failed, check the cause. Use **Copy summary** in the menu if needed.
 3. Switch to [DNS](/en/flclash/dns#configure-dns) to check lookups. Review results promptly: the lists retain the last 2,000 connections and 3,000 DNS queries.
 
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-connections-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Find the matched rule and node for a domain">
+    <img src="/illustrations/flclash-connections-en.svg?v=20261223-1" alt="Find the matched rule and node for a domain" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 For logs, enable **Tools → General → Logs and diagnostics → Logcat**, reproduce the issue and open **Tools → More → Logs**. On a phone, tap an entry to read its time, level and full message.
 
 Redact account details, subscription URLs and tokens before sharing summaries, logs or reports. Include the version, time, network type and reproduction steps in your [support ticket](/en/help/support).

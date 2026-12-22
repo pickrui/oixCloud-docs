@@ -46,6 +46,13 @@ Passkey 用于网站登录，不是客户端 Access Token，也不是 TOTP 验�
 3. 按浏览器提示使用面容、指纹或 PIN 等方式验证，等待网站提示成功，确认列表出现新记录
 4. 可重命名记录，方便识别；删除前确认还有可用的登录方式，删除时要用 Passkey 或当前登录密码确认，删除后该 Passkey 不能再登录此账户
 
+<figure class="guide-figure">
+  <a href="/illustrations/account-passkey-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="在登录与安全中添加 Passkey">
+    <img src="/illustrations/account-passkey-zh.svg?v=20261223-1" alt="在登录与安全中添加 Passkey" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 取消或超时后，从 Passkey 卡片的「添加」重新开始。已提交使用的 TOTP 码不要重复使用，等待验证器生成新码；只完成系统验证窗口而没有网站保存成功提示，不能视为注册完成。浏览器提示不支持时，使用支持 Passkey 的浏览器并确认当前是 HTTPS 页面
 
 ## 启用 TOTP 两步验证 {#totp}
@@ -56,6 +63,13 @@ Passkey 用于网站登录，不是客户端 Access Token，也不是 TOTP 验�
 2. 按弹窗里的步骤用验证器扫描二维码，或手动录入显示的密钥。想换一个密钥时点「重新生成」，页面刷新后会回到这个弹窗，要用新的二维码重新添加
 3. 输入验证器生成的 6 位验证码，点「启用两步验证」，等待「两步验证已开启」
 4. 保留可恢复验证器的安全方式；二维码和密钥能生成验证码，不要放入截图、日志或服务单
+
+<figure class="guide-figure">
+  <a href="/illustrations/account-totp-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="启用两步验证并确认结果">
+    <img src="/illustrations/account-totp-zh.svg?v=20261223-1" alt="启用两步验证并确认结果" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 关闭时在「两步验证」卡片点「关闭」，输入验证器当前的 6 位验证码后点「继续」，再在弹窗里用 Passkey 或当前登录密码确认。验证失败时检查设备时间与所选账户，使用新生成的验证码再试；提示尝试过多时按页面要求等待。丢失验证器且无法完成验证时，通过 [服务单](/help/support) 说明情况，不要反复删除登录凭据
 

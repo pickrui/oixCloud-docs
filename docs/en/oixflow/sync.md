@@ -63,6 +63,13 @@ Select **Save Current Version**. History covers routing rules, policy groups, ne
 2. Leave **Full Backup** on and select **Export Backup**. This also saves personal nodes, chains, folders, node subscriptions, rule sources, scripts and modules.
 3. Save the `.oixbackup` file to Files or iCloud Drive. Keep the password separately. The file may contain proxy credentials and subscription links. Keep it private.
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-full-backup-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Export a full backup before switching devices or signing again">
+    <img src="/illustrations/oixflow-full-backup-en.svg?v=20261223-1" alt="Export a full backup before switching devices or signing again" width="1120" height="1120" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 The file contains the current configuration. It excludes the version list, sign-in state, managed nodes, Tailscale nodes and device keys. Record other app preferences separately. Turn off **Full Backup** to export a routing-only file for older versions. The new version can import older files and keeps local settings for categories they lack.
 
 **Choose what to restore**
@@ -70,6 +77,13 @@ The file contains the current configuration. It excludes the version list, sign-
 1. Select a version, or open **Encrypted Backup**, enter the original password and select **Import Backup** to choose a file.
 2. Review the differences and turn off categories you want to keep unchanged. **Current Version** means there are no changes. Selected routing and settings will be replaced. Personal items merge by ID, preserving other local items. Changes may sync to your other devices.
 3. Select **Restore** and confirm. New or replaced scripts and modules start disabled. Automatic updates for imported subscriptions start off. Review these items before enabling them. Reopen the app and verify the result before retiring your old device.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-restore-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Review changes by category before restoring">
+    <img src="/illustrations/oixflow-restore-en.svg?v=20261223-1" alt="Review changes by category before restoring" width="1120" height="1120" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 If a policy is unavailable, check its nodes, subscriptions and policy groups. Restore related categories together when needed. Identical names can have different IDs. Older routing files also require matching rule sources, private DNS endpoints in network profiles and health check URLs.
 

@@ -21,6 +21,13 @@
 | Android | 在「工具 → 进阶配置 → 网络」开启「DNS劫持」、关闭「允许应用绕过VPN」，并确认应用未被排除；排查时将系统「私人 DNS」设为关闭<br>常驻 VPN 与断线阻止连接由 Android 系统另行配置，并受系统版本支持情况限制 |
 | Linux | 检查 TUN 自动路由、系统解析器与其他网络管理服务是否冲突；确认查询真正进入内核，而不只是本地代理端口可用 |
 
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-android-dns-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="核对 Android VPN 的 DNS 设置">
+    <img src="/illustrations/flclash-android-dns-zh.svg?v=20261223-1" alt="核对 Android VPN 的 DNS 设置" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 浏览器安全 DNS、应用内置 DoH / DoT 不会被普通端口 53 接管。排查时先记录并停用这些独立设置；如需保留，应让其连接通过预期代理，并单独验证 IPv4 / IPv6。关闭 DNS 的 IPv6 解析只影响 AAAA 回答，不等于关闭系统 IPv6
 
 <span id="strict-routing-on-windows"></span>
@@ -32,6 +39,13 @@
 1. 打开「工具 → 进阶配置 → 网络」，在「虚拟网卡」部分点「添加覆写项」
 2. 添加「严格路由」并开启；若该项已添加，直接核对其值
 3. 重新应用配置，确认 TUN 已启用，再检查生效配置与 DNS 路径；自定义配置自己的 TUN 设置优先于应用级覆写，也需一并核对
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-strict-route-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="在 Windows 添加严格路由覆写">
+    <img src="/illustrations/flclash-strict-route-zh.svg?v=20261223-1" alt="在 Windows 添加严格路由覆写" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 Windows 下该选项用于抑制多网卡 DNS 泄漏，可能影响 VirtualBox 等网络；出现兼容问题时移除新增覆写项或恢复原值并重新应用。它不改变 DNS 上游的代理选择，也不等于客户端退出后的系统断网保护；关闭 IPv6 时，严格路由还会阻断本机 IPv6 连接，详见 [mihomo TUN 文档](https://wiki.metacubex.one/config/inbound/tun/#strict-route)
 

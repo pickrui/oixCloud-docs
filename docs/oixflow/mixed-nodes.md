@@ -8,12 +8,26 @@
 
 ## 只让指定网站走第三方出口 {#route-third-party}
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-rules-zh.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="为 example.com 设置域名尾缀规则，选择含第三方节点的策略组">
+    <img src="/illustrations/oixflow-rules-zh.svg?v=20261127-4" alt="为 example.com 设置域名尾缀规则，选择含第三方节点的策略组" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 1. 在主页选择日常使用的托管节点或仅含托管成员的策略组，保持「规则」模式
 2. 打开「代理 → 策略 → 路由规则 → ＋ → 添加规则」，选择「域名尾缀」，填写实际目标域名，例如 `example.com`
 3. 将路由目标直接设为已添加的第三方节点，或设为包含第三方节点的策略组，保存规则
 4. 新建目标请求，在「活动 → 请求」的详情中确认命中该规则、出口为第三方节点；再检查一个未设例外的目标仍按原有分流处理
 
 不要把完整网页 URL 填入域名字段，也不必为简单的网站例外创建代理链。未命中例外的流量继续按其他规则和兜底路由处理；规则优先级和 [网络预设](/oixflow/networks) 也可能影响实际结果，排查见 [分流规则](/oixflow/routing)
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-requests-zh.svg?v=20261123-1" target="_blank" rel="noopener" aria-label="在请求详情核对域名、出口与命中规则">
+    <img src="/illustrations/oixflow-requests-zh.svg?v=20261123-1" alt="在请求详情核对域名、出口与命中规则" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ## 把两种来源加入同一策略组 {#mixed-group}
 

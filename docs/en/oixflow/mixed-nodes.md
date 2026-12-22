@@ -8,12 +8,26 @@ If you use the built-in **Best Available** group, check **Include All Proxies** 
 
 ## Use a third-party outbound for selected websites {#route-third-party}
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-rules-en.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="Route example.com to a policy group containing a third-party node">
+    <img src="/illustrations/oixflow-rules-en.svg?v=20261127-4" alt="Route example.com to a policy group containing a third-party node" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 1. On Home, select your usual managed node or a group containing only managed members, and keep **Rule** mode.
 2. Open **Proxies → Policies → Routing Rules → + → Add Rule**, choose **Domain Suffix** and enter the actual destination, such as `example.com`.
 3. Target the imported third-party node directly, or choose a group containing third-party nodes, and save.
 4. Make a new request to the destination. In **Activity → Requests**, confirm the matched rule and third-party outbound. Check that a destination without an exception still follows the original routing.
 
 Enter a hostname rather than a complete page URL. A simple website exception does not need a proxy chain. Other traffic follows the remaining rules and Final Route; source priority and [network profiles](/en/oixflow/networks) can also affect the result. See [routing rules](/en/oixflow/routing) for diagnosis.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-requests-en.svg?v=20261123-1" target="_blank" rel="noopener" aria-label="Check the domain, outbound and matching rule in request details">
+    <img src="/illustrations/oixflow-requests-en.svg?v=20261123-1" alt="Check the domain, outbound and matching rule in request details" width="1120" height="1120" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 ## Combine both sources in a policy group {#mixed-group}
 

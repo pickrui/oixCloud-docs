@@ -36,6 +36,13 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 
 已经显示 `Bundle ID` 时保留开头的 `com.`。如果只看到证书名称、通配符 `*`，或缺少扩展描述文件，请先取得匹配的描述文件。不要猜扩展后缀或把主 App 的包名填两次。请勿向他人发送证书私钥、密码或完整描述文件
 
+<figure class="guide-figure">
+  <a href="/illustrations/start-signing-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="核对 oixFlow 主 App 与 VPN 扩展的签名设置">
+    <img src="/illustrations/start-signing-zh.svg?v=20261223-1" alt="核对 oixFlow 主 App 与 VPN 扩展的签名设置" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>关系示意 · 示例数据</figcaption>
+</figure>
+
 #### 签名、安装与检查 {#sign-install}
 
 1. 在[软件中心](https://oixcloud.com/client#apple)选择 iPhone / iPad 版「下载自签 IPA」，打开自签工具，点「导入」并选中 `oixFlow.ipa`

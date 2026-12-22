@@ -33,7 +33,21 @@ TUN requires a working `/dev/net/tun`, full iproute2 (`ip-full` on OpenWrt), IPv
 2. Leave **Guest interfaces** (访客网接口) blank for the main LAN only. **Include only networks already allowed online and isolated by the firmware.** Enter up to three active bridge or VLAN device names, each with its own private IPv4 address. Separate names with spaces, e.g. `br-guest br-iot` on OpenWrt or `br1 br2` on Merlin. Do not enter SSIDs, logical network names, uplinks or bridge members.
 3. Save and apply. On OpenWrt, confirming a TUN or guest change starts the service. On Merlin, turn on **开启** (Enable) too. Check status and test from the main LAN and each selected guest network. Test IPv6 separately for dual stack. Confirm guests still cannot access protected LAN resources.
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-tun-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Configure dual stack and guest interfaces on OpenWrt">
+    <img src="/illustrations/oixclash-openwrt-tun-en.svg?v=20261223-1" alt="Configure dual stack and guest interfaces on OpenWrt" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 Guests share the main LAN’s device policies. The plugin does not create guest networks or capture the router’s own traffic or unselected networks. The core now sends the selected traffic, so retest access restrictions, parental controls and multi-WAN policies. On Merlin, the common-port, QUIC and mainland IP settings still apply.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-merlin-tun-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Configure dual stack and guest interfaces on Merlin">
+    <img src="/illustrations/oixclash-merlin-tun-en.svg?v=20261223-1" alt="Configure dual stack and guest interfaces on Merlin" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>English reference with Chinese control names · Chinese-only plugin UI</figcaption>
+</figure>
 
 ### If applying fails or you want to return to Standard {#tun-recovery}
 

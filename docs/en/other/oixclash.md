@@ -43,12 +43,26 @@ Enable the service first. On OpenWrt, select **Network tools** at the top of the
 2. Select **Test** (测速) for one node or **Test filtered nodes** (测速筛选结果) to test individual nodes in sequence. This measures latency, not download speed. It does not switch nodes.
 3. Select **Switch** (切换), check for **Active** (当前使用) and start a new connection from a managed device. If the exit has not changed, look at the matched rule in [Live connections](#connections). Switching the main policy does not change other groups.
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-tools-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Switch nodes in Network tools">
+    <img src="/illustrations/oixclash-openwrt-tools-en.svg?v=20261223-1" alt="Switch nodes in Network tools" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 ### Check streaming {#streaming}
 
 - **Test a group:** Open **Streaming** (流媒体) and check **Group to check** (检测策略组). It keeps the previously selected group. To test the main policy, select `Proxy`. Then select **Check service** (检测服务) or **Check all services** (检测全部服务).
 - **Compare another node:** In **Nodes & policies**, select **Check streaming** (流媒体检测) on a node card. Verify the group and node names before starting. The current selection stays unchanged. **Stop checks** (停止检测) cancels subsequent requests.
 
 The checks access public Netflix, YouTube Premium, Disney+ and Prime Video pages without signing in. Region and test-title results do not confirm membership or playback. If the result is **Inconclusive**, check in the app.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-streaming-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Check the streaming group and read the results">
+    <img src="/illustrations/oixclash-openwrt-streaming-en.svg?v=20261223-1" alt="Check the streaming group and read the results" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 ### Check sites, DNS and exit IP {#checks}
 
@@ -59,5 +73,12 @@ Confirming **Check exit IP** (检测出口 IP) contacts `ipify.org` separately f
 ### Inspect live connections {#connections}
 
 Open **Live connections** (实时连接), revisit the site from the device and filter by device IP or domain. Check the matched rule and outbound. **Disconnecting interrupts that connection and the app may reconnect.** Verify the entry before selecting **Disconnect** (断开) and confirming. Hide device addresses and domains in screenshots.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixclash-openwrt-live-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Trace a domain to its rule and outbound">
+    <img src="/illustrations/oixclash-openwrt-live-en.svg?v=20261223-1" alt="Trace a domain to its rule and outbound" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 This view samples every three seconds while open. It shows up to 96 devices and 36 active connections visible to the core. Filters cover only returned data. Estimated rates are not billing figures. **Activity** (操作记录) keeps up to 100 tool actions. Like favorites and latency results, these last only for this tools session.

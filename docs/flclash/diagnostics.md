@@ -42,6 +42,13 @@ description: "网络自检与连接记录的操作步骤、适用范围与常见
 2. 点新记录，检查命中规则、出口和时间线。失败时查看原因，按需从菜单点「复制摘要」
 3. 检查解析时切到 [DNS](/flclash/dns#configure-dns)。列表只保留最近 2,000 条连接和 3,000 次 DNS 查询，复现后及时查看
 
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-connections-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="按域名查找连接的命中规则和出口">
+    <img src="/illustrations/flclash-connections-zh.svg?v=20261223-1" alt="按域名查找连接的命中规则和出口" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 需要日志时，先在「工具 → 常规 → 日志与诊断」开启「日志捕获」，再复现问题，到「工具 → 更多 → 日志」查看。手机上点一条日志可查看时间、级别和完整消息
 
 发送摘要、日志或诊断报告前，遮住账户资料、订阅地址和令牌。通过[服务单](/help/support)提供版本、时间、网络类型和复现步骤

@@ -22,6 +22,13 @@
 
 ## 区分几种限速与恢复条件 {#limits}
 
+<figure class="guide-figure">
+  <a href="/illustrations/start-limits-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="逐项检查限速原因">
+    <img src="/illustrations/start-limits-zh.svg?v=20261223-1" alt="逐项检查限速原因" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>多种限制可能同时生效，请逐项核对</figcaption>
+</figure>
+
 | 看到的情况 | 应核对什么 | 恢复依据 |
 | --- | --- | --- |
 | 高速流量耗尽后进入低速 | 当前额度、有效期、待激活队列和自动重置流量 | 当前有效套餐恢复可用流量后，等待系统检查；开启自动重置的，余额够支付重置价时自动重置，否则仅充值不会给普通套餐直接增加流量 |

@@ -46,6 +46,13 @@ A Passkey signs in to the website. It is neither a client Access Token nor a TOT
 3. Follow the browser's face, fingerprint or PIN verification prompt. Wait for the website's success message and confirm the new entry appears in the list.
 4. Rename entries to identify them. Before deleting one, confirm you retain another sign-in method. Deleting requires a passkey or your current sign-in password, and the deleted Passkey can no longer sign in to this account.
 
+<figure class="guide-figure">
+  <a href="/illustrations/account-passkey-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Add a passkey in the security settings">
+    <img src="/illustrations/account-passkey-en.svg?v=20261223-1" alt="Add a passkey in the security settings" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 After cancellation or timeout, start again from **Add** on the **Passkeys** card. Do not reuse a TOTP code already submitted and consumed; wait for a new code. Completing the system prompt alone does not confirm that the website saved the credential. If unsupported, use a browser with Passkey support and check that the page uses HTTPS.
 
 ## Enable TOTP two-step verification {#totp}
@@ -56,6 +63,13 @@ Once enabled, password sign-in to the website also requires a six-digit code. Fo
 2. Follow the steps in the dialog: scan the QR code with your authenticator, or enter the displayed secret manually. To use a different secret, select **Regenerate**; the page reloads and returns to the dialog, and you add the new QR code again.
 3. Enter the authenticator's six-digit code, select **Enable two-step verification**, and wait for confirmation that two-step verification is on.
 4. Keep a secure way to recover your authenticator. The QR code and secret generate login codes; never include them in screenshots, logs or support tickets.
+
+<figure class="guide-figure">
+  <a href="/illustrations/account-totp-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Set up two-step verification">
+    <img src="/illustrations/account-totp-en.svg?v=20261223-1" alt="Set up two-step verification" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 To disable it, select **Turn off** on the **Two-step verification** card, enter the current six-digit code and select **Continue**, then confirm with a passkey or your current sign-in password in the dialog. If verification fails, check device time and the selected account, then try a newly generated code. Follow the stated wait period after too many attempts. If you lost the authenticator and cannot verify, explain the situation in a [support ticket](/en/help/support) instead of repeatedly deleting sign-in credentials.
 

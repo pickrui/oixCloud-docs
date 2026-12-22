@@ -39,6 +39,13 @@ flclash-macos-amd64.dmg
 停止安装该文件，不要从废纸篓还原，也不要尝试放行。请在[服务单](https://oixcloud.com/user/ticket)中提供 macOS 版本、芯片类型、安装包文件名、下载渠道和提示原文。截图只需截取提示框，遮住个人信息。请勿发送带参数的下载链接、令牌或订阅地址
 :::
 
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-macos-alerts-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="先辨认 macOS 的安全提示">
+    <img src="/illustrations/flclash-macos-alerts-zh.svg?v=20261223-1" alt="先辨认 macOS 的安全提示" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>提示分类示意 · 实际措辞随 macOS 版本变化</figcaption>
+</figure>
+
 ### 仅提示无法验证开发者或 Apple 无法检查是否含有恶意软件 {#open-anyway}
 
 这类提示表示 Apple 未能验证应用。只有在确认下载来源可信、核对文件无误，并愿意承担运行未经公证软件的风险时，才按以下步骤单独允许此应用打开
@@ -46,6 +53,13 @@ flclash-macos-amd64.dmg
 1. 从「应用程序」尝试打开 **FlClash for oixCloud**。看到上述验证提示后，点「完成」或「取消」
 2. 在约一小时内打开苹果菜单 →「系统设置 → 隐私与安全性」，向下滚动到「安全性」
 3. 确认被阻止的应用名称是 **FlClash for oixCloud**，点「仍要打开」，按 Mac 的提示验证身份并确认打开
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-macos-open-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="仅在核实来源与文件后确认打开">
+    <img src="/illustrations/flclash-macos-open-zh.svg?v=20261223-1" alt="仅在核实来源与文件后确认打开" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 看不到「仍要打开」时，先核对提示原文。若已超过一小时，可从「应用程序」再尝试打开一次。公司或学校管理的 Mac 请联系管理员。仍然没有此选项时，请[提交服务单](/help/support)，不要关闭系统安全保护
 

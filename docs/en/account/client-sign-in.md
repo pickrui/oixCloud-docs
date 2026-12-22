@@ -51,6 +51,13 @@ Open [Access Token Management → Signed-in clients](https://oixcloud.com/user/t
 - A credential shared by older versions of the same client appears as **Signed in before this update**. Each device gets its own entry after signing in separately with a current client. Devices running OpenClash 0.48.014 or earlier need a plugin update first.
 - Devices that use an Access Token are listed under that token in **Access Tokens**.
 
+<figure class="guide-figure">
+  <a href="/illustrations/account-tokens-en.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="Check whether ending an iPhone sign-in will also sign out Apple TV">
+    <img src="/illustrations/account-tokens-en.svg?v=20261127-1" alt="Check whether ending an iPhone sign-in will also sign out Apple TV" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 **End a sign-in**
 
 1. Find the sign-in under its client using the device name and last use.

@@ -183,7 +183,20 @@
       "详情": "Details",
       "配置来源": "Configuration Source",
       "全局设置": "Global Settings",
-      "DNS 出站": "DNS Route"
+      "DNS 出站": "DNS Route",
+      "‹ 配置历史": "‹ Configuration History",
+      "‹ 加密备份": "‹ Encrypted Backup",
+      "密码至少 12 个字符，仅导出时需要确认": "Use at least 12 characters. Confirm only for export.",
+      "密码": "Password",
+      "确认密码": "Confirm Password",
+      "完整备份": "Full Backup",
+      "导出备份": "Export Backup",
+      "导入备份": "Import Backup",
+      "加密备份": "Encrypted Backup",
+      "变更": "Changes",
+      "恢复": "Restore",
+      "策略组": "Policy Groups",
+      "脚本": "Scripts"
     },
     "flclash": {
       "DNS 查询": "DNS queries",
@@ -361,7 +374,33 @@
       "允许应用绕过VPN": "Allow apps to bypass VPN",
       "DNS劫持": "DNS hijacking",
       "验证请求": "Verify a request",
-      "工具 → 更多 → 请求": "Tools → More → Requests"
+      "工具 → 更多 → 请求": "Tools → More → Requests",
+      "●   Finder   文件   编辑   显示   前往   窗口": "●   Finder   File   Edit   View   Go   Window",
+      "无法验证开发者": "Developer cannot be verified",
+      "先取消，核对下载来源和文件": "Cancel and verify the download",
+      "将损坏你的电脑": "Will damage your computer",
+      "停止安装，不要放行": "Stop installation. Do not open.",
+      "提示不明确？请联系支持": "Unsure which alert you saw? Contact support.",
+      "隐私与安全性": "Privacy & Security",
+      "通用": "General",
+      "外观": "Appearance",
+      "辅助功能": "Accessibility",
+      "安全性": "Security",
+      "已被阻止打开": "Blocked from opening",
+      "仍要打开": "Open Anyway",
+      "绕过私有路由地址": "Bypass private addresses",
+      "⊖  严格路由": "⊖  Strict route",
+      "＋ 添加覆写项": "＋ Add override entry",
+      "允许应用绕过 VPN": "Allow apps to bypass VPN",
+      "IPv4 地址（CIDR）": "IPv4 CIDR",
+      "IPv6 地址（CIDR）": "IPv6 CIDR",
+      "DNS 劫持": "DNS hijacking",
+      "全部": "All",
+      "活动": "Active",
+      "失败": "Failed",
+      "时间线": "Timeline",
+      "信息": "Info",
+      "代理节点": "Proxy node"
     },
     "helper": {
       "●   Finder   文件   编辑   显示   前往   窗口": "●   Finder   File   Edit   View   Go   Window",
@@ -488,7 +527,50 @@
       "订阅名称": "Subscription name",
       "HTTPS 订阅地址": "HTTPS subscription URL",
       "本地订阅文件": "Local subscription file",
-      "导入订阅": "Import subscription"
+      "导入订阅": "Import subscription",
+      "节点与策略": "Nodes & policies",
+      "网络检测": "Network checks",
+      "流媒体": "Streaming",
+      "实时连接": "Live connections",
+      "操作记录": "Activity",
+      "网络工具": "Network tools",
+      "重新载入": "Reload",
+      "⌕  搜索节点或协议": "⌕  Search node or protocol",
+      "测速筛选结果": "Test filtered nodes",
+      "切换": "Switch",
+      "当前使用": "Active",
+      "流媒体检测": "Check streaming",
+      "检测策略组": "Group to check",
+      "检测全部服务": "Check all services",
+      "检测服务": "Check service",
+      "暂无法判断": "Inconclusive",
+      "暂停刷新": "Pause",
+      "活动连接": "Active connections",
+      "展示 1": "Shown 1",
+      "断开": "Disconnect",
+      "来源": "Source",
+      "▾  合并或筛选节点": "▾  Merge or filter nodes",
+      "副本名称": "Snapshot name",
+      "名称包含": "Include keyword",
+      "排除名称": "Exclude keyword",
+      "生成副本": "Create snapshot",
+      "动态合并": "Linked profile",
+      "本机优先规则": "Local priority rules",
+      "远程规则集": "Remote rule set",
+      "Office  ·  本机优先规则": "Office  ·  Local priority rules",
+      "保存本机规则": "Save local rules",
+      "关闭编辑": "Close editor",
+      "Office  ·  远程规则集": "Office  ·  Remote rule set",
+      "HTTPS 规则集地址": "HTTPS rule set URL",
+      "匹配策略": "Match policy",
+      "下载并应用": "Download and apply",
+      "取消": "Cancel",
+      "设备管理": "Devices",
+      "接管方式": "Interception",
+      "标准模式": "Standard",
+      "TUN · 双栈": "TUN · Dual stack",
+      "访客网接口": "Guest interfaces",
+      "服务": "Services"
     },
     "apple-tv": {
       "设置": "Settings",
@@ -661,7 +743,41 @@
       "2 台设备": "2 devices",
       "2026-11-23 登录 · 最近使用：今天 09:12": "Signed in 2026-11-23 · last used today 09:12",
       "Apple TV 也在使用这个登录": "Also used by Apple TV",
-      "下线": "Sign out"
+      "下线": "Sign out",
+      "独享 IP": "Exclusive IP",
+      "购买独享 IP": "Buy an exclusive IP",
+      "每月价格": "Monthly price",
+      "保证金": "Deposit",
+      "到期时间（UTC+8）": "Expiry (UTC+8)",
+      "选择月数": "Number of months",
+      "应付合计": "Total due",
+      "自动续费": "Auto Renewal",
+      "我已阅读并同意独享 IP 服务条款": "I have read and agree to the dedicated IP terms",
+      "确认购买": "Confirm purchase",
+      "到期": "Expires",
+      "续费": "Renew",
+      "Google 地区检测": "Google region check",
+      "疑似送中": "Possibly mainland China",
+      "Google 搜索结果页底部": "Google Search footer",
+      "中国大陆": "Mainland China",
+      "●  根据您的 IP 地址": "●  From your internet address",
+      "订阅地址": "Subscription URLs",
+      "通用订阅": "Universal Subscription",
+      "oix DNS 模块": "oix DNS Module",
+      "二维码": "QR code",
+      "导入": "Import",
+      "延迟测试方法  ·  CONNECT": "Latency test method  ·  CONNECT",
+      "登录与安全": "Sign-in and security",
+      "添加": "Add",
+      "添加 Passkey": "Add a passkey",
+      "当前密码": "Current password",
+      "两步验证码": "Two-step verification code",
+      "取消": "Cancel",
+      "继续": "Continue",
+      "开启两步验证": "Turn on two-step verification",
+      "已遮挡": "Hidden",
+      "密钥": "Secret",
+      "启用两步验证": "Enable two-step verification"
     },
     "openclash": {
       "服务": "Services",
@@ -743,7 +859,23 @@
       "最终访问目标": "Internet Destination",
       "Google / YouTube / GitHub": "Google / YouTube / GitHub",
       "海外电商 / 银行支付 / 流媒体": "E-Commerce / Banking / Streaming",
-      "经由所选出口 IP 访问目标互联网服务": "Connects to target web services via the chosen exit IP."
+      "经由所选出口 IP 访问目标互联网服务": "Connects to target web services via the chosen exit IP.",
+      "经前置机接入 IXP": "IXP access through a relay",
+      "手机或电脑": "Phone or computer",
+      "前置机": "Relay server",
+      "IXP 节点": "IXP node",
+      "保留所选 IXP 节点的密码和 SNI": "Keep the password and SNI for the selected IXP node",
+      "套餐到期或账户受限": "Expired plan or restriction",
+      "查看有效期和账户通知": "Check expiry and account notices",
+      "普通套餐流量耗尽": "High-speed data used up",
+      "核对套餐接续与流量重置": "Check plan activation and data reset",
+      "按量付费余额不足": "Insufficient pay-as-you-go funds",
+      "核对资金并等待系统检查": "Check funds and wait for a recheck",
+      "公平使用积分限速": "Fair use limit",
+      "检查活动请求与工作节点": "Review active requests and working nodes",
+      "描述文件": "Provisioning profiles",
+      "主 App": "Main app",
+      "VPN 扩展": "VPN extension"
     },
     "metacubexd": {
       "代理": "Proxies",
@@ -751,6 +883,14 @@
       "工作": "Work",
       "香港 · 示例 A": "Hong Kong · Sample A",
       "日本 · 示例 B": "Japan · Sample B"
+    },
+    "shadowrocket": {
+      "‹ 设置": "‹ Settings",
+      "延迟测试方法": "Latency Test Method",
+      "模块状态示意": "Module status",
+      "已启用": "Enabled",
+      "首页示意": "Home preview",
+      "连通性测试": "Connectivity Test"
     }
   },
   "overrides": {
@@ -1208,6 +1348,9 @@
     },
     "oixclash-openwrt-subscription": {
       "服务": "Services"
+    },
+    "oixclash-openwrt-tun": {
+      "保存并应用": "Save & apply"
     }
   },
   "scenes": {
@@ -3278,6 +3421,456 @@
         [
           "Select a profile",
           "After importing, select Use and turn on the service."
+        ]
+      ]
+    ],
+    "flclash-macos-alerts": [
+      "Identify the macOS alert before proceeding",
+      "Applications → FlClash for oixCloud",
+      [
+        [
+          "Read the full alert",
+          "Cancel and check the download source and file."
+        ],
+        [
+          "Stop for a damage warning",
+          "Do not open a damaged app or one flagged as malware or moved to the Trash."
+        ],
+        [
+          "Keep the alert text",
+          "If unsure, share only the redacted alert with support."
+        ]
+      ]
+    ],
+    "flclash-macos-open": [
+      "Open only after checking the source and file",
+      "System Settings → Privacy & Security → Security",
+      [
+        [
+          "Check the alert first",
+          "Check the file first. Continue only if you accept the risk."
+        ],
+        [
+          "Find the blocked app",
+          "Scroll to Security and confirm the blocked app’s name."
+        ],
+        [
+          "Allow only this app",
+          "Act within about an hour. Stop for damage or malware alerts."
+        ]
+      ]
+    ],
+    "start-ixp": [
+      "Match each port to the right host",
+      "Node list → IXP → Configuration",
+      [
+        [
+          "Point the app at the relay",
+          "Use the public address of your relay and its listening port."
+        ],
+        [
+          "Forward to IXP",
+          "Use the IXP address and node port from the same node card."
+        ],
+        [
+          "Keep the node settings",
+          "Keep the original password and SNI in the app. Addresses and ports here are examples."
+        ]
+      ]
+    ],
+    "start-limits": [
+      "Check each possible reason for a speed limit",
+      "User Center → Active plan and account status",
+      [
+        [
+          "Start with plan status",
+          "Check expiry and account notices before testing speed."
+        ],
+        [
+          "Check the billing model",
+          "Check the data allowance or available funds for your plan."
+        ],
+        [
+          "Check fair use too",
+          "Limits can overlap. Reconnect after the affected conditions clear."
+        ]
+      ]
+    ],
+    "flclash-strict-route": [
+      "Add a strict route override on Windows",
+      "Tools → Advanced configuration → Network → TUN",
+      [
+        [
+          "Find TUN",
+          "Note the existing settings and check the active profile."
+        ],
+        [
+          "Add the entry",
+          "Use this button if Strict route is missing."
+        ],
+        [
+          "Enable Strict route",
+          "Reapply the profile and verify both TUN and the DNS path."
+        ]
+      ]
+    ],
+    "flclash-android-dns": [
+      "Review Android VPN settings for DNS",
+      "Tools → Advanced configuration → Network",
+      [
+        [
+          "Check VPN access",
+          "Grant VPN access and include the test app in the VPN."
+        ],
+        [
+          "Disable VPN bypass",
+          "Check the app list in Access control as well."
+        ],
+        [
+          "Enable DNS hijacking",
+          "Test a new domain. Check Private DNS and any in-app encrypted DNS separately."
+        ]
+      ]
+    ],
+    "flclash-connections": [
+      "Find the matched rule and node for a domain",
+      "Requests → Connections → Select a record → Timeline",
+      [
+        [
+          "Find the connection",
+          "Reopen the site and search for its domain. Select the new connection."
+        ],
+        [
+          "Read the matched rule",
+          "Check the condition and policy target on the timeline."
+        ],
+        [
+          "Verify the proxy node",
+          "Read the node name below the rule to see which member handled the request."
+        ]
+      ]
+    ],
+    "start-signing": [
+      "Match the oixFlow app and VPN extension to their profiles",
+      "Signing tool → Provisioning profile → Bundle ID",
+      [
+        [
+          "Main app",
+          "Use the Bundle ID from its own profile. Keep it unchanged when renewing."
+        ],
+        [
+          "VPN extension",
+          "Keep the extension and use its own profile and Bundle ID."
+        ],
+        [
+          "Shared app group",
+          "Use the same App Group for both when possible. Preserve the original group on upgrade."
+        ]
+      ]
+    ],
+    "oixflow-full-backup": [
+      "Export a full backup before switching devices or signing again",
+      "Settings → Configuration History → Encrypted Backup",
+      [
+        [
+          "Confirm the password",
+          "Use at least 12 characters and store the password separately."
+        ],
+        [
+          "Keep Full Backup on",
+          "Include personal nodes, scripts and modules."
+        ],
+        [
+          "Export the backup",
+          "Save the .oixbackup file outside the app and keep it private."
+        ]
+      ]
+    ],
+    "oixflow-restore": [
+      "Review changes by category before restoring",
+      "Settings → Configuration History → Encrypted Backup → Import Backup → Changes",
+      [
+        [
+          "Review each category",
+          "Check that required nodes and policy groups will be available."
+        ],
+        [
+          "Skip unwanted changes",
+          "Here DNS is left unchanged. Restored settings may sync to your other devices."
+        ],
+        [
+          "Restore after review",
+          "Confirm, reopen the app and check your resources and routing."
+        ]
+      ]
+    ],
+    "shadowrocket-connect": [
+      "Use CONNECT for Shadowrocket latency tests",
+      "Settings → Latency Test Method",
+      [
+        [
+          "Check the module first",
+          "This change applies when the oix DNS module is enabled."
+        ],
+        [
+          "Choose CONNECT",
+          "Make the change in Settings. A long press on Home affects one test only."
+        ],
+        [
+          "Retest on Home",
+          "Run the connectivity test and look for a latency value in milliseconds."
+        ]
+      ]
+    ],
+    "account-ip-checkout": [
+      "Review the dedicated IP term and total before buying",
+      "Node list → Exclusive IP → Buy",
+      [
+        [
+          "Choose a term",
+          "Each month covers 30 days. Check the expiry date."
+        ],
+        [
+          "Check the total",
+          "This example includes one month of rent and a deposit. Check your own quote."
+        ],
+        [
+          "Review before paying",
+          "Check auto-renewal and read the terms. Confirming charges your balance immediately."
+        ]
+      ]
+    ],
+    "account-ip-renew": [
+      "Manage renewal for each dedicated IP",
+      "Node list → Exclusive IP → Expand the IP list",
+      [
+        [
+          "Match the full address",
+          "Each IP has its own expiry date."
+        ],
+        [
+          "Renew manually",
+          "Review the term, deposit and total before confirming."
+        ],
+        [
+          "Set auto-renewal per IP",
+          "Turning it on does not charge you. Check your active plan and balance in advance."
+        ]
+      ]
+    ],
+    "account-google-region": [
+      "Compare the panel check with the Google location source",
+      "Node list → Exclusive IP and the footer of Google Search",
+      [
+        [
+          "Read the panel status",
+          "Verify a possible mismatch using a new search."
+        ],
+        [
+          "Check the actual exit",
+          "Use the client connection log to verify which IP handled the search."
+        ],
+        [
+          "Read the location source",
+          "Check whether the location comes from the IP before reporting a mismatch."
+        ]
+      ]
+    ],
+    "account-dns-module": [
+      "Find the oix DNS module in the Shadowrocket tab",
+      "User Center → Subscription URLs → Shadowrocket",
+      [
+        [
+          "Choose the client",
+          "This example uses the Shadowrocket universal subscription."
+        ],
+        [
+          "Locate the module",
+          "This row requires Fusion access and an available module."
+        ],
+        [
+          "Import the module",
+          "Use Import on the module row. Keep both URLs private."
+        ]
+      ]
+    ],
+    "account-passkey": [
+      "Add a passkey in the security settings",
+      "Account settings → Sign-in and security → Passkeys",
+      [
+        [
+          "Find Passkeys",
+          "Choose Add and verify your identity on the website."
+        ],
+        [
+          "Verify your account",
+          "If prompted, enter the current code from your authenticator."
+        ],
+        [
+          "Check the saved passkey",
+          "Complete the system prompt, then verify that the new entry appears on the website."
+        ]
+      ]
+    ],
+    "account-totp": [
+      "Set up two-step verification",
+      "Account settings → Sign-in and security → Two-step verification → Turn on",
+      [
+        [
+          "Scan your own code",
+          "Use your authenticator. Never share the QR code or secret."
+        ],
+        [
+          "Enter the current code",
+          "If you regenerate the secret, add the account again in your authenticator."
+        ],
+        [
+          "Verify the result",
+          "Wait for the website to confirm that two-step verification is on."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-tools": [
+      "Switch nodes in Network tools",
+      "Services → oixClash → Network tools → Nodes & policies",
+      [
+        [
+          "Choose a manual group",
+          "Select the group used by the site you want to test."
+        ],
+        [
+          "Select Switch",
+          "Testing measures latency. Select Switch to change the active node."
+        ],
+        [
+          "Look for Active",
+          "Check the marker after switching and make a new connection."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-streaming": [
+      "Check the streaming group and read the results",
+      "Services → oixClash → Network tools → Streaming",
+      [
+        [
+          "Check the group",
+          "Select Proxy to test the main policy."
+        ],
+        [
+          "Choose the scope",
+          "Check all services together or select one card."
+        ],
+        [
+          "Verify playback separately",
+          "A reported region does not establish playback or subscription access."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-live": [
+      "Trace a domain to its rule and outbound",
+      "Services → oixClash → Network tools → Live connections",
+      [
+        [
+          "Filter by domain",
+          "Keep this page open and revisit the site from a managed device."
+        ],
+        [
+          "Check the source and rule",
+          "Match the new connection to your device and the rule it hit."
+        ],
+        [
+          "Confirm the outbound",
+          "Leave Disconnect untouched while inspecting a connection. It interrupts traffic."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-merge": [
+      "Filter nodes and choose how to merge",
+      "Services → oixClash → Independent subscriptions → Merge or filter nodes",
+      [
+        [
+          "Select sources",
+          "Only nodes are copied. The original groups and rules stay with their sources."
+        ],
+        [
+          "Set the filters",
+          "Keep names with Tokyo and exclude names with Test."
+        ],
+        [
+          "Choose the update mode",
+          "A snapshot stays fixed. A linked profile can refresh from its sources."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-local": [
+      "Save local priority rules for one profile",
+      "Services → oixClash → Independent subscriptions → Local priority rules",
+      [
+        [
+          "Check the profile",
+          "Local rules apply only to the selected profile."
+        ],
+        [
+          "Enter one rule per line",
+          "The example routes example.com and its subdomains directly."
+        ],
+        [
+          "Save and verify",
+          "Saving an empty list deletes local rules. Verify routing in Live connections."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-remote": [
+      "Attach a remote rule set and select its policy",
+      "Services → oixClash → Independent subscriptions → Remote rule set",
+      [
+        [
+          "Use a trusted HTTPS URL",
+          "Save the previous URL privately before replacing a rule set."
+        ],
+        [
+          "Select the policy locally",
+          "The remote file contains the matching conditions only."
+        ],
+        [
+          "Download and apply",
+          "Return to the list and check the rule count and policy."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-tun": [
+      "Configure dual stack and guest interfaces on OpenWrt",
+      "Services → oixClash → Devices → Interception",
+      [
+        [
+          "Select dual stack",
+          "Check prerequisites and device lists. Turn off IPv6 bypass blocking."
+        ],
+        [
+          "Enter guest interfaces",
+          "Use isolated bridges or VLANs. Leave blank for just the main LAN."
+        ],
+        [
+          "Confirm the trial",
+          "Expect downtime. Test both networks and guest isolation."
+        ]
+      ]
+    ],
+    "oixclash-merlin-tun": [
+      "Configure dual stack and guest interfaces on Merlin",
+      "Software Center → oixClash → Advanced settings → Interception",
+      [
+        [
+          "Check Enable",
+          "Work from the main LAN. Back up and check dual-stack support."
+        ],
+        [
+          "Set mode and interfaces",
+          "Use the names of isolated bridges. Leave blank for the main LAN only."
+        ],
+        [
+          "Save and apply",
+          "The service restarts. Test IPv6 and guest isolation separately."
         ]
       ]
     ]

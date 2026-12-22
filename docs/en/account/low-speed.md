@@ -22,6 +22,13 @@ To restore high-speed access, confirm that a new plan is active with available t
 
 ## Distinguish limits and recovery conditions {#limits}
 
+<figure class="guide-figure">
+  <a href="/illustrations/start-limits-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Check each possible reason for a speed limit">
+    <img src="/illustrations/start-limits-en.svg?v=20261223-1" alt="Check each possible reason for a speed limit" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Check each limit separately. Several may apply at once.</figcaption>
+</figure>
+
 | Situation | What to check | What restores service |
 | --- | --- | --- |
 | Low-speed mode after high-speed allowance runs out | Current allowance, expiry, activation queue and automatic traffic reset | Available traffic on a valid active plan, followed by a system check; with automatic reset on, enough balance for the reset price triggers a reset, otherwise adding funds alone does not add traffic to an ordinary plan |

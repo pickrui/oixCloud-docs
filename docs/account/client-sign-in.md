@@ -51,6 +51,13 @@
 - 同一客户端在改版前共用的凭据显示为「改版前的登录」。这些设备在新版客户端各自重新登录后，会分开列出。OpenClash 0.48.014 及更早版本的设备需要先更新插件
 - 用 Access Token 登录的设备列在「Access Token」中对应的 Token 下面
 
+<figure class="guide-figure">
+  <a href="/illustrations/account-tokens-zh.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="按登录记录核对 iPhone 与 Apple TV 是否会一起下线">
+    <img src="/illustrations/account-tokens-zh.svg?v=20261127-1" alt="按登录记录核对 iPhone 与 Apple TV 是否会一起下线" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 **让一次登录下线**
 
 1. 在对应客户端下，按设备名称和最近使用时间找到要撤销的登录记录

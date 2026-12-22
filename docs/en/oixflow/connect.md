@@ -36,6 +36,13 @@ If you only see the full `application-identifier`, remove the [App ID prefix](ht
 
 If the field already says `Bundle ID`, keep the initial `com.`. If you only see a certificate name or a wildcard (`*`), or the extension profile is missing, obtain matching profiles first. Avoid guessing the extension suffix or entering the same ID twice. Never share private keys, passwords or complete provisioning profiles.
 
+<figure class="guide-figure">
+  <a href="/illustrations/start-signing-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Match the oixFlow app and VPN extension to their profiles">
+    <img src="/illustrations/start-signing-en.svg?v=20261223-1" alt="Match the oixFlow app and VPN extension to their profiles" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Diagram · Example values</figcaption>
+</figure>
+
 #### Sign, install and verify {#sign-install}
 
 1. In the [Software Center](https://oixcloud.com/client#apple), select **Download IPA for self-signing** for iPhone / iPad. Select **Import** in your signing tool and choose `oixFlow.ipa`.

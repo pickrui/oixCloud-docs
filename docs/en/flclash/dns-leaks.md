@@ -21,6 +21,13 @@ The current maintained server implementation generates a FlClash for oixCloud pr
 | Android | Enable **DNS hijacking** and disable **Allow apps to bypass VPN** under **Tools → Advanced Configuration → Network**, and include the target app in VPN access control; turn system **Private DNS** off while diagnosing.<br>Always-on VPN and blocking connections without VPN are separate Android settings, subject to OS support. |
 | Linux | Check TUN automatic routes, the system resolver and competing network managers. Confirm queries enter the core, not merely that the local proxy port responds. |
 
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-android-dns-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Review Android VPN settings for DNS">
+    <img src="/illustrations/flclash-android-dns-en.svg?v=20261223-1" alt="Review Android VPN settings for DNS" width="1120" height="1120" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 Browser Secure DNS and app-owned DoH / DoT are not intercepted as ordinary port-53 DNS. Record and temporarily disable those separate settings when diagnosing. If you keep them, route their connections through the intended proxy and verify IPv4 and IPv6 separately. Disabling DNS IPv6 resolution only affects AAAA answers; it does not disable system IPv6.
 
 <span id="windows-严格路由"></span>
@@ -32,6 +39,13 @@ The current Windows / Linux interface offers this setting without a separate ove
 1. Open **Tools → Advanced Configuration → Network** and choose **Add override entry** in the **TUN** section.
 2. Add **Strict route** and enable it, or check its value if already added.
 3. Reapply the profile, confirm TUN is enabled, and inspect the effective configuration and DNS path. A custom profile's own TUN settings take precedence over app-level overrides, so check those too.
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-strict-route-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Add a strict route override on Windows">
+    <img src="/illustrations/flclash-strict-route-en.svg?v=20261223-1" alt="Add a strict route override on Windows" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 On Windows the setting suppresses DNS leaks from multi-adapter resolution and may affect software such as VirtualBox. Remove the added entry or restore its previous value and reapply if compatibility problems occur. It does not choose the DNS upstream's proxy and is not system protection after the client exits. With IPv6 disabled, strict routing also blocks this device's IPv6 connections. See the [mihomo TUN reference](https://wiki.metacubex.one/en/config/inbound/tun/#strict-route).
 

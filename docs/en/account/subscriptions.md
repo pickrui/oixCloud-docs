@@ -42,12 +42,26 @@ The oix DNS module appears only if your plan includes Fusion and a module is ava
 
 This DNS setting in third-party apps applies only to managed Fusion domains. The app may query both encrypted and plaintext DNS servers in parallel for these domains. Not every lookup is encrypted.
 
+<figure class="guide-figure">
+  <a href="/illustrations/account-dns-module-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Find the oix DNS module in the Shadowrocket tab">
+    <img src="/illustrations/account-dns-module-en.svg?v=20261223-1" alt="Find the oix DNS module in the Shadowrocket tab" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 ### Shadowrocket connectivity tests with the oix DNS module {#shadowrocket-connect}
 
 If you enable the **oix DNS module** (listed as **oixCloud DNS**) in Shadowrocket, the default **ICMP** method cannot test nodes in bulk. Switch to **CONNECT** after enabling the module. If the module is off, leave your settings unchanged.
 
 1. Open **Settings** and set the ping method to **CONNECT**. Pressing and holding **Connectivity Test** on the Home tab changes the method for one test only.
 2. Go back to **Home** and tap **Connectivity Test**. Reachable nodes show their latency in milliseconds (ms).
+
+<figure class="guide-figure">
+  <a href="/illustrations/shadowrocket-connect-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Use CONNECT for Shadowrocket latency tests">
+    <img src="/illustrations/shadowrocket-connect-en.svg?v=20261223-1" alt="Use CONNECT for Shadowrocket latency tests" width="1120" height="1120" loading="lazy">
+  </a>
+  <figcaption>Separate views of the module, test method and Home screen</figcaption>
+</figure>
 
 ## A node appears in the website’s node list but is missing from the client’s proxy list {#missing-nodes}
 

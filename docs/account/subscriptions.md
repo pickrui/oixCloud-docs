@@ -42,12 +42,26 @@ oix DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示�
 
 第三方 App 的这项 DNS 设置仅用于 Fusion 托管域名。解析这些域名时，客户端可能同时向加密和明文 DNS 服务器发起查询，并非所有查询都经过加密
 
+<figure class="guide-figure">
+  <a href="/illustrations/account-dns-module-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="在 Shadowrocket 页签找到 oix DNS 模块">
+    <img src="/illustrations/account-dns-module-zh.svg?v=20261223-1" alt="在 Shadowrocket 页签找到 oix DNS 模块" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 ### Shadowrocket 启用 oix DNS 模块后的测速设置 {#shadowrocket-connect}
 
 在 Shadowrocket 中启用 **oix DNS 模块**（模块名为 **oixCloud DNS**）后，默认的 **ICMP** 无法批量测速，请先改用 **CONNECT**。未启用该模块时无需更改
 
 1. 打开「设置 → 延迟测试方法」，选择 **CONNECT**。长按首页的「连通性测试」只会临时切换一次
 2. 回到首页，点「连通性测试」。可用节点旁会显示以毫秒（ms）为单位的延迟
+
+<figure class="guide-figure">
+  <a href="/illustrations/shadowrocket-connect-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="在 Shadowrocket 将延迟测试方法设为 CONNECT">
+    <img src="/illustrations/shadowrocket-connect-zh.svg?v=20261223-1" alt="在 Shadowrocket 将延迟测试方法设为 CONNECT" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>模块状态、延迟测试方法和首页分区示意</figcaption>
+</figure>
 
 ## 网站节点列表能看到的节点，在客户端代理列表里找不到 {#missing-nodes}
 

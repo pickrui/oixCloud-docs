@@ -14,12 +14,19 @@ For everyday use on a phone or computer, select a [managed IXP node in the clien
 
 The notice **Only cloud-provider BGP networks are allowed** applies to the **IXP ingress address**. Ordinary home and mobile networks cannot reach it directly. Check that the node’s access point supports your cloud server’s network and region, even if the VPS is advertised as “BGP.”
 
+<figure class="guide-figure">
+  <a href="/illustrations/start-ixp-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Match each port to the right host">
+    <img src="/illustrations/start-ixp-en.svg?v=20261223-1" alt="Match each port to the right host" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  </a>
+  <figcaption>Diagram · Example values</figcaption>
+</figure>
+
 **1. Get the node details from the website**
 
 Open the [node list](https://oixcloud.com/user/node), select **IXP** and click **Config Info** on the node’s card. The AnyTLS window has the two sections you need.
 
-- Under **Server addresses**, copy **IPv4 (IXP)**. If the forwarder supports IPv6, you can use **IPv6 (IXP)** when listed. Use the address labeled IXP for GOST.
-- Under **Authentication and transport**, note the **port**. This is the destination port for GOST. The **password and SNI** go in the AnyTLS client on your phone or computer.
+- Under **Connection endpoint**, copy **IPv4 (IXP)**. If the forwarder supports IPv6, you can use **IPv6 (IXP)** when listed. Use the address labeled IXP for GOST.
+- Note the **port** in the same section. This is the destination port for GOST. Keep the **password and SNI** from **Authentication and transport** in the AnyTLS client on your phone or computer.
 
 If the window says **This node has no connection settings yet** or no IXP address is listed, use the [managed node instructions](#ixp-access). If your AnyTLS client runs on the supported cloud server itself, enter the values there and connect. To connect from a phone or computer through the server, follow the next two steps.
 

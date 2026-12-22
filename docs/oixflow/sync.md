@@ -63,6 +63,13 @@ Apple 账户变化或云端数据被删除后，应用会要求选择如何处�
 2. 保持「完整备份」开启，点「导出备份」。除上述配置外，还会保存个人节点、代理链、文件夹、节点订阅、规则来源、脚本和模块
 3. 将 `.oixbackup` 文件保存到「文件」或 iCloud 云盘，单独保管密码。文件可能包含节点凭据和订阅链接，请勿转发
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-full-backup-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="在换机或续签前导出完整备份">
+    <img src="/illustrations/oixflow-full-backup-zh.svg?v=20261223-1" alt="在换机或续签前导出完整备份" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 备份只保存当前配置，不含历史列表、登录状态、受管节点、Tailscale 节点或设备密钥。其他应用偏好请另行记录。旧版可读取的文件只包含分流配置，导出时关闭「完整备份」即可。新版能导入旧文件，旧文件缺少的项目会保留本机值
 
 **选择要恢复的内容**
@@ -70,6 +77,13 @@ Apple 账户变化或云端数据被删除后，应用会要求选择如何处�
 1. 点一条历史记录，或在「加密备份」输入原密码，点「导入备份」并选取文件
 2. 核对差异，关闭不想恢复的类别。显示「当前版本」表示没有差异。选中的分流和设置会被替换，个人资源按标识合并，其他本地资源保留。开启同步时，更改可能同步到其他设备
 3. 点「恢复」并确认。新导入或替换的脚本、模块和订阅自动更新默认关闭，检查来源和内容后再按需开启。退出并重新打开 App 核对结果，再处理旧设备
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-restore-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="按类别核对更改后再恢复">
+    <img src="/illustrations/oixflow-restore-zh.svg?v=20261223-1" alt="按类别核对更改后再恢复" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 若提示策略不可用，请核对节点、订阅和策略组是否齐全，必要时一起恢复相关类别。同名项目可能有不同的标识。旧分流文件还需原来的规则来源、私有网络预设 DNS 和健康检查地址与本机匹配
 

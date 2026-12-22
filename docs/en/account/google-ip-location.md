@@ -28,6 +28,13 @@ Sign in and open **Node list → Exclusive IP**. Look for **Google region check*
 2. At the **bottom of the search results**, look for the region and how Google estimated it. The location can come from your device, a home or work address in your account, or past activity. Google may also keep the last device location in a cookie for about six hours.
 3. If the footer says **“From your internet address”** and still shows mainland China, report the IP. A YouTube Premium or Gemini availability issue alone does not establish which country Google associates with the IP.
 
+<figure class="guide-figure">
+  <a href="/illustrations/account-google-region-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Compare the panel check with the Google location source">
+    <img src="/illustrations/account-google-region-en.svg?v=20261223-1" alt="Compare the panel check with the Google location source" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>The panel and Google Search are shown together for comparison</figcaption>
+</figure>
+
 ## Step 3. Report the issue while you still hold the IP {#report}
 
 Stay connected through the dedicated exit, sign in to [Google’s IP location report form](https://support.google.com/websearch/workflow/9308722), and submit the exit’s actual country or region. Google says updates can take over a month, so report the error as soon as you confirm it.
