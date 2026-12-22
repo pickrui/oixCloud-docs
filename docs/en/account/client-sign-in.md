@@ -11,7 +11,9 @@ Website account credentials appear in two sections of [Access Token Management](
 | Section | What it lists | Expiry |
 | --- | --- | --- |
 | Access Tokens | Tokens you create. Paste one into a client to sign in, or use it with third-party clients and scripts. Devices signed in with a token are listed under it | Follows the validity you chose |
-| Signed-in clients | Email/password, Google or Apple sign-ins. Each row represents one sign-in credential. Ending it signs out every device that uses it | No fixed expiry. Sign-ins unused for 180 days are removed automatically |
+| Signed-in clients | Email/password, Google or Apple sign-ins. Each row represents one sign-in credential. Ending it signs out every device that uses it | No fixed expiry. Sign-ins unused for 60 days are removed automatically |
+
+A successful background sync counts as use. If several devices share a sign-in, activity on any of them keeps that sign-in active. [Dedicated client subscriptions](/en/account/subscriptions#unlinked-clients) have a separate timer. After 60 consecutive days without a linked sign-in or valid Access Token, the subscription is collapsed. After 180 days, it is deleted along with its filters.
 
 Signing out in a client clears its local sign-in state. The credential stays valid on the server. If iCloud account sync or Apple TV sync is enabled, the sign-in state on other devices may also change. To revoke the credential, find the corresponding sign-in or Access Token on the website.
 
@@ -53,7 +55,8 @@ Open [Access Token Management → Signed-in clients](https://oixcloud.com/user/t
 
 1. Find the sign-in under its client using the device name and last use.
 2. Select **Sign out** on that row and check the devices listed in the confirmation. Confirming immediately revokes the credential and signs out every device that uses it.
-3. Sign in again on the devices you still use. For Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from the iPhone or iPad after signing in again. Email/password, Google or Apple sign-in keeps that client’s existing **Subscription Configuration**. A manually created Access Token uses [its bound URL](/en/account/subscriptions).
+3. Sign in again on the devices you still use. For Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from the iPhone or iPad after signing in again.
+4. Check **Subscription Configuration**. If the same client still has another sign-in, the new sign-in inherits its settings. After all sign-ins end, the client reconnects to its dedicated subscription if one exists, or to your main subscription otherwise. If you previously selected a different URL, select it again as needed. A manual Access Token uses [its bound URL](/en/account/subscriptions).
 
 To sign out every device at once, [change your password](/en/account/security#change-password).
 

@@ -137,6 +137,19 @@ Filters are saved on the **subscription URL**. Devices signed in to the same off
 - Without a personal binding, the first save from a recognized official client creates or reuses its dedicated URL and leaves the main subscription’s filters intact.
 - A third-party tool or script using an unbound Access Token can read and preview filters. To save or reset them, open [Access Token Management](https://oixcloud.com/user/token) and select a personal subscription URL for that token’s subscription configuration.
 
+### When are unlinked subscriptions deleted? {#unlinked-clients}
+
+The daily task starts counting when it first finds a dedicated client subscription with no linked sign-in or valid Access Token. Both deadlines use that same date. Signing out does not delete the subscription immediately.
+
+- **After 60 days**, the subscription is collapsed. Open [Subscription Management](https://oixcloud.com/user/sub_manage) → **Dedicated Client Subscriptions → Subscriptions unlinked for 60 days or more** to view the filters and the earliest deletion date.
+- **After 180 days**, the daily task deletes the subscription and its node filters. The old URL stops working and the filters cannot be recovered. This rule does not apply to your main subscription or URLs you created manually.
+
+To keep the subscription, open [Access Token Management](https://oixcloud.com/user/token) before the deletion date. Select the subscription under **Subscription Configuration** for a client sign-in or a valid Access Token. Relinking clears the timer and returns the subscription to the expanded list. **Using the URL directly or editing filters alone does not reset the timer.**
+
+If the subscription has been deleted, check **Subscription Configuration** first. With **Default Main Subscription** selected, saving filters in the dedicated client creates or reuses its dedicated subscription. **If another URL is linked, saving changes the filters on that URL** for every device sharing it.
+
+Selecting **Delete** yourself also removes the filters and invalidates the URL. Linked clients switch to your main subscription on the next sync.
+
 ## Account custom rules {#account-rules}
 
 The website's [Custom Rules](https://oixcloud.com/user/rule) are shared by the account. Changes affect subscriptions or clients that use this list. Node filters are saved on subscription addresses and can differ between clients.

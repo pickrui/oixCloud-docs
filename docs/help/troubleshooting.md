@@ -26,7 +26,8 @@ description: "连接与速度排查的操作步骤、适用范围与常见问题
 | --- | --- |
 | 网站密码登录失败 | 在[网站登录页](https://oixcloud.com/auth/login)使用已添加的 Passkey，或输入账户密码及已启用的两步验证码。确需找回密码时，可点「忘记密码」用邮件重置。重置会撤销所有客户端登录和 Access Token、更换主订阅地址、关闭两步验证并清除 Passkey |
 | 网站能登录，客户端提示凭据错误 | 在相应的登录框填账户密码或完整 Access Token。若已禁止客户端邮箱/密码登录，改用 Access Token 或客户端支持的 Google、Apple 登录。[核对登录方式](/account/client-sign-in#first-client-login) |
-| 邮箱/密码、Google 或 Apple 登录的设备突然下线 | 在[已登录的客户端](https://oixcloud.com/user/token#devices)核对记录。共用一次登录的设备会一起下线，连续 180 天未使用的登录也会被清理。重新登录仍要用的设备，Apple TV 可从已重新登录的 iPhone 或 iPad [再次同步](/oixflow/apple-tv#approval) |
+| 邮箱/密码、Google 或 Apple 登录的设备突然下线 | 在[已登录的客户端](https://oixcloud.com/user/token#devices)核对记录。共用一次登录的设备会一起下线，连续 60 天未使用的登录也会被清理。重新登录仍要用的设备，Apple TV 可从已重新登录的 iPhone 或 iPad [再次同步](/oixflow/apple-tv#approval) |
+| 找不到专用客户端订阅 | 连续 60 天未绑定时，先查看[折叠的订阅](/account/subscriptions#unlinked-clients)。连续 180 天未绑定后，订阅和节点筛选会被删除。若已清理，先核对「订阅配置」，避免覆盖其他地址的筛选 |
 | 用 Access Token 的设备突然下线 | 检查 Token 是否已到期、删除或重新生成。已重新生成时使用新值，到期或已删除时[新增 Token](/account/access-tokens#manual-token)，并更新使用它的设备或脚本。修改账户密码也会撤销所有客户端登录和 Access Token |
 | 客户端提示设备登记已失效 | 退出客户端再登录，成功后即可获取节点，无需另行批准 |
 | 客户端提示设备时间与服务器相差过大 | 打开系统自动校时，路由器开启 NTP 后重试 |
