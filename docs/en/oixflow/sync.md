@@ -51,13 +51,27 @@ First identify the device that retains complete data. Repeatedly deleting cloud 
 
 ## Configuration History and encrypted backups {#configuration-history}
 
-On iPhone or iPad, open **Settings → Configuration History**. History covers routing rules, policy groups, network profiles and matching order. Keep separate copies of account details, nodes, node subscriptions, and the sources for modules and scripts. Record global DNS and other settings.
+On iPhone or iPad, open **Settings → Configuration History**. Starting in 1.0 (40), you can restore individual categories. Save a full backup outside the app before switching devices or changing signing details.
 
-- **Save** — Select **Save Current Version**. If the routing configuration matches the latest version, no new entry is created. The device keeps up to 30 days, 10 versions or 32 MB in total, whichever limit comes first.
-- **Export** — The file contains the current routing configuration only. It excludes the version list. Before updating or changing devices, open **Encrypted Backup**. Enter and confirm a password of at least 12 characters. Select **Export Backup** and save the `.oixbackup` file outside the app. Keep the password separately.
-- **Restore** — Select a version or open **Encrypted Backup**, enter the original password and select **Import Backup**. Review the differences, select **Restore** and confirm. **Current Version** means no restore is needed. With sync enabled, restored changes may reach other devices.
+**Roll back settings on this device**
 
-Keep the old device intact until you confirm the restore on the new one. Before importing, check that the original nodes, subscriptions and rule sources are available. Recreating an item with the same name may give it a different ID. Changes to network profile DNS or health check URLs can also prevent import.
+Select **Save Current Version**. History covers routing rules, policy groups, network profiles, matching order, global DNS, Strict DNS, Allow System DNS Fallback, Skip DNS Lookups for Routing and IPv6 options. Identical versions are skipped. The device keeps up to 30 days, 10 versions or 32 MB in total, whichever limit comes first.
+
+**Export an encrypted file**
+
+1. Open **Encrypted Backup**. Enter and confirm a password of at least 12 characters.
+2. Leave **Full Backup** on and select **Export Backup**. This also saves personal nodes, chains, folders, node subscriptions, rule sources, scripts and modules.
+3. Save the `.oixbackup` file to Files or iCloud Drive. Keep the password separately. The file may contain proxy credentials and subscription links. Keep it private.
+
+The file contains the current configuration. It excludes the version list, sign-in state, managed nodes, Tailscale nodes and device keys. Record other app preferences separately. Turn off **Full Backup** to export a routing-only file for older versions. The new version can import older files and keeps local settings for categories they lack.
+
+**Choose what to restore**
+
+1. Select a version, or open **Encrypted Backup**, enter the original password and select **Import Backup** to choose a file.
+2. Review the differences and turn off categories you want to keep unchanged. **Current Version** means there are no changes. Selected routing and settings will be replaced. Personal items merge by ID, preserving other local items. Changes may sync to your other devices.
+3. Select **Restore** and confirm. New or replaced scripts and modules start disabled. Automatic updates for imported subscriptions start off. Review these items before enabling them. Reopen the app and verify the result before retiring your old device.
+
+If a policy is unavailable, check its nodes, subscriptions and policy groups. Restore related categories together when needed. Identical names can have different IDs. Older routing files also require matching rule sources, private DNS endpoints in network profiles and health check URLs.
 
 ## Recently Deleted
 

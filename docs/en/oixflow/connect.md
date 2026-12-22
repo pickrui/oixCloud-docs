@@ -14,7 +14,9 @@ You need iOS or iPadOS 18.0 or later. Check the [Software Center](https://oixclo
 
 oixFlow removed Sign in with Apple in version 1.0 (37). If you previously used only Apple, check that you can access the same account with email and password or an Access Token before updating.
 
-**Before you update or renew a signature, keep the installed app and [back up your routing configuration](./sync#configuration-history).** Save subscription details, node files and script sources separately. Record DNS and other settings. Use the original signing team, the same Bundle IDs for the app and VPN extension, and the existing App Group. Turn off options that randomize IDs or remove extensions. If asked to uninstall, stop and check the signing settings.
+**Keep the installed app and [export an encrypted backup](./sync#configuration-history) before updating or renewing your signature.** In 1.0 (40) or later, leave **Full Backup** on. If your current version lacks this option, save your subscriptions, personal nodes, module and script sources separately. Record DNS and other settings.
+
+Use the original signing team, the same Bundle IDs for the app and VPN extension, and the existing App Group. Turn off options that randomize IDs or remove extensions. If asked to uninstall, stop and check the signing settings.
 
 #### Which Bundle ID should I use for self-signing? {#bundle-id}
 
