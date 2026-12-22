@@ -176,6 +176,10 @@
               "link": "/flclash/diagnostics"
             },
             {
+              "text": "macOS 手动更新与首次打开",
+              "link": "/flclash/macos"
+            },
+            {
               "text": "Windows 缺少 DLL 修复",
               "link": "/flclash/windows-dll"
             }
@@ -411,6 +415,10 @@
           "link": "/help/troubleshooting"
         },
         {
+          "text": "macOS 手动更新与首次打开",
+          "link": "/flclash/macos"
+        },
+        {
           "text": "Windows 缺少 DLL 修复",
           "link": "/flclash/windows-dll"
         },
@@ -596,6 +604,10 @@
             {
               "text": "Network checks and connections",
               "link": "/en/flclash/diagnostics"
+            },
+            {
+              "text": "macOS update and first launch",
+              "link": "/en/flclash/macos"
             },
             {
               "text": "Windows missing DLL repair",
@@ -831,6 +843,10 @@
         {
           "text": "Connection and speed troubleshooting",
           "link": "/en/help/troubleshooting"
+        },
+        {
+          "text": "macOS update and first launch",
+          "link": "/en/flclash/macos"
         },
         {
           "text": "Windows missing DLL repair",

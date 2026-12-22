@@ -36,4 +36,5 @@ Profiles, traffic capture and network tools for Windows, macOS, Android and Linu
 | Back up or migrate devices | [Backups, restore and WebDAV](/en/flclash/backup) |
 | Configure Android apps, start on boot and background operation | [Android apps and background operation](/en/flclash/android) |
 | Diagnose networking and inspect connections | [Network checks and connections](/en/flclash/diagnostics) |
+| Update on a Mac or check a blocked app | [Manual update and first launch on macOS](/en/flclash/macos) |
 | Repair missing DLLs on Windows | [FlClash for oixCloud: missing DLL repair](/en/flclash/windows-dll) |

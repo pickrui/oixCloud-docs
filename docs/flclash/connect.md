@@ -6,6 +6,8 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 
 适用于 FlClash for oixCloud；上游通用版的账户入口与本教程不同，请从 [软件中心](https://oixcloud.com/client) 下载
 
+**使用 Mac？** 请看[手动更新到 0.9.5 与首次打开说明](/flclash/macos)，旧版同样显示 0.9.5 时，请核对构建号 `2026122223`
+
 ## 下载与系统要求 {#downloads}
 
 优先从 [软件中心](https://oixcloud.com/client) 下载；也可使用本分支的 [最新 GitHub 发行页](https://github.com/pickrui/FlClash/releases/latest)，不要误装其他分支的通用版
@@ -17,9 +19,7 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 | Android | v0.9.5 支持 Android 7.0（API 24）及以上 | 通常选 `arm64-v8a.apk`；32 位系统选 `armeabi-v7a.apk`，x86_64 设备或模拟器选 `x86_64.apk` |
 | Linux | 64 位图形环境、glibc 2.35 及以上、GTK 3 等运行库 | 按 `uname -m` 选择 `amd64` / `arm64`，再选 `.deb`、`.rpm` 或 AppImage；ARM64 的 RPM / AppImage 可在 GitHub 发行页获取 |
 
-::: warning macOS 12 兼容版
-使用 macOS 12 Monterey 时，到[发行页](https://github.com/pickrui/FlClash/releases/latest)选择文件名带有 `macos12` 的 DMG，Apple Silicon 选 `arm64`，Intel 选 `amd64`。如果该版只提供普通 DMG，可下载 v0.9.4 兼容包（[Apple Silicon](https://github.com/pickrui/FlClash/releases/download/v0.9.4/flclash-v0.9.4-macos12-arm64.dmg)、[Intel](https://github.com/pickrui/FlClash/releases/download/v0.9.4/flclash-v0.9.4-macos12-amd64.dmg)）。兼容版需手动更新，先退出 FlClash 再安装
-:::
+**macOS 12 Monterey** 需要文件名带 `macos12` 的兼容包。构建号 `2026122223` 仅支持 macOS 13 及以上，请勿在 macOS 12 安装这两个普通 DMG
 
 Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理器安装依赖；RPM / AppImage 也仍需要兼容的系统运行库。AppImage 不会绕过 glibc 要求，只有 SSH 的服务器请看本页 [后台与服务器运行](#headless)
 

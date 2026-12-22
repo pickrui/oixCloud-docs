@@ -44,6 +44,10 @@
     "targets": ["/flclash/android.html"]
   },
   {
+    "terms": ["macOS 手动更新", "仍要打开", "Open Anyway", "FlClash macOS"],
+    "targets": ["/flclash/macos.html"]
+  },
+  {
     "terms": ["FlClash 复制摘要", "FlClash Copy summary"],
     "targets": ["/flclash/diagnostics.html"]
   },

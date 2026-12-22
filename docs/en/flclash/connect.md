@@ -6,6 +6,8 @@ description: "Sign in and connect \u2014 setup, practical steps and troubleshoot
 
 This guide is for **FlClash for oixCloud**. The upstream general-purpose client has different account integration. Download from the [software center](https://oixcloud.com/client).
 
+**On a Mac?** [Update to 0.9.5 manually and check the alert if macOS blocks the app](/en/flclash/macos). Use build `2026122223` even if an older build also says 0.9.5.
+
 ## Downloads and system requirements {#downloads}
 
 Use the [download center](https://oixcloud.com/client), or this fork's [latest GitHub release](https://github.com/pickrui/FlClash/releases/latest). Other forks may lack the account integration used here.
@@ -17,9 +19,7 @@ Use the [download center](https://oixcloud.com/client), or this fork's [latest G
 | Android | Android 7.0 (API 24) or later in v0.9.5 | Usually `arm64-v8a.apk`; use `armeabi-v7a.apk` for a 32-bit OS or `x86_64.apk` for x86_64 devices and emulators. |
 | Linux | 64-bit graphical desktop, glibc 2.35 or later, GTK 3 and other runtime libraries | Match `amd64` / `arm64` to `uname -m`, then choose DEB, RPM or AppImage. ARM64 RPM / AppImage packages are also available on GitHub. |
 
-::: warning macOS 12 compatibility builds
-On macOS 12 Monterey, look for a DMG with `macos12` in its name on the [release page](https://github.com/pickrui/FlClash/releases/latest). Choose `arm64` for Apple Silicon or `amd64` for Intel. If that release lists only standard DMGs, the v0.9.4 compatibility installers are available for [Apple Silicon](https://github.com/pickrui/FlClash/releases/download/v0.9.4/flclash-v0.9.4-macos12-arm64.dmg) and [Intel](https://github.com/pickrui/FlClash/releases/download/v0.9.4/flclash-v0.9.4-macos12-amd64.dmg). To update a compatibility build, quit FlClash and install the new DMG manually.
-:::
+**macOS 12 Monterey** requires a dedicated `macos12` installer. Build `2026122223` only supports macOS 13 or later. Do not install either standard DMG on Monterey.
 
 The DEB declares `libgtk-3-0` and `libsecret-1-0` as dependencies; let the package manager install them. RPM / AppImage packages also need compatible system libraries. AppImage does not bypass the glibc requirement. For SSH-only servers, see [background and server operation](#headless).
 
