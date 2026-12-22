@@ -15,7 +15,7 @@
 
 ## 设置和测试 Surge DNS {#configure-dns}
 
-如果只是为了连接 AnyTLS Fusion，直接导入的完整配置已包含所需设置。自用配置只引用节点列表时，先检查 [Surge DNS 模块](/account/subscriptions#fusion-dns)，不用更换全局 DNS
+如果只是为了连接 AnyTLS Fusion，直接导入的完整配置已包含所需设置。自用配置只引用节点列表时，先检查 Surge 中的 [oix DNS 模块](/account/subscriptions#fusion-dns)，不用更换全局 DNS
 
 打开 Surge 当前可编辑的配置，选「在文本编辑器中编辑」，在已有的 `[General]` 中修改对应项。普通 DNS 使用 `dns-server`，加密 DNS 使用 `encrypted-dns-server`，例如 `encrypted-dns-server = https://1.1.1.1/dns-query`。保存，回到 Surge 重新载入配置。使用只读托管配置时，可在 Surge 创建关联配置，引用原代理和策略组，自己维护 `[General]`。[DNS 设置](https://manual.nssurge.com/dns/dns-server.html) · [托管与关联配置](https://kb.nssurge.com/surge-knowledge-base/faq/common-faqs)
 

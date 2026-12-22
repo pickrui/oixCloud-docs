@@ -14,8 +14,8 @@ oixFlow、FlClash for oixCloud、集成账户入口的 OpenClash、Merlin 或 Op
 
 ### 格式变更或 Smart 策略组提示 {#format-warning}
 
-- **地址或引用的节点列表格式已变更**：在[订阅管理](https://oixcloud.com/user/sub_manage)打开「主订阅 → 编辑」，检查「可选项参数」和「订阅加密」中的 Age 设置。只移除不再需要的参数。未标记的地址和 DNS 模块不受影响
-- **完整配置要求支持 Smart 策略组**：若客户端不支持，在主订阅的「可选项参数」中移除 `mihomo=true` 和对应的分隔符，保留其他设置。也可以改用自己的配置引用「节点列表」
+- **地址或引用的节点列表格式已变更**：在「订阅地址」的提示中点「编辑主订阅」，或在[订阅管理](https://oixcloud.com/user/sub_manage)打开「主订阅 → 编辑」。检查「可选项参数」和「订阅加密」中的 Age 设置。只移除不再需要的参数。未标记的地址和 oix DNS 模块不受影响
+- **完整配置要求支持 Smart 策略组**：若客户端不支持，在主订阅的「可选项参数」中移除 `mihomo` 参数（例如 `mihomo=true`）和对应的分隔符，保留其他设置。如果「节点列表」未标记格式变更，也可在自己的配置中引用它
 
 ### 修改第三方订阅的可选项参数 {#parameters}
 
@@ -35,10 +35,10 @@ oixFlow、FlClash for oixCloud、集成账户入口的 OpenClash、Merlin 或 Op
 请直接在 [Surge Mac](/other/surge#native-fusion) 或 iPhone、iPad、Apple TV 上的兼容 App 中更新订阅。用浏览器或订阅转换工具获取同一地址，可能缺少[兼容的 Fusion 节点](/account/nodes#fusion-access)。节点已经出现却连不上时，先核对导入方式：
 
 - **默认完整配置**：已包含所需的 DNS 设置，不用另外安装模块。若自行改过 Clash 模板或关闭了配置中的 DNS，先换回默认完整配置再更新
-- **Shadowrocket 通用订阅，或 Loon、Stash、Surge 节点列表**：在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中对应客户端，在「DNS 模块」一行点「导入」，或点「复制」后在 App 中添加。Loon 中这一行叫「DNS 插件」；Stash 的「DNS 覆写」在「Clash / Stash」页。若 Stash 已配置独立节点 DNS，请关闭该设置，或改用默认完整配置
+- **Shadowrocket 通用订阅，或 Loon、Stash、Surge 节点列表**：在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中对应客户端，在「oix DNS 模块」一行点「导入」，或点「复制」后在 App 中添加。Loon 中这一行叫「DNS 插件」；Stash 的「DNS 覆写」在「Clash / Stash」页。若 Stash 已配置独立节点 DNS，请关闭该设置，或改用默认完整配置
 - **Quantumult X 节点列表**：不支持通过模块修改 DNS。要连接依赖这些 DNS 设置的 Fusion 节点，请改用完整配置
 
-DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示。模块地址和订阅地址一样属于你的账户，不要分享
+oix DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示。模块地址和订阅地址一样属于你的账户，不要分享
 
 第三方 App 的这项 DNS 设置仅用于 Fusion 托管域名。解析这些域名时，客户端可能同时向加密和明文 DNS 服务器发起查询，并非所有查询都经过加密
 

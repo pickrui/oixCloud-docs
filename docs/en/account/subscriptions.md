@@ -14,8 +14,8 @@ A **Node List** contains only nodes and must be referenced by an existing client
 
 ### Format changes and Smart policy group warnings {#format-warning}
 
-- **A URL or its referenced node list has changed format:** In [Subscription Management](https://oixcloud.com/user/sub_manage), open **Main Subscription → Edit**. Check **Optional Parameters** and the Age settings under **Subscription Encryption**. Remove only unwanted parameters. Unmarked URLs and DNS modules are unaffected.
-- **The full profile requires Smart policy groups:** If your app does not support them, remove `mihomo=true` and its separator from the main subscription’s **Optional Parameters**. Keep the other settings. Alternatively, reference the **Node List** in your own profile.
+- **A URL or its referenced node list has changed format:** Select **Edit the main subscription** in the warning under **Subscription URLs**, or open **Main Subscription → Edit** in [Subscription Management](https://oixcloud.com/user/sub_manage). Check **Optional Parameters** and the Age settings under **Subscription Encryption**. Remove only unwanted parameters. Unmarked URLs and the oix DNS module are unaffected.
+- **The full profile requires Smart policy groups:** If your app does not support them, remove the `mihomo` parameter (for example, `mihomo=true`) and its separator from the main subscription’s **Optional Parameters**. Keep the other settings. If the **Node List** has no format warning, you can also use it in your own profile.
 
 ### Edit optional parameters for third-party subscriptions {#parameters}
 
@@ -35,10 +35,10 @@ A **Node List** contains only nodes and must be referenced by an existing client
 Update the subscription directly in [Surge Mac](/en/other/surge#native-fusion) or a compatible app on iPhone, iPad or Apple TV. A browser or subscription converter may omit [compatible Fusion nodes](/en/account/nodes#fusion-access). If a node appears but will not connect, check how you imported it:
 
 - **Default full profile:** The required DNS settings are included. No separate module is needed. If you edited the Clash template or disabled DNS in the profile, switch back to the default full profile and update it.
-- **Shadowrocket’s Universal Subscription, or the Node List in Loon, Stash or Surge:** In [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client. On the **DNS Module** row, select **Import**, or select **Copy** and add it in the app. In Loon, look for **DNS Plugin**. For Stash, use **DNS Override** on the **Clash / Stash** tab. If you configured a custom proxy-server DNS resolver in Stash, disable that setting or switch to the default full profile.
+- **Shadowrocket’s Universal Subscription, or the Node List in Loon, Stash or Surge:** In [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client. On the **oix DNS Module** row, select **Import**, or select **Copy** and add it in the app. In Loon, look for **DNS Plugin**. For Stash, use **DNS Override** on the **Clash / Stash** tab. If you configured a custom proxy-server DNS resolver in Stash, disable that setting or switch to the default full profile.
 - **Quantumult X Node List:** A module cannot change DNS in Quantumult X. Switch to the full profile to connect to Fusion nodes that need these DNS settings.
 
-The DNS module appears only if your plan includes Fusion and a module is available for the client. Like your subscription URL, the module URL is private. Do not share it.
+The oix DNS module appears only if your plan includes Fusion and a module is available for the client. Like your subscription URL, the module URL is private. Do not share it.
 
 This DNS setting in third-party apps applies only to managed Fusion domains. The app may query both encrypted and plaintext DNS servers in parallel for these domains. Not every lookup is encrypted.
 

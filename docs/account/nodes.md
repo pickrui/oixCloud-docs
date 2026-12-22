@@ -46,7 +46,7 @@ Pass Bronze 已包含 Fusion。先在[节点列表](https://oixcloud.com/user/no
 | 使用方式 | 怎样连接 |
 | --- | --- |
 | 专用客户端 | 登录账户并刷新托管节点，选择支持 Hollow 的 Fusion 节点。若还想使用套餐内的 IXP，在[节点筛选](/account/subscriptions#设置节点筛选)中同时保留所需的 Fusion 线路和 IXP |
-| Surge Mac 6.4.3 及以上版本 | [在 Surge Mac 直接导入订阅](/other/surge#native-fusion)，无需 Helper 即可使用支持 AnyTLS 的 Fusion 节点。完整配置自带 DNS 设置，只引用节点列表时请查看 [DNS 模块说明](/account/subscriptions#fusion-dns) |
+| Surge Mac 6.4.3 及以上版本 | [在 Surge Mac 直接导入订阅](/other/surge#native-fusion)，无需 Helper 即可使用支持 AnyTLS 的 Fusion 节点。完整配置自带 DNS 设置，只引用节点列表时请查看 [oix DNS 模块说明](/account/subscriptions#fusion-dns) |
 | iPhone、iPad 或 Apple TV 上的兼容第三方 App | 在设备的 App 内更新订阅，只能获取提供相应 AnyTLS 入口的 Fusion 节点。使用节点列表时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作 |
 
 同名节点在两类客户端中可能使用不同入口。即使端口相同，也不要把一种客户端的协议或地址抄到另一种。网站没有显示可导入的 AnyTLS 配置，不代表专用客户端不能使用该节点。若只有某台设备找不到节点，先[按客户端类型预览筛选结果](/account/subscriptions#preview-client)

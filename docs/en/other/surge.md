@@ -16,7 +16,7 @@ If your plan includes Fusion, [Surge Mac 6.4.3 or later](https://manual.nssurge.
 2. Update and select the profile in Surge Mac. Fetching it with a browser, subscription converter or another Mac app may leave out Fusion nodes.
 3. Click the Surge menu bar icon and select a Fusion node in the **Proxy** group. [Enable the system proxy or Enhanced Mode](/en/other/surge-routing#capture-mode), visit a site that uses this group and check the request list to see which node handled the request.
 
-**The full profile needs no separate DNS module.** If your own profile uses only the **Node List**, go to **Subscription URLs → Surge → DNS Module** and click **Import**. Enable [the module](/en/account/subscriptions#fusion-dns) in Surge to resolve managed Fusion domains.
+**The full profile already includes the oix DNS settings.** If your own profile uses only the **Node List**, go to **Subscription URLs → Surge → oix DNS Module** and click **Import**. Enable [the module](/en/account/subscriptions#fusion-dns) in Surge to resolve managed Fusion domains.
 
 **Only seeing Fusion?** By default, a personal subscription falls back to other lines only if no compatible Fusion nodes are available. To include Edge or Home ISP too, set each Fusion tier and other line you want to **Keep Only** in [Node Filters](/en/account/subscriptions#preview-client). Confirm and update the profile in Surge.
 
