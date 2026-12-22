@@ -53,6 +53,23 @@ For logs, enable **Tools → General → Logs and diagnostics → Logcat**, repr
 
 Redact account details, subscription URLs and tokens before sharing summaries, logs or reports. Include the version, time, network type and reproduction steps in your [support ticket](/en/help/support).
 
+Save frequent filters, invert results or follow an app. Group recent failures by target and cause and expand repeated warnings in the log. Try a [temporary route from connection details](/en/flclash/routing-tools#temporary) or compare resolvers with [DNS diagnostics](/en/flclash/dns#diagnose).
+
+## Inspect local usage and save history {#usage}
+
+1. Connect, open **Tools → Traffic usage** and compare apps, domains, nodes, groups or networks. Network refers to the connection environment. Totals include direct and proxied traffic and can differ from [plan accounting](/en/account/traffic).
+2. In stable v0.9.5, open **Show → Traffic history** and enable **Save traffic totals**, off by default. Only upload and download totals are stored locally. Hourly totals last 7 days, daily totals 90 days and monthly totals 12 months. Days and months use UTC.
+3. **Turning off saving and confirming deletes existing history.** **Clear Data** clears history while keeping current counters. To pause and retain history, see the [separate beta control](/en/flclash/beta#trust).
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-usage-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Distinguish current usage from saved local totals">
+    <img src="/illustrations/flclash-usage-en.svg?v=20261223-3" alt="Distinguish current usage from saved local totals" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+Add dashboard cards for top apps by traffic, node quality or usage before the last reset for a quick summary.
+
 ## Open the relevant fix from a result
 
 Current Windows/macOS versions can copy the local proxy address from diagnostic results, open port, DNS or TUN settings, and show manual system-proxy setup guidance. Read the result's explanation, make one change, return to rerun diagnostics, then retest the original application.

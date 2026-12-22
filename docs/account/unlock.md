@@ -70,7 +70,7 @@ IPv4 Only 不保证提速，实际速度取决于 IPv4 线路质量，部分流�
 
 若从另一个页面修改了 IPv4 Only，刷新已打开的 WARP 页后再核对。批量修改 WARP 出口偏好也会跳过开启 IPv4 Only 的节点
 
-## 多节点搜索与批量操作 {#bulk-settings}
+## 多节点搜索与批量设置 {#bulk-settings}
 
 「流量路由」各分类不分页。HTTP/3、WARP、IPv4 Only 提供节点搜索、状态筛选和批量设置；流媒体地区按节点、服务分别设置，也可筛选并批量恢复默认。内部、外部中继的[批量删除](/account/relay#bulk-delete)操作另有范围
 

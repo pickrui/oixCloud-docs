@@ -24,21 +24,34 @@ description: OpenWrt 上安装 OpenClash、登录账户、选择专用配置并�
 
 LuCI 插件和代理内核可单独更新。找不到新菜单时，仅更新内核不会更新网页界面；安装失败先查看软件包错误、存储空间和固件依赖
 
+### 导出和恢复插件备份 {#restore}
+
+1. 在「插件设置 → 版本更新」选择备份范围。要一起保留设置和内核，选「备份文件」。迁移到其他架构可选「不备份内核」，再单独安装适配的内核。「仅备份内核」不能恢复整份设置
+2. **恢复会替换备份覆盖的配置，可能中断全网连接**。先另存目标设备的当前备份，确认文件来自可信设备，架构与存储空间合适。到「配置管理 → 上传文件类型」选「备份文件」，上传完整或不含内核的 `.tar.gz` 备份
+3. 确认恢复成功，再核对运行配置、内核版本和访问控制。设备绑定的身份和部分托管节点数据不随备份迁移，需要时重新登录并更新配置，再用局域网设备验证
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-restore-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="恢复插件设置时选择备份文件类型">
+    <img src="/illustrations/openclash-restore-zh.svg?v=20261223-3" alt="恢复插件设置时选择备份文件类型" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 ## 2. 登录 oixCloud
 
 登录成功后，插件会下载 `oixCloud.yaml`，切换到这份配置并启动或重启 OpenClash。路由器正在代理流量时，切换会短暂中断连接
 
 1. 通过路由器的局域网地址打开 LuCI，进入「服务 → OpenClash → 插件设置 → oixCloud」
-2. 用邮箱和密码登录，或选「使用 Google 登录」，允许弹窗并在其中选择已有 oixCloud 账户的邮箱。用令牌时选「Token 登录」，粘贴网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)
-3. 保持 LuCI 页面打开，等配置下载和启动完成。在「运行状态」确认当前配置为 `oixCloud.yaml`。若已登录但下载失败，只有团队席位的成员请先[选择团队套餐](#team-plan)；使用个人套餐时回到 oixCloud 标签点「更新配置」重试
+2. 用邮箱和密码登录，或选「使用 Google 登录」，允许弹窗并在其中选择已有 oixCloud 账户的邮箱。用个人令牌时选「Token 登录」，粘贴网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)
+3. 保持 LuCI 页面打开，等配置下载并启动。在「运行状态」确认当前配置为 `oixCloud.yaml`。网站账户只有团队席位时，先[切换套餐](#team-plan)。配置下载失败时，回到 oixCloud 标签点「更新配置」查看结果
 
 登录成功后路由器即可获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)。0.48.014 及更早的插件不区分设备，网站「已登录的客户端」里会和其他同样旧版的路由器合在一行，更新插件后重新登录即可单独列出
 
 ### 切换团队套餐 {#team-plan}
 
-以下步骤适用于网站账户。只有团队 Token 时，请向所有者索取 [Clash 团队订阅地址](/account/team#import)，不要把 Token 当作订阅地址
+**管理员直接发放的团队 Token** 适用于支持团队令牌的集成版。在「插件设置 → oixCloud → Token 登录」粘贴完整令牌，登录后无需选择席位。「我的用量」「本月」是成员数据，团队剩余流量请看共享额度。没有对应支持时，先检查插件和专用内核版本，或向所有者索取 [Clash 团队订阅地址](/account/team#import) 走普通订阅流程。不能把 Token 填到订阅网址栏
 
-仅适用于带团队入口的集成版。**切换会启用所选配置并重启 OpenClash，局域网连接可能中断**。打开「oixCloud → 连接套餐」，选[团队席位](/account/team#switch)或「个人套餐」，点「切换套餐」并确认。重启后核对当前套餐和运行配置。提示内核不支持时，先更新兼容内核
+**网站账户选择席位**仅适用于带团队入口的集成版。**切换会启用所选配置并重启 OpenClash，局域网连接可能中断**。打开「oixCloud → 连接套餐」，选[团队席位](/account/team#switch)或「个人套餐」，点「切换套餐」并确认。重启后核对当前套餐和运行配置。提示内核不支持时，先更新兼容内核
 
 <figure class="guide-figure">
   <a href="/illustrations/openclash-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在 OpenClash 更换连接套餐">
@@ -70,11 +83,29 @@ LuCI 插件和代理内核可单独更新。找不到新菜单时，仅更新内
 2. 在 OpenClash「配置订阅」添加一项，填写「配置文件名」和「订阅地址」，保存后更新该项
 3. 到「运行状态」选中刚下载的配置并切换。要使用套餐内的 CIA、IXP、Fusion 或 GIA，请使用上面的账户登录方式。[普通订阅能看到哪些节点](/account/subscriptions#missing-nodes)
 
+### 普通订阅更新失败时检查 User-Agent {#user-agent}
+
+在「配置订阅」编辑该项。提供「自动」的版本会先组合预设 User-Agent，再按顺序逐个尝试。提供方明确要求某个客户端标识时才选固定预设或自定义值，保存并单独更新这一项。检查下载结果、配置文件名和节点数。仍失败时核对网址、格式和有效期，再恢复原设置
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-agent-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="检查订阅下载使用的 User-Agent">
+    <img src="/illustrations/openclash-agent-zh.svg?v=20261223-3" alt="检查订阅下载使用的 User-Agent" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 ### 常用端口代理范围 {#common-ports}
 
-当前维护版本默认启用常用端口代理，只把所列目标端口交给代理，其他端口直连；已有设置以路由器实际配置为准。游戏、语音或自建服务使用非常用端口时，在「插件设置 → 流量控制」中核对「仅允许常用端口流量」，调整后重新启动并验证
+在「插件设置 → 流量控制」查看「仅允许常用端口流量」。维护分支的新配置默认关闭，升级后以保存值为准。这个选项在 Redir-Host 及其 TUN、混合模式下显示。选「默认常用端口」或填写端口后，受该过滤控制的流量只有目标端口在列表中才会进入代理处理
 
-UDP 转发开启后仍受端口范围限制。端口过滤不等于识别所有 BT／P2P，不能作为允许 BT／P2P 下载或共享账户的依据
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-ports-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="查看当前保存的常用端口设置">
+    <img src="/illustrations/openclash-ports-zh.svg?v=20261223-3" alt="查看当前保存的常用端口设置" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
+游戏、语音或自建服务异常时，先查实际协议和目标端口，再核对 UDP 转发、运行模式和[设备访问控制](/other/openclash-network#devices)。不能把一个模式下的端口列表套用到所有 UDP 流量。调整后保存应用，用新连接核对。端口过滤不能识别所有 BT／P2P 流量，仍需遵守[使用规则](/account/fair-use)
 
 ## 4. 用局域网设备验证
 
@@ -110,7 +141,7 @@ UDP 转发开启后仍受端口范围限制。端口过滤不等于识别所有 
 | --- | --- |
 | 没有 oixCloud 标签 | 确认维护版本包含账户集成；上游通用安装包不保证有此入口，只有内核更新也无法增加标签 |
 | 内核下载或启动失败 | 看当次日志，再查 CPU 架构、时间、空间和依赖；专用内核有独立下载来源，不能只凭 GitHub 是否可访问判断 |
-| 登录成功却没有配置 | 回到 oixCloud 标签点「更新配置」，读完下载或启动提示，再到「运行状态」核对 `oixCloud.yaml` |
+| 登录成功却没有配置 | 先核对套餐或团队席位，再点「更新配置」。验证中断时重新发起登录，超时时先查路由器时间与网络。若提示席位暂停，联系管理员。最后核对 `oixCloud.yaml` |
 | 路由器已运行，设备仍异常 | 核对设备网关、DNS、访问控制和 IPv6，再看连接记录 |
 
 反馈前在「运行日志 → 生成日志」导出调试信息，附插件与内核版本、运行模式和复现时间，并隐藏凭据。参考 [维护中的 OpenClash 集成](https://github.com/pickrui/OpenClash/tree/dev) 与 [OpenClash 上游安装说明](https://github.com/vernesong/OpenClash#快速开始)

@@ -78,7 +78,7 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 </figure>
 
 1. 首次启动若看到引导页，按需设置「国家/地区分流」或选「禁用」。使用托管节点选「登录 oixCloud」，自有节点选「添加自己的服务器」。也可以「直接进入主页」，稍后打开「oixCloud」账户页
-2. 默认用邮箱和密码登录，也可从底部切换到 Access Token。已有账户可选[使用 Google 登录](/account/client-sign-in#google-client-login)。受邀成员先[选择团队套餐](#team-plan)。核对当前套餐，等待托管节点加载
+2. 默认用邮箱和密码登录，也可从底部切换到 Access Token。已有账户可选[使用 Google 登录](/account/client-sign-in#google-client-login)。用网站账户登录的团队成员先[选择团队套餐](#team-plan)。核对当前套餐，等待托管节点加载
 3. 在主页点当前节点卡片，[选一个节点或策略组](/oixflow/policies#choose-outbound)，保持「规则」模式并点状态卡片的电源按钮；首次连接时，按系统提示允许添加 VPN 配置
 
 登录成功后即可获取托管节点，不需要批准设备；新设备第一次登录时账户会收到提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)。要用 Access Token 登录，先在网站 [新增 Access Token](/account/access-tokens#manual-token)，完整内容只显示一次
@@ -113,6 +113,10 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 套餐或筛选有变动时，点「oixCloud」账户页右上角的圆形箭头「刷新节点」，等节点加载完成。下拉只更新账户资料，第三方订阅则在「代理 → 服务器」里单独更新
 
 连接后打开目标网站，在 [请求与诊断](/oixflow/diagnostics) 中核对出口。账户登录成功但没有节点时，先核对套餐和节点筛选条件
+
+### 调整 Origin 主题 {#origin}
+
+打开「设置 → 个性化 → 主题」，选 Origin，在「外观」选择跟随系统或固定外观。在「预览」切换「已连接」和「未连接」，分别看浅色与深色效果，再调整背景和统计卡片。预览不会改变 VPN 状态，统计卡片对比度过低时会使用默认颜色
 
 ## 退出账户
 

@@ -31,6 +31,25 @@ description: "网络预设、直连与局域网代理的操作步骤、适用范
 
 预设可以使用自己的路由规则。修改全局规则后结果不变时，先查看当前预设是否选择了自定义规则
 
+### 用条件匹配多个网络 {#conditions}
+
+在「设置 → 网络预设」的「网络条件」区域点「添加条件」。例如用 `SSID:Office-*` 匹配名称以 `Office-` 开头的 Wi-Fi，或用 `TYPE:WIRED` 匹配有线网络。设置模式、DNS 等并保存。提示预设已存在时直接编辑原项，蜂窝网络请用单独的蜂窝预设
+
+连接时依次检查精确 BSSID、精确 SSID、网关、BSSID 模式、SSID 模式和网络接口。同级取第一条匹配项。若只想更换某组的出口，可改用[网络条件策略组](/oixflow/policies#network-conditions)
+
+### 在受信任的 Wi-Fi 检测网关 {#gateway}
+
+**网关的广播未经身份验证，收到响应后流量会切成直连**。仅在自己信任且运行 Anywhere Gateway 的接入点使用，公共 Wi-Fi 保持关闭
+
+连接目标 Wi-Fi，在「设置 → 网络预设」核对当前网络，开启「在此 Wi-Fi 检测 Anywhere Gateway」。建立新连接并检查出口。要停止检测，在原网络关闭开关，换网后可点「忘记受信任的网关」
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-gateway-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="在可信 Wi-Fi 上启用或关闭网关检测">
+    <img src="/illustrations/oixflow-gateway-zh.svg?v=20261223-3" alt="在可信 Wi-Fi 上启用或关闭网关检测" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 ## 网络预设与排除路由
 
 网络预设按当前 Wi-Fi 或蜂窝环境选择设置；「代理 → 策略 → 路由规则 → 排除路由」按目标域名或网段指定直连，两者作用范围不同
@@ -42,6 +61,23 @@ description: "网络预设、直连与局域网代理的操作步骤、适用范
 在「设置」的「网络」分区打开「代理服务」，按页面说明设置端口与访问范围。另一台设备填写这台设备的局域网地址及相应代理端口
 
 手机必须保持客户端连接、处于可访问的网络，另一台设备也必须支持所配置的代理协议。只在可信局域网内使用，不把监听端口转发到公网
+
+### 管理接入的设备 {#clients}
+
+仅在可信网络使用。在「设置 → 代理服务」开启「允许 Wi-Fi 访问」或「允许热点访问」后，才会显示「代理客户端」。只开启实际需要的访问方式
+
+1. 在「代理服务 → 代理客户端」展开设备 IP，点「客户端连接」。这里只列本次会话的设备，闲置五分钟后会消失
+2. 在「代理模式」选择跟随全局、直连、代理或规则。仅当前网络中该设备接下来的新连接受影响，设备记录失效后设置也失效
+3. 要中断旧连接，先确认没有正在传输的数据。左滑某条连接点「断开连接」，或点「全部断开」并确认，再从该设备重新访问
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-clients-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="查看单台设备的连接和临时代理模式">
+    <img src="/illustrations/oixflow-clients-zh.svg?v=20261223-3" alt="查看单台设备的连接和临时代理模式" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
+需要长期设置时，先确认来源 IP 固定。**来源 IP 规则跨网络生效，地址重新分配后可能匹配其他设备**。返回设备列表，展开设备点「添加来源 IP 规则」，核对地址和目标再保存
 
 ## 高级网络开关
 

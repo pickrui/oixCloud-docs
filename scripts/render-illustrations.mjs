@@ -12,7 +12,7 @@ let drawingUI = false
 let currentScene
 const isLuCI = scene => scene.client === 'oixclash' && scene.id.startsWith('openwrt-')
 const isMerlin = scene => scene.client === 'oixclash' && !isLuCI(scene)
-const isPhoneScene = scene => ['oixflow','shadowrocket'].includes(scene?.client) || ['android','android-vpn','android-dns'].includes(scene?.id)
+const isPhoneScene = scene => ['oixflow','shadowrocket'].includes(scene?.client) || ['android','android-vpn','android-dns','android-quick'].includes(scene?.id)
 const hasChinese = s => /[\u4e00-\u9fff]/.test(s)
 function ui(s) {
  const value = String(s)
@@ -329,8 +329,8 @@ const webButton=(x,y,w,label,n)=>R(x,y,w,40,'#4c74d8',7)+T(x+w/2,y+26,label,16,'
 function webField(x,y,w,label,value,n){return T(x,y,label,16,'#596b85',600)+R(x,y+12,w,45,'#fff',7,'#d5deea')+T(x+13,y+41,value,17,'#445a77',400,'start',w-24)+(n?mark(x,y+12,w,45,n):'')}
 
 add('oixflow','add-node','从链接添加自己的节点','代理 → 服务器 → 添加 → 链接',[
- ['选择添加方式','订阅网址选链接，设备上的节点文件选文件'],['粘贴完整节点链接','不要填账户 Access Token；图中地址与凭据均为示例'],['点继续并选择节点','链接解析成功后，在主页选择新节点并连接']
-],()=>{let s=ios('代理',{large:true,tab:'代理'})+R(45,245,450,693,'#00000022',25)+R(45,319,450,619,'#fff',27)+R(240,329,60,5,'#d5d5dc',3)+T(70,377,'添加代理',23,'#202124',650)+circ(460,367,16,'#f0f0f4')+T(460,373,'×',23,'#727279',500,'middle');['二维码','链接','文件','手动','oixCloud'].forEach((label,i)=>{let y=408+i*36;s+=T(78,y,['▦','↗','▤','✎','☁'][i],25,'#007aff')+T(121,y,label,20,'#202124',600)+circ(457,y-7,12,i===1?'#007aff':'#ededf1');if(i===1)s+=check(450,y-14,'#fff')});return s+mark(67,382,405,184,1)+R(69,584,402,50,'#f3f3f7',12)+T(83,615,'trojan://example@proxy.example.com:443',13,'#202124')+mark(69,584,402,50,2)+lines(83,660,'支持代理链接和 Clash、Surge 或 sing-box 订阅',14,'#85858d',29)+T(83,713,'Remnawave HWID',18,'#202124')+toggle(407,691,false)+lines(83,753,'通过 HTTPS 向此订阅发送此设备的标识',13,'#85858d',30)+R(69,850,402,46,'#007aff',23)+T(270,880,'继续',20,'#fff',650,'middle')+mark(69,850,402,46,3)})
+ ['选择添加方式','订阅网址选链接，设备上的节点文件选文件'],['粘贴完整节点链接','不要填账户 Access Token；图中地址与凭据均为示例'],['继续并预览','核对预览后点导入，再到主页选择新节点']
+],()=>{let s=ios('代理',{large:true})+R(45,245,450,693,'#00000022',25)+R(45,319,450,619,'#fff',27)+R(240,329,60,5,'#d5d5dc',3)+T(70,377,'添加代理',23,'#202124',650)+circ(460,367,16,'#f0f0f4')+T(460,373,'×',23,'#727279',500,'middle');['二维码','链接','文件','手动','oixCloud'].forEach((label,i)=>{let y=408+i*36;s+=T(78,y,['▦','↗','▤','✎','☁'][i],25,'#007aff')+T(121,y,label,20,'#202124',600)+circ(457,y-7,12,i===1?'#007aff':'#ededf1');if(i===1)s+=check(450,y-14,'#fff')});return s+mark(67,382,405,184,1)+R(69,584,402,50,'#f3f3f7',12)+T(83,615,'trojan://example@proxy.example.com:443',13,'#202124')+mark(69,584,402,50,2)+lines(83,660,'支持代理链接和 Clash、Surge 或 sing-box 订阅',14,'#85858d',29)+T(83,713,'Remnawave HWID',18,'#202124')+toggle(407,691,false)+lines(83,753,'通过 HTTPS 向此订阅发送此设备的标识',13,'#85858d',30)+R(69,850,402,46,'#007aff',23)+T(270,880,'继续',20,'#fff',650,'middle')+mark(69,850,402,46,3)})
 
 add('oixflow','local-control','开启局域网控制并找到地址','设置 → 局域网控制',[
  ['开启局域网访问','保持 oixFlow 已连接，另一设备须在同一网络'],['打开列出的 HTTPS 地址','使用当前设备地址；图中仅为示例'],['核对指纹后使用密钥','复制本设备的访问密钥；完成后关闭访问']
@@ -818,7 +818,7 @@ add('start','concepts','流量接管、分流规则与节点调度模型','本�
 
 add('apple-tv','routing','用遥控器选择出口','主页 → 当前节点卡片 → 选择代理',[
  ['打开主页的节点卡片','点节点或链名即可选用；有可用成员时也可选自动优选'],
- ['选择已有的链','新的组和代理链在 iPhone 或 iPad 创建后同步'],
+ ['选择已有的链','本地配置可在电视编辑，镜像时从发布设备同步'],
  ['为服务选策略组','在设置中选规则模式，再到路由规则为规则集指定组']
 ],()=>R(30,130,1060,653,'#e9edf4',16)+T(84,206,'选择代理',38,'#25354d',650)
  +T(1036,205,'全部测试',20,'#42668e',500,'end')+badge(64,193,1)
@@ -1586,6 +1586,332 @@ add('oixclash','merlin-core-upload','在梅林手动上传内核','软件中心 
  +T(448,513,'下载对应内核',18,'#a3e5ff',600,'start',234)+mark(428,481,270,51,2)
  +oxButton(732,486,278,'上传并安装',3))
 
+function helperWindow(title){
+ return helperDesktop()+R(129,184,862,561,'#f7f9fc',17,'#c4cedd')
+  +['#ed776e','#f4c25e','#67bd7c'].map((c,i)=>circ(160+22*i,216,7,c)).join('')
+  +T(560,227,title,23,'#2a3c54',600,'middle')+L(137,253,983,253)
+}
+
+function ocSettings(active){
+ return R(30,130,1060,653,'#f5f5f5',15)+R(30,130,1060,55,'#283643',15)
+  +T(55,166,'OpenWrt',25,'#fff',600)+T(242,166,'服务',19,'#fff')+T(333,166,'OpenClash',19,'#fff')
+  +T(63,231,'OpenClash',30,'#333',650)+segmented(64,261,991,['运行状态','插件设置','配置订阅','配置管理'],active)
+  +R(64,329,991,415,'#fff',8,'#ddd')
+}
+
+function ocUpload(type,name){
+ return ocSettings(3)+webField(115,402,858,'上传文件类型',type+' (.tar.gz)',1)
+  +R(115,519,859,68,'#f2f5f8',9,'#ccd9e5')+T(137,562,name,20,'#405978')+mark(115,519,859,68,2)
+  +webButton(115,650,161,'上传',3)+webButton(316,650,161,'备份')
+}
+
+function appSubscription(active,dns){
+ const rows=['完整配置','节点列表']
+ if(dns)rows.push(dns)
+ return website('订阅地址')+panelCard(310,432)
+  +['Shadowrocket','Quantumult X','Loon','Clash / Stash','Surge'].map((s,i)=>{
+   const x=344+i*153
+   return T(x,368,s,16,active===i?'#3264b8':'#59708c',600,'middle')
+    +(active===i?L(x-68,382,x+68,382,'#3562bd',3)+mark(x-73,337,146,49,1):'')
+  }).join('')
+  +rows.map((s,i)=>{
+   const y=435+i*107
+   return T(283,y,s,19,'#304d72',650)+R(283,y+12,348,40,'#f0f5fb',7)+T(300,y+40,'••••••••••••••••',18,'#627da1')
+    +webButton(652,y+12,110,'复制',!i&&active!==2?2:0)
+    +(!i?webButton(776,y+12,112,'二维码'):'')
+    +(i!==1&&dns?webButton(904,y+12,110,'导入',!i&&active===2?2:0):'')
+    +(i===rows.length-1?mark(273,y-27,261,38,3):'')
+  }).join('')
+}
+
+add('oixflow','preview','预览批量导入的节点','代理 → 服务器 → 添加 → 链接 → 继续',[
+ ['检查每条链接','每行粘贴一个节点，订阅网址单独导入'],
+ ['按行号排查','第 3 行重复，第 4 行无效，取消后可修正'],
+ ['确认导入','核对新增节点后再点导入']
+],()=>ios('预览导入',{back:'取消',action:'导入'})+badge(478,235,3)
+ +group(290,[{label:'已跳过',value:'2'},{label:'重复',value:'#3',n:2},{label:'无效链接',value:'#4'}])
+ +group(553,[{label:'HK-A',sub:'#1',n:1},{label:'HK-B',sub:'#2'}],{title:'新增'}))
+
+add('oixflow','history','恢复第三方订阅的历史版本','代理 → 服务器 → 长按订阅 → 版本历史',[
+ ['选择比较基准','保留当前版本，选择一条本机历史'],
+ ['检查差异','先检查恢复后会移除的节点及其引用'],
+ ['决定是否恢复','恢复会替换这份订阅的当前节点']
+],()=>ios('版本历史',{back:'取消'})
+ +group(270,[{label:'比较基准',value:'当前版本',chev:true,n:1},{label:'2026-12-21  09:41:00'},{label:'2026-12-20  19:05:12'}])+check(426,343)
+ +group(505,[{label:'HK-B'}],{title:'新增'})+group(628,[{label:'HK-C',n:2}],{title:'移除'})
+ +group(753,[{label:'恢复',danger:true,n:3}]))
+
+add('oixflow','conditions','按网络条件选择组内出口','代理 → 策略 → 添加策略组 → 网络条件',[
+ ['先选择默认出口','未匹配时使用这个目标'],
+ ['填写第一行条件','示例匹配名称以 Office- 开头的 Wi-Fi'],
+ ['指定目标','保存后在主页选中该组，切网验证']
+],()=>ios('Office',{back:'取消',action:'保存'})
+ +group(278,[{label:'名称',value:'Office'},{label:'类型',value:'网络条件',chev:true}])
+ +group(456,[{label:'默认',value:'Tokyo A',chev:true,n:1}])
+ +group(612,[{label:'SSID:Office-*',n:2},{label:'目标',value:'Tokyo B',chev:true,n:3},{label:'添加条件',blue:true}],{title:'网络条件'}))
+
+add('oixflow','dynamic','按名称自动加入策略组','代理 → 策略 → 编辑策略组 → 动态成员',[
+ ['选中订阅','后续更新时，匹配的新节点也能加入'],
+ ['填写名称过滤','示例只选择名称以 HK- 开头的节点'],
+ ['先预览再应用','检查生效成员，应用后还要保存策略组']
+],()=>ios('动态成员',{back:'',action:'应用'})
+ +group(286,[{label:'Example A',on:true,n:1},{label:'Example B',on:false}],{title:'订阅'})
+ +group(478,[{label:'^HK-',n:2}],{title:'名称过滤'})
+ +group(631,[{label:'HK-A',n:3},{label:'HK-B'}],{title:'生效成员'}))
+
+add('oixflow','tests','选择延迟测试范围','代理 → 服务器 → 长按测速按钮',[
+ ['轻点测当前列表','包含未归类节点和已展开的内容'],
+ ['重测失败项','当前列表有失败记录时单独重试'],
+ ['全部测试','包含折叠的订阅，链在链式代理页测试']
+],()=>ios('代理',{large:true,tab:'代理',action:'◴    ＋'})
+ +segmented(70,266,400,['服务器','链式代理','策略'])
+ +group(578,[{label:'Example A',value:'2',bold:true},{label:'HK-A',value:'52 ms'},{label:'HK-B',value:'—'},{label:'Example B',chev:true}])
+ +R(105,327,368,213,'#f9f9fb',18,'#d3d6df')
+ +['测试当前列表（2）','重测失败项','全部测试'].map((label,i)=>T(134,372+i*66,label,19)+mark(119,339+i*66,335,49,i+1)).join(''))
+
+add('oixflow','hosts','批量导入主机映射','设置 → DNS → 主机映射 → 导入主机映射',[
+ ['一行一条','示例地址需要换成实际可达的主机地址'],
+ ['核对预览','检查行号和域名，先处理重复和错误'],
+ ['点保存','回到主机映射检查列表，再测试 DNS']
+],()=>ios('导入主机映射',{back:'',action:'保存'})+badge(475,236,3)
+ +R(68,277,404,177)+T(84,319,'printer.example.com = 192.0.2.1',18)+T(84,355,'192.0.2.2 nas.example.com',18)+mark(71,280,398,171,1)
+ +group(566,[{label:'#1   printer.example.com',sub:'192.0.2.1',n:2},{label:'#2   nas.example.com',sub:'192.0.2.2'}],{title:'预览'}))
+
+add('oixflow','clients','临时更改单台设备的代理模式','设置 → 代理服务 → 代理客户端 → 客户端连接',[
+ ['核对来源 IP','确认正在操作的设备，地址可能重新分配'],
+ ['选择模式','只对本次会话中该设备的新连接生效'],
+ ['中断前先检查','全部断开会中断这台设备的现有连接']
+],()=>ios('192.0.2.15',{back:'代理客户端'})+badge(355,208,1)
+ +group(296,[{label:'代理模式',value:'规则',chev:true,n:2}])
+ +group(458,[{label:'example.com:443',sub:'TCP   ·   Proxy'},{label:'example.org:443',sub:'TCP   ·   Proxy'},{label:'全部断开',danger:true,n:3}],{title:'2 个连接'}))
+
+add('oixflow','gateway','只在可信接入点检测网关','设置 → 网络预设',[
+ ['核实当前 Wi-Fi','确认连接的是自己信任的接入点'],
+ ['按需开启检测','收到网关响应后会切为直连，广播未经认证'],
+ ['关闭检测','在原网络关闭，或换网后忘记原网关']
+],()=>ios('网络预设')
+ +group(292,[{label:'Home Wi-Fi',chev:true,n:1}],{title:'当前 Wi-Fi'})
+ +group(426,[{label:'在此 Wi-Fi 检测 Anywhere Gateway',labelSize:16,on:true,n:2}])
+ +lines(84,523,'网关响应后切换为直连',16,'#727279',21)
+ +T(83,693,'切换 Wi-Fi 后',16,'#727279')+group(711,[{label:'忘记受信任的网关',danger:true,n:3}]))
+
+add('apple-tv','chains','用遥控器选择或测试代理链','Apple TV → 代理 → 链式代理',[
+ ['点按选择','先确认每一跳的节点或组仍可用'],
+ ['长按测试','长按链名，选择测试延迟'],
+ ['编辑本地配置','镜像模式下请在手机或平板编辑']
+],()=>R(30,130,1060,653,'#e9edf4',16)+T(84,206,'链式代理',38,'#25354d',650)
+ +['HK-A → Tokyo','HK-B → Tokyo','全部测试','添加代理链'].map((s,i)=>R(84,254+99*i,951,76,i?'#f8faff':'#fff',14)+T(115,301+99*i,s,24,'#344961',550)).join('')
+ +mark(84,254,451,76,1)+R(581,319,420,213,'#fff',20,'#c5cede')
+ +T(616,375,'测试延迟',23,'#344961')+mark(598,335,382,63,2)
+ +T(616,458,'编辑',23,'#344961')+mark(598,417,382,62,3))
+
+add('flclash','temporary','给一个域名临时更换出口','请求 → 连接 → 详情 → ⋯ → 临时分流',[
+ ['确认匹配条件','只处理当前域名，避免扩大到整个后缀'],
+ ['选好目标后点确定','选择当前配置的策略组或内置目标'],
+ ['选择时长','选定即保存，重新访问并检查新连接']
+],()=>material('添加规则','请求')
+ +mhead(258,'临时分流')+field(166,302,850,'域名','example.com',{n:1})
+ +mrow(380,'出口',{value:'Media'})+button(824,467,202,'确定',2)
+ +R(151,552,891,190,'#fff4f7',23,'#e2d4d9')+T(182,596,'时长',21,'#553443',600)
+ +['15 分钟','1 小时','本次连接','手动取消前'].map((t,i)=>button(179+i*213,642,190,t,i===0?3:0)).join(''))
+
+add('flclash','modules','预览一个本地分流模块','工具 → 分流模块 → ＋ → 新建本地模块',[
+ ['给模块命名','保存在当前配置下，便于单独启停'],
+ ['一行一条规则','检查预览中跳过的行号'],
+ ['检查出口','缺少任一出口时，整个模块会被跳过']
+],()=>material('新建本地模块')
+ +field(175,268,840,'名称','Media',{n:1})+R(174,371,841,130,'#f8f0f3',8,'#c5b5bc')
+ +T(194,418,'DOMAIN-SUFFIX,example.com,Media',20,'#654b57')+T(194,460,'DOMAIN,example.org,DIRECT',20,'#654b57')+mark(174,371,841,130,2)
+ +button(816,535,191,'预览')+mhead(603,'出口')+mrow(623,'Media → Media-Group',{n:3}))
+
+add('flclash','rule-test','检查域名会命中哪条规则','工具 → 规则匹配测试',[
+ ['填入实际条件','补充已知的 IP、端口或进程信息'],
+ ['点测试匹配','使用已加载的规则，不会联网'],
+ ['再检查新请求','模拟结果不代表节点可用']
+],()=>material('规则匹配测试')
+ +field(166,276,868,'域名','media.example.com',{n:1})+field(166,386,511,'IP','192.0.2.8')+field(725,386,309,'端口','443')
+ +button(809,493,219,'测试匹配',2)+mhead(585,'规则')
+ +mrow(609,'DOMAIN-SUFFIX,example.com',{value:'Media',n:3}))
+
+add('flclash','channel','选择更新通道','关于 → 更新通道',[
+ ['核对当前版本','每台设备单独选择更新通道'],
+ ['选择正式版或测试版','切换后重新检查版本，安装前需确认'],
+ ['需要回退时','切换到正式版后按提示确认安装']
+],()=>material('关于')
+ +R(156,252,880,108,'#f8eef0',15)+T(190,300,'FlClash for oixCloud',25,'#704654',600)
+ +T(190,337,'0.9.6-pre.2',18,'#705563')+mark(172,310,252,38,1)
+ +mhead(430,'更新通道')+segmented(172,459,831,['正式版','测试版'],0,true)+mark(172,459,831,39,2)
+ +button(714,622,285,'回退到正式版',3))
+
+add('flclash','history','从配置历史恢复源文件','配置 → 配置菜单 → 更多 → 配置历史',[
+ ['选择旧版本','只列出该配置已保存的版本'],
+ ['对比至当前文件','与其他历史比较时不显示回退操作'],
+ ['先保留当前修改','回退替换源文件，已有覆写保留']
+],()=>material('配置历史','配置')
+ +mrow(260,'2026-12-21   09:41',{sub:'Example.yaml   ·   24 KiB',value:'✓',n:1})
+ +mrow(351,'对比至',{value:'当前文件',n:2})
+ +mhead(478,'变化明细 · #1 → 当前文件')
+ +mrow(510,'规则',{sub:'12 → 13   ·   +1   −0   Δ0   ·   #3'})
+ +button(753,662,270,'回退到此版本',3))
+
+add('flclash','scenes','在指定 Wi-Fi 自动选择节点','工具 → 网络场景 → 添加',[
+ ['选手动组','每个组只采用第一条匹配的场景'],
+ ['选择节点','切换影响新连接，手动选择优先'],
+ ['指定网络','准确填写 SSID，具体网络排在通用选项前']
+],()=>material('网络场景')
+ +mhead(268,'Example.yaml')+mrow(303,'代理组',{value:'Media',n:1})
+ +mrow(389,'节点',{value:'Tokyo A',n:2})+mrow(475,'网络类型',{value:'指定 Wi-Fi（SSID）',n:3})
+ +field(172,584,853,'SSID','Home Wi-Fi'))
+
+add('flclash','avoid','临时避开一个自动组成员','代理 → 自动组 → 节点菜单 → 临时避开',[
+ ['确认策略组','只影响当前组的新连接'],
+ ['选择避开时长','可选 15 分钟、1 小时或本次连接'],
+ ['查看标记','要提前结束，从菜单取消避开']
+],()=>material('代理','代理')+T(175,280,'Media   ·   URL Test',22,'#76495a',600)+mark(164,247,368,51,1)
+ +mrow(327,'Tokyo A',{value:'52 ms'})+mrow(412,'Tokyo B   ⊘',{w:339,n:3})
+ +R(537,376,467,322,'#fff5f8',24,'#e8d9de')+T(573,425,'临时避开',22,'#573a44',600)
+ +['15 分钟','1 小时','本次连接'].map((s,i)=>T(585,497+i*70,s,19)).join('')+mark(563,459,410,55,2))
+
+add('flclash','dns-test','比较内核和系统 DNS 应答','工具 → DNS 诊断',[
+ ['输入域名','不带协议或路径，内核查询 A 和 AAAA'],
+ ['开启对照前确认','域名也会发送给所选的解析器'],
+ ['比较结果','核对响应码和地址，再查应用实际请求']
+],()=>material('DNS 诊断')
+ +field(165,272,855,'域名','example.com',{n:1})+mrow(366,'系统 DNS',{on:true,n:2})
+ +button(795,466,232,'查询 DNS')+mhead(570,'响应码和地址一致')
+ +mrow(592,'A',{value:'192.0.2.1',n:3})+mrow(662,'AAAA',{value:'2001:db8::1'}))
+
+add('flclash','usage','查看并保存流量总量','工具 → 流量统计 → 显示 → 流量历史',[
+ ['区分流量来源','本机统计包含直连与代理流量'],
+ ['按需开启','正式版默认不保存历史'],
+ ['先确认再清理','关闭保存并确认会清除已有历史']
+],()=>material('流量统计')
+ +R(160,270,874,138,'#f9edf1')+T(194,323,'↑  184 MiB',26,'#714052',600)+T(194,371,'↓  1.2 GiB',26,'#714052',600)+mark(160,270,874,138,1)
+ +mhead(482,'流量历史')+mrow(506,'保存流量总量',{on:true,n:2})
+ +button(780,651,245,'清除数据',3))
+
+add('flclash','android-quick','使用 Android 快捷操作','仪表盘闪电图标、通知或桌面小组件',[
+ ['切换配置','切换后检查当前节点和组'],
+ ['测试组延迟','选择要测试的代理组'],
+ ['定时暂停','暂停期间应用可能直接联网']
+],()=>R(42,127,454,810,'#fffbfc',32,'#e4d8df')+T(69,164,'9:41',17,'#332b2e',600)
+ +T(74,228,'快捷操作',27,'#593945',600)+R(68,278,398,106,'#f6e8ec',16)
+ +T(92,320,'Example.yaml',21,'#774b58',600)+T(92,358,'Media   ·   Tokyo A',17,'#875366')
+ +['选择节点','切换配置','测试指定代理组延迟','定时暂停代理'].map((s,i)=>mrow(436+i*91,s,{x:68,w:398,n:i})).join('')
+ +R(214,911,110,5,'#43363b',3))
+
+add('flclash','beta-account','测试版备份账号前核对范围','v0.9.6-pre.2 → 工具 → 备份与恢复 → 选项',[
+ ['确认已登录','仅下一次备份包含账号'],
+ ['设置备份口令','单独保存口令，遗失后无法恢复账号'],
+ ['妥善保管文件','仅登录凭据加密，其他内容仍需保护']
+],()=>material('备份与恢复')
+ +mrow(246,'包含 oixCloud 账号',{on:true,n:1})
+ +R(249,346,709,358,'#fff5f8',26,'#decdd3')+T(282,398,'包含 oixCloud 账号',25,'#49343f',600)
+ +field(287,449,627,'备份口令','••••••••••••••••',{n:2})
+ +field(287,550,627,'确认密码','••••••••••••••••')+button(737,637,172,'备份',3))
+
+add('helper','team-rules','确认团队规则来源','菜单栏 oixCloud → 接入',[
+ ['核对接入方式','保留自己的 Surge 配置时使用多端口映射'],
+ ['查看生成规则','网站账户选团队席位时显示团队基础规则'],
+ ['检查配置后再接入','更新节点不会复制个人套餐规则']
+],()=>helperDesktop()+R(272,172,576,596,'#f8f9fc',18,'#c4cedd')
+ +T(301,210,'oixCloud Helper',20,'#1c293b',650)+segmented(294,228,532,['概览','节点','活动','接入','账户'],3)
+ +segmented(310,309,500,['本地多端口映射','单端口'])+mark(310,309,500,39,1)
+ +R(294,394,532,198,'#fff',12,'#dde2eb')+T(316,438,'接入 Surge',18,'#1664c4',600)+mark(307,403,498,56,3)
+ +T(316,507,'生成规则',17,'#39445b')+T(778,507,'团队基础规则',17,'#3c6e9b',600,'end')+mark(306,473,502,52,2)
+ +T(316,566,'复制本机节点列表 URL',17,'#384052')+T(317,664,'节点更新后自动接入 Surge',16,'#384052')+toggle(750,641,false))
+
+add('helper','ports','设置固定映射端口','右键菜单栏图标 → 打开管理窗口 → 固定端口',[
+ ['新增端口','选择节点和未占用的端口'],
+ ['检查启用项','仅固定端口模式下留空会停用全部映射'],
+ ['应用并验证','按需刷新本地订阅或重新接入 Surge']
+],()=>helperWindow('固定端口')
+ +segmented(177,299,502,['自动映射','仅固定端口'],1)+webButton(817,299,127,'新增',1)
+ +R(173,395,772,199,'#fff',10,'#dce3ef')
+ +[['名称','Office'],['节点','Tokyo A'],['端口','7301'],['协议','SOCKS5'],['状态','已启用']].map(([title,v],i)=>T(203+i*151,436,title,16,'#64748b')+T(203+i*151,496,v,18,'#334155',550)).join('')
+ +L(174,456,945,456)+mark(183,465,750,54,2)
+ +T(176,658,'启用 1  ·  停用 0',17,'#556987')+webButton(721,632,221,'保存并应用',3))
+
+add('helper','store','查看套餐报价与已购订单','右键菜单栏图标 → 打开管理窗口 → 商店',[
+ ['先看报价','报价阶段取消不会产生订单'],
+ ['检查已购','付款结果不明时先查记录'],
+ ['充值前核对','使用个人账户结算，关窗口不会取消订单']
+],()=>helperWindow('商店')
+ +segmented(177,296,758,['套餐','已购','充值'])+mark(433,295,245,41,2)+mark(691,295,242,41,3)
+ +R(177,391,758,223,'#fff',12,'#dde2eb')
+ +[['计费周期','1 个月'],['支付方式','•••'],['优惠码','—']].map(([a,v],i)=>T(209,436+i*71,a,18,'#30445f',550)+T(893,436+i*71,v,18,'#64748b',400,'end')).join('')
+ +webButton(699,650,226,'查看报价',1))
+
+add('helper','linux-refresh','请求更新后核对状态','Linux 终端 → Docker Compose',[
+ ['请求更新','在 Compose 目录运行 refresh'],
+ ['等待处理','accepted 表示已受理'],
+ ['重新读取状态','检查刷新时间与映射数量，再测试连接']
+],()=>R(30,130,1060,653,'#1e222b',15)+R(30,130,1060,38,'#2d323f',14)
+ +T(560,154,'user@linux-server: ~/helper',14,'#abb2bf',500,'middle')
+ +T(70,241,'$ docker compose exec helper oixcloud-external-proxy-program --action refresh',19,'#61afef',600)+mark(57,207,965,54,1)
+ +T(70,322,'accepted',19,'#98c379')+mark(57,286,271,57,2)
+ +T(70,439,'$ docker compose exec helper oixcloud-external-proxy-program --action status',19,'#61afef',600)
+ +['{','  "ready": true,','  "nodeCount": 12,','  "mappingCount": 12','}'].map((s,i)=>T(i>0&&i<4?103:74,501+i*41,s,18,i===3?'#e5c07b':'#98c379')).join('')+mark(57,464,435,226,3))
+
+add('openclash','restore','恢复 OpenClash 插件备份','配置管理 → 上传文件类型 → 备份文件',[
+ ['选择备份文件','仅恢复可信的完整或不含内核的备份'],
+ ['核对归档','先另存路由器的当前配置'],
+ ['上传并验证','恢复会替换设置，之后检查内核和运行状态']
+],()=>ocUpload('备份文件','Backup-OpenClash.tar.gz'))
+
+add('openclash','upload','从配置管理上传内核包','配置管理 → 上传文件类型 → [Meta] 内核文件',[
+ ['选择内核文件','普通目录适用，先备份并停止服务'],
+ ['核对压缩包','匹配 CPU 架构，不能把 .gz 改名为 .tar.gz'],
+ ['上传并启动','检查日志与实际运行版本']
+],()=>ocUpload('[Meta] 内核文件','example-core.tar.gz'))
+
+add('openclash','agent','为普通订阅选择 User-Agent','配置订阅 → 编辑 → User-Agent',[
+ ['确认配置','只编辑下载失败的订阅'],
+ ['默认先用自动','先组合预设，再按顺序逐个尝试'],
+ ['保存后更新','只在提供方要求时指定固定值']
+],()=>ocSettings(2)
+ +webField(119,389,850,'配置文件名','Example',1)
+ +webField(119,501,850,'订阅地址','•••••••••••••••••••')
+ +webField(119,613,539,'User-Agent','自动',2)+webButton(761,627,208,'保存',3))
+
+add('openclash','devices','指定走代理的局域网设备','插件设置 → 黑白名单 → 局域网访问控制模式',[
+ ['核对名单方向','白名单只代理列出的设备'],
+ ['填写设备地址','使用当前局域网设备的实际地址'],
+ ['应用后对照测试','分别检查名单内和名单外设备']
+],()=>ocSettings(1)
+ +T(114,389,'黑白名单',22,'#384b64',600)
+ +webField(115,454,849,'局域网访问控制模式','白名单模式',1)
+ +webField(115,564,849,'走代理的局域网设备 IP','192.0.2.15',2)
+ +webButton(739,676,225,'保存并应用',3))
+
+add('openclash','ports','检查常用端口限制','插件设置 → 流量控制',[
+ ['先核对运行模式','此项目适用于 Redir-Host 相关模式'],
+ ['查看保存值','维护分支的新配置默认关闭'],
+ ['应用后复测','按协议和实际目标端口验证新连接']
+],()=>ocSettings(1)
+ +T(114,389,'流量控制',22,'#384b64',600)+mark(100,353,316,52,1)
+ +webField(115,468,849,'仅允许常用端口流量','关闭',2)
+ +T(115,590,'443 或 21-443，使用空格分隔',17,'#61748c')
+ +webButton(739,676,225,'保存并应用',3))
+
+add('account','loon','选择 Loon 的订阅方式','用户中心 → 订阅地址 → Loon',[
+ ['选择 Loon','在目标设备的 App 内更新'],
+ ['第一次选完整配置','包含节点、策略组、规则与所需 DNS'],
+ ['仅用节点列表时','部分 Fusion 节点还需启用 DNS 插件']
+],()=>appSubscription(2,'DNS 插件'))
+
+add('account','stash','在 Clash / Stash 页签选择配置','用户中心 → 订阅地址 → Clash / Stash',[
+ ['选 Clash / Stash','在 Stash 内下载并选中配置'],
+ ['复制完整配置','保留原配置后再切换'],
+ ['仅用节点列表时','按需启用 DNS 覆写，检查独立节点 DNS']
+],()=>appSubscription(3,'DNS 覆写'))
+
+add('account','quantumult','复制 Quantumult X 完整配置','用户中心 → 订阅地址 → Quantumult X',[
+ ['选择 Quantumult X','先导出原配置，避免覆盖后无法恢复'],
+ ['复制完整配置','在 App 内下载并核对后保存'],
+ ['节点列表用途','仅供已有配置引用，不能补齐 DNS']
+],()=>appSubscription(1))
+
 for(const original of scenes){
  currentScene=original
  const key=`${original.client}-${original.id}`
@@ -1598,7 +1924,7 @@ for(const original of scenes){
  const diagram=['start-signing','start-ixp','start-limits'].includes(key)
  const description=diagram?(english?'Diagram with example values.':'关系示意图，使用示例数据'):english?(isMerlin(sc)?'English reference with bilingual labels for the Chinese-only plugin UI; fictional data, not a screenshot.':'English interface simulation based on maintained client labels; fictional data, not a screenshot. Layout varies by OS, platform and theme.'):'按维护版本的菜单与表单绘制，非客户端截图；中文界面与虚构数据；界面细节随系统、平台与主题变化'
  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="${h}" viewBox="0 0 1120 ${h}" role="img" aria-labelledby="title desc"><title id="title">${E(brand+' · '+sc.title)}</title><desc id="desc">${E(description)}</desc><g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',Arial,sans-serif">`
- const platform=sc.id.startsWith('macos-')?'FlClash for oixCloud · macOS':sc.id==='signing'?'oixFlow · iPhone / iPad':sc.client==='shadowrocket'?'Shadowrocket · iPhone / iPad':sc.client==='metacubexd'?'MetaCubeXD · OpenClash / oixClash':sc.client==='account'?(english?'oixCloud · Website':'oixCloud · 网站'):sc.client==='apple-tv'?'oixFlow · Apple TV':sc.client==='openclash'?'OpenClash · OpenWrt / LuCI':sc.client==='oixflow'?'oixFlow · iPhone / iPad':sc.client==='helper'?('oixCloud Helper · '+(sc.id==='linux'?'Linux / Docker':'macOS')):sc.client==='start'?(english?'oixCloud · Architecture & Concepts':'oixCloud · 架构与概念'):sc.client==='oixclash'?('oixClash · '+(isLuCI(sc)?'OpenWrt':english?'Merlin router':'Merlin 路由器')):'FlClash for oixCloud'+(isPhoneScene(sc)?' · Android':english?' · Desktop':' · 桌面端')
+ const platform=sc.id.startsWith('macos-')?'FlClash for oixCloud · macOS':sc.id==='signing'?'oixFlow · iPhone / iPad':sc.client==='shadowrocket'?'Shadowrocket · iPhone / iPad':sc.client==='metacubexd'?'MetaCubeXD · OpenClash / oixClash':sc.client==='account'?(english?'oixCloud · Website':'oixCloud · 网站'):sc.client==='apple-tv'?'oixFlow · Apple TV':sc.client==='openclash'?'OpenClash · OpenWrt / LuCI':sc.client==='oixflow'?'oixFlow · iPhone / iPad':sc.client==='helper'?('oixCloud Helper · '+(sc.id.startsWith('linux')?'Linux / Docker':'macOS')):sc.client==='start'?(english?'oixCloud · Architecture & Concepts':'oixCloud · 架构与概念'):sc.client==='oixclash'?('oixClash · '+(isLuCI(sc)?'OpenWrt':english?'Merlin router':'Merlin 路由器')):'FlClash for oixCloud'+(isPhoneScene(sc)?' · Android':english?' · Desktop':' · 桌面端')
  s+=R(0,0,1120,h,'#f3f5f8',0)+T(34,38,platform,18,'#697386',600)+T(1085,38,english?(isMerlin(sc)?'English guide · Chinese-only plugin UI':'Illustration · Fictional data'):'操作示意 · 虚构数据',16,'#788392',500,'end')+T(34,87,sc.title,31,'#263245',700)
  drawingUI=true
  s+=sc.draw()

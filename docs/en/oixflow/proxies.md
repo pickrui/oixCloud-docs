@@ -63,7 +63,19 @@ Updates can add, replace or remove subscription nodes. Recheck Home's selection,
 
 A subscription offering **Preview Profile Update** is a full-profile source whose update may affect groups and rules. Preview the differences before applying and check which local edits are retained. Ordinary node subscriptions do not use the same whole-profile update workflow.
 
-**Restore Previous Refresh** in a third-party subscription's menu rolls that subscription back to the preceding version retained on this device, affecting current nodes and references. Decide which version to keep before using it. It does not download the latest content, and a previous version is not always available.
+### Preview an update or roll back {#version-history}
+
+1. In **Proxies → Servers**, press and hold a regular third-party subscription. Choose **Preview Update** and check added, removed and changed nodes before applying. After a batch update, inspect any items marked **Review** separately.
+2. Where available, **Compare AJSON** shows how the two formats parse the nodes. Closing the comparison leaves existing nodes in place.
+3. **Restoring replaces the current nodes in this subscription.** Note your selection first. Hold the subscription, open **Version History**, set **Compare From** to **Current Version** and select a saved version. If the versions differ and you want to roll back, tap **Restore** and confirm **Restore Previous Refresh**.
+4. Expand the subscription, check group and rule references and start a new connection. You need a saved version to roll back. The next refresh may fetch the newer version again.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-history-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Compare a subscription version with current nodes before restoring">
+    <img src="/illustrations/oixflow-history-en.svg?v=20261223-3" alt="Compare a subscription version with current nodes before restoring" width="1120" height="1120" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 ### Refresh managed nodes and filters {#update-managed}
 
@@ -80,7 +92,7 @@ A subscription offering **Preview Profile Update** is a full-profile source whos
 | A link cannot be recognized | Check completeness, extra whitespace and protocol support; for manual entry verify the port, credentials, TLS, SNI and transport parameters |
 | Download fails or the subscription has no nodes | Check the URL, expiry, provider permissions, connectivity and format; use Activity → Events to see whether every node was skipped, and do not substitute an account page for a subscription |
 | A newly added node is not used by a website | Check Home's selection, Rule mode and explicit rule targets; inspect a new request, since old connections can retain their previous outbound |
-| A group is missing new nodes after an update | Check its explicit members; All in the member picker is not a switch that continuously follows the entire subscription |
+| New nodes missing from a group | **All** selects existing nodes once. Use [dynamic members](/en/oixflow/policies#dynamic-members) to follow the subscription. |
 | An update fails or says it was saved but not applied | Open the subscription row's error, resolve it and retry; retain the source and current content, then verify a request's outbound rather than relying on the update time alone |
 
 Do not post full subscription URLs, node credentials or diagnostic bundles in public issues or submit them to untrusted converters. Before deleting a third-party source, check and adjust references from Home's selection, personal rules, groups and chains.

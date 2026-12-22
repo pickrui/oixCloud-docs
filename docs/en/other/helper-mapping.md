@@ -48,6 +48,23 @@ Allow only the network scope you need; do not expose these ports publicly throug
 
 ## Fixed mappings and node changes
 
+### Manage fixed ports on Mac {#fixed-ports}
+
+**Applying enabled fixed ports replaces automatic mappings. Fixed only with no enabled entries disables all mappings.** Note the ports other apps use first.
+
+1. Right-click the menu bar icon and choose **Open management window → Fixed ports**. Select **Add**, choose a node, a unique alias, protocol and free port. Avoid local proxy and profile service ports.
+2. In **Fixed only**, check that every required entry is enabled, then choose **Save and apply**. Editing only disabled entries and choosing **Save** leaves current mappings running.
+3. Check status and test from a downstream app. Refresh its local subscription or reapply in Surge if necessary. Switching back to **Automatic** and applying disables and retains fixed entries.
+
+<figure class="guide-figure">
+  <a href="/illustrations/helper-ports-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Check the mode and enabled fixed ports before applying">
+    <img src="/illustrations/helper-ports-en.svg?v=20261223-3" alt="Check the mode and enabled fixed ports before applying" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+### Command line and containers
+
 In CLI configuration, omitting `listeners` enables automatic mappings, `[]` creates no mapped listeners, and a nonempty array creates only declared listeners. A fixed node name must exactly match the current list; filtering it out prevents that listener from being created.
 
 After changing the [node name language](/en/account/subscriptions#node-language), recheck the names in fixed mappings. Automatic mappings change with the node list. Do not assume an automatic port permanently identifies one node. Use fixed mappings for applications requiring stable ports and confirm the target node remains available.

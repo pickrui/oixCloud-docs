@@ -63,6 +63,20 @@ Encryption protects the connection to the resolver; it does not select a proxy o
 
 The illustrated `192.0.2.53` is a documentation address, not a usable resolver. Confirm access to the corporate network before assigning its DNS. A correct answer does not establish a route to that address.
 
+## Import host mappings or real IP exceptions in bulk {#batch-import}
+
+- For known addresses, open **Settings → DNS → Host Mappings → Import Host Mappings**. Enter one mapping per line, such as `printer.example.com = 192.0.2.1` or `192.0.2.2 nas.example.com`. Replace these examples with actual names and addresses.
+- For real addresses, open **Settings → DNS → Real IP Exceptions → Import Domain Suffixes**. Enter one suffix per line. `example.com` covers the domain itself and every subdomain. Keep this scope narrow.
+
+Check line numbers, duplicates and errors in the preview. Resolve duplicate and invalid lines, tap **Save** when enabled, then verify the list and retest in **Activity → DNS**. Returning a real IP does not force direct routing.
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-hosts-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Verify each host mapping before import">
+    <img src="/illustrations/oixflow-hosts-en.svg?v=20261223-3" alt="Verify each host mapping before import" width="1120" height="1120" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 ## Check three independent IPv6 controls {#ipv6-controls}
 
 | Location | Scope |

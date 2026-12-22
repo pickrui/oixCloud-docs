@@ -2,6 +2,14 @@
 
 Linux / NAS 使用公开容器镜像 `ghcr.io/pickrui/oixcloud-external-proxy-program:latest`，支持 `linux/amd64` 与 `linux/arm64`，需要 Docker Engine 与 Docker Compose。GitHub Release 中的 `-amd64`、`-arm64` 和 `-legacy` 文件均用于 macOS，不是 Linux 独立程序
 
+## 已有容器先检查数据卷 {#migration}
+
+**重建容器会中断连接，未持久化的设备身份和端口映射可能丢失**。新安装可跳到下一节。沿用默认用户 `10001:10001` 时保留原 `oixcloud-data` 卷，不要执行 `docker compose down -v`
+
+1. 自定义过容器用户且旧镜像为 v0.1.7 或更早时，先按[数据卷检查步骤](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md#只读文件系统与数据卷)核对实际 UID、系统登记的主目录和挂载。即使 `HOME=/data`，旧数据也可能在其他主目录中
+2. 若数据在卷外，执行 `docker compose stop helper` 并保留旧容器。私下备份原主目录的 Helper 数据，包含隐藏文件、设备身份和端口映射，再按原相对路径迁移到持久卷，避免覆盖已有数据
+3. v0.1.8 起官方镜像默认将状态保存在 `/data`。确认挂载为可写，实际用户可读配置并读写状态子目录，核对文件属主后再启动或重建。用下方状态命令核对节点、映射并实际连接
+
 ## 先验证配置，再启动
 
 
@@ -12,7 +20,7 @@ Linux / NAS 使用公开容器镜像 `ghcr.io/pickrui/oixcloud-external-proxy-pr
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
 
-按[公开 Docker 教程](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md)取得 `compose.yaml`、`config.example.json` 和自定义规则文件，将示例复制为 `config.json`。在 `accessToken` 填入网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)，也可用 `email` 和 `password` 登录。局域网鉴权另行设置。让容器 UID/GID `10001` 可读，并限制其他用户访问
+按[公开 Docker 教程](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md)取得 `compose.yaml`、`config.example.json` 和自定义规则文件，将示例复制为 `config.json`。在 `accessToken` 填入网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)，也可用 `email` 和 `password` 登录。局域网鉴权另行设置。让实际容器用户（默认 `10001:10001`）可读，并限制其他用户访问
 
 ::: warning 启动前限制访问
 默认 Compose 向宿主机所有接口发布端口。先设置 `lanAuth` 并限制防火墙，逐项检查固定 `listeners`。仅本机使用时把 `ports` 的宿主机地址限制为 `127.0.0.1`。这不会改变容器内的默认监听地址 `0.0.0.0:6172`
@@ -57,6 +65,12 @@ docker compose exec helper oixcloud-external-proxy-program --action status
 
 `/health` 返回 `ok` 仅表示 HTTP 服务存活。`--action status` 显示版本、模式、运行时长、最近刷新、节点与映射数量、就绪状态和绑定错误；`ready` 不代表所有节点都已测通，也不会触发订阅刷新
 
+### 查看管理页 {#manage}
+
+Linux 服务的 `/manage` 可查看流量、连接和端口映射。默认仅接受容器内回环访问，宿主机访问已映射端口也可能被视为远程。**管理页使用 HTTP，不要暴露到公网**
+
+确需在可信局域网查看时，先配置 `lanAuth`，限制宿主机发布地址和防火墙来源。在 Compose 的 `command` 中加入 `--web-lan`，完成[数据检查](#migration)后重建。用浏览器访问 `http://路由器或主机的局域网地址:6172/manage`，替换为实际主机地址与端口。不再需要时移除该参数并重建
+
 ### 在哪里选择节点和设置规则 {#routing}
 
 - **选择节点**：默认 Compose 使用多端口映射。在使用这些映射的客户端中，打开手动策略组，选择映射节点；只接入固定端口的应用使用该端口对应的节点。使用固定 `listeners` 时，按[监听项与节点的对应关系](/other/helper-mapping)核对端口
@@ -72,7 +86,7 @@ docker compose exec helper oixcloud-external-proxy-program --action status
 
 | 项目 | 要求 |
 | --- | --- |
-| 配置 | 挂载到 `/config/config.json`，建议只读；容器 UID/GID `10001` 必须可读 |
+| 配置 | 挂载到 `/config/config.json`，建议只读；实际运行用户必须可读 |
 | 状态 | `/data` 持久化且对该用户可写 |
 | 订阅 | 发布实际 HTTP 端口，默认 `6172` |
 | 代理 | 发布固定监听的 TCP 端口，或实际自动映射范围；只发布 `6172` 无法代理流量 |
@@ -87,8 +101,15 @@ docker compose exec helper oixcloud-external-proxy-program --action status
 ## 更新筛选与定位问题
 
 1. 在网站[订阅管理](https://oixcloud.com/user/sub_manage)编辑容器实际使用的订阅地址，或在使用**同一条地址**的 macOS Helper 调整筛选。手动 Access Token 可在网站的[订阅配置](/account/subscriptions)核对绑定
-2. 保存后，在使用 Helper 的客户端重新获取本地配置或节点列表。短时间重复请求可能沿用最近 30 秒的成功结果；映射模式也会在后台定期更新
+2. 保存后可执行 `docker compose exec helper oixcloud-external-proxy-program --action refresh` 主动请求更新。`accepted` 只表示请求已受理，等待刷新完成后再让下游客户端重新获取本地配置或节点列表
 3. 用 `--action status` 查看 `lastSuccessAt`、`nodeCount` 和 `mappingCount`，再连接一个保留的节点。读取状态只显示上次结果
+
+<figure class="guide-figure">
+  <a href="/illustrations/helper-linux-refresh-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="请求刷新后再次查询节点和映射状态">
+    <img src="/illustrations/helper-linux-refresh-zh.svg?v=20261223-3" alt="请求刷新后再次查询节点和映射状态" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 | 现象 | 核对 |
 | --- | --- |

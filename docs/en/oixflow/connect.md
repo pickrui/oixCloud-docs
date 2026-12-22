@@ -78,7 +78,7 @@ The Software Center currently marks both options as unavailable. Use its links w
 </figure>
 
 1. If the first-run guide appears, set **Country Routing** or choose **Disable**. Select **Sign In to oixCloud** for managed nodes or **Add Your Own Server** for your own nodes. You can also select **Continue to Home** and open the **oixCloud** account page later.
-2. Use email and password or switch to an Access Token at the bottom. Existing users can [sign in with Google](/en/account/client-sign-in#google-client-login). Invited members should [select their team](#team-plan) first. Check the current plan and wait for managed nodes to load.
+2. Use email and password or switch to an Access Token at the bottom. Existing users can [sign in with Google](/en/account/client-sign-in#google-client-login). Members who joined with a website account should [select their team](#team-plan) first. Check the current plan and wait for managed nodes to load.
 3. On Home, tap the current node card and [choose a node or policy group](/en/oixflow/policies#choose-outbound). Keep Rule mode selected and tap the power button in the status card. Allow the system to add a VPN configuration when prompted on your first connection.
 
 Once signed in, the app loads managed nodes without device approval. The first sign-in on a new device sends an alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval). To sign in with an Access Token, first [create one](/en/account/access-tokens#manual-token) on the website; its full value is shown only once.
@@ -113,6 +113,10 @@ To change resolvers, see [Configure and test DNS](/en/oixflow/dns#configure-dns)
 After a plan or filter change, tap the circular **Refresh Nodes** arrow at the top right of the **oixCloud** account page and wait for the nodes to load. Pulling down refreshes account details. Update third-party subscriptions individually under **Proxies → Servers**.
 
 Open a destination after connecting and check the actual outbound in [requests and diagnostics](/en/oixflow/diagnostics). If sign-in works but the node list is empty, check your plan and node filters.
+
+### Adjust the Origin theme {#origin}
+
+Open **Settings → Personalization → Theme**, choose **Origin** and set **Appearance** to follow the system or use a fixed appearance. In **Preview**, switch between **Connected** and **Disconnected** to compare light and dark colors, then adjust backgrounds and the statistics card. Previewing leaves the VPN state unchanged. Low-contrast card colors fall back to the default.
 
 ## Sign out
 

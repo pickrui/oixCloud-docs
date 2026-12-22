@@ -32,6 +32,8 @@ A **Node List** contains only nodes and must be referenced by an existing client
 
 ### Fusion DNS for third-party apps {#fusion-dns}
 
+iPhone and iPad import guides · [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x)
+
 Update the subscription directly in [Surge Mac](/en/other/surge#native-fusion) or a compatible app on iPhone, iPad or Apple TV. A browser or subscription converter may omit [compatible Fusion nodes](/en/account/nodes#fusion-access). If a node appears but will not connect, check how you imported it:
 
 - **Default full profile:** The required DNS settings are included. No separate module is needed. If you edited the Clash template or disabled DNS in the profile, switch back to the default full profile and update it.

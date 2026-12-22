@@ -1,5 +1,57 @@
 [
   {
+    "terms": ["动态成员", "Dynamic Members"],
+    "targets": ["/oixflow/policies.html#dynamic-members"]
+  },
+  {
+    "terms": ["预览导入", "Preview Import"],
+    "targets": ["/oixflow/import-nodes.html"]
+  },
+  {
+    "terms": ["导入主机映射", "Import Host Mappings"],
+    "targets": ["/oixflow/dns.html#batch-import"]
+  },
+  {
+    "terms": ["分流模块", "Routing modules", "规则冲突分析", "Rule conflicts"],
+    "targets": ["/flclash/routing-tools.html"]
+  },
+  {
+    "terms": ["网络场景", "Network scenes"],
+    "targets": ["/flclash/networks.html#scenes"]
+  },
+  {
+    "terms": ["保存流量总量", "Save traffic totals"],
+    "targets": ["/flclash/diagnostics.html#usage"]
+  },
+  {
+    "terms": ["包含 oixCloud 账号", "Include oixCloud account"],
+    "targets": ["/flclash/beta.html#account"]
+  },
+  {
+    "terms": ["仅固定端口", "Fixed only"],
+    "targets": ["/other/helper-mapping.html#fixed-ports"]
+  },
+  {
+    "terms": ["OpenClash User-Agent"],
+    "targets": ["/other/openclash.html#user-agent"]
+  },
+  {
+    "terms": ["Shadowrocket 通用订阅", "Shadowrocket Universal Subscription"],
+    "targets": ["/other/shadowrocket.html"]
+  },
+  {
+    "terms": ["Loon DNS 插件", "Loon DNS Plugin"],
+    "targets": ["/other/loon.html"]
+  },
+  {
+    "terms": ["Stash DNS 覆写", "Stash DNS Override"],
+    "targets": ["/other/stash.html"]
+  },
+  {
+    "terms": ["Quantumult X 完整配置", "Quantumult X full profile"],
+    "targets": ["/other/quantumult-x.html"]
+  },
+  {
     "terms": ["充值账单", "购买账单", "查看账单", "发送至邮箱", "Receipt preview", "Email receipt"],
     "targets": ["/account/receipts.html"]
   },

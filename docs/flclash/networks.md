@@ -28,9 +28,28 @@ description: 局域网代理、本地认证、按 Wi-Fi 或 Android 网络条件
 
 只在可信网络开放端口，不要通过路由器端口转发暴露到公网；不同网络隔离或防火墙仍可能阻止其他设备连接
 
+### 连接本机网页面板 {#controller}
+
+在 v0.9.5 中，使用托管配置时可到「工具 → 常规 → 入站」为当前配置开启外部控制器。保持仅本机监听，使用页面显示的地址和认证信息连接自己的面板。仅在可信网页面板需要时开启「允许跨域访问」，用完关闭。它控制客户端，不能用作局域网代理端口
+
 ## Windows 系统代理的本地主机名
 
 系统代理绕过列表里的 `<local>` 让不含点的主机名（例如 `printer`）直连。需要这些名称也走系统代理时，在 Windows 的绕过列表移除这一项并重新应用设置。macOS 和 Linux 忽略这一项
+
+## 按网络自动选节点 {#scenes}
+
+1. 确认当前配置，在「工具」的「网络」分区打开「网络场景」，点添加。选择手动选择型代理组和节点
+2. 选择 Wi-Fi、指定 Wi-Fi（SSID）、蜂窝或以太网。指定 Wi-Fi 时填写准确的名称，读不到时检查系统定位权限
+3. 完成选择后自动保存，新规则排在最前。每份配置最多 64 条，同组只用第一条匹配项。把指定 SSID 放在通用 Wi-Fi 前面，切网后查看该组并用新连接验证
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-scenes-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="让同一手动组在指定 Wi-Fi 使用不同节点">
+    <img src="/illustrations/flclash-scenes-zh.svg?v=20261223-3" alt="让同一手动组在指定 Wi-Fi 使用不同节点" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
+[手动选节点](/flclash/proxies#choose-outbound)会优先到下次切网。要立即改回自动匹配，在菜单选「恢复场景」。若同时命中暂停代理条件，暂停优先
 
 ## 连接指定 Wi-Fi 时暂停
 

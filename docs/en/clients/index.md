@@ -10,6 +10,7 @@ If you have not installed an app, visit the [download center](https://oixcloud.c
 | Device | App and guide |
 | --- | --- |
 | <span class="platform gi-apple">iPhone / iPad</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow](/en/oixflow/) |
+| Third-party apps on iPhone / iPad | [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x) |
 | <span class="platform gi-apple">Apple TV</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow: Apple TV setup and sync](/en/oixflow/apple-tv) |
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud](/en/flclash/) |
 | <span class="platform gi-openwrt">OpenWrt router</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/en/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-openwrt) |
@@ -22,7 +23,7 @@ If you have not installed an app, visit the [download center](https://oixcloud.c
 | --- | --- | --- |
 | oixFlow: iPhone / iPad | iOS / iPadOS 18.0 or later | [Sign, install or renew](/en/oixflow/connect#self-sign) · [Which Bundle ID?](/en/oixflow/connect#bundle-id) |
 | oixFlow: Apple TV | tvOS 18.0 or later; account and configuration sync also needs a compatible iPhone / iPad | [Sign the TV app](/en/oixflow/apple-tv#self-sign) · [Sync](/en/oixflow/apple-tv) |
-| FlClash for oixCloud: desktop and Android | Windows 10+; macOS 13.0+; Android 7.0+; Linux needs a desktop and compatible runtime libraries | [Packages, architectures and compatibility builds](/en/flclash/connect#downloads) · [Update on macOS](/en/flclash/macos) |
+| FlClash for oixCloud: desktop and Android | Windows 10+; macOS 13.0+; Android 7.0+; Linux needs a desktop and compatible runtime libraries | [Packages and architectures](/en/flclash/connect#downloads) · [Update on macOS](/en/flclash/macos) |
 | oixCloud Helper: Mac | Main builds for macOS 14+; Legacy for macOS 12 / 13 | [Downloads and Surge setup](/en/other/surge#downloads) |
 | oixCloud Helper: Linux / NAS | Docker Engine and Compose; amd64 / arm64 | [Container deployment](/en/other/helper-linux) |
 | OpenClash / oixClash: routers | OpenClash uses OpenWrt / LuCI. oixClash supports OpenWrt with LuCI and firewall4 or compatible firewall3, or Merlin with KoolCenter | [OpenClash](/en/other/openclash), [oixClash installation](/en/other/oixclash) |

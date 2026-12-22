@@ -2,6 +2,14 @@
 
 For Linux / NAS, use the public container image `ghcr.io/pickrui/oixcloud-external-proxy-program:latest`. It supports `linux/amd64` and `linux/arm64` and requires Docker Engine and Docker Compose. The `-amd64`, `-arm64` and `-legacy` files on GitHub Releases are macOS executables, not standalone Linux programs.
 
+## Check the volume before recreating a container {#migration}
+
+**Recreation interrupts connections and can lose device identity and port mappings outside the persistent volume.** Skip ahead for a new installation. With the default `10001:10001` user, retain the existing `oixcloud-data` volume. Never run `docker compose down -v` during migration.
+
+1. If you changed the container user on v0.1.7 or earlier, follow the [volume checks](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md#english) for the actual UID, registered home directory and mounts. Older data can be in another home directory even with `HOME=/data`.
+2. If data is outside the volume, run `docker compose stop helper` and keep the old container. Privately back up Helper data from the old home, including hidden files, device identity and port mappings. Preserve relative paths when moving it into the volume and avoid overwriting existing data.
+3. From v0.1.8 the official image defaults to `/data`. Check the writable mount, ownership, configuration read access and write access to existing state directories for the actual user. Then start or recreate, check nodes and mappings with the status command below and test a connection.
+
 ## Validate before starting
 
 
@@ -12,7 +20,7 @@ For Linux / NAS, use the public container image `ghcr.io/pickrui/oixcloud-extern
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>
 
-Follow the [public Docker guide](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md#english) for `compose.yaml`, `config.example.json` and the custom rules file. Copy the example to `config.json`. Set `accessToken` to the [full Access Token shown when you create it](/en/account/access-tokens#manual-token), or use `email` and `password`. Set LAN credentials separately. Allow container UID/GID `10001` to read the file and restrict other users’ access.
+Follow the [public Docker guide](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/docker.md#english) for `compose.yaml`, `config.example.json` and the custom rules file. Copy the example to `config.json`. Set `accessToken` to the [full Access Token shown when you create it](/en/account/access-tokens#manual-token), or use `email` and `password`. Set LAN credentials separately. Allow the container user (default `10001:10001`) to read the file and restrict other users’ access.
 
 ::: warning Restrict access before starting
 Compose publishes ports on all host interfaces by default. Configure `lanAuth`, restrict the firewall and check each fixed `listeners` address. For local use, bind the host side of `ports` to `127.0.0.1`. This leaves the container listening on `0.0.0.0:6172` by default.
@@ -57,6 +65,12 @@ docker compose exec helper oixcloud-external-proxy-program --action status
 
 `ok` from `/health` only means the HTTP service is alive. `--action status` reports version, mode, uptime, last refresh, node/mapping counts, readiness and binding errors. `ready` does not prove every upstream node works, and reading status does not refresh subscriptions.
 
+### Open the management page {#manage}
+
+The Linux service exposes traffic, connections and port mappings at `/manage`. By default only loopback inside the container is allowed. Even a host request to a published port may be treated as remote. **This page uses HTTP. Keep it off the public internet.**
+
+For a trusted LAN, configure `lanAuth` first and restrict the published host address and firewall sources. Add `--web-lan` to the Compose `command`, [check the volume](#migration) and recreate. Visit `http://HOST:6172/manage` with the actual LAN address and published port. Remove the flag and recreate when LAN management is no longer needed.
+
 ### Where to choose nodes and set rules {#routing}
 
 - **Choose a node.** The published Compose setup uses multi-port mapping. Open a Select group in the client using the mappings and pick the mapped node. An app using a fixed port uses that port's node. For fixed `listeners`, check the [listener-to-node mapping](/en/other/helper-mapping).
@@ -72,7 +86,7 @@ Set the receiving app to use the host address and a published proxy port, then o
 
 | Item | Requirement |
 | --- | --- |
-| Configuration | Mount at `/config/config.json`, preferably read-only; container UID/GID `10001` must be able to read it. |
+| Configuration | Mount at `/config/config.json`, preferably read-only; the actual container user must be able to read it. |
 | State | Persist `/data` and make it writable by that user. |
 | Subscription | Publish the actual HTTP port, `6172` by default. |
 | Proxy | Publish fixed TCP listener ports or the actual automatic mapping range. Publishing only `6172` cannot forward proxy traffic. |
@@ -87,8 +101,15 @@ If a `/clash` subscription via a published Docker port or LAN returns nodes but 
 ## Filters and troubleshooting
 
 1. In [Subscription Management](https://oixcloud.com/user/sub_manage), edit the URL the container actually uses, or change the filter in macOS Helper using **that same URL**. For a manually created Access Token, check its [subscription binding](/en/account/subscriptions).
-2. Save, then fetch the local profile or node list again in the client using Helper. Repeated requests can reuse a successful result for 30 seconds. Mapping mode also refreshes periodically in the background.
+2. After saving, run `docker compose exec helper oixcloud-external-proxy-program --action refresh` to request a refresh. `accepted` acknowledges the request. Wait for completion before fetching the local profile or node list again in downstream clients.
 3. Read `lastSuccessAt`, `nodeCount` and `mappingCount` with `--action status`, then connect through a retained node. Reading status shows the last result.
+
+<figure class="guide-figure">
+  <a href="/illustrations/helper-linux-refresh-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Check node and mapping status after requesting a refresh">
+    <img src="/illustrations/helper-linux-refresh-en.svg?v=20261223-3" alt="Check node and mapping status after requesting a refresh" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 | Symptom | Check |
 | --- | --- |

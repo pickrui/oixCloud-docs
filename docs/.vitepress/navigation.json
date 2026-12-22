@@ -145,6 +145,10 @@
               "link": "/flclash/rules"
             },
             {
+              "text": "临时分流、分流模块与规则测试",
+              "link": "/flclash/routing-tools"
+            },
+            {
               "text": "DNS 覆写与网络设置",
               "link": "/flclash/dns",
               "collapsed": true,
@@ -162,6 +166,10 @@
             {
               "text": "备份、恢复与 WebDAV",
               "link": "/flclash/backup"
+            },
+            {
+              "text": "更新通道与测试版功能",
+              "link": "/flclash/beta"
             },
             {
               "text": "Android 应用访问与后台运行",
@@ -257,6 +265,22 @@
         {
           "text": "Helper Linux 与诊断",
           "link": "/other/helper-linux"
+        },
+        {
+          "text": "Shadowrocket",
+          "link": "/other/shadowrocket"
+        },
+        {
+          "text": "Loon",
+          "link": "/other/loon"
+        },
+        {
+          "text": "Stash",
+          "link": "/other/stash"
+        },
+        {
+          "text": "Quantumult X",
+          "link": "/other/quantumult-x"
         }
       ]
     },
@@ -583,6 +607,10 @@
               "link": "/en/flclash/rules"
             },
             {
+              "text": "Temporary rules, routing modules and rule tests",
+              "link": "/en/flclash/routing-tools"
+            },
+            {
               "text": "DNS overrides and network settings",
               "link": "/en/flclash/dns",
               "collapsed": true,
@@ -600,6 +628,10 @@
             {
               "text": "Backups, restore and WebDAV",
               "link": "/en/flclash/backup"
+            },
+            {
+              "text": "Update channels and beta features",
+              "link": "/en/flclash/beta"
             },
             {
               "text": "Android apps and background operation",
@@ -695,6 +727,22 @@
         {
           "text": "Helper Linux and diagnostics",
           "link": "/en/other/helper-linux"
+        },
+        {
+          "text": "Shadowrocket",
+          "link": "/en/other/shadowrocket"
+        },
+        {
+          "text": "Loon",
+          "link": "/en/other/loon"
+        },
+        {
+          "text": "Stash",
+          "link": "/en/other/stash"
+        },
+        {
+          "text": "Quantumult X",
+          "link": "/en/other/quantumult-x"
         }
       ]
     },

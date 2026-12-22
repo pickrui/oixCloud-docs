@@ -37,6 +37,8 @@ If you [imported AnyTLS Fusion directly](/en/other/surge#native-fusion), click t
 
 ## Route a website or use a proxy chain {#routing-rules}
 
+Check the [team rule source](/en/other/surge#team-rules) first. To add a few rules, use the steps below.
+
 1. To keep a rule when Helper reapplies its profile in Surge, open or create `~/.config/oixcloud-external-proxy-program/custom.conf` in a text editor. Add the rule under the existing `[Rule]` section. In an empty file, enter both lines below.
 
    ```ini
@@ -46,3 +48,14 @@ If you [imported AnyTLS Fusion directly](/en/other/surge#native-fusion), click t
 
 2. To use a group, replace `DIRECT` with its name from the active Surge profile. Save the file, then open **Setup** in the Helper dashboard and choose **Apply in Surge** or **Reapply in Surge**. Use Rule mode in Surge, revisit the site and check the matched rule and policy in its requests.
 3. To chain two **remote proxy servers that Surge connects to itself**, append `underlying-proxy=EntryPolicyName` to the exit proxy in your own `[Proxy]` section. Target the exit policy from a rule or a Select group. Each local Helper mapping makes its own connection to its node. To relay managed nodes, eligible accounts can set up an [internal relay](/en/account/relay#internal-relay) and choose its entry in Surge. See the [Surge proxy chain parameter](https://manual.nssurge.com/policies/parameters.html#underlying-proxy).
+
+## Keep your existing Surge profile {#keep-profile}
+
+1. Back up your own profile. Keep Helper in multi-port mapping mode (`map`) and copy the local node list URL from **Setup**. Keep any embedded credentials private.
+2. Reference this `/list` URL with `policy-path` in your own `[Proxy Group]`. Target that group in your routing rules. The list supplies nodes only.
+3. **Route Helper directly to avoid a proxy loop.** Put these rules first in `[Rule]`, adjusting executable names if renamed. Select your saved profile in Surge, use Rule mode, refresh the group and check that Helper connects directly. These rules alone cannot prevent a loop in Global Proxy mode. Skip **Apply in Surge** to keep your own profile.
+
+```ini
+PROCESS-NAME,oixcloud-helper,DIRECT
+PROCESS-NAME,oixcloud-external-proxy-program,DIRECT
+```

@@ -36,6 +36,19 @@ macOS 的「自动设置系统DNS」在 TUN 运行时调整系统网络服务的
 
 核对系统时间、客户端版本、当前配置与网络状态。Windows / macOS 的网络自检会区分系统 DNS、内核 DNS 与托管节点 DNS；单个解析失败不能直接认定令牌失效
 
+## 比较不同解析器的应答 {#diagnose}
+
+1. 打开「工具 → DNS 诊断」，填域名，不带协议或路径。点「查询 DNS」，比较内核返回的 A（IPv4）和 AAAA（IPv6）。测试排除 hosts 和 Fake-IP 映射
+2. **启用系统 DNS 或填写指定 DNS IP 后，域名也会发给相应的服务器**。涉及内部域名时先确认允许外发。指定解析器使用 IP 地址和 53 端口
+3. 再查同一域名。只有某个解析器超时时先查它的可达性。不同地址可能来自正常调度，最后在「请求 → DNS」核对应用真实查询
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-dns-test-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="对比内核和系统 DNS 的 A 与 AAAA 结果">
+    <img src="/illustrations/flclash-dns-test-zh.svg?v=20261223-3" alt="对比内核和系统 DNS 的 A 与 AAAA 结果" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 ## 先区分需要修改的字段
 
 | 字段或开关 | 处理的环节 |

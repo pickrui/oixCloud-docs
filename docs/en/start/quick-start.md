@@ -37,6 +37,8 @@ Use email and password, an Access Token or Google, depending on your client. Goo
 
 ## Import a subscription in another client {#import-subscription}
 
+iPhone and iPad guides · [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x)
+
 Invited members should [import the team subscription](/en/account/team#import). The steps below are for your own plan.
 
 1. With an active plan, open **Subscription URLs** in the [User Center](https://oixcloud.com/user#subscription-details). Select your client, for example **Clash / Stash**.

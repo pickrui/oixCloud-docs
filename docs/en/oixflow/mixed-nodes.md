@@ -29,7 +29,7 @@ Enter a hostname rather than a complete page URL. A simple website exception doe
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
-## Combine both sources in a policy group {#mixed-group}
+## Create a mixed group in oixFlow {#mixed-group}
 
 To choose automatically between managed and third-party nodes, create your own URL-test group:
 
@@ -38,7 +38,7 @@ To choose automatically between managed and third-party nodes, create your own U
 3. Choose **Done**, check the members and a reachable health-check URL, then **Save**.
 4. Select `Mixed exit` on Home, or target it with a website rule, and use new requests to verify the selected member. To use a fixed outbound, you can instead choose the concrete node directly on Home or in a rule.
 
-**All** in the member picker selects currently available nodes. **It does not mean future nodes added to that subscription automatically join this personal group.** After subscription updates, check added, removed or unusable members. Existing imported groups with dynamic provider sources follow those sources; that does not establish equivalent behavior for manually selected members.
+**All** selects existing nodes once. To include future additions, set up [dynamic members](/en/oixflow/policies#dynamic-members). Check that the group still has usable members after each update.
 
 Putting nodes in one group does not forward traffic through each of them in turn. Configure a [proxy chain or underlying proxy](/en/oixflow/proxy-chains#underlying-proxy) only when you need multiple hops.
 

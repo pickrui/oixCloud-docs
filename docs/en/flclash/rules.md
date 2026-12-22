@@ -27,7 +27,7 @@ In **Profiles**, open the menu for a managed or ordinary subscription and choose
 | Mode | Behavior |
 | --- | --- |
 | Standard | Uses the original profile with an optional override script and added rules. |
-| Overlay | Keeps subscription groups/rules and layers personal settings; personal rules precede subscription rules, while existing added rules retain priority |
+| Overlay | Retains subscription groups and rules. Personal rules precede retained subscription rules. Temporary rules, routing modules and added rules can match first. |
 | Custom | You maintain groups and rules yourself; intended for users who understand the full routing structure |
 
 Start with Overlay. Empty custom content does not provide a usable routing configuration; do not switch to an empty Custom configuration just to remove default rules.
@@ -56,7 +56,7 @@ To add another subscription's nodes to the managed profile, add a **Proxy provid
 
 **Tools → Advanced Configuration → Scripts** changes generated configuration; it is not an HTTP-response rewriting interface. Use trusted scripts, preserve a recovery copy and disable the script for comparison if something fails.
 
-A standard profile can use a script together with added rules. The script runs first, then enabled added rules go ahead of the rules it returns. When checking which rule matched, review the added rules enabled for that profile.
+A standard profile can use both a script and added rules. The script runs first, then enabled added rules precede the rules it returned. Check [earlier matches](/en/flclash/routing-tools#order) such as temporary rules and routing modules, then run a [rule test](/en/flclash/routing-tools#rule-test).
 
 Direct edits to a downloaded subscription may disappear on sync. Keep lasting changes in the appropriate override controls.
 

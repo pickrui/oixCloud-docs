@@ -63,6 +63,20 @@ description: "严格 DNS、分流解析与三个独立 IPv6 设置的操作和�
 
 图中的 `192.0.2.53` 仅为文档地址，不能直接使用。内部域名交给公司 DNS 前，先确认公司网络和路由可达；获得正确地址不等于已经能连接
 
+## 批量导入主机映射或真实 IP 例外 {#batch-import}
+
+- 已知主机地址时，打开「设置 → DNS → 主机映射 → 导入主机映射」，每行填写一组，例如 `printer.example.com = 192.0.2.1` 或 `192.0.2.2 nas.example.com`。请换成实际主机和地址
+- 要让某些域名返回真实地址，打开「设置 → DNS → 真实 IP 例外 → 导入域名后缀」，每行只写一个后缀。`example.com` 同时覆盖根域名及其所有子域名，不要误填范围过大的后缀
+
+核对预览中的行号、重复项和错误，处理重复项和无效行，等「保存」可用后点它完成导入。回到对应列表检查条目，在「活动 → DNS」重新测试。返回真实 IP 本身不会指定直连
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-hosts-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="逐行核对主机映射预览">
+    <img src="/illustrations/oixflow-hosts-zh.svg?v=20261223-3" alt="逐行核对主机映射预览" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 ## 分开检查三个 IPv6 设置 {#ipv6-controls}
 
 | 位置 | 控制范围 |

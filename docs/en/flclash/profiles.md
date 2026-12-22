@@ -70,6 +70,21 @@ An ordinary downloaded profile may be previewed or edited, but subscription upda
 
 Managed profiles have dedicated controls; do not assume they expose the same export and editing options as ordinary YAML files.
 
+## Compare profile history and roll back {#history}
+
+1. Open **Profiles → profile menu → More → Profile history** and pick an older version. Eligible ordinary profiles keep up to five local versions each, at most 8 MiB per version. Managed and custom profiles lack this history.
+2. Change **Compare to** to inspect two versions. **Restoring replaces the current source file and keeps existing overrides.** Back up changes you need, switch **Compare to** back to **Current file**, review the differences and choose **Restore version**.
+3. After validation, check nodes and rules. A later refresh may overwrite the source again. Beta builds also offer [trust settings](/en/flclash/beta#trust) for regular URL subscriptions.
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-history-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Compare an older version with the current file before restoring">
+    <img src="/illustrations/flclash-history-en.svg?v=20261223-3" alt="Compare an older version with the current file before restoring" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+If the source looks right but the result differs, open **More → Runtime config → Override steps**. Compare the original profile, script output and runtime configuration. Find where the field first changes, adjust the script or override and apply again.
+
 ## Verify four things after an update
 
 1. The sync result succeeded, not merely that the button stopped spinning.

@@ -40,8 +40,10 @@ Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 | 12 / 13 | `oixcloud-external-proxy-program-legacy` | 通用版，支持 Apple Silicon 与 Intel |
 
 ::: warning 从 v0.1.6 或更早版本升级
-macOS Helper 从 v0.1.7 起更换签名，旧更新器和启动器无法验证。右键菜单栏图标，选「退出 oixCloud Helper」，**不要点「注销」，否则会清除自动端口映射**。保留原配置路径、设备标识和数据目录，按原方式重新下载启动包 ZIP、用 Homebrew 升级或手动替换一次，再使用内置更新。详见[旧版迁移步骤](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#从旧版迁移)
+macOS Helper 从 v0.1.7 起更换签名，旧更新器和启动器无法验证。右键菜单栏图标，选「退出 oixCloud Helper」，**不要点「注销」，否则会清除自动端口映射**。保留原配置路径、设备标识和数据目录。启动包或手动安装用户需重新下载启动包或手动替换一次，以后可用内置更新。旧令牌若只存在钥匙串中，升级后用原账户重新登录，核对席位与映射。见[旧版迁移步骤](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#从旧版迁移)
 :::
+
+Homebrew 安装请继续使用 Homebrew。依次执行 `brew update` 和 `brew upgrade oixcloud-external-proxy-program`。用服务启动时再执行 `brew services restart oixcloud-external-proxy-program`，手动启动时按原方式重新打开
 
 推荐下载 [公开启动包 ZIP](https://github.com/pickrui/oixcloud-external-proxy-program/archive/refs/heads/main.zip)，解压后运行 `启动 oixCloud.command`，启动器会按系统和架构选择当前发行文件。也可按 [公开安装说明](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/configuration.md) 使用 Homebrew 或手动安装。macOS 11 不受支持；Legacy 尚未经过充分实机验证。Surge Mac 当前稳定版也要求 macOS 12.0 及以上，下载见 [Surge 官网](https://nssurge.com/)，系统下限见 [官方更新源](https://nssurge.com/mac/latest/appcast-signed.xml)
 
@@ -50,7 +52,7 @@ macOS Helper 从 v0.1.7 起更换签名，旧更新器和启动器无法验证�
 1. 按上表下载启动包，或从 [最新发行页](https://github.com/pickrui/oixcloud-external-proxy-program/releases/latest) 手动选择对应的可执行文件
 2. 使用启动包时双击「启动 oixCloud.command」，首次使用选择「常驻启动」；直接下载发行页可执行文件时，按公开安装说明安装并以 `--tray` 启动
 3. 左键点按菜单栏的 oixCloud 图标，在控制面板选「概览 → 登录」。用邮箱和密码登录，或粘贴在网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)。已有账户也可点「使用 Google 登录」，在这台 Mac 的浏览器中选择相同邮箱
-4. 受邀成员登录后先[选择团队套餐](#team-plan)，再等节点加载。若出现「开始使用」，可直接选接入模式并点「接入 Surge」。刚开通套餐或仍看不到节点时，点控制面板底部的刷新箭头「更新节点」
+4. 用网站账户登录的团队成员先[选择团队套餐](#team-plan)，再等节点加载。若出现「开始使用」，可直接选接入模式并点「接入 Surge」。刚开通套餐或仍看不到节点时，点控制面板底部的刷新箭头「更新节点」
 
 登录成功后 Helper 即可获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)
 
@@ -66,6 +68,24 @@ macOS Helper 从 v0.1.7 起更换签名，旧更新器和启动器无法验证�
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
+
+### 团队模式下的规则来源 {#team-rules}
+
+在「接入 → 生成规则」核对当前来源
+
+| 显示 | 实际行为 |
+| --- | --- |
+| 团队基础规则 | 网站账户选了团队席位。Helper 自身和三个私网网段默认直连，其他流量交给 `Proxy` 组。刷新节点不会复制个人套餐规则 |
+| 团队订阅 | 使用团队 Token 登录，按团队订阅下发的规则运行 |
+
+<figure class="guide-figure">
+  <a href="/illustrations/helper-team-rules-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="从生成规则判断团队规则来源">
+    <img src="/illustrations/helper-team-rules-zh.svg?v=20261223-3" alt="从生成规则判断团队规则来源" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
+要补少量例外，用 [custom.conf](/other/surge-routing#routing-rules)。要保留自己的整份 Surge 配置，用[本机节点列表](/other/surge-routing#keep-profile)，直接改托管文件会在刷新时被覆盖
 
 ## 选择接入模式
 
@@ -99,6 +119,26 @@ macOS Helper 从 v0.1.7 起更换签名，旧更新器和启动器无法验证�
 更改接入模式、本地端口或局域网鉴权后，按 Helper 提示重新接入 Surge。「精简规则」在「接入」页设置
 
 需要供其他应用或设备使用时，见 [本地端口与局域网接入](/other/helper-mapping)；服务器运行见 [Linux 与运行诊断](/other/helper-linux)
+
+### 区分节点更新与网络出口 {#egress}
+
+- 「设置 → 节点自动更新」默认每 24 小时获取节点。修改间隔后保存即可生效，也可以点「节点 → 更新节点」立即刷新。是否把新节点写入 Surge 由「节点更新后自动接入 Surge」单独控制
+- 多网卡时，在「设置 → 网络出口」选择网卡，保存并重启 Helper。节点连接和节点 DNS 会使用该网卡，浏览器与系统代理设置不变。**网卡不可用时不会自动改走其他出口**。需要恢复时选「自动选择」，保存并重启，再测试节点
+
+## 商店、已购和充值 {#store}
+
+**商店由个人账户结算，即使已经选中团队席位**。仅使用团队 Token 登录时没有商店。右键菜单栏图标，选「打开管理窗口 → 商店」
+
+1. 「套餐」中选择周期、支付方式，按需填优惠码。点「查看报价」核对金额，在报价阶段取消不会创建订单
+2. 充值时切到「充值」，选金额和支付方式，点「确认金额」核对后再决定是否提交
+3. **关闭窗口不会取消已创建的订单**。支付结果不明时，先查余额、「已购」及网页充值记录，避免重复付款。激活或更换操作以「已购」中该订单状态为准
+
+<figure class="guide-figure">
+  <a href="/illustrations/helper-store-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="区分查看报价、检查已购和充值">
+    <img src="/illustrations/helper-store-zh.svg?v=20261223-3" alt="区分查看报价、检查已购和充值" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
 
 ## 查看流量与连接异常 {#activity}
 

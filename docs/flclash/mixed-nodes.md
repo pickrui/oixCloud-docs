@@ -6,7 +6,7 @@
 
 按 [添加单个第三方节点](/flclash/import-nodes#single-node) 在托管配置中保存并启用节点，然后在托管配置原有的手动选择组中选中它。若只希望某个网站使用该节点，在托管配置的「覆写 → 叠加 → 规则」中添加域名后缀规则并将目标设为该节点，其余流量继续使用托管规则
 
-## 加入整份第三方订阅 {#managed-subscription}
+## 用代理提供者加入整份第三方订阅 {#managed-subscription}
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-provider-members-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 把第三方提供者加入自己的组">

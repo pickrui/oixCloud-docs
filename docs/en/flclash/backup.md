@@ -63,6 +63,8 @@ Retention affects this device's older WebDAV backups. Backup/restore is not cont
 
 ## After moving to another device
 
+The steps below assume stable v0.9.5. Beta builds from v0.9.6-pre.2 can [include the account in one backup](/en/flclash/beta#account). Sync the managed profile after restoring the account.
+
 Grant VPN or administrator permissions again and check ports, app access control and the active profile. Managed-node files are not transferred in portable backups: sign into oixCloud and sync on the new device. Tailscale device identity and auth keys are also excluded from the backup, so authorize again on the new device.
 
 Exported backups omit the WebDAV password. Enter it again on a new device; same-device restore can retain an existing password for the matching server. Preserve the original backup and exact error if restore fails instead of repeatedly overwriting working data.

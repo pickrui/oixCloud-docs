@@ -28,9 +28,28 @@ With authentication enabled, the client does not automatically set the system HT
 
 Restrict use to trusted LANs and do not forward the port to the public internet. Network isolation and firewalls can still block connections from other devices.
 
+### Connect a local web dashboard {#controller}
+
+In v0.9.5 with a managed profile, open **Tools → General → Inbound** and enable the external controller for that profile. Keep it on loopback. Use the displayed address and credentials in your own dashboard. Enable cross-origin access only when required by a trusted dashboard and disable it afterwards. This is a management endpoint, separate from the LAN proxy port.
+
 ## Local hostnames in the Windows system proxy
 
 The `<local>` entry in the system proxy bypass list sends single-label names such as `printer` directly. To send those names through the system proxy, remove the entry from the Windows bypass list and reapply your settings. macOS and Linux ignore this entry.
+
+## Select a node by network {#scenes}
+
+1. Check the active profile, open **Network scenes** in the **Network** section of **Tools** and add a scene. Select a manual group and a node.
+2. Choose Wi-Fi, **Specific Wi-Fi (SSID)**, cellular or Ethernet. For a specific SSID, enter the exact name. Check location access if the name is unavailable.
+3. Completing the selection saves the rule automatically. New rules go first. Each profile holds up to 64 rules. The first match per group wins. Put a specific SSID before general Wi-Fi, switch networks and check the group with a new connection.
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-scenes-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Select a different node for a manual group on a specific Wi-Fi">
+    <img src="/illustrations/flclash-scenes-en.svg?v=20261223-3" alt="Select a different node for a manual group on a specific Wi-Fi" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+[Manual selection](/en/flclash/proxies#choose-outbound) takes precedence until the network changes. Choose **Use scene now** from the menu to restore scene selection immediately. A matching pause condition takes priority.
 
 ## Pause on a named Wi-Fi network
 

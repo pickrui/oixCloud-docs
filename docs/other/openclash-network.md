@@ -13,6 +13,19 @@
 2. 需要路由器用虚拟网卡接管时，在同页「运行模式」选择「TUN」，等待服务恢复运行。这里的 Fake-IP / Redir-Host 决定 DNS 返回地址的方式，可以保留原选择
 3. 用以这台路由器为网关、已纳入访问控制的设备重新访问一个网站。在控制面板「连接」按域名或设备 IP 找到这条新连接，核对出口。若看不到，检查[端口范围](/other/openclash#common-ports)和绕过设置
 
+## 指定哪些局域网设备经过代理 {#devices}
+
+1. 先记录测试设备当前 IP 和 MAC。到「插件设置 → 黑白名单 → 局域网访问控制模式」。要让少数设备直连，选「黑名单模式」，填入不走代理的设备。只想代理少数设备时，先准备好完整名单，再选「白名单模式」并添加要代理的设备
+2. 使用 Fake-IP 时，直连设备的 DNS 必须绕过内核，被接管设备的 DNS 要经过内核。缺少 IP 列表时检查 DNS 劫持方式，按页面提示使用防火墙转发
+3. 保存应用后，分别用一台列入和一台未列入的设备发起新连接，在面板按来源 IP 检查。若 IP 会变化，可在路由器固定租约。设备使用私有 MAC 时以当前 Wi-Fi 的地址为准
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-devices-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="只让白名单中的局域网设备进入代理">
+    <img src="/illustrations/openclash-devices-zh.svg?v=20261223-3" alt="只让白名单中的局域网设备进入代理" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 ## 设置并验证路由器 DNS {#configure-dns}
 
 <figure class="guide-figure">

@@ -39,6 +39,19 @@ FlClash for oixCloud v0.9.5 introduced **Start on boot**, which is off by defaul
 2. Enable **Tools → General → Startup and background → Start on boot**.
 3. Restart and unlock the device. Check Android’s VPN status and visit a website in an included app. If the VPN did not reconnect, check system permissions for automatic startup and background activity.
 
+## Quick actions and timed pause {#quick-actions}
+
+Tap the dashboard lightning icon or open **Quick actions** from the notification or home screen widget. Select a node, switch profiles or test a specific group’s latency. Confirm the selection in **Proxies**.
+
+**Apps may connect directly during a pause.** While running, choose **Pause proxy** for 5, 15, 30 or 60 minutes. Tap **End timed pause** to resume early. [Network exclusions](/en/flclash/networks) still apply when the timer expires. Manually stopping cancels the timer. Check VPN status and a new connection’s outbound after resuming.
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-android-quick-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Select a node or pause the proxy in Android Quick actions">
+    <img src="/illustrations/flclash-android-quick-en.svg?v=20261223-3" alt="Select a node or pause the proxy in Android Quick actions" width="1120" height="1120" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 ## Disconnects in the background
 
 Check system VPN status, battery optimization, background restrictions and startup permissions. Settings differ by device manufacturer.

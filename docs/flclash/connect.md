@@ -19,11 +19,11 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 | Android | v0.9.5 支持 Android 7.0（API 24）及以上 | 通常选 `arm64-v8a.apk`；32 位系统选 `armeabi-v7a.apk`，x86_64 设备或模拟器选 `x86_64.apk` |
 | Linux | 64 位图形环境、glibc 2.35 及以上、GTK 3 等运行库 | 按 `uname -m` 选择 `amd64` / `arm64`，再选 `.deb`、`.rpm` 或 AppImage；ARM64 的 RPM / AppImage 可在 GitHub 发行页获取 |
 
-**macOS 12 Monterey** 需要文件名带 `macos12` 的兼容包。构建号 `2026122223` 仅支持 macOS 13 及以上，请勿在 macOS 12 安装这两个普通 DMG
+**macOS 12 Monterey** 无法使用 v0.9.5 构建 `2026122223`。该发行页仅提供 macOS 13 及以上安装包，没有 `macos12` 兼容包
 
 Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理器安装依赖；RPM / AppImage 也仍需要兼容的系统运行库。AppImage 不会绕过 glibc 要求，只有 SSH 的服务器请看本页 [后台与服务器运行](#headless)
 
-下载后，普通安装包用发行页的 `SHA256SUMS` 核对，macOS 12 兼容包用同一版本的 `SHA256SUMS-macos12` 核对。Windows 缺少运行库时见 [DLL 修复](/flclash/windows-dll)
+下载后用同一发行页的 `SHA256SUMS` 核对文件。Windows 缺少运行库时见 [DLL 修复](/flclash/windows-dll)
 
 ## 操作示意
 
@@ -45,9 +45,11 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
 
 1. 从软件中心下载 FlClash for oixCloud，选择适合设备系统与架构的安装包，打开应用中的「oixCloud」页面登录
 2. 默认用邮箱和密码登录。已有 oixCloud 账户也可选「使用 Google 登录」，或在表单底部切换到 Access Token 后粘贴完整令牌。[Google 登录步骤](/account/client-sign-in#google-client-login)
-3. 受邀成员先[选择团队套餐](#team-plan)。等托管配置下载完成，在「配置」确认已选中 oixCloud，再到「代理」选择节点或策略组。日常使用保持「规则」模式
+3. 用网站账户登录的团队成员先[选择团队套餐](#team-plan)。等托管配置下载完成，在「配置」确认已选中 oixCloud，再到「代理」选择节点或策略组。日常使用保持「规则」模式
 
-新设备首次登录会收到账户提醒，成功后即可使用套餐内的节点。使用 Access Token 时，在网站[新增并保存完整令牌](/account/access-tokens#manual-token)，只显示一次。只想导入自己的订阅，可直接按[普通订阅导入步骤](/flclash/import-nodes#other-subscription)操作
+新设备首次登录会收到账户提醒，成功后即可使用套餐内的节点。个人 Access Token 需在网站[新增并保存完整令牌](/account/access-tokens#manual-token)，只显示一次。只想导入自己的订阅，可直接按[普通订阅导入步骤](/flclash/import-nodes#other-subscription)操作
+
+管理员直接发放[团队 Token](/account/team#token)时，选「Access Token」粘贴即可，无需注册、生成个人令牌或另选席位。账户页分别显示成员用量与团队共享流量，席位暂停时联系管理员
 
 套餐或筛选变动后，在「oixCloud」页点「刷新节点」。旧版若分开显示「刷新」和「同步」，选「同步」
 
@@ -71,6 +73,8 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
 3. Android 在「工具 → 进阶配置 → 网络」开启「VPN」，启动时同意系统请求，并确认目标应用在接管范围内。[按平台验证接管](/flclash/capture#mode)。需要重启解锁后自动连接时，另行开启[开机自启](/flclash/android#start-on-boot)
 
 仪表盘顶部的状态按钮可查看内核状态。支持应用内更新的版本也会在这里显示下载进度；点开状态卡后，可以切换卡片查看更新是否已准备好安装
+
+在「工具」搜索常用设置并收藏。桌面端可从托盘或菜单栏切换配置和节点、恢复自动选择、打开网络自检或查看失败连接。更换版本请看[更新通道与回退](/flclash/beta#channel)
 
 ## 验证连接
 

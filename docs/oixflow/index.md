@@ -17,6 +17,7 @@ iPhone、iPad 与 Apple TV 的连接、分流、模块和同步教程
 | 更新第三方订阅或托管节点 | [按来源分别更新](/oixflow/proxies#update-third-party) |
 | 导入、筛选和整理节点 | [节点与订阅管理](/oixflow/proxies) |
 | 选择节点或自动测速 | [选择节点与策略组](/oixflow/policies) |
+| 订阅更新后自动加入新节点 | [动态成员](/oixflow/policies#dynamic-members) · [订阅版本历史](/oixflow/proxies#version-history) |
 | 指定入口和出口，验证多跳连接 | [创建代理链](/oixflow/proxy-chains) |
 
 ## 规则与网络 {#rules-networking}
@@ -27,6 +28,7 @@ iPhone、iPad 与 Apple TV 的连接、分流、模块和同步教程
 | 导入和管理模块 | [模块导入、参数与排序](/oixflow/modules) |
 | 配置证书与 HTTPS 重写 | [MITM 证书与 HTTPS 重写](/oixflow/mitm) |
 | 调整域名解析与 IPv6 | [DNS 与 IPv6](/oixflow/dns) |
+| 批量添加主机映射 | [导入映射与真实 IP 例外](/oixflow/dns#batch-import) |
 | 访问 Tailnet 设备、子网或出口 | [Tailscale、子网与出口节点](/oixflow/tailscale) |
 | 按 Wi-Fi 切换设置或提供本地代理 | [网络预设、直连与局域网代理](/oixflow/networks) |
 

@@ -24,6 +24,8 @@ Profiles, traffic capture and network tools for Windows, macOS, Android and Linu
 | I want to… | Guide |
 | --- | --- |
 | Keep personal rules and groups | [Overrides, groups and added rules](/en/flclash/rules) |
+| Change a route temporarily or troubleshoot conflicts | [Temporary rules, modules and tests](/en/flclash/routing-tools) |
+| Select a node on a specific Wi-Fi | [Network scenes](/en/flclash/networks#scenes) |
 | Adjust DNS and capture settings | [DNS overrides and network settings](/en/flclash/dns) |
 | Investigate a local resolver in a DNS test | [Diagnose DNS leaks](/en/flclash/dns-leaks) |
 | Reach a Tailnet, remote subnet or exit node | [Tailscale, subnets and exit nodes](/en/flclash/tailscale) |
@@ -34,6 +36,8 @@ Profiles, traffic capture and network tools for Windows, macOS, Android and Linu
 | I want to… | Guide |
 | --- | --- |
 | Back up or migrate devices | [Backups, restore and WebDAV](/en/flclash/backup) |
+| Restore a profile or switch channels | [Profile history](/en/flclash/profiles#history) · [Channels and beta features](/en/flclash/beta) |
+| Compare DNS or inspect usage | [DNS diagnostics](/en/flclash/dns#diagnose) · [Traffic usage](/en/flclash/diagnostics#usage) |
 | Configure Android apps, start on boot and background operation | [Android apps and background operation](/en/flclash/android) |
 | Diagnose networking and inspect connections | [Network checks and connections](/en/flclash/diagnostics) |
 | Update on a Mac or check a blocked app | [Manual update and first launch on macOS](/en/flclash/macos) |

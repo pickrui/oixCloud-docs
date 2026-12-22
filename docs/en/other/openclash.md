@@ -24,21 +24,34 @@ For OpenWrt / LuCI. [Upstream releases](https://github.com/vernesong/OpenClash/r
 
 The LuCI plugin and proxy core update separately. Updating only the core cannot add a new web menu. For installation failures, inspect the package error, free storage and firmware dependencies.
 
+### Export and restore plugin backups {#restore}
+
+1. In **Plugin Settings → Version Update**, choose the scope. **Backup File** includes settings and cores. When moving across architectures, use **Backup Exclude Cores** and install a matching core separately. **Backup Core** alone cannot restore settings.
+2. **Restoring replaces covered settings and can interrupt the whole network.** Back up the destination first. Check the source is trusted, the architecture is compatible and space is sufficient. In **Config Manage → Upload File Type**, choose **Backup File**. Upload the full or core-excluded `.tar.gz` backup.
+3. Check the success message, running profile, core version and access controls. Device-bound identity and some managed node data do not migrate. Sign in and update the profile if needed, then test from a LAN device.
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-restore-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Choose the backup file type when restoring plugin settings">
+    <img src="/illustrations/openclash-restore-en.svg?v=20261223-3" alt="Choose the backup file type when restoring plugin settings" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 ## 2. Sign in to oixCloud
 
 Signing in downloads and selects `oixCloud.yaml` and starts or restarts OpenClash. Switching profiles briefly interrupts any traffic already using the router’s proxy.
 
 1. Open LuCI at the router’s LAN address and go to **Services → OpenClash → Plugin Settings → oixCloud**.
-2. Sign in with email and password, or choose **Sign in with Google**, allow the pop-up and select the email of an existing oixCloud account. For **Token Login**, paste the [full Access Token shown when you create it](/en/account/access-tokens#manual-token).
-3. Keep LuCI open while the profile downloads and starts. Check that `oixCloud.yaml` is active on the status page. If sign-in succeeds but the download fails and you only have a team seat, [switch to your team plan](#team-plan) first. For a personal plan, return to the oixCloud tab and select **Update Config**.
+2. Sign in with email and password, or choose **Sign in with Google**, allow the pop-up and select the email of an existing oixCloud account. For a personal token, select **Token Login** and paste the [full Access Token shown when you create it](/en/account/access-tokens#manual-token).
+3. Keep LuCI open until the profile downloads and starts. Verify `oixCloud.yaml` on the status page. For a website account with only a team seat, [switch plans](#team-plan) first. If the download fails, return to the oixCloud tab and choose **Update Config** to see the result.
 
 Once signed in, the router can load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval). Plugin 0.48.014 and earlier cannot tell devices apart, so under **Signed-in clients** on the website it shares one row with other routers on the same old version. Update the plugin and sign in again to list it separately.
 
 ### Switch team plans {#team-plan}
 
-These steps apply to website accounts. If you only have a team token, ask the owner for a [Clash team subscription URL](/en/account/team#import). The token itself is not a subscription URL.
+**Administrator-issued team tokens** require an integrated build with team-token support. Paste the complete token under **Plugin Settings → oixCloud → Token Login**. No seat selection is needed. **My usage** and **This month** refer to the member. Check the shared allowance separately. If unsupported, check both plugin and dedicated core versions or ask the owner for a [Clash team subscription URL](/en/account/team#import) for ordinary import. Keep tokens out of the subscription URL field.
 
-Requires an integrated build with team support. **Switching activates the selected profile and restarts OpenClash, which can interrupt LAN connections.** Under **oixCloud → Connection plan**, select a [team seat](/en/account/team#switch) or **Personal plan**. Select **Switch plan** and confirm. Check the current plan and running profile after restart. If the core is incompatible, update it first.
+**Website account seat selection** requires an integrated build with team support. **Switching activates the selected profile and restarts OpenClash, which can interrupt LAN connections.** Under **oixCloud → Connection plan**, select a [team seat](/en/account/team#switch) or **Personal plan**. Select **Switch plan** and confirm. Check the current plan and running profile after restart. If the core is incompatible, update it first.
 
 <figure class="guide-figure">
   <a href="/illustrations/openclash-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Switch plans in OpenClash">
@@ -70,11 +83,29 @@ While signed in, the integrated build selects the dedicated core automatically.
 2. Add an entry under **Config Subscribe**. Fill in **Config Alias** and **Subscribe Address**, save, then update that entry.
 3. Select the downloaded profile on the status page and switch to it. For CIA, IXP, Fusion or GIA included in your plan, use the account sign-in steps above. [Nodes available to ordinary subscriptions](/en/account/subscriptions#missing-nodes).
 
+### Check User-Agent when a regular subscription fails {#user-agent}
+
+Edit the item in **Config Subscribe**. Where **Auto** is offered, it combines preset user agents first, then tries them individually in order. Choose a fixed preset or custom value only if the provider requires a specific identifier. Save, update just that item and check the download result, profile name and node count. If it still fails, verify the URL, format and expiry and restore the original setting.
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-agent-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Check the User-Agent for subscription downloads">
+    <img src="/illustrations/openclash-agent-en.svg?v=20261223-3" alt="Check the User-Agent for subscription downloads" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 ### Common-port capture scope {#common-ports}
 
-The maintained build enables common-port proxying by default: listed destination ports use the proxy, while others go direct. Check the router's actual settings for existing installations. If a game, call or self-hosted service uses uncommon ports, review **Plugin Settings → Traffic Control → Common Ports Proxy Mode**, adjust, restart and verify.
+Check **Plugin Settings → Traffic Control → Common Ports Proxy Mode**. Fresh configurations in the maintained branch default to disabled. Upgraded routers can retain saved values. The control appears in Redir-Host and its TUN and mixed variants. Choosing **Default Common Ports** or entering a list limits traffic covered by this filter to the listed destination ports.
 
-UDP forwarding remains subject to the port range. Port filtering does not identify all BT/P2P traffic and does not authorize BT/P2P downloads or account sharing.
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-ports-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Check the saved common-port setting">
+    <img src="/illustrations/openclash-ports-en.svg?v=20261223-3" alt="Check the saved common-port setting" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+For games, calls or self-hosted services, check the protocol and destination port, then UDP forwarding, operating mode and [device access control](/en/other/openclash-network#devices). A port list in one mode does not describe all UDP traffic. Save, apply and test a new connection. Port filters cannot identify all BT/P2P traffic. Follow the [usage rules](/en/account/fair-use).
 
 ## 4. Verify from a LAN device
 
@@ -110,7 +141,7 @@ An account card, latency result or Running status alone does not prove that devi
 | --- | --- |
 | No oixCloud tab | Confirm that the maintained build includes account integration; a generic upstream package or a core-only update does not guarantee the tab. |
 | Core download/start fails | Read the current log, then check CPU architecture, time, space and dependencies. The dedicated core has its own download source; GitHub reachability alone is inconclusive. |
-| Signed in but no profile | Select **Update Config** on the oixCloud tab, check the download or startup message, then look for `oixCloud.yaml` on the status page. |
+| Signed in but no profile | Check the plan or team seat and choose **Update Config**. Restart sign-in if verification was interrupted. For timeouts, check the router clock and network first. Contact the administrator for a suspended seat. Verify `oixCloud.yaml` afterwards. |
 | Router running but device fails | Check device gateway, DNS, access controls and IPv6, then inspect connections. |
 
 Before reporting, generate debug logs from **Running Log → Generate Log** and include plugin/core versions, mode and reproduction time, with credentials removed. References: [maintained OpenClash integration](https://github.com/pickrui/OpenClash/tree/dev) and [OpenClash upstream installation guide](https://github.com/vernesong/OpenClash#快速开始).

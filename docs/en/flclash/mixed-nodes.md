@@ -6,7 +6,7 @@ To keep managed routing while sending some traffic through third-party nodes, ke
 
 Follow [Add an individual third-party node](/en/flclash/import-nodes#single-node) to save and enable a node in the managed profile, then select it in an existing manual selection group. To use it only for a website, add a domain-suffix rule under the managed profile's **Override → Overlay → Rule** targeting that node. Other traffic continues through managed rules.
 
-## Add a whole third-party subscription {#managed-subscription}
+## Add a third-party subscription with a proxy provider {#managed-subscription}
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-provider-members-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Add a third-party provider to your group">

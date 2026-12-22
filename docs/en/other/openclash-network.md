@@ -13,6 +13,19 @@
 2. To use the router’s virtual interface, select **TUN** under **Running Mode** on the same page. Wait for the service to resume. Fake-IP / Redir-Host controls the kind of DNS answer returned and can keep its current value.
 3. On a device using this router as its gateway and included in access control, revisit a website. In the dashboard’s **Connections**, find the new record by hostname or device IP and check its exit. If it is missing, check the [port scope](/en/other/openclash#common-ports) and bypass settings.
 
+## Choose which LAN devices use the proxy {#devices}
+
+1. Note the test device’s current IP and MAC. Open **Plugin Settings → Black&White → LAN Access Control Mode**. To bypass a few devices, choose **Black List Mode** and add the devices to bypass. To proxy only a few devices, prepare the full list before selecting **White List Mode** and adding the devices to proxy.
+2. With Fake-IP, direct devices must bypass core DNS and proxied devices must use it. If the IP list is missing, check DNS hijacking and use **Firewall Redirect** as indicated by the page.
+3. Save and apply. Start new connections on a listed device and an unlisted one. Filter the dashboard by source IP. Reserve a DHCP lease if addresses change. For private MAC addresses, use the one on this Wi-Fi network.
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-devices-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Proxy only LAN devices on the allowlist">
+    <img src="/illustrations/openclash-devices-en.svg?v=20261223-3" alt="Proxy only LAN devices on the allowlist" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 ## Set and verify the router’s DNS {#configure-dns}
 
 <figure class="guide-figure">

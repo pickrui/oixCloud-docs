@@ -40,8 +40,10 @@ Helper and FlClash for oixCloud have different requirements and packages.
 | 12 / 13 | `oixcloud-external-proxy-program-legacy` | Universal: Apple Silicon and Intel |
 
 ::: warning Upgrading from v0.1.6 or earlier
-The older updater and launcher cannot verify the new macOS Helper signature introduced in v0.1.7. Right-click the menu bar icon and quit Helper. **Signing out clears automatic port mappings.** Keep the original configuration path, device ID and data directory. Use the original installation method once with a fresh launcher ZIP, Homebrew upgrade or manual replacement before using the built-in updater again. See [migration steps](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#migrating-from-older-versions).
+The signing identity changed in v0.1.7. Older updaters and launchers cannot verify it. Right-click the menu bar icon and quit Helper. **Signing out clears automatic mappings.** Keep your configuration path, device identity and data directory. Launcher and manual installs need a fresh launcher download or manual replacement once before using the built-in updater. If the old token was only in Keychain, sign in again with the same account and check the seat and ports. See the [migration guide](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md).
 :::
+
+For a Homebrew installation, keep updating with Homebrew. Run `brew update` followed by `brew upgrade oixcloud-external-proxy-program`. For a service, run `brew services restart oixcloud-external-proxy-program`. For a manual launch, reopen it as usual.
 
 Download the [public launcher ZIP](https://github.com/pickrui/oixcloud-external-proxy-program/archive/refs/heads/main.zip), extract it and run `启动 oixCloud.command`. The launcher selects the current release file for your OS and architecture. Alternatively, follow the [public installation guide](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/configuration.md#english) for Homebrew or manual installation. macOS 11 is unsupported. Legacy has not been fully verified on physical hardware. The current stable Surge Mac also requires macOS 12.0 or later; use the [Surge website](https://nssurge.com/) to download and the [official update feed](https://nssurge.com/mac/latest/appcast-signed.xml) to check its minimum OS.
 
@@ -50,7 +52,7 @@ Download the [public launcher ZIP](https://github.com/pickrui/oixcloud-external-
 1. Download the launcher package above, or manually select the matching executable from the [latest release](https://github.com/pickrui/oixcloud-external-proxy-program/releases/latest).
 2. For the launcher package, double-click `启动 oixCloud.command` and select resident startup on first use. For a directly downloaded executable, follow the public installation guide and start it with `--tray`.
 3. Click the oixCloud menu-bar icon and choose **Overview → Sign in** in the dashboard. Use email and password, paste the [full Access Token shown when you create it](/en/account/access-tokens#manual-token), or choose **Sign in with Google**. For Google, select the email of your existing oixCloud account in a browser on this Mac.
-4. Invited members should [select their team](#team-plan) first. Wait for nodes to load. If **Get started** appears, you can choose the mode and select **Apply in Surge** there. If you just activated a plan or the list is empty, click the **Refresh nodes** arrow at the bottom of the dashboard.
+4. Members who joined with a website account should [select their team](#team-plan) first. Wait for nodes to load. If **Get started** appears, you can choose the mode and select **Apply in Surge** there. If you just activated a plan or the list is empty, click the **Refresh nodes** arrow at the bottom of the dashboard.
 
 Once signed in, Helper can load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
 
@@ -66,6 +68,24 @@ Click the menu-bar icon and select a [team seat](/en/account/team#switch) or **P
   </a>
   <figcaption>Interface illustration · Fictional data</figcaption>
 </figure>
+
+### Which team rules are applied? {#team-rules}
+
+Check **Setup → Rules to apply**.
+
+| Label | Behavior |
+| --- | --- |
+| Team base rules | A website account has selected a team seat. Helper and three private network ranges go direct by default. Other traffic goes to `Proxy`. Node refreshes do not copy personal plan rules. |
+| Team subscription | A team token supplies rules from the team subscription. |
+
+<figure class="guide-figure">
+  <a href="/illustrations/helper-team-rules-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Identify the rule source for a team">
+    <img src="/illustrations/helper-team-rules-en.svg?v=20261223-3" alt="Identify the rule source for a team" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+For a few exceptions, use [custom.conf](/en/other/surge-routing#routing-rules). To keep your entire Surge profile, use the [local node list](/en/other/surge-routing#keep-profile). Refreshes overwrite direct edits to managed files.
 
 ## Choose an integration mode
 
@@ -99,6 +119,26 @@ Team lines are [assigned by the owner](/en/account/team#manage). These filters a
 After changing the mode, local ports or LAN authentication, follow Helper’s prompt to apply the profile in Surge again. **Lean rules** is under **Setup**.
 
 For other apps and devices, see [Local ports and LAN access](/en/other/helper-mapping). For server operation, see [Linux and runtime diagnostics](/en/other/helper-linux).
+
+### Node refreshes and network egress {#egress}
+
+- **Settings → Refresh nodes every** defaults to 24 hours. Save a new interval or use **Nodes → Update nodes** to refresh now. Automatically applying refreshed nodes in Surge is a separate option.
+- For multiple interfaces, use **Settings → Network egress**, save and restart Helper. Node connections and node DNS use the selected interface. Browser and system proxy settings stay unchanged. **Helper will not switch interfaces if that one becomes unavailable.** Choose **Automatic**, save, restart and retest to revert.
+
+## Store, purchases and top-ups {#store}
+
+**The store bills your personal account even with a team seat selected.** Team-token-only sessions have no store. Right-click the menu bar icon and choose **Open management window → Store**.
+
+1. In **Plans**, choose the billing period and payment method and optionally enter a coupon. Select **Review price**. Canceling at the quote stage creates no order.
+2. Under **Top up**, choose an amount and payment method. Select **Review top-up** and check the amount before deciding whether to submit.
+3. **Closing the window does not cancel an existing order.** If payment is uncertain, check your balance, **Purchases** and website top-up records before paying again. Activation and switching depend on the order status in **Purchases**.
+
+<figure class="guide-figure">
+  <a href="/illustrations/helper-store-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Review pricing, purchases and top-ups">
+    <img src="/illustrations/helper-store-en.svg?v=20261223-3" alt="Review pricing, purchases and top-ups" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
 
 ## Check traffic and connection issues {#activity}
 

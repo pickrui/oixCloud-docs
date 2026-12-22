@@ -20,6 +20,21 @@ oix 内核是支持 oixCloud 托管节点的 Mihomo 构建，不能用普通 Mih
 
 安装路径通常是 `/etc/openclash/core/clash_meta`；启用小闪存模式时是 `/tmp/etc/openclash/core/clash_meta`。更新程序按实际模式选择路径并设置执行权限
 
+## 通过配置管理上传内核 {#upload}
+
+仅适用于提供对应上传类型、使用普通内核目录的版本。**替换前先[备份当前内核和设置](/other/openclash#restore)，确认架构与空间，安排好断网时间**
+
+1. 有匹配的可信 `.tar.gz` 内核包时，停止 OpenClash，打开「配置管理 → 上传文件类型」，选「[Meta] 内核文件」
+2. 选择原包，点「上传」，检查保存提示。此入口写入 `/etc/openclash/core`。小闪存模式请按实际路径使用下方 SSH 步骤
+3. 启动后检查运行日志和内核版本是否含 oix，再验证托管配置。若下载的是单个 `.gz` 文件且网页只接受 `.tar.gz`，不要改后缀，按下方步骤解压并替换
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-upload-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="区分内核文件和插件备份">
+    <img src="/illustrations/openclash-upload-zh.svg?v=20261223-3" alt="区分内核文件和插件备份" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
 <span id="manual-core-replacement-via-ssh"></span>
 
 ## 手动上传与替换内核

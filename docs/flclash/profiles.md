@@ -70,6 +70,21 @@ FlClash for oixCloud 可以使用兼容的第三方节点和订阅，普通导�
 
 托管配置保留专用管理方式，不能假定与普通 YAML 文件具有同样的导出或编辑入口
 
+## 比较配置历史与回退 {#history}
+
+1. 在「配置 → 对应配置菜单 → 更多 → 配置历史」选择旧版本。支持归档的普通配置每份在本机最多保留 5 版，每版不超过 8 MiB。托管和自定义配置不提供这项历史
+2. 用「对比至」切换比较对象。**回退将替换当前源文件，保留已有覆写**。先备份要保留的内容，把「对比至」切回「当前文件」，核对差异后才点「回退到此版本」
+3. 校验通过后检查节点与规则。下次更新可能再次覆盖源文件。普通 URL 订阅在测试版还有[信任设置](/flclash/beta#trust)
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-history-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="与当前文件比较后回退配置">
+    <img src="/illustrations/flclash-history-zh.svg?v=20261223-3" alt="与当前文件比较后回退配置" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
+若源文件正确而生效结果不同，到「更多 → 运行时配置 → 覆写过程」，依次对比原配置、脚本输出和运行时配置，找到目标字段首次变化的位置，再调整脚本或覆写并重新应用
+
 ## 更新后核对四件事
 
 1. 同步结果是否成功，而不是只看按钮已结束转动

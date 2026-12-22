@@ -17,6 +17,7 @@ Connection, routing, modules and sync for iPhone, iPad and Apple TV.
 | Update third-party subscriptions or managed nodes | [Update each source separately](/en/oixflow/proxies#update-third-party) |
 | Import, filter and organize nodes | [Nodes and subscriptions](/en/oixflow/proxies) |
 | Select a node or test group latency | [Select nodes and policy groups](/en/oixflow/policies) |
+| Include new nodes after a refresh | [Dynamic members](/en/oixflow/policies#dynamic-members) · [Subscription history](/en/oixflow/proxies#version-history) |
 | Set an entry and an exit and verify the chain | [Create a proxy chain](/en/oixflow/proxy-chains) |
 
 ## Rules and networking {#rules-networking}
@@ -27,6 +28,7 @@ Connection, routing, modules and sync for iPhone, iPad and Apple TV.
 | Import and manage modules | [Modules, arguments and order](/en/oixflow/modules) |
 | Configure certificates and HTTPS rewriting | [MITM certificates and HTTPS rewriting](/en/oixflow/mitm) |
 | Adjust DNS and IPv6 | [DNS and IPv6](/en/oixflow/dns) |
+| Add host mappings in bulk | [Import mappings and real IP exceptions](/en/oixflow/dns#batch-import) |
 | Reach Tailnet devices, subnets or exit nodes | [Tailscale, subnets and exit nodes](/en/oixflow/tailscale) |
 | Apply Wi-Fi settings or share a local proxy | [Network profiles and local access](/en/oixflow/networks) |
 

@@ -70,8 +70,8 @@ Apple TV 继续通过 iPhone / iPad 的「同步到 Apple TV」登录：手机�
 ## 日常使用
 
 <figure class="guide-figure">
-  <a href="/illustrations/apple-tv-routing-zh.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="Apple TV 主页选择器中的自动优选、链式代理和订阅节点">
-    <img src="/illustrations/apple-tv-routing-zh.svg?v=20261127-4" alt="Apple TV 主页选择器中的自动优选、链式代理和订阅节点" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/apple-tv-routing-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Apple TV 主页选择器中的自动优选、链式代理和订阅节点">
+    <img src="/illustrations/apple-tv-routing-zh.svg?v=20261223-3" alt="Apple TV 主页选择器中的自动优选、链式代理和订阅节点" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
@@ -80,6 +80,23 @@ Apple TV 继续通过 iPhone / iPad 的「同步到 Apple TV」登录：手机�
 2. 要让某个服务走自建策略组，进「设置 → 模式」选「规则」，再进「设置 → 路由规则」。点已启用的规则集，选要使用的组、节点或链。停用的内置规则集第一次点按会启用，再点一次选择去向
 3. 使用 iCloud 镜像时，在发布配置的 iPhone 或 iPad 上[创建策略组或代理链](/oixflow/proxy-chains#create-chain)、添加规则，等电视收到后选择。使用电视本地配置时，也可在「路由规则 → 添加规则」填写域名、选择去向并保存
 4. 重新打开电视上的目标服务，核对新连接的出口
+
+### 在电视管理代理链与测速 {#chains}
+
+1. 在「代理 → 链式代理」点按链名即可选用，长按可测试延迟。若提示链无效，检查各跳引用的节点和策略组
+2. 使用电视本地配置时，可添加链或长按选择编辑，按入口到出口的顺序添加至少两跳，保存后点按选用。使用 iCloud 镜像时，请在发布设备上编辑
+3. 在「代理」的节点列表用「全部测试」前，先展开要测试的订阅。这里会跳过折叠的节点。需要测试链时进入链列表操作
+
+<figure class="guide-figure">
+  <a href="/illustrations/apple-tv-chains-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="在电视选择或测试代理链">
+    <img src="/illustrations/apple-tv-chains-zh.svg?v=20261223-3" alt="在电视选择或测试代理链" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
+本地导入失败时，返回输入框检查原链接，修正后重试。成功后先展开订阅确认节点，避免重复导入
+
+要修正本地 VLESS 节点，长按可编辑节点选「编辑」，根据原传输类型核对 gRPC「服务名称」或「XHTTP · 模式」。保存并重新打开确认，再测试连接。镜像节点要在发布设备修改
 
 ## 在电视切换模式和 DNS {#capture-dns}
 

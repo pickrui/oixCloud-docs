@@ -196,7 +196,40 @@
       "变更": "Changes",
       "恢复": "Restore",
       "策略组": "Policy Groups",
-      "脚本": "Scripts"
+      "脚本": "Scripts",
+      "预览导入": "Preview Import",
+      "导入": "Import",
+      "已跳过": "Skipped",
+      "重复": "Duplicate",
+      "无效链接": "Invalid Link",
+      "新增": "Added",
+      "版本历史": "Version History",
+      "比较基准": "Compare From",
+      "当前版本": "Current Version",
+      "移除": "Removed",
+      "动态成员": "Dynamic Members",
+      "订阅": "Subscriptions",
+      "名称过滤": "Name Filter",
+      "生效成员": "Effective Members",
+      "服务器": "Servers",
+      "链式代理": "Chains",
+      "策略": "Policies",
+      "测试当前列表（2）": "Test Current List (2)",
+      "重测失败项": "Retry Failed Tests",
+      "全部测试": "Test All",
+      "导入主机映射": "Import Host Mappings",
+      "预览": "Preview",
+      "代理客户端": "Proxy Clients",
+      "代理模式": "Proxy Mode",
+      "全部断开": "Disconnect All",
+      "2 个连接": "2 connections",
+      "网络预设": "Network Profiles",
+      "当前 Wi-Fi": "Current Wi-Fi",
+      "在此 Wi-Fi 检测 Anywhere Gateway": "Detect Anywhere Gateway on This Wi-Fi",
+      "网关响应后切换为直连": "A gateway reply switches traffic to Direct.",
+      "切换 Wi-Fi 后": "After changing Wi-Fi",
+      "忘记受信任的网关": "Forget Trusted Gateway",
+      "‹ 代理客户端": "‹ Proxy Clients"
     },
     "flclash": {
       "DNS 查询": "DNS queries",
@@ -401,7 +434,49 @@
       "信息": "Info",
       "代理节点": "Proxy node",
       "选择性恢复": "Select what to restore",
-      "恢复应用设置以外的所有数据": "Restore everything except app settings"
+      "恢复应用设置以外的所有数据": "Restore everything except app settings",
+      "临时分流": "Temporary rules",
+      "域名": "Domain",
+      "出口": "Outbound",
+      "时长": "Duration",
+      "15 分钟": "15 minutes",
+      "保存": "Save",
+      "新建本地模块": "New local module",
+      "规则匹配测试": "Rule test",
+      "测试匹配": "Test match",
+      "关于": "About",
+      "更新通道": "Update channel",
+      "正式版": "Stable",
+      "测试版": "Beta",
+      "回退到正式版": "Return to Stable",
+      "配置历史": "Profile history",
+      "对比至": "Compare to",
+      "当前文件": "Current file",
+      "回退到此版本": "Restore version",
+      "网络场景": "Network scenes",
+      "节点": "Node",
+      "网络类型": "Network type",
+      "指定 Wi-Fi（SSID）": "Specific Wi-Fi (SSID)",
+      "临时避开": "Temporarily avoid",
+      "1 小时": "1 hour",
+      "本次连接": "Until disconnect",
+      "DNS 诊断": "DNS diagnostics",
+      "系统 DNS": "System DNS",
+      "查询 DNS": "Query DNS",
+      "响应码和地址一致": "Response codes and addresses match",
+      "流量统计": "Traffic usage",
+      "流量历史": "Traffic history",
+      "保存流量总量": "Save traffic totals",
+      "清除数据": "Clear Data",
+      "快捷操作": "Quick actions",
+      "选择节点": "Select node",
+      "切换配置": "Switch profile",
+      "测试指定代理组延迟": "Test group latency",
+      "定时暂停代理": "Pause proxy",
+      "包含 oixCloud 账号": "Include oixCloud account",
+      "备份口令": "Backup passphrase",
+      "本地备份": "Local backup",
+      "确认密码": "Confirm Password"
     },
     "helper": {
       "●   Finder   文件   编辑   显示   前往   窗口": "●   Finder   File   Edit   View   Go   Window",
@@ -445,7 +520,29 @@
       "增强模式": "Enhanced Mode",
       "✓  规则判定": "✓  Rule-Based Proxy",
       "全局代理": "Global Proxy",
-      "直接连接": "Direct Outbound"
+      "直接连接": "Direct Outbound",
+      "生成规则": "Rules to apply",
+      "团队基础规则": "Team base rules",
+      "固定端口": "Fixed ports",
+      "自动映射": "Automatic",
+      "仅固定端口": "Fixed only",
+      "新增": "Add",
+      "名称": "Alias",
+      "端口": "Port",
+      "协议": "Type",
+      "状态": "Status",
+      "已启用": "Enabled",
+      "启用 1  ·  停用 0": "1 enabled  ·  0 disabled",
+      "保存并应用": "Save and apply",
+      "商店": "Store",
+      "套餐": "Plans",
+      "已购": "Purchases",
+      "充值": "Top up",
+      "计费周期": "Billing cycle",
+      "1 个月": "1 month",
+      "支付方式": "Payment method",
+      "优惠码": "Coupon",
+      "查看报价": "Review price"
     },
     "oixclash": {
       "UDP 转发": "UDP forwarding",
@@ -613,7 +710,10 @@
       "全局 DNS": "Global DNS",
       "自定义 DNS": "Custom DNS",
       "严格 DNS": "Strict DNS",
-      "允许回退系统 DNS": "Allow System DNS Fallback"
+      "允许回退系统 DNS": "Allow System DNS Fallback",
+      "添加代理链": "Add Chain",
+      "测试延迟": "Test Latency",
+      "编辑": "Edit"
     },
     "account": {
       "示例账户": "Example account",
@@ -795,7 +895,10 @@
       "开启两步验证": "Turn on two-step verification",
       "已遮挡": "Hidden",
       "密钥": "Secret",
-      "启用两步验证": "Enable two-step verification"
+      "启用两步验证": "Enable two-step verification",
+      "DNS 插件": "DNS Plugin",
+      "DNS 覆写": "DNS Override",
+      "完整配置": "Full Profile"
     },
     "openclash": {
       "服务": "Services",
@@ -840,7 +943,27 @@
       "直连": "Direct",
       "DNS 设置": "DNS Settings",
       "☑  自定义上游 DNS 服务器": "☑  Custom DNS Setting",
-      "设置自定义上游 DNS 服务器": "Add Custom DNS Servers"
+      "设置自定义上游 DNS 服务器": "Add Custom DNS Servers",
+      "备份文件": "Backup File",
+      "[Meta] 内核文件": "[Meta] Core File",
+      "配置文件名": "Config File Name",
+      "订阅地址": "Subscription URL",
+      "自动": "Auto",
+      "保存": "Save",
+      "黑白名单": "Black&White",
+      "局域网访问控制模式": "LAN Access Control Mode",
+      "白名单模式": "White List Mode",
+      "走代理的局域网设备 IP": "LAN Proxied Host List",
+      "保存并应用": "Save & Apply",
+      "流量控制": "Traffic Control",
+      "仅允许常用端口流量": "Common Ports Proxy Mode",
+      "关闭": "Disable",
+      "443 或 21-443，使用空格分隔": "443 or 21-443, separated by spaces",
+      "上传文件类型": "Upload File Type",
+      "备份文件 (.tar.gz)": "Backup File (.tar.gz)",
+      "[Meta] 内核文件 (.tar.gz)": "[Meta] Core File (.tar.gz)",
+      "上传": "Upload",
+      "备份": "Backup"
     },
     "start": {
       "1. 本机流量接管": "1. Local Traffic Capture",
@@ -1409,6 +1532,55 @@
       "自动下载失败时，可在本机下载对应内核，24 小时内上传原始 .gz 文件": "If the download fails, upload the matching .gz within 24 hours.",
       "下载对应内核": "Download matching core",
       "上传并安装": "Upload and install"
+    },
+    "helper-ports": {
+      "节点": "Node"
+    },
+    "account-loon": {
+      "节点列表": "Node List"
+    },
+    "account-stash": {
+      "节点列表": "Node List"
+    },
+    "account-quantumult": {
+      "节点列表": "Node List"
+    },
+    "openclash-restore": {
+      "配置订阅": "Config Subscribe",
+      "配置管理": "Config Manage"
+    },
+    "openclash-upload": {
+      "配置订阅": "Config Subscribe",
+      "配置管理": "Config Manage"
+    },
+    "openclash-agent": {
+      "配置订阅": "Config Subscribe",
+      "配置管理": "Config Manage",
+      "配置文件名": "Config Alias",
+      "订阅地址": "Subscribe Address"
+    },
+    "openclash-devices": {
+      "配置订阅": "Config Subscribe",
+      "配置管理": "Config Manage"
+    },
+    "openclash-ports": {
+      "配置订阅": "Config Subscribe",
+      "配置管理": "Config Manage"
+    },
+    "flclash-temporary": {
+      "添加规则": "Add rule",
+      "确定": "Confirm",
+      "手动取消前": "Until removed"
+    },
+    "flclash-history": {
+      "变化明细 · #1 → 当前文件": "Changes · #1 → Current file",
+      "规则": "Rules"
+    },
+    "oixflow-conditions": {
+      "网络条件": "Network Conditions",
+      "默认": "Default",
+      "目标": "Target",
+      "添加条件": "Add Condition"
     }
   },
   "scenes": {
@@ -2361,8 +2533,8 @@
           "Do not enter an account Access Token. All addresses and credentials shown are fictional."
         ],
         [
-          "Continue and choose the node",
-          "Once the link is imported, choose the new node on Home and connect."
+          "Continue and preview",
+          "Check the preview, tap Import and select the new node on Home."
         ]
       ]
     ],
@@ -3203,8 +3375,8 @@
           "Select a node, a chain or Best Available if it has members."
         ],
         [
-          "Select an existing chain",
-          "Create new groups and chains on iPhone or iPad, then sync."
+          "Select a chain",
+          "Edit locally on TV or sync from the publishing device when mirroring."
         ],
         [
           "Route a service to a group",
@@ -4073,6 +4245,582 @@
         [
           "Upload and install",
           "Expect a brief interruption. Verify the version and test a connection."
+        ]
+      ]
+    ],
+    "oixflow-preview": [
+      "Preview a batch of nodes",
+      "Proxies → Servers → Add → Link → Continue",
+      [
+        [
+          "Check the links",
+          "Paste one node per line. Import subscription URLs separately."
+        ],
+        [
+          "Use line numbers",
+          "Line 3 is a duplicate and line 4 is invalid. Cancel to edit."
+        ],
+        [
+          "Confirm the import",
+          "Verify the new nodes before tapping Import."
+        ]
+      ]
+    ],
+    "oixflow-history": [
+      "Restore a subscription version",
+      "Proxies → Servers → Hold a subscription → Version History",
+      [
+        [
+          "Choose the baseline",
+          "Compare a saved version with the current one."
+        ],
+        [
+          "Review differences",
+          "Check removed nodes and their references first."
+        ],
+        [
+          "Decide whether to restore",
+          "Restoring replaces the current nodes in this subscription."
+        ]
+      ]
+    ],
+    "oixflow-dynamic": [
+      "Follow nodes by name",
+      "Proxies → Policies → Edit group → Dynamic Members",
+      [
+        [
+          "Enable a subscription",
+          "Matching nodes can join on later updates."
+        ],
+        [
+          "Filter by name",
+          "This example matches names starting with HK-."
+        ],
+        [
+          "Preview and apply",
+          "Check effective members, apply and save the group."
+        ]
+      ]
+    ],
+    "oixflow-tests": [
+      "Choose a latency test scope",
+      "Proxies → Servers → Hold the gauge",
+      [
+        [
+          "Tap for the current list",
+          "Includes unfiled and expanded items."
+        ],
+        [
+          "Retry failures",
+          "Retry failed items in the current list."
+        ],
+        [
+          "Test the entire tab",
+          "Includes collapsed subscriptions. Test chains on their own tab."
+        ]
+      ]
+    ],
+    "oixflow-hosts": [
+      "Import host mappings",
+      "Settings → DNS → Host Mappings → Import Host Mappings",
+      [
+        [
+          "One entry per line",
+          "Replace the examples with reachable addresses."
+        ],
+        [
+          "Check the preview",
+          "Verify line numbers and names. Fix duplicate or invalid entries."
+        ],
+        [
+          "Tap Save",
+          "Review the list and test DNS."
+        ]
+      ]
+    ],
+    "oixflow-clients": [
+      "Change one client’s mode",
+      "Settings → Proxy Service → Proxy Clients → Client Connections",
+      [
+        [
+          "Check the source IP",
+          "Confirm the device. Addresses can be reassigned."
+        ],
+        [
+          "Choose a mode",
+          "Applies to new connections from this client in this session."
+        ],
+        [
+          "Check active transfers",
+          "Disconnect All interrupts existing connections from this client."
+        ]
+      ]
+    ],
+    "oixflow-gateway": [
+      "Detect a trusted gateway",
+      "Settings → Network Profiles",
+      [
+        [
+          "Check the Wi-Fi",
+          "Only use this on a trusted access point."
+        ],
+        [
+          "Enable if needed",
+          "A reply switches traffic to Direct. The beacon is unauthenticated."
+        ],
+        [
+          "Stop detection",
+          "Turn it off here or forget the gateway after changing networks."
+        ]
+      ]
+    ],
+    "apple-tv-chains": [
+      "Select or test a chain on Apple TV",
+      "Apple TV → Proxies → Chains",
+      [
+        [
+          "Select a chain",
+          "Check that each hop is available."
+        ],
+        [
+          "Hold to test",
+          "Hold the chain and select Test Latency."
+        ],
+        [
+          "Edit locally",
+          "Edit on the publishing device when mirroring."
+        ]
+      ]
+    ],
+    "flclash-temporary": [
+      "Change a domain’s route temporarily",
+      "Requests → Connections → Details → ⋯ → Temporary rules",
+      [
+        [
+          "Check the match",
+          "An exact domain limits the scope."
+        ],
+        [
+          "Confirm the target",
+          "Choose a group or built-in target and tap Confirm."
+        ],
+        [
+          "Choose a duration",
+          "Selecting saves the rule. Test a new connection."
+        ]
+      ]
+    ],
+    "flclash-modules": [
+      "Preview a local routing module",
+      "Tools → Routing modules → + → New local module",
+      [
+        [
+          "Name the module",
+          "Toggle it for this profile."
+        ],
+        [
+          "One rule per line",
+          "Check the preview for skipped lines."
+        ],
+        [
+          "Check each target",
+          "One missing target skips the whole module."
+        ]
+      ]
+    ],
+    "flclash-rule-test": [
+      "Test a domain against loaded rules",
+      "Tools → Rule test",
+      [
+        [
+          "Use known details",
+          "Include the IP, port or process when known."
+        ],
+        [
+          "Run the test",
+          "The loaded rules are evaluated offline."
+        ],
+        [
+          "Verify a real request",
+          "A match cannot prove the node works."
+        ]
+      ]
+    ],
+    "flclash-channel": [
+      "Choose an update channel",
+      "About → Update channel",
+      [
+        [
+          "Check your version",
+          "Set the channel on each device."
+        ],
+        [
+          "Choose Stable or Beta",
+          "Switching checks for updates. Review before installing."
+        ],
+        [
+          "To roll back",
+          "Select Stable and confirm installation when prompted."
+        ]
+      ]
+    ],
+    "flclash-history": [
+      "Restore a profile source file",
+      "Profiles → Profile menu → More → Profile history",
+      [
+        [
+          "Pick a version",
+          "Only archived versions are available."
+        ],
+        [
+          "Use Current file",
+          "Comparing two older versions hides Restore."
+        ],
+        [
+          "Back up edits first",
+          "Restoring replaces the source and keeps overrides."
+        ]
+      ]
+    ],
+    "flclash-scenes": [
+      "Select a node for a specific Wi-Fi",
+      "Tools → Network scenes → Add",
+      [
+        [
+          "Choose a manual group",
+          "The first matching scene per group wins."
+        ],
+        [
+          "Choose the node",
+          "Applies to new connections. Manual choices take priority."
+        ],
+        [
+          "Set the network",
+          "Match the exact SSID before general Wi-Fi rules."
+        ]
+      ]
+    ],
+    "flclash-avoid": [
+      "Temporarily avoid a group member",
+      "Proxies → Automatic group → Node menu → Temporarily avoid",
+      [
+        [
+          "Check the group",
+          "Only new connections in this group are affected."
+        ],
+        [
+          "Pick a duration",
+          "Choose 15 minutes, one hour or until disconnect."
+        ],
+        [
+          "Check the symbol",
+          "Use Stop avoiding to end early."
+        ]
+      ]
+    ],
+    "flclash-dns-test": [
+      "Compare DNS responses",
+      "Tools → DNS diagnostics",
+      [
+        [
+          "Enter a domain",
+          "Omit the scheme and path. The core queries A and AAAA."
+        ],
+        [
+          "Check before comparing",
+          "The selected resolver also receives the name."
+        ],
+        [
+          "Compare results",
+          "Check codes and addresses, then inspect actual queries."
+        ]
+      ]
+    ],
+    "flclash-usage": [
+      "Save traffic totals on this device",
+      "Tools → Traffic usage → Show → Traffic history",
+      [
+        [
+          "Check the scope",
+          "Totals include direct and proxied traffic."
+        ],
+        [
+          "Opt in",
+          "Stable builds default to saving no history."
+        ],
+        [
+          "Check before clearing",
+          "Confirming that you want to stop saving deletes history."
+        ]
+      ]
+    ],
+    "flclash-android-quick": [
+      "Use Android Quick actions",
+      "Dashboard lightning icon, notification or widget",
+      [
+        [
+          "Switch profiles",
+          "Review your node and group afterwards."
+        ],
+        [
+          "Test a group",
+          "Select the group to test."
+        ],
+        [
+          "Pause the proxy",
+          "Apps may connect directly during the pause."
+        ]
+      ]
+    ],
+    "flclash-beta-account": [
+      "Include an account in a beta backup",
+      "v0.9.6-pre.2 → Tools → Backup and Restore → Options",
+      [
+        [
+          "Sign in first",
+          "Only the next backup includes the account."
+        ],
+        [
+          "Set a passphrase",
+          "Keep it safe. Recovery requires it."
+        ],
+        [
+          "Protect the file",
+          "Only the sign-in credentials are encrypted."
+        ]
+      ]
+    ],
+    "helper-team-rules": [
+      "Check the source of team rules",
+      "Menu bar → oixCloud → Setup",
+      [
+        [
+          "Check the mode",
+          "Use mapping mode to keep your own profile."
+        ],
+        [
+          "Check Rules to apply",
+          "A team seat uses team base rules."
+        ],
+        [
+          "Check before applying",
+          "Refreshing nodes does not copy personal rules."
+        ]
+      ]
+    ],
+    "helper-ports": [
+      "Set up fixed port mappings",
+      "Right-click the menu bar icon → Open management window → Fixed ports",
+      [
+        [
+          "Add a port",
+          "Choose a node and a free port."
+        ],
+        [
+          "Check enabled entries",
+          "Fixed only with no enabled entries stops all mappings."
+        ],
+        [
+          "Apply and test",
+          "Refresh local subscriptions or reapply in Surge."
+        ]
+      ]
+    ],
+    "helper-store": [
+      "Check a quote and past purchases",
+      "Right-click the menu bar icon → Open management window → Store",
+      [
+        [
+          "Review the quote",
+          "Canceling here creates no order."
+        ],
+        [
+          "Check purchases",
+          "Check records before paying again."
+        ],
+        [
+          "Check top-ups",
+          "Billed personally. Closing the window leaves orders active."
+        ]
+      ]
+    ],
+    "helper-linux-refresh": [
+      "Verify a Helper refresh",
+      "Linux terminal → Docker Compose",
+      [
+        [
+          "Request a refresh",
+          "Run refresh from the Compose directory."
+        ],
+        [
+          "Wait for processing",
+          "Accepted means the request was received."
+        ],
+        [
+          "Read status again",
+          "Check time and mapping count. Test a connection."
+        ]
+      ]
+    ],
+    "openclash-restore": [
+      "Restore an OpenClash backup",
+      "Config Manage → Upload File Type → Backup File",
+      [
+        [
+          "Select Backup File",
+          "Use a trusted full or core-excluded backup."
+        ],
+        [
+          "Review the archive",
+          "Back up the current router first."
+        ],
+        [
+          "Upload and verify",
+          "Settings will be replaced. Check the core and status."
+        ]
+      ]
+    ],
+    "openclash-upload": [
+      "Upload a core archive",
+      "Config Manage → Upload File Type → [Meta] Core File",
+      [
+        [
+          "Choose Core File",
+          "For normal storage. Back up and stop first."
+        ],
+        [
+          "Check the archive",
+          "Match the CPU. Never rename .gz to .tar.gz."
+        ],
+        [
+          "Upload and start",
+          "Check logs and the running version."
+        ]
+      ]
+    ],
+    "openclash-agent": [
+      "Choose a subscription User-Agent",
+      "Config Subscribe → Edit → User-Agent",
+      [
+        [
+          "Check the profile",
+          "Edit only the affected subscription."
+        ],
+        [
+          "Try Auto first",
+          "Tries a combined value, then each preset in order."
+        ],
+        [
+          "Save and update",
+          "Use a fixed value only when required."
+        ]
+      ]
+    ],
+    "openclash-devices": [
+      "Choose which LAN devices use the proxy",
+      "Plugin Settings → Black&White → LAN Access Control Mode",
+      [
+        [
+          "Check the mode",
+          "White List proxies listed devices only."
+        ],
+        [
+          "Enter device addresses",
+          "Use the current LAN address."
+        ],
+        [
+          "Apply and compare",
+          "Test both listed and unlisted devices."
+        ]
+      ]
+    ],
+    "openclash-ports": [
+      "Check the common-port limit",
+      "Plugin Settings → Traffic Control",
+      [
+        [
+          "Check the mode",
+          "Shown for Redir-Host variants."
+        ],
+        [
+          "Check the saved value",
+          "Fresh configurations default to disabled."
+        ],
+        [
+          "Test after applying",
+          "Check protocol and destination port on a new connection."
+        ]
+      ]
+    ],
+    "account-loon": [
+      "Choose a Loon subscription",
+      "User Center → Subscription URLs → Loon",
+      [
+        [
+          "Select Loon",
+          "Refresh in the target app."
+        ],
+        [
+          "Start with Full Profile",
+          "Includes groups, rules, nodes and DNS."
+        ],
+        [
+          "Using a node list?",
+          "Some Fusion nodes also require the DNS plugin."
+        ]
+      ]
+    ],
+    "account-stash": [
+      "Choose a Stash profile",
+      "User Center → Subscription URLs → Clash / Stash",
+      [
+        [
+          "Choose Clash / Stash",
+          "Download and select the profile in Stash."
+        ],
+        [
+          "Copy Full Profile",
+          "Keep the original before switching."
+        ],
+        [
+          "Using a node list?",
+          "Check DNS overrides and proxy-server DNS."
+        ]
+      ]
+    ],
+    "account-quantumult": [
+      "Copy a Quantumult X profile",
+      "User Center → Subscription URLs → Quantumult X",
+      [
+        [
+          "Choose Quantumult X",
+          "Export your original settings first."
+        ],
+        [
+          "Copy Full Profile",
+          "Download and review in the app before saving."
+        ],
+        [
+          "Node List",
+          "For existing profiles. Leaves DNS unchanged."
+        ]
+      ]
+    ],
+    "oixflow-conditions": [
+      "Choose an outbound by network",
+      "Proxies → Policies → Add Policy Group → Network Conditions",
+      [
+        [
+          "Choose a default",
+          "Used when no condition matches."
+        ],
+        [
+          "Use the first row",
+          "This matches Wi-Fi names starting with Office-."
+        ],
+        [
+          "Choose the target",
+          "Save, select this group on Home and test on both networks."
         ]
       ]
     ]

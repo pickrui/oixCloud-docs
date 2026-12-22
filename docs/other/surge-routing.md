@@ -37,6 +37,8 @@
 
 ## 给网站指定出口或使用代理链 {#routing-rules}
 
+先核对[团队规则来源](/other/surge#team-rules)。如果只想补几条规则，可按以下步骤操作
+
 1. 使用 Helper 时，要让规则在重新接入 Surge 后保留，使用文本编辑器打开或新建 `~/.config/oixcloud-external-proxy-program/custom.conf`。在已有的 `[Rule]` 下加入规则；空文件可直接填入以下两行
 
    ```ini
@@ -46,3 +48,14 @@
 
 2. 要指定策略组，把 `DIRECT` 换成 Surge 当前配置里显示的组名。保存，在 Helper 控制面板打开「接入」，再点「接入 Surge」或「重新接入 Surge」。在 Surge 使用规则模式，重新访问网站并核对请求的规则和策略
 3. 需要把两个**由 Surge 直接连接的远程代理**串成一条链时，在自己维护的 `[Proxy]` 中给出口代理追加 `underlying-proxy=入口策略名`，再让规则或手动组选择出口策略。Helper 的本地映射端口各自连接自己的节点；托管节点多跳可按账户权限设置[内部中继](/account/relay#内部中继)，在 Surge 选它的入口。见 [Surge 代理链参数](https://manual.nssurge.com/policies/parameters.html#underlying-proxy)
+
+## 保留原有 Surge 配置 {#keep-profile}
+
+1. 先备份自己的配置。让 Helper 保持多端口映射模式（`map`），在「接入」复制本机节点列表 URL。若含鉴权信息，请勿公开
+2. 在自己的 `[Proxy Group]` 中用 `policy-path` 引用该 `/list` 地址，把需要代理的规则指向该组。列表只提供节点
+3. **先让 Helper 进程直连，避免循环代理**。在 `[Rule]` 最前面加入以下规则，若改过程序名请对应修改。保存后在 Surge 选中自己的配置并使用规则模式，更新该组，检查 Helper 的请求是否直连。全局代理下仅靠这两条规则无法保证避免循环。保留自有配置时无需再点「接入 Surge」
+
+```ini
+PROCESS-NAME,oixcloud-helper,DIRECT
+PROCESS-NAME,oixcloud-external-proxy-program,DIRECT
+```

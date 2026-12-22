@@ -19,11 +19,11 @@ Use the [download center](https://oixcloud.com/client), or this fork's [latest G
 | Android | Android 7.0 (API 24) or later in v0.9.5 | Usually `arm64-v8a.apk`; use `armeabi-v7a.apk` for a 32-bit OS or `x86_64.apk` for x86_64 devices and emulators. |
 | Linux | 64-bit graphical desktop, glibc 2.35 or later, GTK 3 and other runtime libraries | Match `amd64` / `arm64` to `uname -m`, then choose DEB, RPM or AppImage. ARM64 RPM / AppImage packages are also available on GitHub. |
 
-**macOS 12 Monterey** requires a dedicated `macos12` installer. Build `2026122223` only supports macOS 13 or later. Do not install either standard DMG on Monterey.
+**macOS 12 Monterey** cannot run v0.9.5 build `2026122223`. Its Mac downloads require macOS 13 or later. This release has no `macos12` package.
 
 The DEB declares `libgtk-3-0` and `libsecret-1-0` as dependencies; let the package manager install them. RPM / AppImage packages also need compatible system libraries. AppImage does not bypass the glibc requirement. For SSH-only servers, see [background and server operation](#headless).
 
-Use the release's `SHA256SUMS` to verify a standard package or the matching `SHA256SUMS-macos12` to verify a macOS 12 installer. For missing Windows runtimes, see [DLL repair](/en/flclash/windows-dll).
+Check the file against `SHA256SUMS` on the same release page. For missing Windows runtimes, see [DLL repair](/en/flclash/windows-dll).
 
 ## Illustrated steps
 
@@ -45,9 +45,11 @@ Use the release's `SHA256SUMS` to verify a standard package or the matching `SHA
 
 1. Download FlClash for oixCloud from our download center, choose the package for your operating system and processor architecture, and sign in on the app's oixCloud page.
 2. Sign in with email and password, choose **Sign in with Google** for an existing oixCloud account, or switch to **Access Token** at the bottom of the form and paste the full token. [Google sign-in steps](/en/account/client-sign-in#google-client-login).
-3. Invited members should [select their team](#team-plan) first. Wait for the managed profile to download. Check that **oixCloud** is selected under **Profiles**, then choose a node or group under **Proxies**. Keep **Rule** mode for everyday use.
+3. Members who joined through a website account should [select their team](#team-plan) first. Wait for the managed profile to download. Check that **oixCloud** is selected under **Profiles**, then choose a node or group under **Proxies**. Keep **Rule** mode for everyday use.
 
-A first sign-in on a new device sends an account alert. A successful sign-in gives access to nodes included in your plan. For token sign-in, [create and save the full Access Token](/en/account/access-tokens#manual-token) when it is shown on the website. To use your own subscription, go straight to [Import another subscription](/en/flclash/import-nodes#other-subscription).
+A first sign-in on a new device sends an account alert. A successful sign-in gives access to nodes included in your plan. For a personal token, [create and save the full Access Token](/en/account/access-tokens#manual-token) when it is shown on the website. To use your own subscription, go straight to [Import another subscription](/en/flclash/import-nodes#other-subscription).
+
+With an administrator-issued [team token](/en/account/team#token), paste it under **Access Token**. Skip registration, personal token creation and seat selection. The account page separates member usage from shared team data. Contact the administrator if the seat is suspended.
 
 After a plan or filter change, select **Refresh nodes** on the **oixCloud** page. In older builds with separate **Refresh** and **Sync** actions, select **Sync**.
 
@@ -71,6 +73,8 @@ Switching removes the previous managed profile and syncs a new one. Disconnect, 
 3. On Android, enable **VPN** under **Tools → Advanced configuration → Network**, approve the system request when starting, and include the target app in access control. [Verify capture on your platform](/en/flclash/capture#mode). To reconnect after a restart and unlock, enable [Start on boot](/en/flclash/android#start-on-boot).
 
 The status button at the top of the dashboard shows the core state. Builds with an in-app updater also show download progress here. Open the status cards and switch between them to see when an update is ready to install.
+
+Search for settings in **Tools** and favorite frequent ones. On desktop, use the tray or menu bar to switch profiles or nodes, restore automatic selection, run network checks or inspect failed connections. See [update channels and rollback](/en/flclash/beta#channel) to switch versions.
 
 ## Verify the connection
 

@@ -23,9 +23,11 @@ Sign-in alone does not capture traffic. If **Not Applied** appears, check whethe
 
 ## Automatic routing
 
-With automatic routing enabled, known peer addresses, MagicDNS names and approved subnets use the network. Added/personal rules precede automatic routing, which precedes profile-provided rules.
+Automatic routing covers known peer addresses, MagicDNS names and approved subnets. Temporary rules, modules, added and personal rules can match first. Automatic routes precede retained profile rules. See the [full order](/en/flclash/routing-tools#order).
 
 Current LAN addresses remain local. Use an explicit rule targeting this Tailscale network for overlapping remote subnets or hostname-based access to subnet devices.
+
+Select a network under **Tools → Tailscale**. In device details, compare **Last reported path**, **Last handshake** and subnet routes. Choose **Test device latency**. If there is no reply, check access policies and the service itself before assuming the peer is offline. Choose **Add rule** to specify a route and verify with a new connection.
 
 ## Exit nodes
 
@@ -39,6 +41,6 @@ Settings are backed up, but auth keys and device identity stay on this device. U
 
 ## Capabilities
 
-FlClash for oixCloud initiates Tailnet access. It does not accept Tailnet inbound connections or advertise itself as a subnet router or exit node. Control-server access policies and approvals still apply.
+**Stable v0.9.5** initiates Tailnet access only. It cannot accept inbound connections or advertise this device as a subnet router or exit node. Beta builds from v0.9.6-pre.1 offer [session access](/en/flclash/beta#tailscale). Control-plane permissions and approvals still apply.
 
 For remote deployment and approval, see Tailscale's [subnet-router](https://tailscale.com/docs/features/subnet-routers) and [exit-node](https://tailscale.com/docs/features/exit-nodes) documentation. The official app's global capture controls differ from this integration's policy routing.

@@ -32,6 +32,8 @@ oixFlow、FlClash for oixCloud、集成账户入口的 OpenClash、Merlin 或 Op
 
 ### 第三方客户端的 Fusion DNS 设置 {#fusion-dns}
 
+iPhone / iPad 导入教程　[Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x)
+
 请直接在 [Surge Mac](/other/surge#native-fusion) 或 iPhone、iPad、Apple TV 上的兼容 App 中更新订阅。用浏览器或订阅转换工具获取同一地址，可能缺少[兼容的 Fusion 节点](/account/nodes#fusion-access)。节点已经出现却连不上时，先核对导入方式：
 
 - **默认完整配置**：已包含所需的 DNS 设置，不用另外安装模块。若自行改过 Clash 模板或关闭了配置中的 DNS，先换回默认完整配置再更新

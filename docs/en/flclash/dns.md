@@ -36,6 +36,19 @@ On macOS, **Auto-set system DNS** adjusts the network service’s DNS while TUN 
 
 Check system time, client version, profile and networking. Windows/macOS diagnostics distinguish system, core and managed-node DNS. One failed answer does not by itself prove an invalid token.
 
+## Compare resolver responses {#diagnose}
+
+1. Open **Tools → DNS diagnostics**. Enter a domain without scheme or path. Choose **Query DNS** and compare the core’s A (IPv4) and AAAA (IPv6) answers. This test excludes hosts and Fake-IP mappings.
+2. **Enabling system DNS or supplying a DNS server IP also sends the name to that resolver.** Check disclosure restrictions before testing private names. A specified server uses an IP address on port 53.
+3. Repeat with the same name. If only one resolver times out, check reachability first. Different addresses can reflect normal load balancing. Verify actual app queries under **Requests → DNS**.
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-dns-test-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Compare core and system A and AAAA results">
+    <img src="/illustrations/flclash-dns-test-en.svg?v=20261223-3" alt="Compare core and system A and AAAA results" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 ## Identify which field you need
 
 | Field or switch | Role |

@@ -10,6 +10,7 @@ description: 按设备与应用查找连接和设置教程
 | 设备 | 应用与教程 |
 | --- | --- |
 | <span class="platform gi-apple">iPhone / iPad</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow](/oixflow/) |
+| iPhone / iPad 第三方 App | [Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x) |
 | <span class="platform gi-apple">Apple TV</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow：Apple TV 连接与同步](/oixflow/apple-tv) |
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud](/flclash/) |
 | <span class="platform gi-openwrt">OpenWrt 路由器</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/other/oixclash-openwrt) |
@@ -22,7 +23,7 @@ description: 按设备与应用查找连接和设置教程
 | --- | --- | --- |
 | oixFlow：iPhone / iPad | iOS / iPadOS 18.0 及以上 | [自签安装与续签](/oixflow/connect#self-sign) · [Bundle ID 填哪个？](/oixflow/connect#bundle-id) |
 | oixFlow：Apple TV | tvOS 18.0 及以上；账户与配置同步还需兼容的 iPhone / iPad | [电视版自签安装](/oixflow/apple-tv#self-sign) · [同步](/oixflow/apple-tv) |
-| FlClash for oixCloud：桌面与 Android | Windows 10+；macOS 13.0+；Android 7.0+；Linux 需图形环境与兼容运行库 | [安装包、架构与兼容版](/flclash/connect#downloads) · [macOS 手动更新](/flclash/macos) |
+| FlClash for oixCloud：桌面与 Android | Windows 10+；macOS 13.0+；Android 7.0+；Linux 需图形环境与兼容运行库 | [安装包与架构](/flclash/connect#downloads) · [macOS 手动更新](/flclash/macos) |
 | oixCloud Helper：Mac | macOS 14+ 用普通版；macOS 12 / 13 用 Legacy | [下载与 Surge 接入](/other/surge#downloads) |
 | oixCloud Helper：Linux / NAS | Docker Engine 与 Compose；amd64 / arm64 | [容器部署](/other/helper-linux) |
 | OpenClash / oixClash：路由器 | OpenClash 需要兼容的 OpenWrt / LuCI；oixClash 可用带 LuCI 的 OpenWrt（firewall4 或符合条件的 firewall3） 或带 KoolCenter 软件中心的梅林固件 | [OpenClash](/other/openclash)、[oixClash 安装方式](/other/oixclash) |

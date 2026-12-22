@@ -72,8 +72,8 @@ The [team plan](/en/account/team#switch) selected on your phone does not sync to
 ## Everyday use
 
 <figure class="guide-figure">
-  <a href="/illustrations/apple-tv-routing-en.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="Best Available, chains and subscription nodes in the Apple TV Home picker">
-    <img src="/illustrations/apple-tv-routing-en.svg?v=20261127-4" alt="Best Available, chains and subscription nodes in the Apple TV Home picker" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/apple-tv-routing-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Best Available, chains and subscription nodes in the Apple TV Home picker">
+    <img src="/illustrations/apple-tv-routing-en.svg?v=20261223-3" alt="Best Available, chains and subscription nodes in the Apple TV Home picker" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Illustrated interface · Fictional data</figcaption>
 </figure>
@@ -82,6 +82,23 @@ The [team plan](/en/account/team#switch) selected on your phone does not sync to
 2. To send a service through a personal policy group, set **Settings → Mode** to **Rule**, then open **Settings → Routing Rules**. Select an enabled rule set and choose its group, node or chain. For a disabled built-in set, the first press enables it. Press again to assign the outbound.
 3. With iCloud mirroring, [create groups or chains](/en/oixflow/proxy-chains#create-chain) and add rules on the publishing iPhone or iPad. Choose them once the TV receives the update. With a local TV configuration, you can also open **Routing Rules → Add Rule**, enter a domain, choose an action and save.
 4. Reopen the service on the TV and check the exit on a new connection.
+
+### Manage chains and test latency on TV {#chains}
+
+1. Under **Proxies → Chains**, select a chain to use it or hold it to test latency. For an invalid chain, check the nodes and groups referenced by each hop.
+2. With a local TV configuration, add a chain or hold one to edit it. Add at least two hops from entry to exit, save and select it. With iCloud mirroring, edit on the publishing device.
+3. Expand subscriptions before using **Test All** on the **Proxies** server list. This skips collapsed nodes. Test chains from the chain list.
+
+<figure class="guide-figure">
+  <a href="/illustrations/apple-tv-chains-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Select or test a chain on Apple TV">
+    <img src="/illustrations/apple-tv-chains-en.svg?v=20261223-3" alt="Select or test a chain on Apple TV" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+If a local import fails, return to the original input, correct the link and retry. Expand the subscription to verify its nodes before attempting another import.
+
+To correct a local VLESS node, hold an editable node and choose **Edit**. Check the gRPC **Service Name** or **XHTTP · Mode** for its transport. Save, reopen and verify before testing. Edit mirrored nodes on the publishing device.
 
 ## Switch modes and DNS on the TV {#capture-dns}
 

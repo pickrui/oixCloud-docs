@@ -20,6 +20,21 @@ The oix core is a Mihomo build supporting oixCloud managed nodes; an ordinary Mi
 
 The usual installation path is `/etc/openclash/core/clash_meta`; small-flash mode uses `/tmp/etc/openclash/core/clash_meta`. The updater selects the path for the active mode and sets executable permissions.
 
+## Upload a core in Config Manage {#upload}
+
+Use this only with the matching upload option and the normal core directory. **[Back up the current core and settings](/en/other/openclash#restore), verify architecture and free space and plan for an interruption first.**
+
+1. With a compatible, trusted `.tar.gz` core package, stop OpenClash. Open **Config Manage → Upload File Type** and choose **[Meta] Core File**.
+2. Select the original archive, click **Upload** and check the save message. This option writes to `/etc/openclash/core`. For small-flash mode, use SSH below with the actual path.
+3. Start the service, check logs and look for oix in the core version. Test the managed profile. If the download is a single `.gz` file and the form requires `.tar.gz`, keep the original extension and follow the extraction steps below.
+
+<figure class="guide-figure">
+  <a href="/illustrations/openclash-upload-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Distinguish a core archive from a plugin backup">
+    <img src="/illustrations/openclash-upload-en.svg?v=20261223-3" alt="Distinguish a core archive from a plugin backup" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
 <span id="手动上传与替换内核"></span>
 
 ## Manual core replacement via SSH

@@ -1,11 +1,11 @@
 ---
 pageClass: guide-index
-description: OpenWrt 与 Merlin 路由器，以及 oixCloud Helper 与 Surge
+description: 路由器、oixCloud Helper、Surge 与 iPhone / iPad 第三方客户端
 ---
 
 # 其他客户端
 
-OpenWrt 与 Merlin 路由器，以及 oixCloud Helper 与 Surge
+路由器、oixCloud Helper、Surge 与 iPhone / iPad 第三方客户端
 
 | 我想要 | 阅读教程 |
 | --- | --- |
@@ -27,5 +27,7 @@ OpenWrt 与 Merlin 路由器，以及 oixCloud Helper 与 Surge
 | 用 Surge Mac 接管流量或设置网站出口 | [Surge Mac 网络与分流设置](/other/surge-routing) |
 | 区分 Helper 端口并接入局域网设备 | [Helper 本地端口与局域网接入](/other/helper-mapping) |
 | 在 Linux 或容器内运行 Helper | [Helper Linux 与运行诊断](/other/helper-linux) |
+| 在 iPhone / iPad 导入订阅 | [Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x) |
+| 管理 Helper 的固定端口或查看订单 | [固定端口](/other/helper-mapping#fixed-ports) · [商店与已购](/other/surge#store) |
 
 [查看全部客户端教程](/clients/)

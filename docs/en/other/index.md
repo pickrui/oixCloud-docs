@@ -1,11 +1,11 @@
 ---
 pageClass: guide-index
-description: OpenWrt and Merlin routers, plus oixCloud Helper and Surge.
+description: Routers, oixCloud Helper, Surge and third-party apps for iPhone and iPad.
 ---
 
 # Other clients
 
-OpenWrt and Merlin routers, plus oixCloud Helper and Surge.
+Routers, oixCloud Helper, Surge and third-party apps for iPhone and iPad.
 
 | I want to… | Guide |
 | --- | --- |
@@ -27,5 +27,7 @@ OpenWrt and Merlin routers, plus oixCloud Helper and Surge.
 | Capture traffic or choose a website’s outbound on Surge Mac | [Surge Mac networking and routing](/en/other/surge-routing) |
 | Understand Helper ports and connect LAN devices | [Helper local ports and LAN access](/en/other/helper-mapping) |
 | Run Helper on Linux or in a container | [Helper on Linux and runtime diagnostics](/en/other/helper-linux) |
+| Import on iPhone or iPad | [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x) |
+| Manage Helper ports or orders | [Fixed ports](/en/other/helper-mapping#fixed-ports) · [Store and purchases](/en/other/surge#store) |
 
 [Browse all client guides](/en/clients/)

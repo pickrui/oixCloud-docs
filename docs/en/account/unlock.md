@@ -70,7 +70,7 @@ With IPv4 Only enabled, the WARP row's egress preference is replaced by an **IPv
 
 If you changed IPv4 Only on another page, refresh the open WARP page before checking its state. Bulk changes to the WARP egress preference also skip nodes with IPv4 Only enabled.
 
-## Find and update multiple nodes {#bulk-settings}
+## Node search and bulk settings {#bulk-settings}
 
 Traffic route categories show their lists without pagination. HTTP/3, WARP and IPv4 Only offer node search, status filters and bulk settings. Streaming regions are set per node and service. You can also filter nodes and restore their defaults in bulk. Internal and external relay [bulk deletion](/en/account/relay#bulk-delete) has its own scope.
 

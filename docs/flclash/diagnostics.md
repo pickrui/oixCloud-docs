@@ -53,6 +53,23 @@ description: "网络自检与连接记录的操作步骤、适用范围与常见
 
 发送摘要、日志或诊断报告前，遮住账户资料、订阅地址和令牌。通过[服务单](/help/support)提供版本、时间、网络类型和复现步骤
 
+可收藏常用筛选、反选结果或关注应用。按目标和原因检查近期失败项，展开日志中折叠的相同警告。要验证另一条路线，可以从[连接详情临时分流](/flclash/routing-tools#temporary)。比较解析器请用 [DNS 诊断](/flclash/dns#diagnose)
+
+## 查看本机流量和保存历史 {#usage}
+
+1. 连接后进「工具 → 流量统计」，按应用、域名、节点、策略组或网络查看用量。「网络」指当时的联网环境。统计包含直连与代理流量，不能直接与[套餐计费](/account/traffic)对账
+2. v0.9.5 正式版在「显示 → 流量历史」开启「保存流量总量」，默认关闭。只在本机保存上下行总量，按小时保留 7 天、按日 90 天、按月 12 个月，日和月按 UTC 统计
+3. **关闭保存并确认会删除已有历史**。「清除数据」清理历史，当前计数仍保留。要暂停记录并保留历史，先看[测试版的独立开关](/flclash/beta#trust)
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-usage-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="区分当前流量和本地历史总量">
+    <img src="/illustrations/flclash-usage-zh.svg?v=20261223-3" alt="区分当前流量和本地历史总量" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>操作示意 · 虚构数据</figcaption>
+</figure>
+
+还可在仪表盘添加应用流量排行、节点质量或清零前流量卡片，快速查看摘要
+
 ## 按结果进入修复入口
 
 当前 Windows / macOS 版本可从自检结果复制本地代理地址，并按问题进入端口、DNS 或虚拟网卡设置，也提供手动配置系统代理的引导。先阅读该项检查的说明，完成一次修改后返回重新自检，再复测原应用
