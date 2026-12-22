@@ -10,7 +10,13 @@ description: "Apple TV 连接与同步的操作步骤、适用范围与常见问
 
 Apple TV 需要 tvOS 18.0 或更高版本，用于发布账户与配置的 iPhone / iPad 也需运行 iOS / iPadOS 18.0 或更高版本
 
-[软件中心](https://oixcloud.com/client#apple)的 App Store 与 TestFlight 入口暂不可用。iPhone / iPad 自签 IPA 不能装在 Apple TV 上。尚未安装电视版时，可在兼容的 tvOS 第三方 App 中[导入订阅](/start/quick-start#import-subscription)，并核对 [Fusion 节点的 DNS 设置](/account/subscriptions#fusion-dns)
+### 自签安装电视版 {#self-sign}
+
+1. 从[软件中心](https://oixcloud.com/client#apple)下载 Apple TV 专用的 `oixFlow-TV.ipa`，导入支持 tvOS 的签名工具。续签前保留原 App，沿用原签名团队、两个包名和应用组
+2. 选择自己的有效证书，保留 VPN 扩展。为主 App 和扩展分别选择匹配各自 Bundle ID 且支持 Packet Tunnel 的 tvOS 描述文件。**两者必须获准使用同一个 App Group（应用组）**
+3. 点「签名」，再安装到 Apple TV。已有旧版时覆盖安装，若提示先卸载，请暂停并核对签名设置。首次连接时允许添加 VPN 配置
+
+若签名不支持 iCloud，请使用下文的手动导入方式。没有合适的签名时，也可在兼容的 tvOS 第三方 App 中[导入订阅](/start/quick-start#import-subscription)，并核对 [Fusion 节点的 DNS 设置](/account/subscriptions#fusion-dns)
 
 下文适用于已安装 oixFlow 的 Apple TV。要同步托管账户，两端还需支持 iCloud 同步
 
@@ -43,7 +49,7 @@ Tailscale 账户授权是独立功能，不能用来登录 oixCloud 托管账户
 
 Apple TV 继续通过 iPhone / iPad 的「同步到 Apple TV」登录：手机或平板需要已登录并开启这个开关，电视收到登录状态后无需手机再次确认。团队选择和团队托管节点只保存在本机，请在[电视上单独选择或刷新团队](#team-plan)
 
-手机或平板用邮箱/密码、Google 或 Apple 登录时，电视使用这次登录后，会列在网站[已登录的客户端](/account/client-sign-in#signed-in-clients)对应记录下。点该记录的「下线」会让两端一起退出。使用手动 Access Token 时，在该 Token 下查看设备。要恢复，在手机或平板重新登录，再确认「同步到 Apple TV」仍开启
+手机或平板使用邮箱和密码、Google 或旧版的 Apple 登录时，电视使用这次登录后，会列在网站[已登录的客户端](/account/client-sign-in#signed-in-clients)对应记录下。点该记录的「下线」会让两端一起退出。使用手动 Access Token 时，在该 Token 下查看设备。要恢复，在手机或平板重新登录，再确认「同步到 Apple TV」仍开启
 
 ## 切换团队套餐 {#team-plan}
 

@@ -5,7 +5,6 @@
       "MITM 证书": "MITM Certificates",
       "iCloud 同步": "iCloud Sync",
       "oixFlow 已启动": "oixFlow Started",
-      "通过 Apple 登录": "Sign in with Apple",
       "或": "or",
       "上次同步": "Last Synced",
       "主机": "Host",
@@ -1488,7 +1487,7 @@
       [
         [
           "Enter email and password",
-          "You can also use Apple or Google sign-in when offered."
+          "If you already have an account, you can also sign in with Google."
         ],
         [
           "Select Sign In",

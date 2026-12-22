@@ -86,14 +86,13 @@ const sheetHead=(m,title,saveMark)=>T(m.x+24,m.y+42,'‹',26,'#8a5260')+T(m.x+m.
 function chips(x,y,names,selected=0,fl=false){const selectedSet=new Set(Array.isArray(selected)?selected:[selected]);return names.map((v,i)=>{const active=selectedSet.has(i);return R(x+i*123,y,113,36,active?(fl?'#f0d9df':'#dfebff'):'#f4f5f8',18,active?(fl?'#bd8d9b':'#8db7ff'):'#dbdce2')+T(x+i*123+56,y+24,v,15,active?(fl?'#794c59':'#0068d8'):'#646771',500,'middle')}).join('')}
 
 add('oixflow','login','登录账户','oixCloud → 登录',[
- ['填写邮箱和密码','也可按页面提供的入口使用 Apple 或 Google 登录'],['点登录','登录后即可获取托管节点，账户会收到新设备提醒'],['用令牌登录','已有 Access Token 时，从页面底部切换登录方式']
+ ['填写邮箱和密码','已有账户也可以使用 Google 登录'],['点登录','登录后即可获取托管节点，账户会收到新设备提醒'],['用令牌登录','已有 Access Token 时，从页面底部切换登录方式']
 ],()=>ios('oixCloud',{large:true,tab:'oixCloud'})
  +group(288,[{label:'reader@example.com',n:1},{label:'••••••••'},{label:'忘记密码？',blue:true}])
  +R(68,472,403,51,'#007aff',13)+T(270,505,'登录',18,'#fff',600,'middle')+badge(468,472,2)
  +L(68,556,244,556)+T(270,561,'或',15,'#82828a',400,'middle')+L(296,556,471,556)
- +R(68,586,403,51,'#fff',13,'#adb4bf')+T(270,619,'通过 Apple 登录',18,'#17191b',500,'middle')
- +R(68,648,403,51,'#fff',13,'#adb4bf')+T(270,681,'使用 Google 登录',18,'#17191b',500,'middle')
- +T(74,752,'创建账号',17,'#007aff',500)+T(455,752,'Access Token',17,'#007aff',500,'end')+badge(465,726,3))
+ +R(68,586,403,51,'#fff',13,'#adb4bf')+T(270,619,'使用 Google 登录',18,'#17191b',500,'middle')
+ +T(74,690,'创建账号',17,'#007aff',500)+T(455,690,'Access Token',17,'#007aff',500,'end')+badge(465,664,3))
 
 add('oixflow','connect','主页连接与节点选择','主页 → 当前节点卡片',[
  ['点电源按钮','已有节点时启动 VPN，首次使用允许系统添加 VPN 配置'],['点节点选择卡片','打开节点列表；预设指定出口时先调整网络预设'],['核对模式与新请求','状态、模式、兜底路由是不同设置；连接后验证实际出口']

@@ -49,6 +49,16 @@ After an Apple Account change or cloud deletion, review the recovery choices.
 First identify the device that retains complete data. Repeatedly deleting cloud data on every device is not a troubleshooting procedure.
 :::
 
+## Configuration History and encrypted backups {#configuration-history}
+
+On iPhone or iPad, open **Settings → Configuration History**. History covers routing rules, policy groups, network profiles and matching order. Keep separate copies of account details, nodes, node subscriptions, and the sources for modules and scripts. Record global DNS and other settings.
+
+- **Save** — Select **Save Current Version**. If the routing configuration matches the latest version, no new entry is created. The device keeps up to 30 days, 10 versions or 32 MB in total, whichever limit comes first.
+- **Export** — The file contains the current routing configuration only. It excludes the version list. Before updating or changing devices, open **Encrypted Backup**. Enter and confirm a password of at least 12 characters. Select **Export Backup** and save the `.oixbackup` file outside the app. Keep the password separately.
+- **Restore** — Select a version or open **Encrypted Backup**, enter the original password and select **Import Backup**. Review the differences, select **Restore** and confirm. **Current Version** means no restore is needed. With sync enabled, restored changes may reach other devices.
+
+Keep the old device intact until you confirm the restore on the new one. Before importing, check that the original nodes, subscriptions and rule sources are available. Recreating an item with the same name may give it a different ID. Changes to network profile DNS or health check URLs can also prevent import.
+
 ## Recently Deleted
 
 Nodes and subscriptions deleted locally remain recoverable for three days. This recovery list is device-local and does not sync. Restoring an item does not restore your former connection selection.

@@ -12,12 +12,19 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 
 ### 自签安装 IPA {#self-sign}
 
-1. 点「下载自签 IPA」，将 `oixFlow.ipa` 导入自签工具
-2. 选择自己的证书和支持 VPN 的描述文件。若修改了应用包名（Bundle ID），确保与描述文件匹配
-3. **保留 VPN 扩展**，为它选择与扩展包名匹配的描述文件，再依次点「签名」「安装」
-4. 若系统提示需要开发者模式，到「设置 → 隐私与安全性 → 开发者模式」开启，重启并确认。首次在 oixFlow 连接时，允许添加 VPN 配置
+从 1.0（37）起，oixFlow 已移除「通过 Apple 登录」。如果以前只用 Apple 登录，请先确认能用邮箱和密码或 Access Token 登录原账户，再升级
 
-自签后的 Apple 登录和 iCloud 同步取决于签名保留的权限。若没有合适的证书或描述文件，可在 Surge、Shadowrocket、Loon、Quantumult X 或 Stash 3.4 及以上版本中[导入订阅](/start/quick-start#import-subscription)。使用 Fusion 时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作
+**升级或续签时，请保留旧 App，先[备份分流配置](./sync#configuration-history)，另存订阅、节点和脚本源文件，并记录 DNS 与其他设置**。沿用原签名团队、主 App 和 VPN 扩展各自的包名（Bundle ID）及原有的 App Group，关闭随机修改包名和「移除扩展」选项。若工具要求先卸载，请暂停并核对签名设置
+
+1. 在软件中心选择 iPhone / iPad 版「下载自签 IPA」，打开自签工具，点「导入」并选中 `oixFlow.ipa`
+2. 选择自己的有效证书，**保留 VPN 扩展**。主 App 和扩展分别选用匹配各自包名、支持 Packet Tunnel 的描述文件。建议两者共用同一个 [App Group（应用组）](https://developer.apple.com/documentation/xcode/configuring-app-groups)，以便 VPN 扩展读取自动化脚本
+3. 点「签名」，完成后点「安装」。已有旧版时直接覆盖安装，看到第二个图标请先核对包名，保留原 App
+4. 如系统提示，打开「设置 → 隐私与安全性 → [开发者模式](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)」，重启后确认。打开 oixFlow，首次连接时允许添加 VPN 配置
+5. 退出并重新打开 oixFlow，核对节点、模块、脚本、DNS 各项设置和「配置历史」。如重启后才出现异常，请重启设备、解锁后再检查一次
+
+若出现首次引导或读不到旧配置，先别重置、卸载或用空配置覆盖备份。核对签名前后的团队、两个包名和应用组。更换这些标识可能导致旧数据无法访问。若提示本地数据打不开，先点「重试」。反馈时注明系统版本、构建号、自签工具，以及问题出现在覆盖安装、重开 App 还是设备重启后
+
+自签后能否使用 iCloud 同步取决于签名保留的权限。若没有合适的证书或描述文件，可在 Surge、Shadowrocket、Loon、Quantumult X 或 Stash 3.4 及以上版本中[导入订阅](/start/quick-start#import-subscription)。使用 Fusion 时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作
 
 ### App Store 与 TestFlight {#testflight}
 
@@ -35,14 +42,14 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 ## 登录托管账户
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-login-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="oixFlow · 登录账户">
-    <img src="/illustrations/oixflow-login-zh.svg?v=20261213-1" alt="oixFlow · 登录账户" width="1120" height="982" loading="lazy">
+  <a href="/illustrations/oixflow-login-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="oixFlow · 登录账户">
+    <img src="/illustrations/oixflow-login-zh.svg?v=20261223-1" alt="oixFlow · 登录账户" width="1120" height="982" loading="lazy">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
 
 1. 首次启动若看到引导页，按需设置「国家/地区分流」或选「禁用」。使用托管节点选「登录 oixCloud」，自有节点选「添加自己的服务器」。也可以「直接进入主页」，稍后打开「oixCloud」账户页
-2. 默认用邮箱和密码登录，也可从底部切换到 Access Token。已有账户可选[使用 Google 登录](/account/client-sign-in#google-client-login)。若提供[通过 Apple 登录](/account/client-sign-in#apple-client-login)，首次授权前先核对邮箱，以免进入其他账户。受邀成员先[选择团队套餐](#team-plan)。核对当前套餐，等待托管节点加载
+2. 默认用邮箱和密码登录，也可从底部切换到 Access Token。已有账户可选[使用 Google 登录](/account/client-sign-in#google-client-login)。受邀成员先[选择团队套餐](#team-plan)。核对当前套餐，等待托管节点加载
 3. 在主页点当前节点卡片，[选一个节点或策略组](/oixflow/policies#choose-outbound)，保持「规则」模式并点状态卡片的电源按钮；首次连接时，按系统提示允许添加 VPN 配置
 
 登录成功后即可获取托管节点，不需要批准设备；新设备第一次登录时账户会收到提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)。要用 Access Token 登录，先在网站 [新增 Access Token](/account/access-tokens#manual-token)，完整内容只显示一次

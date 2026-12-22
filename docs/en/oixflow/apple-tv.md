@@ -10,7 +10,13 @@ TV focuses on remote-friendly node selection and connections, not every iPhone/i
 
 Apple TV requires tvOS 18.0 or later, and the iPhone / iPad publishing the account and configuration must run iOS / iPadOS 18.0 or later.
 
-The [Software Center](https://oixcloud.com/client#apple) currently lists App Store and TestFlight downloads as unavailable. The iPhone/iPad IPA cannot be installed on Apple TV. If you do not have the TV app, you can [import a subscription](/en/start/quick-start#import-subscription) in a compatible third-party tvOS app and check [DNS for Fusion nodes](/en/account/subscriptions#fusion-dns).
+### Sign and install the TV app {#self-sign}
+
+1. Download `oixFlow-TV.ipa` for Apple TV from the [Software Center](https://oixcloud.com/client#apple) and import it into a tvOS signing tool. For renewals, keep the installed app and reuse the signing team, both Bundle IDs and the existing App Group.
+2. Choose your valid certificate and keep the VPN extension. Choose separate tvOS profiles that match the respective Bundle IDs and allow Packet Tunnel. **Both the app and its extension must be entitled to the same App Group.**
+3. Select **Sign**, then install on Apple TV. Install over the existing app. If prompted to uninstall, stop and check your signing settings. Allow the VPN configuration on first connection.
+
+If the signature lacks iCloud support, use manual import below. Without a suitable signature you can also [import a subscription](/en/start/quick-start#import-subscription) in a compatible third-party tvOS app and check [DNS for Fusion nodes](/en/account/subscriptions#fusion-dns).
 
 The steps below apply to an Apple TV with oixFlow installed. Managed account sync requires iCloud sync support on both devices.
 
@@ -45,7 +51,7 @@ Tailscale device authorization is separate and cannot sign into the managed oixC
 
 Apple TV still signs in through **Sync to Apple TV** on the iPhone or iPad. The phone or tablet must be signed in with that switch on. After sign-in syncs, no further confirmation is needed on the phone. The team selection and managed team nodes stay on each device. [Select or refresh the team on the TV](#team-plan).
 
-After the TV uses an email/password, Google or Apple sign-in synced from an iPhone or iPad, it appears under that device’s entry in [Signed-in clients](/en/account/client-sign-in#signed-in-clients). Signing out that entry on the website signs out both devices. If you used a manually created Access Token, look under that token instead. To restore access, sign in again on the phone or tablet and check that **Sync to Apple TV** is enabled.
+After the TV uses a sign-in synced from an iPhone or iPad (email and password, Google, or Apple on older builds), it appears under that device’s entry in [Signed-in clients](/en/account/client-sign-in#signed-in-clients). Signing out that entry on the website signs out both devices. If you used a manually created Access Token, look under that token instead. To restore access, sign in again on the phone or tablet and check that **Sync to Apple TV** is enabled.
 
 ## Switch team plans {#team-plan}
 

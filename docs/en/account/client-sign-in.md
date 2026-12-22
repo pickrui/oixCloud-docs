@@ -59,7 +59,9 @@ To sign out every device at once, [change your password](/en/account/security#ch
 
 ## Sign in to oixFlow with Apple {#apple-client-login}
 
-1. On iPhone or iPad, tap **Sign in with Apple** on the **oixCloud** sign-in page. A self-signed build without the required capability may not show this button. Use email and password or an Access Token instead.
+oixFlow removed this option in version 1.0 (37). If Apple was your only sign-in method, confirm access to the original account with email and password or an Access Token before updating or renewing your signature.
+
+1. On an older iPhone or iPad build that still offers this option, tap **Sign in with Apple** on the **oixCloud** sign-in page and check the authorization prompt.
 2. **To link an existing account for the first time, select Share My Email and check that the address matches your verified oixCloud email** before confirming. **Hide My Email** uses an Apple relay address. If no account matches, a new account may be created where registration is allowed. Your original plan does not transfer.
 3. Check the email and plan after sign-in. If the plan is missing, try your original sign-in method before buying anything. A previously linked Apple Account signs in to the account it is linked to.
 

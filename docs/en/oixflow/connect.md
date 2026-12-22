@@ -12,12 +12,19 @@ You need iOS or iPadOS 18.0 or later. Check the [Software Center](https://oixclo
 
 ### Sign and install the IPA {#self-sign}
 
-1. Select **Download IPA for self-signing** and import `oixFlow.ipa` into your signing tool.
-2. Choose your certificate and a provisioning profile with VPN support. If you change the app’s Bundle ID, make sure it matches the profile.
-3. **Keep the VPN extension** and choose a profile matching the extension’s own Bundle ID. Select **Sign**, then **Install**.
-4. If prompted, enable **Settings → Privacy & Security → Developer Mode**, restart and confirm. Allow oixFlow to add a VPN configuration on your first connection.
+oixFlow removed Sign in with Apple in version 1.0 (37). If you previously used only Apple, check that you can access the same account with email and password or an Access Token before updating.
 
-Sign in with Apple and iCloud sync depend on the capabilities retained when signing. Without a suitable certificate or profile, you can [import a subscription](/en/start/quick-start#import-subscription) in Surge, Shadowrocket, Loon, Quantumult X or Stash 3.4 or later. For Fusion, check [DNS for your app](/en/account/subscriptions#fusion-dns).
+**Before you update or renew a signature, keep the installed app and [back up your routing configuration](./sync#configuration-history).** Save subscription details, node files and script sources separately. Record DNS and other settings. Use the original signing team, the same Bundle IDs for the app and VPN extension, and the existing App Group. Turn off options that randomize IDs or remove extensions. If asked to uninstall, stop and check the signing settings.
+
+1. In the Software Center, select **Download IPA for self-signing** for iPhone / iPad. Select **Import** in your signing tool and choose `oixFlow.ipa`.
+2. Choose your valid certificate and **keep the VPN extension**. Give the app and the VPN extension separate provisioning profiles. Each profile must match the corresponding Bundle ID and allow Packet Tunnel. Use the same [App Group](https://developer.apple.com/documentation/xcode/configuring-app-groups) for both so that the VPN extension can read automation scripts.
+3. Select **Sign**, then **Install**. Install over the existing app. If you see a second icon, keep the original app and check the Bundle IDs.
+4. If prompted, enable **Settings → Privacy & Security → [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)**, restart and confirm. Open oixFlow and allow it to add a VPN configuration on first connection.
+5. Quit and reopen oixFlow. Check your nodes, modules, scripts, individual DNS settings and Configuration History. If the issue only occurs after a device restart, restart, unlock and check again.
+
+If onboarding returns or your data appears missing, avoid resetting the app, uninstalling it or replacing backups with empty settings. Check the team, both Bundle IDs and the App Group against the previous installation. Changes can prevent access to earlier data. If local storage fails to open, select **Retry**. When reporting a problem, include the OS version, build number, signing tool and whether it followed an update, app relaunch or device restart.
+
+iCloud sync depends on the capabilities retained when signing. Without a suitable certificate or profile, you can [import a subscription](/en/start/quick-start#import-subscription) in Surge, Shadowrocket, Loon, Quantumult X or Stash 3.4 or later. For Fusion, check [DNS for your app](/en/account/subscriptions#fusion-dns).
 
 ### App Store and TestFlight {#testflight}
 
@@ -35,14 +42,14 @@ The Software Center currently marks both options as unavailable. Use its links w
 ## Managed account
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-login-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="oixFlow · Sign in to your account">
-    <img src="/illustrations/oixflow-login-en.svg?v=20261213-1" alt="oixFlow · Sign in to your account" width="1120" height="1120" loading="lazy">
+  <a href="/illustrations/oixflow-login-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="oixFlow · Sign in to your account">
+    <img src="/illustrations/oixflow-login-en.svg?v=20261223-1" alt="oixFlow · Sign in to your account" width="1120" height="1120" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
 
 1. If the first-run guide appears, set **Country Routing** or choose **Disable**. Select **Sign In to oixCloud** for managed nodes or **Add Your Own Server** for your own nodes. You can also select **Continue to Home** and open the **oixCloud** account page later.
-2. Use email and password or switch to an Access Token at the bottom. Existing users can [sign in with Google](/en/account/client-sign-in#google-client-login). If [Sign in with Apple](/en/account/client-sign-in#apple-client-login) is available, check the email before first authorization to avoid signing in to a different account. Invited members should [select their team](#team-plan) first. Check the current plan and wait for managed nodes to load.
+2. Use email and password or switch to an Access Token at the bottom. Existing users can [sign in with Google](/en/account/client-sign-in#google-client-login). Invited members should [select their team](#team-plan) first. Check the current plan and wait for managed nodes to load.
 3. On Home, tap the current node card and [choose a node or policy group](/en/oixflow/policies#choose-outbound). Keep Rule mode selected and tap the power button in the status card. Allow the system to add a VPN configuration when prompted on your first connection.
 
 Once signed in, the app loads managed nodes without device approval. The first sign-in on a new device sends an alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval). To sign in with an Access Token, first [create one](/en/account/access-tokens#manual-token) on the website; its full value is shown only once.
