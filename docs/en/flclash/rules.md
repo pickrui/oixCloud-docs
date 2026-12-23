@@ -1,5 +1,5 @@
 ---
-description: "Overrides, groups and added rules \u2014 setup, practical steps and troubleshooting"
+description: "Route a site and compare profile rules, shared rules and override scripts."
 ---
 
 # Overrides, groups and added rules

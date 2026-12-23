@@ -1,5 +1,5 @@
 ---
-description: "System Proxy and TUN \u2014 setup, practical steps and troubleshooting"
+description: "Choose system proxy, TUN or VPN and check which apps and routes are captured."
 ---
 
 # System Proxy and TUN

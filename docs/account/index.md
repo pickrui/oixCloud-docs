@@ -22,6 +22,7 @@ description: 按当前任务查找套餐、流量、节点、订阅与账户安�
 | 自行领取奖励、生成链接送人或核对购买赠礼 | [奖励链接与购买赠礼](/account/rewards) |
 | 兑换、关联或延长 UHD 账户 | [UHD 权益](/account/uhd) |
 | 将邀请佣金转入余额或提取 USDT | [佣金转余额与提现](/account/commission) |
+| 邀请好友并核对返佣 | [推广、邀请与佣金计算](/account/referrals) |
 | 核对流量扣除、节点倍率和异常用量 | [流量与计费](/account/traffic) |
 | 高速流量用尽或限速后恢复连接 | [低速流量与限速排查](/account/low-speed) |
 | 理解积分、资源限制与恢复条件 | [公平使用](/account/fair-use) |
@@ -49,6 +50,7 @@ description: 按当前任务查找套餐、流量、节点、订阅与账户安�
 | 我想要 | 阅读教程 |
 | --- | --- |
 | 修改密码、管理 Passkey 或开启两步验证 | [账户与令牌安全](/account/security) |
+| 忘记密码或丢失验证器 | [找回账户与恢复登录](/account/recovery) |
 | 核对新设备提醒或让已登录的设备下线 | [客户端登录与设备下线](/account/client-sign-in) |
 | 创建、更新或停用令牌 | [Access Token 管理](/account/access-tokens) |
 | 永久删除账户 | [注销账户](/account/delete-account#delete-account) |

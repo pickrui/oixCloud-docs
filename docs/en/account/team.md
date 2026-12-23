@@ -120,13 +120,13 @@ Members already outside the limit can only move to a free seat. They cannot repl
 ## Check shared data usage and the activity log {#usage}
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-team-overview-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Review team seats and shared data">
-    <img src="/illustrations/account-team-overview-en.svg?v=20261213-2" alt="Review team seats and shared data" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-team-overview-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="Review team seats and shared data">
+    <img src="/illustrations/account-team-overview-en.svg?v=20261223-4" alt="Review team seats and shared data" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Interface illustration · Fictional data</figcaption>
 </figure>
 
-- **Owners:** Check **Team usage this period** and **Top 5 members this period**. The pool includes the owner's usage. Member totals are neither extra charges nor individual quotas. The owner receives alerts at 80%, 90% and 100%. Crossing several thresholds at once triggers only the highest alert.
+- **Owners:** Check team usage for this period. **Top 5 current members by usage** ranks active seats for this period. Member totals also include those who left. Owner usage is estimated by subtracting member usage from the shared total. Account deletions may inflate this estimate. A dash means no estimate is available. Member usage is counted once. Owners receive alerts at 80%, 90% and 100%. Crossing several thresholds at once triggers only the highest alert.
 - **Members:** When signed in with a team token, distinguish shared pool totals from your seat usage in supported clients. Resetting the token preserves seat usage. With a website account, check your own usage under **Team subscription**. Today, this month and the last 7 days use the date reports arrived (UTC+8). A dash means no record, not zero usage.
 - **Reconciling totals:** **Shared data · last 7 days** is a sampled trend, not a bill. Owners can select **Export filtered CSV** for all matching rows. Keep the file private: it includes member labels and usage in bytes. **Activity log** covers membership changes over the last 90 days.
 

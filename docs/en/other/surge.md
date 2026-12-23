@@ -4,6 +4,8 @@ description: Import AnyTLS Fusion directly in Surge Mac or use oixCloud Helper f
 
 # oixCloud Helper and Surge
 
+Related guides · [Surge for iPhone and iPad](/en/other/surge-ios) · [Third-party clients on Apple TV](/en/other/apple-tv)
+
 For AnyTLS Fusion, [import the subscription directly](#native-fusion). For dedicated lines such as managed IXP, install [oixCloud Helper](#downloads).
 
 ## Use AnyTLS Fusion directly in Surge Mac {#native-fusion}

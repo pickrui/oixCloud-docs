@@ -28,4 +28,6 @@ Some Fusion nodes require dedicated DNS. On the same tab, choose **Import** besi
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
+A successful refresh only confirms that nodes were fetched. If CONNECT fails but browsing works, try a different test target and check the method. If tests pass but browsing fails, check whether routing uses the chosen node and review the site error. If both fail, compare another node in the same subscription.
+
 [Check Fusion nodes and filters](/en/account/subscriptions#fusion-dns) · [Shadowrocket community guide](https://github.com/LOWERTOP/Shadowrocket/wiki/)

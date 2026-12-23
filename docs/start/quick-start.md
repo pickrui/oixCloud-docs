@@ -1,5 +1,5 @@
 ---
-description: "第一次使用的操作步骤、适用范围与常见问题"
+description: "按设备安装客户端，选择账户登录或导入订阅并验证首次连接"
 ---
 
 # 第一次使用
@@ -37,7 +37,7 @@ description: "第一次使用的操作步骤、适用范围与常见问题"
 
 ## 其他客户端导入订阅 {#import-subscription}
 
-按应用查看步骤　[Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x)
+按应用查看步骤　[Surge](/other/surge-ios) · [Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x)
 
 受邀成员请按[团队订阅导入步骤](/account/team#import)操作。下方步骤用于自己的套餐
 

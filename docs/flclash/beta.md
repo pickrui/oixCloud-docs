@@ -8,11 +8,17 @@ description: 切换更新通道，了解测试版的订阅信任、会话授权�
 
 1. 在每台设备上单独打开「关于 → 更新通道」。默认是「正式版」。切换前先[备份配置](/flclash/backup)，记录版本和当前选择
 2. 选择「测试版」会取消原通道尚未完成的下载并检查版本。核对版本号和说明后再确认安装。旧版 Mac 无法自动替换时请按[手动更新说明](/flclash/macos)操作
-3. 要返回正式版，选择「正式版」，按提示点「回退到正式版」并完成安装。只切换通道不会降级。重启后核对版本、配置和连接，部分测试版设置可能暂不可用
+3. 要回退，先切回「正式版」。切换通道不会降级。支持应用内替换的安装包按提示点「回退到正式版」。重启后核对版本、配置和连接，部分测试版设置可能暂不可用
+
+| 桌面端安装方式 | 切换版本时怎么做 |
+| --- | --- |
+| Windows 安装版、Linux AppImage | 使用原安装位置的程序，出现安装提示后核对目标版本再确认 |
+| Windows ZIP、Linux DEB / RPM | 备份后退出应用，下载目标版本的同架构包。便携版另解压到空目录，系统包用原包管理器安装指定版本 |
+| macOS | 0.9.5 构建 `2026122223` 使用 Ad-hoc 签名，和 0.9.6-pre.2 之间不能在应用内互换。下载对应版本的 DMG，按[手动安装步骤](/flclash/macos)操作，校验值必须取自目标版本 |
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-channel-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="切换更新通道后核对待安装的版本">
-    <img src="/illustrations/flclash-channel-zh.svg?v=20261223-3" alt="切换更新通道后核对待安装的版本" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-channel-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="切换更新通道后核对待安装的版本">
+    <img src="/illustrations/flclash-channel-zh.svg?v=20261223-4" alt="切换更新通道后核对待安装的版本" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>

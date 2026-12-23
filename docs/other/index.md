@@ -1,11 +1,11 @@
 ---
 pageClass: guide-index
-description: 路由器、oixCloud Helper、Surge 与 iPhone / iPad 第三方客户端
+description: 路由器、oixCloud Helper、Surge 与 iPhone、iPad 和 Apple TV 第三方客户端
 ---
 
 # 其他客户端
 
-路由器、oixCloud Helper、Surge 与 iPhone / iPad 第三方客户端
+路由器、oixCloud Helper、Surge 与 iPhone、iPad 和 Apple TV 第三方客户端
 
 | 我想要 | 阅读教程 |
 | --- | --- |
@@ -16,6 +16,7 @@ description: 路由器、oixCloud Helper、Surge 与 iPhone / iPad 第三方客�
 | 为 OpenClash 更换或更新 oix 内核 | [更换与更新 oix 内核](/other/openclash-core) |
 | 在 Merlin 上安装和连接 | [oixClash 安装与配置指南](/other/oixclash-merlin) |
 | 在 oixClash 设置 TUN、访客网、DNS 或 WebRTC 防泄漏 | [oixClash 网络设置](/other/oixclash-network) |
+| 使用手动代理或调整常用端口 | [局域网代理与高级接管](/other/oixclash-lan) |
 | 在 OpenWrt 或梅林测速、检测流媒体 | [oixClash 网络工具](/other/oixclash#tools) |
 | 排查启动失败或内核文件损坏 | [oixClash 运行日志](/other/oixclash#runtime-logs) · [上传与修复内核](/other/oixclash#core-upload) |
 | 在 oixClash 合并订阅、添加本机规则 | [独立订阅](/other/oixclash-subscriptions) |
@@ -27,7 +28,8 @@ description: 路由器、oixCloud Helper、Surge 与 iPhone / iPad 第三方客�
 | 用 Surge Mac 接管流量或设置网站出口 | [Surge Mac 网络与分流设置](/other/surge-routing) |
 | 区分 Helper 端口并接入局域网设备 | [Helper 本地端口与局域网接入](/other/helper-mapping) |
 | 在 Linux 或容器内运行 Helper | [Helper Linux 与运行诊断](/other/helper-linux) |
-| 在 iPhone / iPad 导入订阅 | [Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x) |
+| 在 iPhone / iPad 导入订阅 | [Surge](/other/surge-ios) · [Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x) |
+| 在电视使用 Surge、Stash 或 Quantumult X | [Apple TV 第三方客户端](/other/apple-tv) |
 | 管理 Helper 的固定端口或查看订单 | [固定端口](/other/helper-mapping#fixed-ports) · [商店与已购](/other/surge#store) |
 
 [查看全部客户端教程](/clients/)

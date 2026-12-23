@@ -1,5 +1,5 @@
 ---
-description: "Tailscale、子网与出口节点的操作步骤、适用范围与常见问题"
+description: "授权 Tailscale 或 Headscale，使用子网路由和出口节点"
 ---
 
 # Tailscale、子网与出口节点

@@ -1,5 +1,5 @@
 ---
-description: "Policy groups and proxy chains \u2014 setup, practical steps and troubleshooting"
+description: "Choose exits, configure automatic selection and manage policy group members."
 ---
 
 # Policy groups and proxy chains
@@ -34,7 +34,9 @@ To use one particular member, choose that node under its subscription or folder 
 
 **Best Available** (called Auto Select in older versions) is the built-in automatic group. Your own groups appear as separate selectable outbounds. Empty or unusable groups require checking member sources, filters and test results.
 
-A personal group can include standalone nodes and nodes from third-party and managed subscriptions; follow [Create a mixed group](/en/oixflow/mixed-nodes#mixed-group). **All** in the subscription-grouped member picker selects current nodes, not future additions to that source. The built-in Best Available group's **Include All Proxies** is a separate setting; when enabled, third-party nodes can participate too.
+In a personal group, **All** selects current members only. New nodes do not join automatically. See [mixed groups](/en/oixflow/mixed-nodes#mixed-group).
+
+In **Proxies → Policies → Best Available**, check **Include All Subscription Proxies**. By default, subscription proxies, including third-party ones, participate except for excluded members and DIRECT entries. Select standalone nodes manually. For managed nodes only, turn this off and select just the managed members you want.
 
 ## Choose a group outbound by network {#network-conditions}
 

@@ -1,6 +1,6 @@
 ---
 pageClass: node-guide
-description: "Nodes and connection options \u2014 setup, practical steps and troubleshooting"
+description: "Compare line types, plan eligibility and Fusion availability across clients."
 ---
 
 # Nodes and connection options

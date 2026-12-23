@@ -115,11 +115,13 @@ From v0.0.52 with a matching core, [filter or merge subscriptions](/en/other/oix
 2. Wait for the log to report a successful start. The first run also downloads GeoIP data and takes a moment.
 3. **运行状态** (Status) shows the core as running with its version. This confirms startup; verify a LAN connection in the next section.
 
-By default, oixClash captures main-LAN DNS and eligible TCP according to device and port settings. From 0.0.14, **高级设置 → 仅代理常用端口** (Advanced settings → Common ports only) is enabled by default: common web/mail destination ports are captured and other ports go direct. An existing disabled setting is preserved.
+By default, oixClash captures main-LAN DNS and eligible TCP according to device and port settings. From 0.0.14, **高级设置 → 仅代理常用端口** (Advanced settings → Common ports only) is enabled by default: common web/mail destination ports are captured and other real-address ports normally go direct. Fake-IP connections still reach the core. An existing disabled setting is preserved.
 
-For a game, call or other service using uncommon ports, disable **仅代理常用端口** if needed and save. TUN enables UDP automatically. In Standard mode, UDP requires **UDP 转发** (UDP forwarding); verify after the status reports it active. Without UDP forwarding, keep **屏蔽 QUIC** (Block QUIC) on for browser TCP fallback.
+For a game, call or other service using uncommon ports, disable **仅代理常用端口** if needed and save. TUN enables UDP automatically. In Standard mode, UDP requires **UDP 转发** (UDP forwarding); check whether UDP is captured, restricted or not captured before testing. Without UDP forwarding, keep **屏蔽 QUIC** (Block QUIC) on. Only apps with fallback support may retry over TCP.
 
 Port filtering cannot identify every BT/P2P transfer; downloads on common ports can still use the proxy. Device bypass, DNS capture and QUIC blocking retain their own settings, so the UDP switch alone does not establish capture. QUIC blocking does not affect private networks such as the LAN or a VPN.
+
+For manual proxy settings, check [how Merlin LAN authentication affects SOCKS5 UDP](/en/other/oixclash-lan#merlin) first.
 
 ### Small-memory routers {#low-memory}
 
@@ -224,6 +226,6 @@ Refresh the page and check both versions, the selected plan and enabled state. A
 | UDP forwarding fails in Standard mode | Click **自检** (Self-check) and look at the TPROXY and policy routing items; firmware without support only loses UDP, TCP stays proxied |
 | Conflict with fancyss or MerlinClash | Turn off the other proxy plugin; only one can run |
 | The router runs but a device still misbehaves | Check the device's gateway, DNS and IPv6, then the dashboard's connection list |
-| The same node is slower through the router than on a phone or computer | • **Check the core architecture**: Click **自检** (Self-check) and check the core—64-bit hnd models should show **使用 arm64 内核** (using the arm64 core); to switch from armv7, install the HND 64-bit package offline. 32-bit models are limited by the CPU.<br>• **Check port filtering**: Speed tests on uncommon ports go direct, so turn off **仅代理常用端口** (Common ports only) temporarily before comparing |
+| The same node is slower through the router than on a phone or computer | • **Check the core architecture**: Click **自检** (Self-check) and check the core—64-bit hnd models should show **使用 arm64 内核** (using the arm64 core); to switch from armv7, install the HND 64-bit package offline. 32-bit models are limited by the CPU.<br>• **Check port filtering**: Speed tests on uncommon real-address ports may go direct, so turn off **仅代理常用端口** (Common ports only) temporarily before comparing |
 
 Before contacting support, open **诊断、备份与更新 → 运行诊断** (Diagnostics, backups and updates → Run diagnostics), then select **下载脱敏报告** (Download redacted report). Review it for personal information before sharing.

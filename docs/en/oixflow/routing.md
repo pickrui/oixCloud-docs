@@ -1,5 +1,5 @@
 ---
-description: "Routing rules and priority \u2014 setup, practical steps and troubleshooting"
+description: "Route sites directly or through a proxy and adjust rule sources and matching order."
 ---
 
 # Routing rules and priority

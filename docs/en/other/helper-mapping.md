@@ -17,7 +17,7 @@ Complete [installation and sign-in](/en/other/surge) first. The default loopback
 | `7100` | Mixed proxy in menu-bar single-port mode |
 | Starting at `7200` | Per-node listeners in mapping mode |
 
-Right-click the oixCloud menu-bar icon and check ports under **Settings → Local port…**. After changing them, update the clients that use those ports, then choose **Client Setup → Apply in Surge**.
+Right-click the oixCloud menu-bar icon. **Settings → Local port…** changes only the mixed proxy port in single-port mode. Check the configuration service port in the URL copied from **Setup** and the actual multi-port assignments under **Nodes**. Update clients and reapply the configuration in Surge after changes.
 
 The default configuration service is `http://127.0.0.1:6172`:
 
@@ -37,6 +37,8 @@ Under **Setup** in the dashboard, choose the action you need:
 - Exporting enables start at login for non-Homebrew installations. Select **Export OpenSurge config**, then import the YAML file selected in Finder from **Sources** in OpenSurge.
 
 ## Access from trusted LAN devices
+
+**Enabling LAN access clears individual bind addresses for fixed listeners. Changing access or authentication restarts the menu-bar app.** Record bindings and check firewall limits first. After restart, recheck each listener and reapply the Surge configuration.
 
 1. Set a dedicated username and password under **Settings → LAN authentication…**.
 2. Enable **Allow LAN access** and permit the required trusted-LAN traffic through the system firewall.

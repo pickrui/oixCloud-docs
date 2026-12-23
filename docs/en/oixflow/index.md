@@ -12,6 +12,7 @@ Connection, routing, modules and sync for iPhone, iPad and Apple TV.
 | I want to… | Guide |
 | --- | --- |
 | Sign in and make a first connection | [Sign in and connect](/en/oixflow/connect) |
+| Restore Home cards or check usage by node | [Home layout and data usage](/en/oixflow/home) |
 | Add third-party nodes or subscriptions | [Add nodes and subscriptions](/en/oixflow/import-nodes#single-node) |
 | Use third-party and managed nodes together | [Website exceptions and mixed groups](/en/oixflow/mixed-nodes) |
 | Update third-party subscriptions or managed nodes | [Update each source separately](/en/oixflow/proxies#update-third-party) |
@@ -40,6 +41,7 @@ Connection, routing, modules and sync for iPhone, iPad and Apple TV.
 | Connect and sync Apple TV | [Apple TV setup and sync](/en/oixflow/apple-tv) |
 | Set up on-demand VPN and automation | [Automation and on-demand VPN](/en/oixflow/automation) |
 | Inspect requests, rules and connection errors | [Requests and diagnostics](/en/oixflow/diagnostics) |
+| Control a connection from a watch or widget | [Apple Watch, Control Center and widgets](/en/oixflow/controls) |
 | Control the client from a LAN browser | [Local Controller](/en/oixflow/local-control) |
 
 ::: info Platform scope

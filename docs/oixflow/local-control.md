@@ -12,8 +12,8 @@ description: "在同一局域网通过 HTTPS 查看 oixFlow 状态、切换节�
 | Apple TV | 设置 → 局域网控制台 |
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-local-control-zh.svg?v=20261123-1" target="_blank" rel="noopener" aria-label="oixFlow · 开启局域网控制并找到地址">
-    <img src="/illustrations/oixflow-local-control-zh.svg?v=20261123-1" alt="oixFlow · 开启局域网控制并找到地址" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-local-control-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="oixFlow · 开启局域网控制并找到地址">
+    <img src="/illustrations/oixflow-local-control-zh.svg?v=20261223-4" alt="oixFlow · 开启局域网控制并找到地址" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
@@ -24,7 +24,7 @@ description: "在同一局域网通过 HTTPS 查看 oixFlow 状态、切换节�
 
 1. 在 oixFlow 建立连接，进入「设置 → 局域网控制」，开启「允许局域网访问」
 2. 默认端口为 `9091`。如需更换，选择未占用的 `1024–65535` 端口，不能与 HTTP / SOCKS5 代理服务共用，点「应用」
-3. 确认状态为可用，复制页面列出的 HTTPS 局域网地址，在同一网络的另一台设备上打开
+3. 确认状态为「就绪」，复制页面列出的 HTTPS 局域网地址，在同一网络的另一台设备上打开
 4. 浏览器显示证书提示时，先核对其证书指纹与应用中的「证书指纹」一致，再继续；不一致就停止连接并核对地址
 5. 在应用中「复制访问密钥」，填入控制台连接。使用的是此设备的局域网密钥，不是账户 Access Token 或登录密码
 

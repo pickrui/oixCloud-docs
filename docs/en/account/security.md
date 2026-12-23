@@ -1,5 +1,5 @@
 ---
-description: "Accounts and access tokens \u2014 setup, practical steps and troubleshooting"
+description: "Manage passwords, passkeys and two-step verification and revoke exposed credentials."
 ---
 
 # Accounts and access tokens
@@ -28,9 +28,9 @@ Before changing your password, confirm you can update the affected devices:
 | Signed-in clients | Every device is signed out and must sign in again in its client |
 | Access Tokens | All deleted; devices and scripts using them need a newly created token |
 | Passkeys | Existing records are cleared, can no longer sign in and must be added again |
-| Old main subscription URL | Deleted; clients using it need the new subscription URL |
+| Main subscription URL | The old address, settings and filters are removed. Replace the URL and reapply filters on the new one. |
 
-1. Open [Account Settings → Password](https://oixcloud.com/user/edit#settings-password); the link opens the change form directly (from the page itself, select **Change** on the **Password** card). Enter the current password, new password and confirmation. If you have forgotten the current password, select **Forgot current password** under that field to reset it by email.
+1. Open [Account Settings → Password](https://oixcloud.com/user/edit#settings-password); the link opens the change form directly (from the page itself, select **Change** on the **Password** card). Enter the current password, new password and confirmation. If you have forgotten the current password, check the [effects of an email reset](/en/account/recovery#choose) before selecting **Forgot your current password?**.
 2. Confirm you can update the other devices, submit, and wait for success.
 3. Sign in to the website again if prompted and sign in again on the clients you still use. Create new Access Tokens where you need them, and update devices using the old main subscription URL.
 4. Add the Passkeys you still need again. With account sync enabled, check the resulting sign-in state on other devices and Apple TV.
@@ -71,7 +71,7 @@ Once enabled, password sign-in to the website also requires a six-digit code. Fo
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
-To disable it, select **Turn off** on the **Two-step verification** card, enter the current six-digit code and select **Continue**, then confirm with a passkey or your current sign-in password in the dialog. If verification fails, check device time and the selected account, then try a newly generated code. Follow the stated wait period after too many attempts. If you lost the authenticator and cannot verify, explain the situation in a [support ticket](/en/help/support) instead of repeatedly deleting sign-in credentials.
+To disable it, select **Turn off** on the **Two-step verification** card, enter the current six-digit code and select **Continue**, then confirm with a passkey or your current sign-in password in the dialog. If verification fails, check device time and the selected account, then try a newly generated code. Follow the stated wait period after too many attempts. If you lost the authenticator and cannot verify, check your mailbox access and review the effects of [recovery by email](/en/account/recovery#reset) first.
 
 ## Change your nickname {#nickname}
 

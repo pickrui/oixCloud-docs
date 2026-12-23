@@ -1,5 +1,5 @@
 ---
-description: "Nodes, groups and chains \u2014 setup, practical steps and troubleshooting"
+description: "Select group members, test latency and temporarily avoid a failing node."
 ---
 
 # Nodes, groups and chains

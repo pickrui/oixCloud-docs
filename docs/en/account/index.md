@@ -22,6 +22,7 @@ description: Find help with plans, traffic, nodes, subscriptions and account sec
 | Claim a reward, share a link or check purchase gifts | [Reward links and purchase gifts](/en/account/rewards) |
 | Redeem, link or extend a UHD account | [UHD benefits](/en/account/uhd) |
 | Move commission to balance or withdraw USDT | [Commission transfers and withdrawals](/en/account/commission) |
+| Invite friends and check commission | [Referrals and commission](/en/account/referrals) |
 | Check traffic charges, node multipliers and unexpected usage | [Traffic and billing](/en/account/traffic) |
 | Check a speed limit or restore high-speed access | [Low-speed traffic and speed limits](/en/account/low-speed) |
 | Understand points, resource limits and recovery | [Fair use](/en/account/fair-use) |
@@ -49,6 +50,7 @@ description: Find help with plans, traffic, nodes, subscriptions and account sec
 | I want to… | Guide |
 | --- | --- |
 | Change your password, manage passkeys or enable two-step verification | [Accounts and access tokens](/en/account/security) |
+| Reset a password or recover from a lost authenticator | [Account recovery](/en/account/recovery) |
 | Check a new-device alert or sign out a device | [Client sign-in and device sessions](/en/account/client-sign-in) |
 | Create, rotate or revoke a token | [Manage Access Tokens](/en/account/access-tokens) |
 | Permanently delete an account | [Delete your account](/en/account/delete-account#delete-account) |

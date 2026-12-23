@@ -1,5 +1,5 @@
 ---
-description: "Sign in and connect \u2014 setup, practical steps and troubleshooting"
+description: "Choose a FlClash for oixCloud package, sign in and connect with a personal or team plan."
 ---
 
 # Sign in and connect

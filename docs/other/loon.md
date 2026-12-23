@@ -20,4 +20,6 @@
 1. 复制「节点列表」地址，作为[订阅节点](https://nsloon.app/docs/Node/subscription/)添加到原配置的 `[Remote Proxy]`。让已有策略组引用该来源并更新节点。组内为空时先核对来源和节点筛选
 2. 使用需要对应 DNS 的 Fusion 节点时，在「Loon → DNS 插件」点「导入」，在 Loon 的插件列表确认 `oixCloud DNS` 已启用，再重新连接。订阅和插件地址都请保密
 
+Loon 3.5.2（996）起，订阅和节点都能[单独设置解析服务器](https://nsloon.app/docs/Node/subscription/)。若启用插件后仍失败，记录并检查订阅或节点上的 `server-dns`。用默认完整配置对照测试，确认后再调整自己的配置
+
 没有「导入」或出现格式提示时，先处理[订阅格式变更](/account/subscriptions#format-warning)。[Loon 导入说明](https://nsloon.app/docs/Scheme/)

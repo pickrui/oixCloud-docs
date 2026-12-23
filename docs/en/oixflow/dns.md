@@ -58,7 +58,7 @@ Encryption protects the connection to the resolver; it does not select a proxy o
 
 1. Open **Settings → DNS → Add DNS Rule**.
 2. Choose exact, suffix or wildcard matching and enter a domain, such as your own `corp.example.com`.
-3. Choose addresses, alias, split DNS or **Always Real IP**, and supply the actual reachable resolver or address.
+3. Choose addresses, alias, split DNS or **Return Real IP**, and supply the actual reachable resolver or address.
 4. Save and reorder. The first match from top to bottom wins. Make a new request and verify both the answer and the route to it.
 
 The illustrated `192.0.2.53` is a documentation address, not a usable resolver. Confirm access to the corporate network before assigning its DNS. A correct answer does not establish a route to that address.

@@ -1,5 +1,5 @@
 ---
-description: "Plans, renewals and switching \u2014 setup, practical steps and troubleshooting"
+description: "Choose a plan and billing period and check purchase, renewal and switching requirements."
 ---
 
 # Plans, renewals and switching

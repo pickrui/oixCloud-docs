@@ -375,7 +375,7 @@
       "示例浏览器": "Example Browser",
       "设置  ›  白名单模式": "Settings  ›  Whitelist mode",
       "香港 · 示例 A  →  日本 · 示例 B": "HK · Example A  →  JP · Example B",
-      "常规": "Basic configuration",
+      "常规": "General",
       "端口": "Port",
       "混合端口  7890": "Mixed port  7890",
       "局域网代理": "Allow LAN",
@@ -476,7 +476,8 @@
       "包含 oixCloud 账号": "Include oixCloud account",
       "备份口令": "Backup passphrase",
       "本地备份": "Local backup",
-      "确认密码": "Confirm Password"
+      "确认密码": "Confirm Password",
+      "入站": "Inbound"
     },
     "helper": {
       "●   Finder   文件   编辑   显示   前往   窗口": "●   Finder   File   Edit   View   Go   Window",
@@ -685,7 +686,8 @@
       "展开覆写模块": "Expand override modules",
       "收起覆写模块": "Collapse modules",
       "导出已保存的覆写": "Export saved overrides",
-      "导入覆写文件": "Import override file"
+      "导入覆写文件": "Import override file",
+      "高级接管": "Advanced routing"
     },
     "apple-tv": {
       "设置": "Settings",
@@ -915,12 +917,7 @@
       "CPU 架构：ARMv8 Processor rev 4 (aarch64)  ·  编译版本：linux-arm64": "CPU: ARMv8 Processor rev 4 (aarch64) · Build: linux-arm64",
       "内核与版本更新": "Core and Plugin Updates",
       "OpenClash 插件": "OpenClash Plugin",
-      "当前版本：v0.46.066": "Current: v0.46.066",
-      "最新版本：v0.46.066（已是最新）": "Latest: v0.46.066 (Up to date)",
       "Meta / oix 内核": "Meta / oix Core",
-      "当前版本：alpha-oix-20261028": "Current: alpha-oix-20261028",
-      "更新 oix 内核": "Update oix Core",
-      "最新：alpha-oix-latest": "Latest: alpha-oix-latest",
       "目标路径：/etc/openclash/core/clash_meta (权限 4755)": "Target: /etc/openclash/core/clash_meta (chmod 4755)",
       "节点筛选": "Node Filter",
       "更新配置": "Update Config",
@@ -971,7 +968,6 @@
       "浏览器 / 办公 / 游戏": "Browser / Work / Games",
       "客户端接管方式": "Traffic Capture Mode",
       "系统代理 (HTTP/SOCKS5)": "System proxy (HTTP/SOCKS5)",
-      "TUN 虚拟网卡 (全局接管)": "TUN virtual interface (all apps)",
       "VPN 配置 (iOS / 移动端)": "VPN profile (iOS / mobile)",
       "将本机请求捕获并送入客户端核心路由引擎": "Captures device traffic and forwards to the client routing engine.",
       "2. 分流规则匹配": "2. Routing Rule Matching",
@@ -1016,7 +1012,8 @@
       "检查活动请求与工作节点": "Review active requests and working nodes",
       "描述文件": "Provisioning profiles",
       "主 App": "Main app",
-      "VPN 扩展": "VPN extension"
+      "VPN 扩展": "VPN extension",
+      "TUN 虚拟网卡 (可排除)": "TUN (exclusions apply)"
     },
     "metacubexd": {
       "代理": "Proxies",
@@ -1041,9 +1038,9 @@
       "可用席位": "Available seats",
       "本期团队用量": "Team usage this period",
       "近 7 天共享池用量": "Shared data · last 7 days",
-      "本期成员用量前 5 名": "Top 5 members this period",
       "设计": "Design",
-      "运营": "Operations"
+      "运营": "Operations",
+      "在席成员本期用量前 5 名": "Top 5 current members by usage"
     },
     "account-team-invite": {
       "团队管理 · 星河": "Team · Galaxy",
@@ -1581,6 +1578,58 @@
       "默认": "Default",
       "目标": "Target",
       "添加条件": "Add Condition"
+    },
+    "oixflow-local-control": {
+      "就绪": "Ready"
+    },
+    "openclash-version": {
+      "下载地址": "Download source",
+      "内核": "Core",
+      "alpha-oix-示例": "alpha-oix-example"
+    },
+    "account-recovery": {
+      "找回密码": "Recover Password",
+      "邮箱": "Email",
+      "发送重置邮件": "Send reset email",
+      "返回登录": "Back to sign in"
+    },
+    "account-referrals": {
+      "推介计划": "Referral Program",
+      "推广链接": "Referral link",
+      "专属邀请码": "Your invite code",
+      "生成邀请码": "Generate invite code",
+      "邀请记录": "Signups",
+      "返佣有效至": "Commission valid until"
+    },
+    "oixflow-home": {
+      "首页布局": "Home Layout",
+      "‹ 主页": "‹ Home",
+      "精简首页": "Compact Home",
+      "当前网络": "Current Network",
+      "流量统计": "Data Usage",
+      "概览卡片": "Overview Cards",
+      "查询出口 IP": "Check Exit IP"
+    },
+    "oixflow-controls": {
+      "oixFlow 开关": "Toggle oixFlow",
+      "切换模式": "Switch Mode",
+      "直连模式": "Direct Mode"
+    },
+    "oixclash-openwrt-lan": {
+      "仅代理常用端口": "Common ports only",
+      "屏蔽 QUIC": "Block QUIC",
+      "局域网代理": "LAN proxy",
+      "保存并应用": "Save & apply",
+      "代理用户名": "Proxy username",
+      "代理密码": "Proxy password"
+    },
+    "start-tv-clients": {
+      "更多 → Surge tvOS": "More → Surge tvOS",
+      "iCloud 同步": "iCloud sync",
+      "共享云端配置": "Share cloud profile",
+      "检查外部资源": "Check external resources",
+      "选择配置": "Select the profile",
+      "核对策略组": "Check policy groups"
     }
   },
   "scenes": {
@@ -1597,8 +1646,8 @@
           "Usage includes the owner. This is not a per-member limit."
         ],
         [
-          "Compare time periods",
-          "The trend shows samples. The ranking covers this period."
+          "Check membership",
+          "Only current members rank. Totals include former members."
         ]
       ]
     ],
@@ -2576,7 +2625,7 @@
     ],
     "flclash-lan": [
       "Find LAN proxy and port settings",
-      "Tools → Basic configuration",
+      "Tools → General → Inbound",
       [
         [
           "Check the port first",
@@ -2781,8 +2830,8 @@
           "Check the target architecture at the top of the page, such as linux-arm64 or linux-amd64-v1."
         ],
         [
-          "Update or replace the core",
-          "Click the version link in the Meta / oix core row to fetch the latest core package."
+          "Select the core version",
+          "Sign in, click the version link in the Core column and check the log."
         ],
         [
           "Check the installed result",
@@ -2813,16 +2862,16 @@
       "Linux terminal → Docker Compose → Status check",
       [
         [
-          "Verify configuration first",
-          "Run syntax check to ensure permissions (UID 10001) and formatting are valid before starting."
+          "Check the configuration",
+          "Verify syntax and read access before starting."
         ],
         [
-          "Check the mapped ports",
-          "Run docker compose up -d and verify mapped ports and container status."
+          "Check published ports",
+          "Run docker compose ps and compare the mapped ranges."
         ],
         [
           "Check the last refresh",
-          "Use the container command to check node and mapping counts, then test a node."
+          "Check the result, time and counts. Test a node."
         ]
       ]
     ],
@@ -4070,7 +4119,7 @@
     ],
     "oixclash-openwrt-tun": [
       "Configure dual stack and guest interfaces on OpenWrt",
-      "Services → oixClash → Devices → Interception",
+      "Services → oixClash → Advanced routing → Interception",
       [
         [
           "Select dual stack",
@@ -4459,8 +4508,8 @@
           "Switching checks for updates. Review before installing."
         ],
         [
-          "To roll back",
-          "Select Stable and confirm installation when prompted."
+          "Check rollback support",
+          "Only supported packages can roll back in the app."
         ]
       ]
     ],
@@ -4821,6 +4870,132 @@
         [
           "Choose the target",
           "Save, select this group on Home and test on both networks."
+        ]
+      ]
+    ],
+    "account-recovery": [
+      "Request a password reset link",
+      "Website sign-in → Forgot password",
+      [
+        [
+          "Check the account",
+          "Verify the email and plan. Keep an active session open."
+        ],
+        [
+          "Send the reset email",
+          "Verify if prompted. Check your inbox and spam."
+        ],
+        [
+          "Sign in after reset",
+          "Use the link within 30 minutes. Sign in and check your plan."
+        ]
+      ]
+    ],
+    "account-referrals": [
+      "Invite friends and check commission eligibility",
+      "Account → Referral Program",
+      [
+        [
+          "Copy the referral link",
+          "Use the same browser from opening the link to signup."
+        ],
+        [
+          "Invite code if required",
+          "A code only permits signup. Also send the referral link."
+        ],
+        [
+          "Check signups",
+          "Eligibility lasts two years from registration."
+        ]
+      ]
+    ],
+    "account-surge-ios": [
+      "Import a Surge profile on iPhone or iPad",
+      "User Center → Subscription URLs → Surge",
+      [
+        [
+          "Choose Surge",
+          "Open the subscription page on the mobile device."
+        ],
+        [
+          "Use a full profile",
+          "Save your original profile before importing or copying."
+        ],
+        [
+          "Keep your rules",
+          "For a node list, enable the DNS module if needed."
+        ]
+      ]
+    ],
+    "oixflow-home": [
+      "Show network and usage cards",
+      "Home → More → Home Layout",
+      [
+        [
+          "Turn off Compact Home",
+          "Reorder overview cards as needed."
+        ],
+        [
+          "Show Current Network",
+          "Return to Home and open Network Check."
+        ],
+        [
+          "Enable Data Usage",
+          "Tap the card to check local usage by node."
+        ]
+      ]
+    ],
+    "oixflow-controls": [
+      "Choose a Control Center button",
+      "Control Center → Add a Control → oixFlow",
+      [
+        [
+          "Connect or disconnect",
+          "Allow VPN access in the app first."
+        ],
+        [
+          "Switch Mode",
+          "Turn on for Global or off for Rule."
+        ],
+        [
+          "Direct Mode",
+          "Turning it off selects Rule even if Global was active before."
+        ]
+      ]
+    ],
+    "oixclash-openwrt-lan": [
+      "Set up a manual proxy on the primary LAN",
+      "Services → oixClash → Advanced routing",
+      [
+        [
+          "Expand Advanced routing",
+          "Check the QUIC and port options."
+        ],
+        [
+          "Enable LAN proxy",
+          "Set separate credentials. Disabling and saving clears them."
+        ],
+        [
+          "Save and test",
+          "Use the primary LAN IPv4 address and port 7890."
+        ]
+      ]
+    ],
+    "start-tv-clients": [
+      "Transfer a profile to Apple TV",
+      "iPhone / iPad → Apple TV",
+      [
+        [
+          "Surge tvOS 6",
+          "Redeploy from the phone after profile changes."
+        ],
+        [
+          "Stash",
+          "Use the same iCloud account and verify the profile name."
+        ],
+        [
+          "Quantumult X",
+          "Share the cloud profile. Check policies and resources on TV."
         ]
       ]
     ]

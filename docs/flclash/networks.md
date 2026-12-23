@@ -5,8 +5,8 @@ description: 局域网代理、本地认证、按 Wi-Fi 或 Android 网络条件
 # 局域网代理与网络排除
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-lan-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 找到局域网代理与端口">
-    <img src="/illustrations/flclash-lan-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 找到局域网代理与端口" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-lan-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 找到局域网代理与端口">
+    <img src="/illustrations/flclash-lan-zh.svg?v=20261223-4" alt="FlClash for oixCloud · 找到局域网代理与端口" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
@@ -14,7 +14,7 @@ description: 局域网代理、本地认证、按 Wi-Fi 或 Android 网络条件
 ## 让其他设备使用本机代理
 
 1. 保持 FlClash for oixCloud 已启动并有可用配置
-2. 在「工具 → 常规」开启「局域网代理」，到「端口」查看混合端口
+2. 在「工具 → 常规 → 入站」开启「局域网代理」，到「端口」查看混合端口
 3. 查看本机局域网 IP，在另一设备的代理设置中填写该 IP 与混合端口，选择客户端支持的 HTTP 或 SOCKS 协议
 4. 允许可信局域网范围内的防火墙访问，再用目标应用验证并查看连接记录
 
@@ -22,7 +22,7 @@ description: 局域网代理、本地认证、按 Wi-Fi 或 Android 网络条件
 
 ### 使用本地代理认证
 
-在「工具 → 常规」开启「本地代理认证」，再点「账户 / 密码」查看或修改凭据；另一设备的代理设置也要填写相同凭据。这是本地监听的认证，不是 oixCloud 登录密码
+在「工具 → 常规 → 入站」开启「本地代理认证」，再点「账户 / 密码」查看或修改凭据；另一设备的代理设置也要填写相同凭据。这是本地监听的认证，不是 oixCloud 登录密码
 
 启用认证后，客户端不会自动设置系统 HTTP 代理。需要手动代理的应用必须支持填写用户名与密码；本机是否需要 TUN 应按实际接管场景选择，见 [系统代理与虚拟网卡](/flclash/capture)
 
@@ -53,7 +53,7 @@ description: 局域网代理、本地认证、按 Wi-Fi 或 Android 网络条件
 
 ## 连接指定 Wi-Fi 时暂停
 
-入口：「工具 → 进阶配置 → 网络 → 暂停代理的 Wi-Fi」
+打开「工具 → 常规 → 启动与后台 → 按需运行」，选择「暂停代理的 Wi-Fi」。也可以在工具中搜索「按需运行」
 
 1. 添加准确的 Wi-Fi 名称，连接该网络时暂停代理
 2. Android / macOS 若无法识别名称，按界面的定位权限提示授权；无法读取 SSID 时不能依靠名称匹配
@@ -64,7 +64,7 @@ description: 局域网代理、本地认证、按 Wi-Fi 或 Android 网络条件
 
 ## Android：按 IP 或网关暂停代理
 
-当前「按 IP 或网关暂停代理」入口仅在 Android 显示，位于同一网络设置页。它可匹配 Wi-Fi / 以太网的 IPv4、网段或网关，最多 16 条，使用逗号分隔，例如：
+当前「按 IP 或网关暂停代理」入口仅在 Android 显示，位于同一「按需运行」页面。它可匹配 Wi-Fi / 以太网的 IPv4、网段或网关，最多 16 条，使用逗号分隔，例如：
 
 ```text
 192.168.1.0/24,gateway:192.168.1.1

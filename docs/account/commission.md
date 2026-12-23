@@ -6,6 +6,8 @@ description: 将邀请佣金转入账户余额，或按所选网络提取 USDT �
 
 打开[推介计划](https://oixcloud.com/user/invite)，点「提现或转入余额」，也可直接打开[申请提现](https://oixcloud.com/user/ticket/referral_program)。先看可用佣金，再填写要使用的**人民币金额**
 
+还没开始推广或对金额有疑问？先看[邀请好友、修改推广链接和核对返佣](/account/referrals)
+
 ## 转至账户余额 {#balance}
 
 **转入后只能用于账户消费，无法再提现**。最低转入 ¥0.01，免手续费。在「转至余额」点「确认转入」，核对金额并按提示用 Passkey 或当前密码验证。完成后核对账户余额与剩余佣金

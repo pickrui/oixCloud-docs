@@ -30,6 +30,10 @@
               "link": "/oixflow/connect"
             },
             {
+              "text": "首页布局与流量统计",
+              "link": "/oixflow/home"
+            },
+            {
               "text": "节点与订阅管理",
               "link": "/oixflow/proxies",
               "collapsed": true,
@@ -94,6 +98,10 @@
             {
               "text": "请求记录与诊断",
               "link": "/oixflow/diagnostics"
+            },
+            {
+              "text": "Apple Watch、控制中心与小组件",
+              "link": "/oixflow/controls"
             },
             {
               "text": "局域网控制",
@@ -230,6 +238,10 @@
               "link": "/other/oixclash-network"
             },
             {
+              "text": "局域网代理与高级接管",
+              "link": "/other/oixclash-lan"
+            },
+            {
               "text": "独立订阅合并与本机规则",
               "link": "/other/oixclash-subscriptions"
             },
@@ -279,8 +291,16 @@
           "link": "/other/stash"
         },
         {
+          "text": "Surge iPhone 与 iPad",
+          "link": "/other/surge-ios"
+        },
+        {
           "text": "Quantumult X",
           "link": "/other/quantumult-x"
+        },
+        {
+          "text": "Apple TV 第三方客户端",
+          "link": "/other/apple-tv"
         }
       ]
     },
@@ -343,6 +363,10 @@
         {
           "text": "佣金转余额与提现",
           "link": "/account/commission"
+        },
+        {
+          "text": "推广、邀请与佣金计算",
+          "link": "/account/referrals"
         },
         {
           "text": "流量与计费",
@@ -422,6 +446,10 @@
               "link": "/account/client-sign-in"
             },
             {
+              "text": "找回账户与恢复登录",
+              "link": "/account/recovery"
+            },
+            {
               "text": "创建、更新与停用 Access Token",
               "link": "/account/access-tokens"
             },
@@ -492,6 +520,10 @@
               "link": "/en/oixflow/connect"
             },
             {
+              "text": "Home layout and data usage",
+              "link": "/en/oixflow/home"
+            },
+            {
               "text": "Nodes and subscriptions",
               "link": "/en/oixflow/proxies",
               "collapsed": true,
@@ -556,6 +588,10 @@
             {
               "text": "Requests and diagnostics",
               "link": "/en/oixflow/diagnostics"
+            },
+            {
+              "text": "Apple Watch, Control Center and widgets",
+              "link": "/en/oixflow/controls"
             },
             {
               "text": "Local Controller",
@@ -692,6 +728,10 @@
               "link": "/en/other/oixclash-network"
             },
             {
+              "text": "LAN proxy and advanced routing",
+              "link": "/en/other/oixclash-lan"
+            },
+            {
               "text": "Independent subscriptions and rules",
               "link": "/en/other/oixclash-subscriptions"
             },
@@ -741,8 +781,16 @@
           "link": "/en/other/stash"
         },
         {
+          "text": "Surge for iPhone and iPad",
+          "link": "/en/other/surge-ios"
+        },
+        {
           "text": "Quantumult X",
           "link": "/en/other/quantumult-x"
+        },
+        {
+          "text": "Third-party apps on Apple TV",
+          "link": "/en/other/apple-tv"
         }
       ]
     },
@@ -805,6 +853,10 @@
         {
           "text": "Commission transfers and withdrawals",
           "link": "/en/account/commission"
+        },
+        {
+          "text": "Referrals and commission",
+          "link": "/en/account/referrals"
         },
         {
           "text": "Traffic and billing",
@@ -882,6 +934,10 @@
             {
               "text": "Sign in to a client and sign out devices",
               "link": "/en/account/client-sign-in"
+            },
+            {
+              "text": "Account recovery",
+              "link": "/en/account/recovery"
             },
             {
               "text": "Create, rotate and revoke Access Tokens",

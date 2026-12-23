@@ -4,6 +4,8 @@ description: 在 Surge Mac 直接导入 AnyTLS Fusion 订阅，或安装 oixClou
 
 # oixCloud Helper 与 Surge
 
+相关教程　[Surge iPhone / iPad](/other/surge-ios) · [第三方 Apple TV 配置](/other/apple-tv)
+
 使用 AnyTLS Fusion 时可[直接导入订阅](#native-fusion)。使用托管 IXP 等专用线路时，请安装 [oixCloud Helper](#downloads)
 
 ## 在 Surge Mac 直接使用 AnyTLS Fusion {#native-fusion}

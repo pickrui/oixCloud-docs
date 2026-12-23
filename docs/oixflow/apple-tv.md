@@ -1,8 +1,10 @@
 ---
-description: "Apple TV 连接与同步的操作步骤、适用范围与常见问题"
+description: "在 Apple TV 安装 oixFlow，选择本地配置或 iCloud 镜像并管理代理链"
 ---
 
 # Apple TV 连接与同步
+
+相关教程　[Surge iPhone / iPad](/other/surge-ios) · [第三方 Apple TV 配置](/other/apple-tv)
 
 电视端侧重遥控器操作、节点选择和连接，不提供 iPhone / iPad 的全部编辑功能
 

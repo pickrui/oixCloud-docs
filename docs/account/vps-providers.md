@@ -1,6 +1,6 @@
 # VPS 服务商 {#vps-providers}
 
-业界享有名誉的商家
+以下第三方服务商提供不同地区的云服务器或独立服务器。部分链接为推广链接，通过链接购买可能产生佣金。下单前请在服务商网站核对地区、带宽、计费和退款条件
 
 <div class="vps-providers">
 <div class="vps-provider-links">

@@ -1,5 +1,5 @@
 ---
-description: "网络自检与连接记录的操作步骤、适用范围与常见问题"
+description: "运行网络自检、核对请求并查看 FlClash for oixCloud 日志"
 ---
 
 # 网络自检与连接记录

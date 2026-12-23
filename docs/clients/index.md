@@ -10,8 +10,9 @@ description: 按设备与应用查找连接和设置教程
 | 设备 | 应用与教程 |
 | --- | --- |
 | <span class="platform gi-apple">iPhone / iPad</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow](/oixflow/) |
-| iPhone / iPad 第三方 App | [Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x) |
+| iPhone / iPad 第三方 App | [Surge](/other/surge-ios) · [Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x) |
 | <span class="platform gi-apple">Apple TV</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow：Apple TV 连接与同步](/oixflow/apple-tv) |
+| 在电视使用 Surge、Stash 或 Quantumult X | [Apple TV 第三方客户端](/other/apple-tv) |
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud](/flclash/) |
 | <span class="platform gi-openwrt">OpenWrt 路由器</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/other/oixclash-openwrt) |
 | <span class="platform gi-router">Merlin 路由器</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/other/oixclash-merlin) |

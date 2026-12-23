@@ -14,8 +14,8 @@ For Linux / NAS, use the public container image `ghcr.io/pickrui/oixcloud-extern
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-linux-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="oixCloud Helper · Run and diagnose Helper on Linux or Docker">
-    <img src="/illustrations/helper-linux-en.svg?v=20261223-2" alt="oixCloud Helper · Run and diagnose Helper on Linux or Docker" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/helper-linux-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="oixCloud Helper · Run and diagnose Helper on Linux or Docker">
+    <img src="/illustrations/helper-linux-en.svg?v=20261223-4" alt="oixCloud Helper · Run and diagnose Helper on Linux or Docker" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>
@@ -25,6 +25,8 @@ Follow the [public Docker guide](https://github.com/pickrui/oixcloud-external-pr
 ::: warning Restrict access before starting
 Compose publishes ports on all host interfaces by default. Configure `lanAuth`, restrict the firewall and check each fixed `listeners` address. For local use, bind the host side of `ports` to `127.0.0.1`. This leaves the container listening on `0.0.0.0:6172` by default.
 :::
+
+The official Compose example publishes TCP `6172`, TCP `7200–7399` and UDP `10000–10099`. Older mappings may fall outside those ranges. Match `ports` to the actual assignments, [check the persistent volume](/en/other/helper-linux#migration), recreate with `docker compose up -d` and verify with `docker compose ps`. Working old nodes do not confirm a successful refresh.
 
 For token access, [configure the team token](#team-plan) and run the commands in order. If you joined with a website account, run the first command in the Compose directory to pull the image, [set the membership record ID](#team-plan), then continue with configuration checks. For a personal plan, run the commands in order:
 
@@ -102,11 +104,11 @@ If a `/clash` subscription via a published Docker port or LAN returns nodes but 
 
 1. In [Subscription Management](https://oixcloud.com/user/sub_manage), edit the URL the container actually uses, or change the filter in macOS Helper using **that same URL**. For a manually created Access Token, check its [subscription binding](/en/account/subscriptions).
 2. After saving, run `docker compose exec helper oixcloud-external-proxy-program --action refresh` to request a refresh. `accepted` acknowledges the request. Wait for completion before fetching the local profile or node list again in downstream clients.
-3. Read `lastSuccessAt`, `nodeCount` and `mappingCount` with `--action status`, then connect through a retained node. Reading status shows the last result.
+3. Run `--action status`. Check for `nodeRefreshResult` of `ok` and a newer `lastSuccessAt`. Verify `nodeCount` and `mappingCount`, then connect through a retained node. Reading status shows the last result.
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-linux-refresh-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Check node and mapping status after requesting a refresh">
-    <img src="/illustrations/helper-linux-refresh-en.svg?v=20261223-3" alt="Check node and mapping status after requesting a refresh" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/helper-linux-refresh-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="Check node and mapping status after requesting a refresh">
+    <img src="/illustrations/helper-linux-refresh-en.svg?v=20261223-4" alt="Check node and mapping status after requesting a refresh" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>

@@ -1,5 +1,5 @@
 ---
-description: "iCloud sync and recovery \u2014 setup, practical steps and troubleshooting"
+description: "Choose iCloud categories, restore selected history items or export a full encrypted backup."
 ---
 
 # iCloud sync and recovery

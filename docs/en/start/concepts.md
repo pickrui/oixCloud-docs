@@ -1,5 +1,5 @@
 ---
-description: "Nodes, groups and routing \u2014 setup, practical steps and troubleshooting"
+description: "Trace traffic from capture to an exit node and distinguish account credentials from subscription links."
 ---
 
 # Nodes, groups and routing
@@ -7,8 +7,8 @@ description: "Nodes, groups and routing \u2014 setup, practical steps and troubl
 Separate three questions: does traffic reach the client, which route should it take, and which node serves that route?
 
 <figure class="guide-figure">
-  <a href="/illustrations/start-concepts-en.svg?v=20261103-1" target="_blank" rel="noopener" aria-label="oixCloud · Traffic capture, routing rules, and node selection model">
-    <img src="/illustrations/start-concepts-en.svg?v=20261103-1" alt="oixCloud · Traffic capture, routing rules, and node selection model" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/start-concepts-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="oixCloud · Traffic capture, routing rules, and node selection model">
+    <img src="/illustrations/start-concepts-en.svg?v=20261223-4" alt="oixCloud · Traffic capture, routing rules, and node selection model" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface architecture simulation based on the maintained version · Fictional data</figcaption>
 </figure>

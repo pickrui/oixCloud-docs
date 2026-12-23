@@ -6,6 +6,8 @@ description: Transfer referral commission to your account balance or withdraw US
 
 Open [Referral Program](https://oixcloud.com/user/invite) and select **Withdraw or transfer to balance**, or go directly to [Withdraw Commission](https://oixcloud.com/user/ticket/referral_program). Check your available commission and enter the **amount in CNY**.
 
+See [inviting friends, changing links and checking earnings](/en/account/referrals) before you start or if an amount looks wrong.
+
 ## Transfer to account balance {#balance}
 
 **Transferred funds can only be spent on the account and cannot be withdrawn.** The minimum is ¥0.01 and there is no fee. Under **Transfer to Balance**, select **Confirm Transfer**, check the amount and verify with a passkey or your current password. Check the updated balance and remaining commission.

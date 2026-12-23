@@ -1,5 +1,7 @@
 # Stash profile import and DNS overrides
 
+Related guides · [Surge for iPhone and iPad](/en/other/surge-ios) · [Third-party clients on Apple TV](/en/other/apple-tv)
+
 For a personal plan on iPhone or iPad, use Stash 3.4 or later for AnyTLS Fusion as recommended by the [oixCloud download center](https://oixcloud.com/client#apple). Team members should use a [team URL](/en/account/team#import).
 
 ## Download and select a full profile {#import}
@@ -19,6 +21,6 @@ For a personal plan on iPhone or iPad, use Stash 3.4 or later for AnyTLS Fusion 
 
 Reference **Node List** as a proxy provider in your profile and assign it to a group. With this setup, some Fusion nodes also need **DNS Override** from the same tab. Import it and enable `oixCloud DNS` for the active Stash profile. Keep both URLs private.
 
-If nodes appear but fail to connect, check for a [custom proxy-server resolver](https://stash.wiki/features/dns-server), such as `proxy-server-nameserver`. Record the original value. Disable that setting or switch to the default full profile, then refresh in Stash and reconnect. The default full profile includes the required DNS.
+If listed nodes fail to connect, check `hosts`, `proxy-server-nameserver-policy` and `proxy-server-nameserver` in [resolver order](https://stash.wiki/features/dns-server). Domain policies take priority. Removing only the last field while retaining the policy can prevent loading. Back up first. Refresh and reconnect with the default full profile for comparison before removing the two custom DNS fields together.
 
 [Stash setup guide](https://stash.wiki/en/get-started) · [Fusion nodes and filters](/en/account/subscriptions#fusion-dns)

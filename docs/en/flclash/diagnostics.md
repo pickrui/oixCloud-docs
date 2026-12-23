@@ -1,5 +1,5 @@
 ---
-description: "Network checks and connections \u2014 setup, practical steps and troubleshooting"
+description: "Run network checks, inspect requests and view logs in FlClash for oixCloud."
 ---
 
 # Network checks and connections

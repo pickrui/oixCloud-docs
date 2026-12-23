@@ -1,5 +1,7 @@
 # Stash 导入配置与 DNS 覆写
 
+相关教程　[Surge iPhone / iPad](/other/surge-ios) · [第三方 Apple TV 配置](/other/apple-tv)
+
 以下适用于 iPhone / iPad 上的个人套餐。使用 AnyTLS Fusion 时，请按 [oixCloud 软件中心](https://oixcloud.com/client#apple)的建议使用 Stash 3.4 或以上版本。团队成员请用[团队地址](/account/team#import)
 
 ## 下载并选中完整配置 {#import}
@@ -19,6 +21,6 @@
 
 「节点列表」需由自己的配置作为代理提供者引用，并分配到策略组。只导入列表时，部分 Fusion 节点还需在同一页签导入「DNS 覆写」，在 Stash 中为使用的配置启用 `oixCloud DNS`。不要分享这两条地址
 
-节点存在但连不上时，检查原配置是否设置了[独立节点 DNS](https://stash.wiki/features/dns-server)，例如 `proxy-server-nameserver`。先记录原值，关闭该项或改用默认完整配置，再在 Stash 内更新并重连。默认完整配置已含所需 DNS
+若节点存在但连不上，按[节点 DNS 查询顺序](https://stash.wiki/features/dns-server)检查 `hosts`、`proxy-server-nameserver-policy` 和 `proxy-server-nameserver`。域名策略优先于通用节点 DNS，保留策略时不能单独删除后者，否则配置会加载失败。先备份，换用默认完整配置更新并重连做对照，再决定是否成对移除自定义设置
 
 [Stash 配置下载说明](https://stash.wiki/get-started) · [Fusion 节点与筛选](/account/subscriptions#fusion-dns)

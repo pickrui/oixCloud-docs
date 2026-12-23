@@ -1,5 +1,5 @@
 ---
-description: "Network profiles and local access \u2014 setup, practical steps and troubleshooting"
+description: "Configure network presets, share a local proxy and check tunnel compatibility."
 ---
 
 # Network profiles and local access
@@ -79,6 +79,8 @@ For a lasting rule, first check that the source IP is stable. **Source IP rules 
 
 ## Advanced network controls
 
-IPv6, Enhanced Compatibility and Apple push capture solve different problems. Keep defaults unless needed and change one setting at a time. Read in-app explanations before changing options such as **Include All Networks** or on-demand connections.
+IPv6, Enhanced Compatibility Mode and Apple push capture solve different problems. Keep defaults unless needed and change one setting at a time. Read in-app explanations before changing options such as **Include All Networks** or on-demand connections.
+
+In **Settings → Advanced Settings → Tunnel**, **Include All Networks** and **Enhanced Compatibility Mode** are mutually exclusive. Including all networks may affect hotspot IPv4 connectivity and system updates. If either stops working after the change, record the previous setting, turn it off, reconnect and retry.
 
 To inspect this device and switch its node from a browser on the same network, use [Local Controller](/en/oixflow/local-control). Its HTTPS control port is separate from the HTTP/SOCKS5 proxy service.

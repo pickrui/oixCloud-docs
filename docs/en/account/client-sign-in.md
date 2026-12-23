@@ -11,7 +11,7 @@ Website account credentials appear in two sections of [Access Token Management](
 | Section | What it lists | Expiry |
 | --- | --- | --- |
 | Access Tokens | Tokens you create. Paste one into a client to sign in, or use it with third-party clients and scripts. Devices signed in with a token are listed under it | Follows the validity you chose |
-| Signed-in clients | Email/password, Google or Apple sign-ins. Each row represents one sign-in credential. Ending it signs out every device that uses it | No fixed expiry. Sign-ins unused for 60 days are removed automatically |
+| Signed-in clients | Email/password, Google or historical Apple sign-ins. Each row represents one sign-in credential. Ending it signs out every device that uses it | No fixed expiry. Sign-ins unused for 60 days are removed automatically |
 
 A successful background sync counts as use. If several devices share a sign-in, activity on any of them keeps that sign-in active. [Dedicated client subscriptions](/en/account/subscriptions#unlinked-clients) have a separate timer. After 60 consecutive days without a linked sign-in or valid Access Token, the subscription is collapsed. After 180 days, it is deleted along with its filters.
 
@@ -35,7 +35,7 @@ Once a client signs in, the device can load nodes immediately without website ap
 
 The **New device signed in** alert arrives by email and, if linked, Telegram. It names the client, device fingerprint and time. If you do not recognize the device, follow the link in the alert to open the matching entry.
 
-- For email/password, Google or Apple, select **Sign out** under **Signed-in clients**. Check which devices share the sign-in before confirming.
+- For email/password, Google or a previous Apple sign-in, select **Sign out** under **Signed-in clients**. Check which devices share the sign-in before confirming.
 - For an Access Token, delete the matching token under **Access Tokens**, or [regenerate it](/en/account/access-tokens#refresh-client-token) and update the devices and scripts you still use.
 
 If you suspect your account password was exposed, [change your password](/en/account/security#change-password). This signs out all clients and deletes all Access Tokens.
@@ -68,11 +68,7 @@ To sign out every device at once, [change your password](/en/account/security#ch
 
 ## Sign in with Apple on older oixFlow builds {#apple-client-login}
 
-oixFlow removed this option in version 1.0 (37). If Apple was your only sign-in method, confirm access to the original account with email and password or an Access Token before updating or renewing your signature.
-
-1. On an older iPhone or iPad build that still offers this option, tap **Sign in with Apple** on the **oixCloud** sign-in page and check the authorization prompt.
-2. **To link an existing account for the first time, select Share My Email and check that the address matches your verified oixCloud email** before confirming. **Hide My Email** uses an Apple relay address. If no account matches, a new account may be created where registration is allowed. Your original plan does not transfer.
-3. Check the email and plan after sign-in. If the plan is missing, try your original sign-in method before buying anything. A previously linked Apple Account signs in to the account it is linked to.
+oixFlow removed **Sign in with Apple** in 1.0 (37). Even if an older build shows the button, use another method for the same account. Keep a device signed in and [verify your original email and plan](/en/account/recovery#apple) before updating or renewing. Historical sign-in records still help identify and sign out devices.
 
 ## Sign in to a client with Google {#google-client-login}
 
@@ -81,7 +77,7 @@ oixFlow removed this option in version 1.0 (37). If Apple was your only sign-in 
 3. After verification, return to the client that started sign-in. On a phone, tap **Return to App** if offered. For a router, open the plugin at its LAN address, allow the pop-up and keep the original tab open. For macOS Helper, complete verification in a browser on the same Mac.
 4. Wait for account information and managed nodes before connecting. If the flow expires or return verification fails, start again from the client instead of reopening an old completion page.
 
-Both the client and website must support this flow. If the button is unavailable, use email/password or an Access Token. Never enter your Google password into the oixCloud password field. When you sign up with Google, the result page shows the initial password once and the site also tries to email it to you. To obtain an oixCloud password, check Gmail, including spam, for that email. If you cannot find it, reset the password: when signed in, open [Account Settings → Password](https://oixcloud.com/user/edit#settings-password) and select **Forgot current password** under **Current Password** in the form that opens; when signed out, select **Forgot password** on the [website sign-in page](https://oixcloud.com/auth/login). After a reset, all clients must sign in again, the main subscription URL changes, two-step verification is turned off and passkeys are removed.
+Both the website and client must support Google sign-in. Otherwise use email and password or an Access Token. Never enter your Google password in oixCloud. After Google registration, use **Set sign-in password** in the welcome email within 30 minutes. You can still sign in with Google after it expires. Check [initial setup and reset effects](/en/account/recovery#choose) before requesting a reset.
 
 ### Google sign-in troubleshooting {#google-troubleshooting}
 

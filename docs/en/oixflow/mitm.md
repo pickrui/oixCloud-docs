@@ -1,5 +1,5 @@
 ---
-description: "MITM certificates and HTTPS rewriting \u2014 setup, practical steps and troubleshooting"
+description: "Install and trust a MITM certificate, scope HTTPS rewrites and troubleshoot failed requests."
 ---
 
 # MITM certificates and HTTPS rewriting

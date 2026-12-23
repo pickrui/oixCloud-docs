@@ -31,18 +31,20 @@ OpenWrt 在「设备管理」勾选「IPv6 防绕过」，梅林在「高级设�
 
 TUN 需要可用的 `/dev/net/tun`、完整的 iproute2（OpenWrt 为 `ip-full`）、IPv4 转发、策略路由及相应防火墙组件。它会自动开启 UDP 转发，不要求标准模式的 TPROXY。双栈还需 IPv6 转发、默认路由、各受管接口的有效 IPv6 地址和 IPv6 防火墙及 NAT。插件不会自动安装这些依赖
 
-1. **OpenWrt** 打开「服务 → oixClash → 设备管理 → 接管方式」；**梅林** 展开「高级设置 → 接管方式」。选择双栈前，先把代理和直连列表里的设备 IPv4 地址改为 MAC 地址，关闭 IPv6 防绕过
+1. **OpenWrt** 打开「服务 → oixClash → 高级接管 → 接管方式」；**梅林** 展开「高级设置 → 接管方式」。选择双栈前，先把代理和直连列表里的设备 IPv4 地址改为 MAC 地址，关闭 IPv6 防绕过
 2. 只用主网就留空「访客网接口」。**只添加固件已允许上网、且已设置好隔离的网络**。填最多 3 个已启用、各有独立私网 IPv4 地址的网桥或 VLAN 设备名，空格分隔，如 OpenWrt 的 `br-guest br-iot` 或梅林的 `br1 br2`。不要填 Wi-Fi 名称、逻辑网络名、上行接口或桥成员
 3. 点「保存并应用」。OpenWrt 变更 TUN 或访客网时，确认试运行会启用服务；梅林需要同时打开「开启」。检查运行状态，再从主网和选中的访客网各测试一次，双栈还要单独测试 IPv6。确认访客仍无法访问受保护的内网资源
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixclash-openwrt-tun-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="在 OpenWrt 设置双栈和访客网接口">
-    <img src="/illustrations/oixclash-openwrt-tun-zh.svg?v=20261223-1" alt="在 OpenWrt 设置双栈和访客网接口" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/oixclash-openwrt-tun-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="在 OpenWrt 设置双栈和访客网接口">
+    <img src="/illustrations/oixclash-openwrt-tun-zh.svg?v=20261223-4" alt="在 OpenWrt 设置双栈和访客网接口" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
 
 访客网和主网共用设备策略。插件不创建访客网，也不接管路由器自身或未选网络。选中的流量由内核发出，原有的上网限制、家长控制和多 WAN 策略需要重新验证。梅林的常用端口、QUIC 和大陆 IP 直连设置仍生效
+
+两端都要核对[常用端口和 QUIC 设置](/other/oixclash-lan#ports)。当流量嗅探设为自动时，OpenWrt 在启动时检查内存与负载，资源紧张时可能关闭嗅探，影响域名分流
 
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-merlin-tun-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="在梅林设置双栈和访客网接口">

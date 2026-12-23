@@ -1,5 +1,5 @@
 ---
-description: "节点、策略组与分流的操作步骤、适用范围与常见问题"
+description: "分清流量接管、分流规则、策略组和节点，选择合适的登录凭据"
 ---
 
 # 节点、策略组与分流
@@ -7,8 +7,8 @@ description: "节点、策略组与分流的操作步骤、适用范围与常见
 先分清三个问题：流量有没有进入客户端、应该走哪条路线、路线最终使用哪个节点
 
 <figure class="guide-figure">
-  <a href="/illustrations/start-concepts-zh.svg?v=20261103-1" target="_blank" rel="noopener" aria-label="oixCloud · 流量接管、分流规则与节点调度模型">
-    <img src="/illustrations/start-concepts-zh.svg?v=20261103-1" alt="oixCloud · 流量接管、分流规则与节点调度模型" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/start-concepts-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="oixCloud · 流量接管、分流规则与节点调度模型">
+    <img src="/illustrations/start-concepts-zh.svg?v=20261223-4" alt="oixCloud · 流量接管、分流规则与节点调度模型" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的架构示意 · 虚构数据</figcaption>
 </figure>

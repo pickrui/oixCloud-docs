@@ -12,6 +12,7 @@ iPhone、iPad 与 Apple TV 的连接、分流、模块和同步教程
 | 我想要 | 阅读教程 |
 | --- | --- |
 | 登录账户并完成首次连接 | [登录与首次连接](/oixflow/connect) |
+| 恢复首页卡片、查看节点用量 | [首页布局与流量统计](/oixflow/home) |
 | 添加第三方节点或订阅 | [添加节点与订阅](/oixflow/import-nodes#single-node) |
 | 将第三方与托管节点一起使用 | [网站例外与混合策略组](/oixflow/mixed-nodes) |
 | 更新第三方订阅或托管节点 | [按来源分别更新](/oixflow/proxies#update-third-party) |
@@ -40,6 +41,7 @@ iPhone、iPad 与 Apple TV 的连接、分流、模块和同步教程
 | 连接和同步 Apple TV | [Apple TV 连接与同步](/oixflow/apple-tv) |
 | 设置按需连接与自动化脚本 | [自动化与按需连接](/oixflow/automation) |
 | 核对请求、规则和连接错误 | [请求记录与诊断](/oixflow/diagnostics) |
+| 从手表或小组件控制连接 | [Apple Watch、控制中心与小组件](/oixflow/controls) |
 | 从局域网浏览器控制客户端 | [局域网控制](/oixflow/local-control) |
 
 ::: info 平台范围

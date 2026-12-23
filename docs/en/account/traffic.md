@@ -1,5 +1,5 @@
 ---
-description: "Traffic and billing \u2014 setup, practical steps and troubleshooting"
+description: "Check uploads, downloads, node multipliers and plan usage."
 ---
 
 # Traffic and billing

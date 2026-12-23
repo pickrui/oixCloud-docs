@@ -1,5 +1,5 @@
 ---
-description: "Your first connection \u2014 setup, practical steps and troubleshooting"
+description: "Install a client, sign in or import a subscription and verify your first connection."
 ---
 
 # Your first connection
@@ -37,7 +37,7 @@ Use email and password, an Access Token or Google, depending on your client. Goo
 
 ## Import a subscription in another client {#import-subscription}
 
-iPhone and iPad guides · [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x)
+iPhone and iPad guides · [Surge](/en/other/surge-ios) · [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x)
 
 Invited members should [import the team subscription](/en/account/team#import). The steps below are for your own plan.
 

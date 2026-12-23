@@ -1,5 +1,5 @@
 ---
-description: "Tailscale、子网与出口节点的操作步骤、适用范围与常见问题"
+description: "连接 Tailscale 网络，检查子网路由和出口节点"
 ---
 
 # Tailscale、子网与出口节点

@@ -12,8 +12,8 @@ For iPhone/iPad and Apple TV versions offering this feature. It lets a device on
 | Apple TV | Settings → Local Control Panel |
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-local-control-en.svg?v=20261123-1" target="_blank" rel="noopener" aria-label="Enable LAN control and find its address">
-    <img src="/illustrations/oixflow-local-control-en.svg?v=20261123-1" alt="Enable LAN control and find its address" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-local-control-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="Enable LAN control and find its address">
+    <img src="/illustrations/oixflow-local-control-en.svg?v=20261223-4" alt="Enable LAN control and find its address" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>

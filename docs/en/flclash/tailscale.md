@@ -1,5 +1,5 @@
 ---
-description: "Tailscale, subnets and exit nodes \u2014 setup, practical steps and troubleshooting"
+description: "Connect to Tailscale and check subnet routes and exit nodes."
 ---
 
 # Tailscale, subnets and exit nodes

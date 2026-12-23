@@ -1,5 +1,5 @@
 ---
-description: "Sign in and connect \u2014 setup, practical steps and troubleshooting"
+description: "Install or renew a self-signed copy of oixFlow, preserve settings and verify the VPN."
 ---
 
 # Sign in and connect
@@ -26,6 +26,8 @@ Select your valid signing certificate in the signing tool and open the provision
 - **VPN extension** — Keep the extension and check its own profile and Bundle ID in the extension settings. Both profiles must allow Packet Tunnel under Network Extensions.
 
 If the tool also lists a widget or Apple Watch app, each one you keep needs its own Bundle ID and provisioning profile. Do not reuse the VPN profile or remove all extensions to skip these items.
+
+If you keep these components, see [Apple Watch and quick controls](/en/oixflow/controls) to check pairing and connection status.
 
 If you only see the full `application-identifier`, remove the [App ID prefix](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles) and the first dot. These are examples only. Use the values in your own profiles.
 
@@ -120,7 +122,7 @@ Open **Settings → Personalization → Theme**, choose **Origin** and set **App
 
 ## Sign out
 
-Confirm **Sign Out** under **oixCloud → Account Management** to clear the sign-in on this device. To revoke an email/password, Google or Apple sign-in on the server, use **Sign out** under [Signed-in clients](/en/account/client-sign-in#signed-in-clients). This also signs out devices using that credential, including a synced Apple TV. Manage a manually created token in the website’s **Access Tokens** list.
+Confirm **Sign Out** under **oixCloud → Account Management** to clear the sign-in on this device. To revoke an email/password, Google or historical Apple sign-in on the server, use **Sign out** under [Signed-in clients](/en/account/client-sign-in#signed-in-clients). This also signs out devices using that credential, including a synced Apple TV. Manage a manually created token in the website’s **Access Tokens** list.
 
 ## Google sign-in troubleshooting
 

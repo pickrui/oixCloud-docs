@@ -35,6 +35,8 @@ Usage refreshes automatically while the service runs. A dash indicates unavailab
 
 Minimum plugin versions are v0.0.52 for TUN, network tools and subscription merging, v0.0.56 for local overrides, v0.0.58 for remote HTTPS modules and v0.0.64 for LAN HTTP sources and bypass list subscriptions. Each feature also requires a compatible core.
 
+From v0.0.65, use [Advanced routing](/en/other/oixclash-lan) on OpenWrt to configure common ports, QUIC blocking and the LAN proxy. Upgrades retain saved choices.
+
 Update the plugin for interface changes or the core for network fixes. In account mode, update nodes to sync nodes, groups and rules. Refresh independent subscriptions separately or reimport local files. Save edits and back up first. Installation can briefly interrupt connections.
 
 - [OpenWrt: Maintenance](/en/other/oixclash-openwrt#update-openwrt)

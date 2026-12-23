@@ -5,8 +5,8 @@ description: Share a LAN proxy, configure local credentials and pause on Wi-Fi o
 # LAN proxy and network exclusions
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-lan-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Find LAN proxy and port settings">
-    <img src="/illustrations/flclash-lan-en.svg?v=20261213-1" alt="Find LAN proxy and port settings" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-lan-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="Find LAN proxy and port settings">
+    <img src="/illustrations/flclash-lan-en.svg?v=20261223-4" alt="Find LAN proxy and port settings" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>
@@ -14,7 +14,7 @@ description: Share a LAN proxy, configure local credentials and pause on Wi-Fi o
 ## Share a local proxy
 
 1. Keep FlClash for oixCloud running with a working profile.
-2. Enable **LAN Proxy** under **Tools → General**, then check the mixed port in **Port**.
+2. Enable **Allow LAN** under **Tools → General → Inbound**, then check the mixed port in **Port**.
 3. On the other device, enter this computer's LAN IP and mixed port, using HTTP or SOCKS as supported by that device's app.
 4. Allow the trusted LAN through the firewall, then test the target app and inspect connection records.
 
@@ -22,7 +22,7 @@ The other device cannot use `127.0.0.1` to refer to this computer. Sharing a lis
 
 ### Local proxy authentication
 
-Enable local proxy authentication under **Tools → General**, then open **Account / Password** to view or change the credentials. Enter the same credentials in the other device's proxy settings. These protect the local listener and are separate from your oixCloud account password.
+Enable local proxy authentication under **Tools → General → Inbound**, then open **Account / Password** to view or change the credentials. Enter the same credentials in the other device's proxy settings. These protect the local listener and are separate from your oixCloud account password.
 
 With authentication enabled, the client does not automatically set the system HTTP proxy. Apps using an explicit proxy must support a username and password. Whether this computer needs TUN depends on how traffic should be captured; see [System Proxy and TUN](/en/flclash/capture).
 
@@ -53,7 +53,7 @@ The `<local>` entry in the system proxy bypass list sends single-label names suc
 
 ## Pause on a named Wi-Fi network
 
-Open **Tools → Advanced Configuration → Network → Wi-Fi networks that pause the proxy**.
+Open **Tools → General → Startup and background → On demand** and choose the Wi-Fi pause list. You can also search Tools for **On demand**.
 
 1. Add the exact Wi-Fi name to pause proxying while connected to it.
 2. On Android/macOS, follow the location-permission prompt if the name cannot be read. SSID matching cannot work without an available network name.
@@ -64,7 +64,7 @@ Identical Wi-Fi names do not establish that two networks are the same trusted ne
 
 ## Android: pause by IP or gateway
 
-The current IP/gateway pause control is shown only on Android, on the same Network page. It accepts Wi-Fi/Ethernet IPv4 addresses, networks and gateway rules, with up to 16 comma-separated entries, for example:
+The current IP/gateway pause control is shown only on Android, on the same **On demand** page. It accepts Wi-Fi/Ethernet IPv4 addresses, networks and gateway rules, with up to 16 comma-separated entries, for example:
 
 ```text
 192.168.1.0/24,gateway:192.168.1.1

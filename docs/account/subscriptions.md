@@ -32,12 +32,12 @@ oixFlow、FlClash for oixCloud、集成账户入口的 OpenClash、Merlin 或 Op
 
 ### 第三方客户端的 Fusion DNS 设置 {#fusion-dns}
 
-iPhone / iPad 导入教程　[Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x)
+iPhone / iPad 导入教程　[Surge](/other/surge-ios) · [Shadowrocket](/other/shadowrocket) · [Loon](/other/loon) · [Stash](/other/stash) · [Quantumult X](/other/quantumult-x)
 
 请直接在 [Surge Mac](/other/surge#native-fusion) 或 iPhone、iPad、Apple TV 上的兼容 App 中更新订阅。用浏览器或订阅转换工具获取同一地址，可能缺少[兼容的 Fusion 节点](/account/nodes#fusion-access)。节点已经出现却连不上时，先核对导入方式：
 
 - **默认完整配置**：已包含所需的 DNS 设置，不用另外安装模块。若自行改过 Clash 模板或关闭了配置中的 DNS，先换回默认完整配置再更新
-- **Shadowrocket 通用订阅，或 Loon、Stash、Surge 节点列表**：在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中对应客户端，在「oix DNS 模块」一行点「导入」，或点「复制」后在 App 中添加。Loon 中这一行叫「DNS 插件」；Stash 的「DNS 覆写」在「Clash / Stash」页。若 Stash 已配置独立节点 DNS，请关闭该设置，或改用默认完整配置
+- **Shadowrocket 通用订阅，或 Loon、Stash、Surge 节点列表**：在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中对应客户端，在「oix DNS 模块」一行点「导入」，或点「复制」后在 App 中添加。Loon 中这一行叫「DNS 插件」；Stash 的「DNS 覆写」在「Clash / Stash」页。若 Stash 已配置独立节点 DNS，先[核对关联策略](/other/stash#dns)，或改用默认完整配置
 - **Quantumult X 节点列表**：不支持通过模块修改 DNS。要连接依赖这些 DNS 设置的 Fusion 节点，请改用完整配置
 
 oix DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示。模块地址和订阅地址一样属于你的账户，不要分享
@@ -147,7 +147,7 @@ oix DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示�
 
 ## 哪些设备会一起改变？
 
-筛选跟着**订阅地址**走。用邮箱/密码、Google 或 Apple 登录的同款官方客户端共用该客户端的绑定地址。手动创建的 Access Token 使用自己的绑定。两台设备只要使用同一条地址，修改筛选后都会在下次刷新时看到变化
+筛选跟着**订阅地址**走。用邮箱/密码、Google 或历史 Apple 登录的同款官方客户端共用该客户端的绑定地址。手动创建的 Access Token 使用自己的绑定。两台设备只要使用同一条地址，修改筛选后都会在下次刷新时看到变化
 
 - 已绑定个人订阅地址时，保存或恢复默认都会改动那条地址
 - 未绑定个人地址时，面板能识别的官方客户端首次保存会自动创建或复用客户端专用地址，主订阅的筛选保留

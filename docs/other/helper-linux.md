@@ -14,8 +14,8 @@ Linux / NAS 使用公开容器镜像 `ghcr.io/pickrui/oixcloud-external-proxy-pr
 
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-linux-zh.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="oixCloud Helper · Linux / Docker Helper 运行与状态检查">
-    <img src="/illustrations/helper-linux-zh.svg?v=20261223-2" alt="oixCloud Helper · Linux / Docker Helper 运行与状态检查" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/helper-linux-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="oixCloud Helper · Linux / Docker Helper 运行与状态检查">
+    <img src="/illustrations/helper-linux-zh.svg?v=20261223-4" alt="oixCloud Helper · Linux / Docker Helper 运行与状态检查" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
@@ -25,6 +25,8 @@ Linux / NAS 使用公开容器镜像 `ghcr.io/pickrui/oixcloud-external-proxy-pr
 ::: warning 启动前限制访问
 默认 Compose 向宿主机所有接口发布端口。先设置 `lanAuth` 并限制防火墙，逐项检查固定 `listeners`。仅本机使用时把 `ports` 的宿主机地址限制为 `127.0.0.1`。这不会改变容器内的默认监听地址 `0.0.0.0:6172`
 :::
+
+官方 Compose 示例发布 TCP `6172`、TCP `7200–7399` 和 UDP `10000–10099`。旧映射可能超出范围。对照实际端口修改 `ports`，先[核对持久卷](/other/helper-linux#migration)，再用 `docker compose up -d` 重建并检查 `docker compose ps`。能连旧节点不代表最近刷新成功
 
 免注册成员请先[配置团队 Token](#team-plan)，再按顺序执行下方命令。用网站账户加入团队时，先在 Compose 目录执行下方第一行拉取镜像，再[设置成员记录号](#team-plan)，最后从配置检查继续。使用个人套餐时依次执行：
 
@@ -102,11 +104,11 @@ Linux 服务的 `/manage` 可查看流量、连接和端口映射。默认仅接
 
 1. 在网站[订阅管理](https://oixcloud.com/user/sub_manage)编辑容器实际使用的订阅地址，或在使用**同一条地址**的 macOS Helper 调整筛选。手动 Access Token 可在网站的[订阅配置](/account/subscriptions)核对绑定
 2. 保存后可执行 `docker compose exec helper oixcloud-external-proxy-program --action refresh` 主动请求更新。`accepted` 只表示请求已受理，等待刷新完成后再让下游客户端重新获取本地配置或节点列表
-3. 用 `--action status` 查看 `lastSuccessAt`、`nodeCount` 和 `mappingCount`，再连接一个保留的节点。读取状态只显示上次结果
+3. 用 `--action status` 查看 `nodeRefreshResult` 是否为 `ok`、`lastSuccessAt` 是否更新，再核对 `nodeCount` 和 `mappingCount`，再连接一个保留的节点。读取状态只显示上次结果
 
 <figure class="guide-figure">
-  <a href="/illustrations/helper-linux-refresh-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="请求刷新后再次查询节点和映射状态">
-    <img src="/illustrations/helper-linux-refresh-zh.svg?v=20261223-3" alt="请求刷新后再次查询节点和映射状态" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/helper-linux-refresh-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="请求刷新后再次查询节点和映射状态">
+    <img src="/illustrations/helper-linux-refresh-zh.svg?v=20261223-4" alt="请求刷新后再次查询节点和映射状态" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>

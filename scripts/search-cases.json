@@ -1159,5 +1159,33 @@
     "targets": [
       "/other/surge-routing.html"
     ]
+  },
+  {
+    "terms": ["找回账户与恢复登录", "Account recovery"],
+    "targets": ["/account/recovery.html"]
+  },
+  {
+    "terms": ["推广、邀请与佣金计算", "Referrals and commission"],
+    "targets": ["/account/referrals.html"]
+  },
+  {
+    "terms": ["首页布局与流量统计", "Home layout and data usage"],
+    "targets": ["/oixflow/home.html"]
+  },
+  {
+    "terms": ["Apple Watch、控制中心与小组件", "Apple Watch, Control Center and widgets"],
+    "targets": ["/oixflow/controls.html"]
+  },
+  {
+    "terms": ["局域网代理与高级接管", "LAN proxy and advanced routing"],
+    "targets": ["/other/oixclash-lan.html"]
+  },
+  {
+    "terms": ["Surge iPhone 与 iPad", "Surge for iPhone and iPad"],
+    "targets": ["/other/surge-ios.html"]
+  },
+  {
+    "terms": ["Apple TV 第三方客户端", "Third-party apps on Apple TV"],
+    "targets": ["/other/apple-tv.html"]
   }
 ]

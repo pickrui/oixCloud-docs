@@ -108,7 +108,7 @@ Reduce the abnormal requests and unnecessary node use, then observe points durin
 
 ## Other limits {#other-limits}
 
-See [Low-speed traffic](/en/account/low-speed) for rate tiers and scope after high-speed traffic runs out, and [Traffic and billing](/en/account/low-speed#limits) for pay-as-you-go funding and expiry. These conditions are separate from fair-use points; points recovery does not automatically remove other restrictions.
+See [Low-speed traffic](/en/account/low-speed) for rate tiers and scope after high-speed traffic runs out, and [limits and recovery conditions](/en/account/low-speed#limits) for pay-as-you-go funding and expiry. These conditions are separate from fair-use points; points recovery does not automatically remove other restrictions.
 
 ## Violations and account bans {#restrictions}
 

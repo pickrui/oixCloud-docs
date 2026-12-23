@@ -99,9 +99,9 @@ Open [Network tools](/en/other/oixclash#tools) at the top to test nodes, [check 
 
 ## Devices, DNS and proxy mode {#network}
 
-By default, only IPv4 TCP and DNS on `lan` are captured. The router itself, other interfaces and IPv6 are excluded. Note current settings first. **Save & apply** can briefly interrupt connections.
+New installations capture IPv4 TCP on common ports and DNS on `lan`, block UDP/443 and leave UDP forwarding off. Standard mode excludes the router itself, other interfaces and IPv6. On upgrades, check [Advanced routing and LAN proxy](/en/other/oixclash-lan). Note current settings first. **Save & apply** can briefly interrupt connections.
 
-Under **Devices → Interception**, [set up TUN, dual stack or guest networks](/en/other/oixclash-network#tun). Backups do not migrate the interception mode or guest interfaces. For browser STUN requests, see [WebRTC leak protection](/en/other/oixclash-network#webrtc).
+Under **Advanced routing → Interception**, [set up TUN, dual stack or guest networks](/en/other/oixclash-network#tun). Backups do not migrate the interception mode or guest interfaces. For browser STUN requests, see [WebRTC leak protection](/en/other/oixclash-network#webrtc).
 
 - **Devices:** Find a device by name or IP and choose Direct to exclude it. Verify the filter before bulk changes: matching offline devices are included.
 - **Proxy mode:** Use Rule for everyday traffic. In account mode, [edit account rules](/en/other/oixclash-rules) if needed. Global does not include excluded devices. Direct keeps DNS settings active. Turn off the main switch to stop capture.
@@ -114,6 +114,8 @@ See [Direct IPv6 DNS](/en/other/oixclash-network#ipv6-dns) for a NAS or [Fake-IP
 ## Backups and updates {#update-openwrt}
 
 Export saved settings under **Backups**. Portable backups retain device policies, notes and the UDP switch. Local backups also include modes, DNS, IPv6 settings, bypass destinations and module snapshots. To transfer overrides across platforms, [export them separately](/en/other/oixclash-overrides#snapshot). Neither transfers accounts, nodes or the enabled state. Review the imported draft before **Save & apply**. Keep backups private as they may contain device addresses.
+
+The LAN proxy switch and credentials do not migrate. Set them up again if needed and test a manual connection.
 
 If download or startup fails, [check runtime logs](/en/other/oixclash#runtime-logs) or [upload and repair the core](/en/other/oixclash#core-upload).
 

@@ -107,13 +107,11 @@ For example, a ¥30 rental with a ¥20 deposit costs ¥50. With ¥10 in your acc
 The deposit returns to your account balance. It cannot be withdrawn or refunded to the original payment method, and can only be spent in the dashboard, such as on plans and renewals.
 :::
 
-A dedicated IP may only be used by your own account. Complaints about spam, port scanning, attacks or copyright require verification of abuse during your holding period and responsibility for it; receiving a complaint alone does not justify a charge. For these verified abuse complaints, the whole deposit is forfeited, and later renewals top it up under the rules above. The same incident is not charged twice: if the deposit is forfeited for it, no additional upstream handling fee is charged for that incident. Without a deposit deduction, only a documented upstream handling fee actually incurred is collected, once, from your balance and commission. If this leaves your balance negative, the account may be suspended for arrears until you top up. Notification of the basis and amount is arranged at or promptly after the charge. Submit a [support ticket](/en/help/support) for review and correction of an erroneous deduction. Clause 1.10 of the [Terms of Service](https://oixcloud.com/tos#section-tos-dedicated-ip) is authoritative.
+A dedicated IP may only be used by your own account. Complaints about spam, port scanning, attacks or copyright require verification of abuse during your holding period and responsibility for it; receiving a complaint alone does not justify a charge. For these verified abuse complaints, the whole deposit is forfeited, and later renewals top it up under the rules above. The same incident is not charged twice: if the deposit is forfeited for it, no additional upstream handling fee is charged for that incident. Without a deposit deduction, only a documented upstream handling fee actually incurred is collected, once, from your balance and commission. If this leaves your balance negative, the account may be suspended for arrears until you top up. Notification of the basis and amount is arranged at or promptly after the charge. Submit a [support ticket](/en/help/support) for review and correction of an erroneous deduction. Clauses 1.10–1.12 of the [Terms of Service](https://oixcloud.com/tos#section-tos-dedicated-ip) are authoritative.
 
 ::: warning Avoid complaints
 Do not send bulk email, scan ports, run P2P/BitTorrent downloads or access unauthorized systems through a dedicated IP. Complaints are traced by time to the account holding the IP at that moment, and complaints received after the deposit is returned may still lead to additional charges.
 :::
-
-[Open your account](https://oixcloud.com/user)
 
 <span id="独享-ip-购买后的检查"></span>
 

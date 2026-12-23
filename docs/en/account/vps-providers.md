@@ -1,6 +1,6 @@
 # VPS providers {#vps-providers}
 
-Providers with an established reputation in the industry
+These third-party providers offer cloud or dedicated servers in different regions. Some links are referral links that may earn a commission. Check location, bandwidth, pricing and refund terms with the provider before ordering.
 
 <div class="vps-providers">
 <div class="vps-provider-links">

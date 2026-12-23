@@ -28,4 +28,6 @@
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
 
+订阅更新成功只表示取得了节点。若 CONNECT 测试失败但实际访问正常，先换一个测试目标，检查测速方法。若测速成功但网站打不开，检查当前分流是否命中所选节点，再看目标网站报错。两者都失败时换同一订阅中的另一节点对照
+
 [检查 Fusion 节点与筛选](/account/subscriptions#fusion-dns) · [Shadowrocket 社区手册](https://github.com/LOWERTOP/Shadowrocket/wiki/)

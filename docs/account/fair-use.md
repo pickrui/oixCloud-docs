@@ -108,7 +108,7 @@ description: "公平使用的积分算法、套餐临界值、日间与闲时阈
 
 ## 其他限制 {#other-limits}
 
-高速流量耗尽后的速率档位与使用范围见 [低速流量说明](/account/low-speed)，按量余额要求及套餐有效期见 [流量与计费](/account/low-speed#limits)。这些条件与公平使用积分分别处理，积分恢复不会自动解除其他限制
+高速流量耗尽后的速率档位与使用范围见 [低速流量说明](/account/low-speed)，按量余额要求及套餐有效期见 [限速与恢复条件](/account/low-speed#limits)。这些条件与公平使用积分分别处理，积分恢复不会自动解除其他限制
 
 ## 违规与封禁 {#restrictions}
 

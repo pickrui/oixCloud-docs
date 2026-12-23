@@ -1,5 +1,5 @@
 ---
-description: "iCloud 同步与最近删除的操作步骤、适用范围与常见问题"
+description: "选择 iCloud 同步内容，按类别恢复配置历史或导出完整加密备份"
 ---
 
 # iCloud 同步与最近删除

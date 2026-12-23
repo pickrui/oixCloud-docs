@@ -26,7 +26,7 @@ The LuCI plugin and proxy core update separately. Updating only the core cannot 
 
 ### Export and restore plugin backups {#restore}
 
-1. In **Plugin Settings → Version Update**, choose the scope. **Backup File** includes settings and cores. When moving across architectures, use **Backup Exclude Cores** and install a matching core separately. **Backup Core** alone cannot restore settings.
+1. In **Plugin Settings → Version Update**, use **Backup File** for settings and cores in ordinary mode. For another architecture, use **Backup Exclude Cores** and install a matching core. **Backup Core** alone cannot restore settings. **In small-flash mode, [save the active core separately](/en/other/openclash-core#save-core) first.**
 2. **Restoring replaces covered settings and can interrupt the whole network.** Back up the destination first. Check the source is trusted, the architecture is compatible and space is sufficient. In **Config Manage → Upload File Type**, choose **Backup File**. Upload the full or core-excluded `.tar.gz` backup.
 3. Check the success message, running profile, core version and access controls. Device-bound identity and some managed node data do not migrate. Sign in and update the profile if needed, then test from a LAN device.
 

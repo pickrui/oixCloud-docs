@@ -1,5 +1,5 @@
 ---
-description: "Android apps and background operation \u2014 setup, practical steps and troubleshooting"
+description: "Set Android app access, startup, quick actions and background behavior."
 ---
 
 # Android apps and background operation
@@ -53,6 +53,8 @@ Tap the dashboard lightning icon or open **Quick actions** from the notification
 </figure>
 
 ## Disconnects in the background
+
+If calls drop or notifications arrive late only with the screen off, check **Tools → General → Startup and background** for **Pause proxy when idle**. Turn it off temporarily, reconnect and repeat the screen-off test. For issues on one Wi-Fi network, check [On demand](/en/flclash/networks).
 
 Check system VPN status, battery optimization, background restrictions and startup permissions. Settings differ by device manufacturer.
 

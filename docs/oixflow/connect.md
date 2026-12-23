@@ -1,5 +1,5 @@
 ---
-description: "登录与首次连接的操作步骤、适用范围与常见问题"
+description: "自签安装或续签 oixFlow，保留配置并验证首次 VPN 连接"
 ---
 
 # 登录与首次连接
@@ -26,6 +26,8 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 - **VPN 扩展**：保留扩展，在扩展设置中核对它自己的描述文件和包名。两份描述文件都要允许 Network Extensions 中的 Packet Tunnel
 
 如果工具还列出小组件或 Apple Watch App，保留的每一项也需要各自的包名和描述文件。不要套用 VPN 扩展的描述文件，也不要为跳过这些项目而移除所有扩展
+
+保留这些组件后，按[Apple Watch 与快捷控制](/oixflow/controls)检查配对和连接状态
 
 如果详情只显示完整的 `application-identifier`，去掉第一个点及其前面的 [App ID 前缀](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)。下表只演示读法，请以自己的描述文件为准
 
@@ -120,7 +122,7 @@ description: "登录与首次连接的操作步骤、适用范围与常见问题
 
 ## 退出账户
 
-在「oixCloud → 账户管理 → 退出登录」确认后，本机会清除登录状态。要在服务器上撤销邮箱/密码、Google 或 Apple 登录，请到网站[已登录的客户端](/account/client-sign-in#signed-in-clients)点「下线」，共用该凭据的设备（包括已同步的 Apple TV）也会退出。手动 Access Token 在网站的「Access Token」列表管理
+在「oixCloud → 账户管理 → 退出登录」确认后，本机会清除登录状态。要在服务器上撤销邮箱/密码、Google 或历史 Apple 登录，请到网站[已登录的客户端](/account/client-sign-in#signed-in-clients)点「下线」，共用该凭据的设备（包括已同步的 Apple TV）也会退出。手动 Access Token 在网站的「Access Token」列表管理
 
 ## Google 登录排查
 

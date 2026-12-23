@@ -1,5 +1,5 @@
 ---
-description: "DNS 覆写与网络设置的操作步骤、适用范围与常见问题"
+description: "在 FlClash for oixCloud 设置域名服务器、检查 DNS 覆写和接管范围"
 ---
 
 # DNS 覆写与网络设置

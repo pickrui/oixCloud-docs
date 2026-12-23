@@ -32,12 +32,12 @@ A **Node List** contains only nodes and must be referenced by an existing client
 
 ### Fusion DNS for third-party apps {#fusion-dns}
 
-iPhone and iPad import guides · [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x)
+iPhone and iPad import guides · [Surge](/en/other/surge-ios) · [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x)
 
 Update the subscription directly in [Surge Mac](/en/other/surge#native-fusion) or a compatible app on iPhone, iPad or Apple TV. A browser or subscription converter may omit [compatible Fusion nodes](/en/account/nodes#fusion-access). If a node appears but will not connect, check how you imported it:
 
 - **Default full profile:** The required DNS settings are included. No separate module is needed. If you edited the Clash template or disabled DNS in the profile, switch back to the default full profile and update it.
-- **Shadowrocket’s Universal Subscription, or the Node List in Loon, Stash or Surge:** In [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client. On the **oix DNS Module** row, select **Import**, or select **Copy** and add it in the app. In Loon, look for **DNS Plugin**. For Stash, use **DNS Override** on the **Clash / Stash** tab. If you configured a custom proxy-server DNS resolver in Stash, disable that setting or switch to the default full profile.
+- **Shadowrocket’s Universal Subscription, or the Node List in Loon, Stash or Surge:** In [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client. On the **oix DNS Module** row, select **Import**, or select **Copy** and add it in the app. In Loon, look for **DNS Plugin**. For Stash, use **DNS Override** on the **Clash / Stash** tab. If you configured a custom proxy-server DNS resolver in Stash, [check related policies](/en/other/stash#dns) or switch to the default full profile.
 - **Quantumult X Node List:** A module cannot change DNS in Quantumult X. Switch to the full profile to connect to Fusion nodes that need these DNS settings.
 
 The oix DNS module appears only if your plan includes Fusion and a module is available for the client. Like your subscription URL, the module URL is private. Do not share it.
@@ -147,7 +147,7 @@ Region or name filters alone do not add these nodes. Restoring defaults removes 
 
 ## Which devices share a filter?
 
-Filters are saved on the **subscription URL**. Devices signed in to the same official client with email/password, Google or Apple share that client’s binding. A manually created Access Token uses its own binding. Devices using the same URL see filter changes on their next refresh.
+Filters are saved on the **subscription URL**. The same official client shares a binding across devices using email/password, Google or historical Apple sessions. A manually created Access Token uses its own binding. Devices using the same URL see filter changes on their next refresh.
 
 - If a personal subscription URL is already bound, saving or resetting filters edits that URL.
 - Without a personal binding, the first save from a recognized official client creates or reuses its dedicated URL and leaves the main subscription’s filters intact.

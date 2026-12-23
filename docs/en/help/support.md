@@ -1,10 +1,12 @@
 ---
-description: "Contact support with useful details \u2014 setup, practical steps and troubleshooting"
+description: "Prepare a support ticket for payments, access or connection issues and redact private details."
 ---
 
 # Contact support with useful details
 
 Open [Support Tickets](https://oixcloud.com/user/ticket). If you have an open ticket about the same issue, reply there so support can see what you have already tried.
+
+If locked out, start with [account recovery](/en/account/recovery). For suspected account misuse, keep timestamps and redacted notices and [revoke affected credentials](/en/account/security).
 
 ## What to include
 

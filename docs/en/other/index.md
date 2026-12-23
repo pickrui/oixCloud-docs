@@ -1,11 +1,11 @@
 ---
 pageClass: guide-index
-description: Routers, oixCloud Helper, Surge and third-party apps for iPhone and iPad.
+description: Routers, oixCloud Helper, Surge and third-party apps for iPhone, iPad and Apple TV.
 ---
 
 # Other clients
 
-Routers, oixCloud Helper, Surge and third-party apps for iPhone and iPad.
+Routers, oixCloud Helper, Surge and third-party apps for iPhone, iPad and Apple TV.
 
 | I want to… | Guide |
 | --- | --- |
@@ -16,6 +16,7 @@ Routers, oixCloud Helper, Surge and third-party apps for iPhone and iPad.
 | Replace or update the OpenClash oix core | [Replace or update the oix core](/en/other/openclash-core) |
 | Install and connect on Merlin | [oixClash setup](/en/other/oixclash-merlin) |
 | Configure TUN, guests, DNS or WebRTC protection in oixClash | [oixClash networking](/en/other/oixclash-network) |
+| Set a manual proxy or adjust common ports | [LAN proxy and advanced routing](/en/other/oixclash-lan) |
 | Test nodes or check streaming on either router | [oixClash network tools](/en/other/oixclash#tools) |
 | Fix startup failures or missing core files | [oixClash runtime logs](/en/other/oixclash#runtime-logs) · [Upload or repair the core](/en/other/oixclash#core-upload) |
 | Merge subscriptions or add local rules in oixClash | [Independent subscriptions](/en/other/oixclash-subscriptions) |
@@ -27,7 +28,8 @@ Routers, oixCloud Helper, Surge and third-party apps for iPhone and iPad.
 | Capture traffic or choose a website’s outbound on Surge Mac | [Surge Mac networking and routing](/en/other/surge-routing) |
 | Understand Helper ports and connect LAN devices | [Helper local ports and LAN access](/en/other/helper-mapping) |
 | Run Helper on Linux or in a container | [Helper on Linux and runtime diagnostics](/en/other/helper-linux) |
-| Import on iPhone or iPad | [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x) |
+| Import on iPhone or iPad | [Surge](/en/other/surge-ios) · [Shadowrocket](/en/other/shadowrocket) · [Loon](/en/other/loon) · [Stash](/en/other/stash) · [Quantumult X](/en/other/quantumult-x) |
+| Use Surge, Stash or Quantumult X on TV | [Third-party apps on Apple TV](/en/other/apple-tv) |
 | Manage Helper ports or orders | [Fixed ports](/en/other/helper-mapping#fixed-ports) · [Store and purchases](/en/other/surge#store) |
 
 [Browse all client guides](/en/clients/)

@@ -1,5 +1,5 @@
 ---
-description: "DNS overrides and network settings \u2014 setup, practical steps and troubleshooting"
+description: "Set resolvers and check DNS overrides and capture in FlClash for oixCloud."
 ---
 
 # DNS overrides and network settings

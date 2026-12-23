@@ -1,6 +1,6 @@
 ---
 pageClass: node-guide
-description: "节点与连接方式的操作步骤、适用范围与常见问题"
+description: "比较线路类型、套餐权限和不同客户端可用的 Fusion 节点"
 ---
 
 # 节点与连接方式

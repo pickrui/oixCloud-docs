@@ -99,9 +99,9 @@ v0.0.52 起，配套内核支持[筛选和合并订阅](/other/oixclash-subscrip
 
 ## 设备管理、DNS 与代理模式 {#network}
 
-默认仅接管主网络 `lan` 的 IPv4 TCP 和 DNS，不代理路由器自身、其他接口或 IPv6。修改前记下原设置，点「保存并应用」时可能短暂中断连接
+新装默认接管主网 `lan` 的常用端口 IPv4 TCP 和 DNS，屏蔽 UDP/443，UDP 转发默认关闭。标准模式不代理路由器自身、其他接口或 IPv6。升级旧配置时先核对[高级接管与局域网代理](/other/oixclash-lan)。记录原设置，「保存并应用」可能短暂中断连接
 
-在「设备管理 → 接管方式」可[开启 TUN、双栈或访客网](/other/oixclash-network#tun)。接管方式与访客接口不随备份迁移。浏览器暴露公网地址时，请另查 [WebRTC 防泄漏](/other/oixclash-network#webrtc)
+在「高级接管 → 接管方式」可[开启 TUN、双栈或访客网](/other/oixclash-network#tun)。接管方式与访客接口不随备份迁移。浏览器暴露公网地址时，请另查 [WebRTC 防泄漏](/other/oixclash-network#webrtc)
 
 - **设备管理**：按名称或 IP 查找设备，选「直连」可让该设备不经代理。批量操作会影响当前筛选结果中的离线设备，请先核对范围
 - **代理模式**：日常选「规则」，账号模式下可[编辑账号规则](/other/oixclash-rules)。全局模式不接管已排除的设备。「直连」仍保留 DNS 等设置，要停止接管请关闭总开关
@@ -114,6 +114,8 @@ v0.0.52 起，配套内核支持[筛选和合并订阅](/other/oixclash-subscrip
 ## 备份与更新 {#update-openwrt}
 
 在「设置备份」导出已保存设置。跨平台备份保留设备策略、备注和 UDP 开关，本机备份还包含模式、DNS、IPv6 设置、绕过地址及覆写模块快照。跨平台迁移覆写需另行[导出已保存的覆写](/other/oixclash-overrides#snapshot)。均不迁移账号、节点或启用状态。导入后核对草稿，再点「保存并应用」。备份可能含设备地址，请勿公开
+
+局域网代理开关及其凭据不会迁移。恢复后如需使用，请重新配置并验证手动连接
 
 下载或启动失败时，先[查看运行日志](/other/oixclash#runtime-logs)，必要时[手动上传或修复内核](/other/oixclash#core-upload)
 

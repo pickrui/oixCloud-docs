@@ -120,13 +120,13 @@ oixFlow 和 FlClash for oixCloud 请先断开再切换。选择后等节点刷�
 ## 查看共享流量与操作日志 {#usage}
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-team-overview-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="查看团队席位与共享流量">
-    <img src="/illustrations/account-team-overview-zh.svg?v=20261213-2" alt="查看团队席位与共享流量" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/account-team-overview-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="查看团队席位与共享流量">
+    <img src="/illustrations/account-team-overview-zh.svg?v=20261223-4" alt="查看团队席位与共享流量" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
 
-- **所有者**：看「本期团队用量」和「本期成员用量前 5 名」。共享池包含所有者的用量，成员明细不会再次扣费，也不是个人配额。共享流量达到 80%、90%、100% 时提醒所有者，一次跨过多档只提醒最高档
+- **所有者**：看「本期团队用量」和「在席成员本期用量前 5 名」。排行只列在席成员，成员合计还含已离席成员。主账号用量由共享池总量减去成员用量估算，成员注销后可能偏高，「—」表示无法估算。成员明细不会重复扣费。共享流量达到 80%、90%、100% 时提醒所有者，一次跨过多档只提醒最高档
 - **成员**：团队 Token 登录后，在支持的客户端区分共享池总用量与本席位用量，用量按席位统计，重置 Token 后保留。网站账户成员在「团队订阅」查看自己在该团队的用量。今日、本月和近 7 天按北京时间收到用量上报的日期统计，「—」表示没有记录，不等于用量为零
 - **核对差异**：「近 7 天共享池用量」是采样趋势，不是账单。所有者可点「导出筛选结果 CSV」导出所有匹配行，文件含成员备注和用量（字节），请妥善保管；近 90 天的成员变动可查「操作日志」
 

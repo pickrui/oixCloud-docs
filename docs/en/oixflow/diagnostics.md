@@ -1,5 +1,5 @@
 ---
-description: "Requests and diagnostics \u2014 setup, practical steps and troubleshooting"
+description: "Find Network Check, test TCP and UDP and inspect the matched rule for a request."
 ---
 
 # Requests and diagnostics
@@ -7,6 +7,8 @@ description: "Requests and diagnostics \u2014 setup, practical steps and trouble
 For iPhone / iPad.
 
 ## Check the current network and node {#network-check}
+
+If Network Check is missing, [restore the Home cards](/en/oixflow/home). You can also check usage by node there.
 
 1. Stay on the network where the problem occurred. Open **Home → Network Check** and tap **Run Check**. Connect oixFlow first to test the current proxy.
 2. Compare the direct and proxy results. If direct access works but the proxy times out, select another available node on the same network and tap **Check Again**. If only the router fails to reply, it may ignore ping. Check the direct and proxy results as well.

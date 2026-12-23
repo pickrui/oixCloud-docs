@@ -66,7 +66,7 @@ Before resetting, tell the recipient that the old address will stop working, the
 
 ## Original-order refunds and plan changes {#refunds}
 
-New orders that actually receive gift credits do not support self-service plan changes, upgrades, refunds to account balance or applying a coupon after purchase. This applies before links are generated or claimed. Other orders on the account are unaffected; normal usage, activation and renewal switches remain available. Check [Plan Management](/en/account/refund) and contact [support](/en/help/support#payment) for special cases.
+New orders that actually receive gift credits do not support self-service plan changes, upgrades, refunds to account balance or applying a coupon after purchase. This applies before links are generated or claimed. Other orders on the account are unaffected; normal usage, activation and renewal switches remain available. Check [refund eligibility](/en/account/refund) and contact [support](/en/help/support#payment) for special cases.
 
 | Order or gift state | Handling |
 | --- | --- |

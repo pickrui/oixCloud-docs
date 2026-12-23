@@ -184,7 +184,7 @@ add('flclash','import-link','导入普通订阅网址','配置 → 添加配置 
 
 add('flclash','profiles','更新与管理配置','侧栏 → 配置 → 普通订阅操作菜单',[
  ['选中网址订阅','找到要更新的普通订阅，打开它的菜单'],['点同步','等待下载完成，再到代理页检查新节点'],['更新托管配置','托管节点在 oixCloud 账户页点刷新节点']
-],()=>{let s=material('配置','配置')+R(154,249,896,120,'#f4e2e9',22)+T(180,288,'个人订阅（示例）',23,'#493039',600)+T(180,320,'远程',16,'#95717e')+T(947,286,'刚刚',15,'#95717e')+check(1015,276,'#8a5260')+badge(513,265,1)+R(154,391,896,109,'#f6f0f3',22)+T(179,431,'oixCloud',22)+T(179,466,'托管配置',16,'#92818b')+T(1018,432,'⋮',25,'#6d4c5b')+R(770,294,268,370,'#fff8fb',14,'#decbd4');['编辑','覆写','同步','链式代理','更多  ›','删除'].forEach((n,i)=>s+=T(794,335+i*54,n,19,n==='删除'?'#b14551':'#54424d'));return s+mark(779,411,243,50,2)+badge(513,407,3)})
+],()=>{let s=material('配置','配置')+R(154,249,896,120,'#f4e2e9',22)+T(180,288,'个人订阅（示例）',23,'#493039',600)+T(180,320,'远程',16,'#95717e')+T(947,286,'刚刚',15,'#95717e')+check(1015,276,'#8a5260')+badge(513,265,1)+R(154,391,896,109,'#f6f0f3',22)+T(179,431,'oixCloud',22)+T(179,466,'托管配置',16,'#92818b')+R(770,294,268,370,'#fff8fb',14,'#decbd4');['编辑','覆写','同步','链式代理','更多  ›','删除'].forEach((n,i)=>s+=T(794,335+i*54,n,19,n==='删除'?'#b14551':'#54424d'));return s+mark(779,411,243,50,2)+badge(513,407,3)})
 
 add('flclash','filter','可视化节点筛选','oixCloud → 节点筛选',[
  ['设置线路与地区','示例同时保留 Fusion 与 ISP；标签随账户变化'],['核对节点预览','右侧预览按条件更新；搜索只查找'],['点右上角的勾保存','点底部恢复默认后也要保存，再等托管节点刷新']
@@ -334,15 +334,15 @@ add('oixflow','add-node','从链接添加自己的节点','代理 → 服务器 
 
 add('oixflow','local-control','开启局域网控制并找到地址','设置 → 局域网控制',[
  ['开启局域网访问','保持 oixFlow 已连接，另一设备须在同一网络'],['打开列出的 HTTPS 地址','使用当前设备地址；图中仅为示例'],['核对指纹后使用密钥','复制本设备的访问密钥；完成后关闭访问']
-],()=>ios('局域网控制',{back:'设置',action:'应用'})+group(275,[{label:'允许局域网访问',on:true,n:1},{label:'端口',value:'9091'},{label:'状态',value:'可用'}])+group(488,[{label:'https://192.0.2.10:9091',n:2}],{title:'局域网地址'})+group(612,[{label:'复制访问密钥',blue:true,n:3},{label:'重置访问密钥',danger:true},{label:'证书指纹',sub:'SHA-256 · 示例指纹，不用于连接'}],{title:'安全访问'}))
+],()=>ios('局域网控制',{back:'设置',action:'应用'})+group(275,[{label:'允许局域网访问',on:true,n:1},{label:'端口',value:'9091'},{label:'状态',value:'就绪'}])+group(488,[{label:'https://192.0.2.10:9091',n:2}],{title:'局域网地址'})+group(612,[{label:'复制访问密钥',blue:true,n:3},{label:'重置访问密钥',danger:true},{label:'证书指纹',sub:'SHA-256 · 示例指纹，不用于连接'}],{title:'安全访问'}))
 
 add('apple-tv','sync','在电视设置中打开同步','Apple TV → 设置 → iCloud 同步',[
  ['先在手机开启电视同步','手机的设置 → iCloud 同步 → 同步到 Apple TV'],['确认后开启电视同步','两端使用同一 Apple 账户，电视本地节点会被替换'],['区分个人与团队','个人配置在手机更新，团队席位在电视单独选择']
 ],()=>{let s=R(30,130,1060,653,'#edf0f5',15)+T(90,212,'设置',39,'#25354d',650);['模式','代理服务','局域网控制台','允许不安全','iCloud 同步'].forEach((label,i)=>{let y=287+i*78;let selected=i===4;s+=R(78,y-35,962,61,selected?'#fff':'#e3e7ef',12)+T(102,y+5,label,25,'#2d3e58',selected?600:400)+T(1010,y+5,i===0?'规则':i===4?'开启':'关闭',22,'#6a7e98',500,'end');if(selected)s+=mark(78,y-35,962,61,2)});return s+T(90,738,'接收来自 iPhone / iPad 的配置',20,'#64748b')})
 
-add('flclash','lan','找到局域网代理与端口','工具 → 常规',[
+add('flclash','lan','找到局域网代理与端口','工具 → 常规 → 入站',[
  ['先检查端口','打开端口查看混合端口，另一设备使用同一端口'],['开启局域网代理','另一设备填写这台电脑的局域网 IP，不是 127.0.0.1'],['需要时开启本地认证','另一设备填写相同账户与密码，限制可信网络访问']
-],()=>material('常规','工具')+mrow(252,'端口',{sub:'混合端口  7890',value:'›',n:1})+mrow(343,'局域网代理',{on:true,n:2})+mrow(420,'外部控制器',{on:false})+mrow(497,'本地代理认证',{on:true,n:3})+mrow(574,'账户',{value:'example-user'})+mrow(651,'密码',{value:'••••••••'}))
+],()=>material('常规','工具')+T(170,240,'入站',16,'#8a5260',600)+mrow(252,'端口',{sub:'混合端口  7890',value:'›',n:1})+mrow(343,'局域网代理',{on:true,n:2})+mrow(420,'外部控制器',{on:false})+mrow(497,'本地代理认证',{on:true,n:3})+mrow(574,'账户',{value:'example-user'})+mrow(651,'密码',{value:'••••••••'}))
 
 add('flclash','custom-node','在当前配置添加自定义节点','配置菜单 → 链式代理 → 自定义节点 → 新增',[
  ['选输入方式','URI 为分享链接；快速编辑或 YAML 按资料填写'],['粘贴单个节点链接','使用独立名称，避免替换配置中的同名节点'],['保存后启用并选用','应用当前配置，在代理手选组选择节点；无需开启代理链']
@@ -756,9 +756,11 @@ add('openclash','filter','筛选后更新托管配置','插件设置 → oixClou
 
 add('openclash','version','在版本更新中升级或更换 oix 内核','LuCI → 服务 → OpenClash → 插件设置 → 版本更新',[
  ['核对 CPU 编译版本','页面顶部显示当前架构，如 linux-arm64 或 linux-amd64-v1'],
- ['点击版本更新内核','Meta / oix 内核列点击版本号链接直接拉取最新内核包'],
+ ['点击版本更新内核','登录后点内核列的版本链接，核对下载日志'],
  ['核对安装结果','更新后检查版本与连接；小闪存模式使用临时目录']
-],()=>R(30,130,1060,653,'#f5f5f5',15)+R(30,130,1060,55,'#283643',15)+T(55,166,'OpenWrt',25,'#fff',600)+T(242,166,'服务',19,'#fff')+T(333,166,'OpenClash',19,'#fff')+T(63,231,'OpenClash',30,'#333',650)+segmented(64,261,991,['运行状态','插件设置','配置订阅','配置管理'],1)+R(64,329,991,100,'#fff',8,'#ddd')+T(86,364,'CPU 架构与编译版本',18,'#444',600)+T(86,404,'CPU 架构：ARMv8 Processor rev 4 (aarch64)  ·  编译版本：linux-arm64',18,'#333')+mark(500,380,210,38,1)+R(64,449,991,220,'#fff',8,'#ddd')+T(86,484,'内核与版本更新',18,'#444',600)+T(86,530,'OpenClash 插件',18,'#666')+T(330,530,'当前版本：v0.46.066',18,'#333')+T(650,530,'最新版本：v0.46.066（已是最新）',18,'#3c9d75')+T(86,590,'Meta / oix 内核',18,'#666')+T(330,590,'当前版本：alpha-oix-20261028',18,'#333')+webButton(650,568,180,'更新 oix 内核',2)+T(850,590,'最新：alpha-oix-latest',17,'#466b96')+T(86,645,'目标路径：/etc/openclash/core/clash_meta (权限 4755)',17,'#777')+mark(80,625,580,35,3))
+],()=>R(30,130,1060,653,'#f5f5f5',15)+R(30,130,1060,55,'#283643',15)+T(55,166,'OpenWrt',25,'#fff',600)+T(242,166,'服务',19,'#fff')+T(333,166,'OpenClash',19,'#fff')+T(63,231,'OpenClash',30,'#333',650)+segmented(64,261,991,['运行状态','插件设置','配置订阅','配置管理'],1)+R(64,329,991,100,'#fff',8,'#ddd')+T(86,364,'CPU 架构与编译版本',18,'#444',600)+T(86,404,'CPU 架构：ARMv8 Processor rev 4 (aarch64)  ·  编译版本：linux-arm64',18,'#333')+mark(500,380,210,38,1)+R(64,449,991,220,'#fff',8,'#ddd')+T(86,484,'内核与版本更新',18,'#444',600)+T(86,530,'下载地址',18,'#666')+T(330,530,'OpenClash 插件',18,'#666')+T(650,530,'内核',18,'#666')
+ +T(86,590,'GitHub',18,'#333')+T(330,590,'v0.48.024',18,'#3264b8')+T(650,590,'alpha-oix-示例',18,'#3264b8',600)+mark(638,561,222,43,2)
+ +T(86,645,'目标路径：/etc/openclash/core/clash_meta (权限 4755)',17,'#777')+mark(80,625,580,35,3))
 
 add('flclash','windows-dll','Windows 缺少运行库排查与修复','Windows → 系统错误弹窗 → 安装 VC++ 运行库',[
  ['确认缺失的运行库文件','弹窗提示由于找不到 VCRUNTIME140.dll 或 MSVCP140.dll 无法继续'],
@@ -771,8 +773,8 @@ add('flclash','windows-dll','Windows 缺少运行库排查与修复','Windows �
 add('helper','linux','Linux / Docker Helper 运行与状态检查','Linux 终端 → Docker Compose → 状态检查',[
  ['先验证配置文件','先检查配置格式和文件读取权限'],
  ['启动容器并查看状态','使用 docker compose up -d 启动后台容器并确认端口映射'],
- ['核对上次刷新','在容器内查节点与映射数，再实测连接']
-],()=>R(30,130,1060,653,'#1e222b',15)+R(30,130,1060,38,'#2d323f',14)+circ(50,149,6,'#e06c75')+circ(70,149,6,'#e5c07b')+circ(90,149,6,'#98c379')+T(560,154,'user@linux-server: ~/helper',14,'#abb2bf',500,'middle')+T(55,205,'user@linux-server:~/helper$ docker compose run --rm --no-deps helper --check-config --config /config/config.json',16,'#61afef',600)+T(55,238,'配置有效',15,'#98c379')+mark(50,185,980,65,1)+T(55,295,'user@linux-server:~/helper$ docker compose up -d',16,'#61afef',600)+T(55,325,'[+] Running 1/1',15,'#abb2bf')+T(55,348,' ✔ Container helper-service  Started                                    0.4s',15,'#98c379')+T(55,385,'user@linux-server:~/helper$ docker compose ps',16,'#61afef',600)+T(55,413,'NAME                  STATUS               PORTS',14,'#7f848e')+T(55,438,'helper-service        Up 2 minutes         127.0.0.1:6172->6172/tcp',14,'#e5c07b')+mark(50,275,980,180,2)+T(55,500,'user@linux-server:~/helper$ docker compose exec helper oixcloud-external-proxy-program --action status',16,'#61afef',600)+T(55,532,'{',15,'#abb2bf')+T(75,556,'"ready": true,',15,'#98c379')+T(75,580,'"mode": "map",',15,'#98c379')+T(75,604,'"nodeCount": 12,',15,'#e5c07b')+T(75,628,'"mappingCount": 12',15,'#98c379')+T(55,652,'}',15,'#abb2bf')+mark(50,480,980,190,3))
+ ['核对上次刷新','核对结果、时间和数量，再实测连接']
+],()=>R(30,130,1060,653,'#1e222b',15)+R(30,130,1060,38,'#2d323f',14)+circ(50,149,6,'#e06c75')+circ(70,149,6,'#e5c07b')+circ(90,149,6,'#98c379')+T(560,154,'user@linux-server: ~/helper',14,'#abb2bf',500,'middle')+T(55,205,'user@linux-server:~/helper$ docker compose run --rm --no-deps helper --check-config --config /config/config.json',16,'#61afef',600)+T(55,238,'配置有效',15,'#98c379')+mark(50,185,980,65,1)+T(55,295,'user@linux-server:~/helper$ docker compose up -d',16,'#61afef',600)+T(55,325,'[+] Running 1/1',15,'#abb2bf')+T(55,348,' ✔ Container oixcloud-helper  Started                                    0.4s',15,'#98c379')+T(55,385,'user@linux-server:~/helper$ docker compose ps',16,'#61afef',600)+T(55,413,'NAME                  STATUS               PORTS',14,'#7f848e')+T(55,438,'oixcloud-helper        Up 2 minutes         6172/tcp, 7200-7399/tcp, 10000-10099/udp',14,'#e5c07b')+mark(50,275,980,180,2)+T(55,500,'user@linux-server:~/helper$ docker compose exec helper oixcloud-external-proxy-program --action status',16,'#61afef',600)+T(55,532,'{',15,'#abb2bf')+T(75,556,'"ready": true,',15,'#98c379')+T(75,580,'"mode": "map",',15,'#98c379')+T(75,604,'"nodeCount": 12,',15,'#e5c07b')+T(75,628,'"mappingCount": 12,',15,'#98c379')+T(75,652,'"nodeRefreshResult": "ok",',15,'#98c379')+T(75,676,'"lastSuccessAt": "2026-12-23T09:40:00Z"',15,'#98c379')+T(55,700,'}',15,'#abb2bf')+mark(50,480,980,238,3))
 
 add('start','concepts','流量接管、分流规则与节点调度模型','本地客户端 → 分流规则 → 策略组 → 节点出口',[
  ['流量接管（第一步）','通过系统代理、VPN 或 TUN 虚拟网卡将本机应用网络请求捕获到客户端'],
@@ -784,7 +786,7 @@ add('start','concepts','流量接管、分流规则与节点调度模型','本�
  s+=T(75,245,'应用网络请求',16,'#334155',600)+R(75,260,185,42,'#f8fafc',8,'#e2e8f0')+T(90,287,'浏览器 / 办公 / 游戏',14,'#64748b')
  s+=T(75,340,'客户端接管方式',16,'#334155',600)
  s+=R(75,355,185,42,'#eff6ff',8,'#93c5fd')+T(90,382,'系统代理 (HTTP/SOCKS5)',13,'#1d4ed8')
- s+=R(75,405,185,42,'#eff6ff',8,'#93c5fd')+T(90,432,'TUN 虚拟网卡 (全局接管)',13,'#1d4ed8')
+ s+=R(75,405,185,42,'#eff6ff',8,'#93c5fd')+T(90,432,'TUN 虚拟网卡 (可排除)',13,'#1d4ed8')
  s+=R(75,455,185,42,'#eff6ff',8,'#93c5fd')+T(90,482,'VPN 配置 (iOS / 移动端)',13,'#1d4ed8')+mark(65,325,205,185,1)
  s+=lines(75,545,'将本机请求捕获并送入客户端核心路由引擎',14,'#64748b',15)
  s+=T(292,430,'➔',26,'#94a3b8','middle')
@@ -956,13 +958,13 @@ add('helper','surge-mode','在 Surge 选择出站和接管方式','macOS 菜单�
 add('account','team-overview','查看团队席位与共享流量','使用 → 团队管理',[
  ['核对占用情况','已占席位包括所有者和待领取邀请'],
  ['查看本期用量','总量包含所有者，不是个人限额'],
- ['对照趋势与排行','近 7 天是采样趋势，排行按本期统计']
+ ['对照趋势与排行','排行只含在席成员，合计还含离席成员']
 ],()=>website('团队管理 · 星河')
  +['已占席位','可用席位','本期团队用量'].map((v,i)=>{const x=245+i*274;return R(x,306,260,111,'#fff',12,'#d5deea')+T(x+21,343,v,17,'#657b97',550)+T(x+21,387,['4 / 15','11','20 / 100 GiB'][i],25,'#294977',650)}).join('')
  +mark(252,314,519,95,1)+mark(800,314,246,95,2)
  +R(245,441,808,300,'#fff',12,'#d5deea')+T(270,483,'近 7 天共享池用量',20,'#405675',600)
  +[1,3,2,4,2,3,5].map((v,i)=>{const y=512+i*32;return T(270,y+7,'12/'+String(i+7).padStart(2,'0'),15,'#62748a')+R(328,y-3,214,10,'#ebf0f9',5)+R(328,y-3,v*42,10,'#5085d4',5)+T(558,y+7,v+' GiB',15,'#455e80')}).join('')
- +T(666,483,'本期成员用量前 5 名',20,'#405675',600)+mark(657,452,367,44,3)
+ +T(666,483,'在席成员本期用量前 5 名',20,'#405675',600)+mark(657,452,367,44,3)
  +T(669,550,'设计',18,'#405675')+T(995,550,'5 GiB',18,'#405675',600,'end')+L(669,574,995,574)+T(669,611,'运营',18,'#405675')+T(995,611,'3 GiB',18,'#405675',600,'end'))
 
 add('account','team-invite','添加成员并生成团队 Token','团队管理 → 添加成员',[
@@ -1474,12 +1476,12 @@ add('oixclash','openwrt-remote','绑定远程规则集并选择匹配策略','�
  +T(155,596,'匹配策略',18,'#486481',600)+routerSelect(325,567,353,'Proxy')+mark(325,567,353,45,2)
  +webButton(153,660,268,'下载并应用',3)+T(465,687,'取消',17,'#566e8c'))
 
-add('oixclash','openwrt-tun','在 OpenWrt 设置双栈和访客网接口','服务 → oixClash → 设备管理 → 接管方式',[
+add('oixclash','openwrt-tun','在 OpenWrt 设置双栈和访客网接口','服务 → oixClash → 高级接管 → 接管方式',[
  ['选择双栈','先核对设备列表，关闭 IPv6 防绕过'],
  ['按需填写接口','仅填已隔离的网桥或 VLAN 设备名，主网单独使用时留空'],
  ['保存后确认试运行','连接会中断，检查主网、访客网与隔离状态']
 ],()=>luciHeader()+luciCard(115,290,889,448)
- +T(151,345,'设备管理',23,'#334f75',650)+T(151,425,'接管方式',18,'#395475',600)
+ +T(151,345,'高级接管',23,'#334f75',650)+T(151,425,'接管方式',18,'#395475',600)
  +segmented(335,398,617,['标准模式','TUN · IPv4','TUN · 双栈'],2)+mark(749,397,204,41,1)
  +webField(151,503,796,'访客网接口','br-guest br-iot',2)+webButton(706,643,239,'保存并应用',3))
 
@@ -1736,7 +1738,7 @@ add('flclash','rule-test','检查域名会命中哪条规则','工具 → 规则
 add('flclash','channel','选择更新通道','关于 → 更新通道',[
  ['核对当前版本','每台设备单独选择更新通道'],
  ['选择正式版或测试版','切换后重新检查版本，安装前需确认'],
- ['需要回退时','切换到正式版后按提示确认安装']
+ ['需要回退时','仅支持自动替换的包可在应用内回退']
 ],()=>material('关于')
  +R(156,252,880,108,'#f8eef0',15)+T(190,300,'FlClash for oixCloud',25,'#704654',600)
  +T(190,337,'0.9.6-pre.2',18,'#705563')+mark(172,310,252,38,1)
@@ -1851,7 +1853,7 @@ add('helper','linux-refresh','请求更新后核对状态','Linux 终端 → Doc
  +T(70,241,'$ docker compose exec helper oixcloud-external-proxy-program --action refresh',19,'#61afef',600)+mark(57,207,965,54,1)
  +T(70,322,'accepted',19,'#98c379')+mark(57,286,271,57,2)
  +T(70,439,'$ docker compose exec helper oixcloud-external-proxy-program --action status',19,'#61afef',600)
- +['{','  "ready": true,','  "nodeCount": 12,','  "mappingCount": 12','}'].map((s,i)=>T(i>0&&i<4?103:74,501+i*41,s,18,i===3?'#e5c07b':'#98c379')).join('')+mark(57,464,435,226,3))
+ +['{','  "nodeRefreshResult": "ok",','  "lastSuccessAt": "2026-12-23T09:40:00Z",','  "nodeCount": 12,','  "mappingCount": 12','}'].map((s,i)=>T(i>0&&i<5?103:74,501+i*38,s,18,i===2?'#e5c07b':'#98c379')).join('')+mark(57,464,650,256,3))
 
 add('openclash','restore','恢复 OpenClash 插件备份','配置管理 → 上传文件类型 → 备份文件',[
  ['选择备份文件','仅恢复可信的完整或不含内核的备份'],
@@ -1912,6 +1914,79 @@ add('account','quantumult','复制 Quantumult X 完整配置','用户中心 → 
  ['节点列表用途','仅供已有配置引用，不能补齐 DNS']
 ],()=>appSubscription(1))
 
+add('account','recovery','向原账户邮箱发送重置链接','网站登录 → 忘记密码',[
+ ['确认原账户','先检查邮箱和套餐，保留仍能使用的登录'],
+ ['发送重置邮件','按提示完成验证，检查收件箱和垃圾邮件'],
+ ['重置后再登录','30 分钟内使用邮件链接，再登录核对套餐']
+],()=>R(30,130,1060,653,'#eef3fb',15)+T(560,182,'oixCloud',25,'#344b70',700,'middle')
+ +R(243,232,634,409,'#fff',18,'#d9e2ef')+T(560,308,'找回密码',27,'#2b405e',650,'middle')
+ +webField(307,386,506,'邮箱','reader@example.com',1)
+ +webButton(307,525,506,'发送重置邮件',2)
+ +T(849,704,'返回登录',18,'#3264b8',600,'end')+mark(678,672,185,48,3))
+
+add('account','referrals','邀请好友并核对返佣期限','我的 → 推介计划',[
+ ['先复制推广链接','请好友在同一浏览器打开并完成注册'],
+ ['按需生成邀请码','邀请码只提供注册资格，不能代替推广链接'],
+ ['查看邀请记录','返佣期限从注册日起计算两年']
+],()=>website('推介计划')+panelCard(310,422)
+ +webField(290,365,510,'推广链接','••••••••••••••••••••')+webButton(838,380,169,'复制',1)
+ +T(290,502,'专属邀请码',19,'#304d72',600)+webButton(748,476,259,'生成邀请码',2)+L(290,562,1012,562)
+ +T(290,612,'邀请记录',19,'#304d72',600)+T(686,612,'返佣有效至',18,'#304d72',600)
+ +T(290,677,'r•••@example.com',18)+T(686,677,'2028-12-23',18)+mark(667,582,336,118,3))
+
+add('account','surge-ios','在 iPhone 或 iPad 导入 Surge 配置','用户中心 → 订阅地址 → Surge',[
+ ['选择 Surge','在移动设备的浏览器打开订阅页'],
+ ['使用完整配置','先保留原配置，再导入或复制网址'],
+ ['保留自己的规则','只用节点列表时，按需启用 DNS 模块']
+],()=>appSubscription(4,'oix DNS 模块'))
+
+add('oixflow','home','在首页显示网络和用量','主页 → 更多 → 首页布局',[
+ ['关闭精简首页','显示概览卡片后，按需调整卡片顺序'],
+ ['显示当前网络','回到主页核对网络，打开网络检测'],
+ ['打开流量统计','点卡片查看各节点的本机用量']
+],()=>ios('首页布局',{back:'主页'})
+ +group(300,[{label:'精简首页',on:false,n:1}])
+ +group(448,[{label:'当前网络',on:true,n:2},{label:'流量统计',on:true,n:3}],{title:'概览卡片'})
+ +group(656,[{label:'查询出口 IP',on:false}]))
+
+add('oixflow','controls','选择控制中心按钮','控制中心 → 添加控制 → oixFlow',[
+ ['控制连接','需要时先在 App 完成 VPN 授权'],
+ ['切换模式','打开使用全局，关闭回到规则'],
+ ['直连模式','关闭后回到规则，不恢复之前的全局模式']
+],()=>ios('oixFlow',{back:'',large:true})
+ +['oixFlow 开关','切换模式','直连模式'].map((v,i)=>{
+  const y=287+i*176
+  return R(69,y,398,138,'#fff',26)+circ(130,y+68,36,'#e5efff')
+   +T(130,y+78,['⏻','⇄','↗'][i],29,'#007aff',600,'middle')+T(189,y+75,v,20,'#233955',600,'start',242)+mark(76,y+7,382,124,i+1)
+ }).join(''))
+
+add('oixclash','openwrt-lan','设置主网设备的手动代理','服务 → oixClash → 高级接管',[
+ ['展开高级接管','先核对常用端口和 QUIC 开关'],
+ ['开启局域网代理','填写独立凭据，关闭并保存会清除凭据'],
+ ['保存并验证','在主网使用路由器 IPv4 和端口 7890']
+],()=>luciHeader()+luciCard(115,289,889,450)
+ +T(153,348,'高级接管',22,'#334f75',650)+mark(144,317,267,46,1)
+ +['屏蔽 QUIC','仅代理常用端口','局域网代理'].map((v,i)=>{
+  const x=155+268*i
+  return R(x,399,21,21,'#e8f1ff',4)+check(x+3,406)+T(x+34,416,v,18,'#334f75',550)
+ }).join('')+mark(682,384,246,52,2)
+ +webField(153,506,356,'代理用户名','example-user')+webField(560,506,363,'代理密码','••••••••')
+ +webButton(696,633,227,'保存并应用',3))
+
+add('start','tv-clients','把配置从手机传到 Apple TV','iPhone / iPad → Apple TV',[
+ ['Surge tvOS 6','配置有变化时从手机重新部署'],
+ ['Stash','同一 iCloud 账户，核对同步的配置名称'],
+ ['Quantumult X','选择云端配置后，在电视核对策略与资源']
+],()=>R(30,130,1060,653,'#eef3f9',14)
+ +T(141,207,'iPhone / iPad',22,'#334f75',650)+T(789,207,'Apple TV',22,'#334f75',650)
+ +['Surge iOS 6','Stash','Quantumult X'].map((app,i)=>{
+  const y=244+i*169
+  return R(78,y,966,136,'#fff',18,'#d6dfe6')+badge(112,y+68,i+1)
+   +T(150,y+76,app,22,'#334f75',600)+R(345,y+37,319,62,'#eaf1ff',12)
+   +T(505,y+75,['更多 → Surge tvOS','iCloud 同步','共享云端配置'][i],18,'#3264b8',600,'middle')
+   +T(708,y+77,'→',26,'#8297bc',600,'middle')+T(760,y+76,['检查外部资源','选择配置','核对策略组'][i],18,'#334f75',600,'start',255)
+ }).join(''))
+
 for(const original of scenes){
  currentScene=original
  const key=`${original.client}-${original.id}`
@@ -1921,14 +1996,14 @@ for(const original of scenes){
  const phone=isPhoneScene(sc)
  const h=english?(phone?1120:1100):(phone?982:975)
  const brand=sc.id==='signing'?'oixFlow':sc.client==='shadowrocket'?'Shadowrocket':['oixflow','apple-tv'].includes(sc.client)?'oixFlow':['account','start'].includes(sc.client)?'oixCloud':sc.client==='openclash'?'OpenClash':sc.client==='metacubexd'?'MetaCubeXD':sc.client==='helper'?'oixCloud Helper':sc.client==='oixclash'?'oixClash':'FlClash for oixCloud'
- const diagram=['start-signing','start-ixp','start-limits'].includes(key)
+ const diagram=['start-signing','start-ixp','start-limits','start-tv-clients','oixflow-controls'].includes(key)
  const description=diagram?(english?'Diagram with example values.':'关系示意图，使用示例数据'):english?(isMerlin(sc)?'English reference with bilingual labels for the Chinese-only plugin UI; fictional data, not a screenshot.':'English interface simulation based on maintained client labels; fictional data, not a screenshot. Layout varies by OS, platform and theme.'):'按维护版本的菜单与表单绘制，非客户端截图；中文界面与虚构数据；界面细节随系统、平台与主题变化'
  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="${h}" viewBox="0 0 1120 ${h}" role="img" aria-labelledby="title desc"><title id="title">${E(brand+' · '+sc.title)}</title><desc id="desc">${E(description)}</desc><g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',Arial,sans-serif">`
  const platform=sc.id.startsWith('macos-')?'FlClash for oixCloud · macOS':sc.id==='signing'?'oixFlow · iPhone / iPad':sc.client==='shadowrocket'?'Shadowrocket · iPhone / iPad':sc.client==='metacubexd'?'MetaCubeXD · OpenClash / oixClash':sc.client==='account'?(english?'oixCloud · Website':'oixCloud · 网站'):sc.client==='apple-tv'?'oixFlow · Apple TV':sc.client==='openclash'?'OpenClash · OpenWrt / LuCI':sc.client==='oixflow'?'oixFlow · iPhone / iPad':sc.client==='helper'?('oixCloud Helper · '+(sc.id.startsWith('linux')?'Linux / Docker':'macOS')):sc.client==='start'?(english?'oixCloud · Architecture & Concepts':'oixCloud · 架构与概念'):sc.client==='oixclash'?('oixClash · '+(isLuCI(sc)?'OpenWrt':english?'Merlin router':'Merlin 路由器')):'FlClash for oixCloud'+(isPhoneScene(sc)?' · Android':english?' · Desktop':' · 桌面端')
  s+=R(0,0,1120,h,'#f3f5f8',0)+T(34,38,platform,18,'#697386',600)+T(1085,38,english?(isMerlin(sc)?'English guide · Chinese-only plugin UI':'Illustration · Fictional data'):'操作示意 · 虚构数据',16,'#788392',500,'end')+T(34,87,sc.title,31,'#263245',700)
  drawingUI=true
  s+=sc.draw()
- if(sc.client==='account')s+='</g>'
+ if(sc.client==='account' && sc.id!=='recovery')s+='</g>'
  drawingUI=false
  if(phone){
   s+=T(552,175,english?'Where to go':'操作位置',17,'#748092',600)+lines(552,214,sc.route,21,'#233955',24)

@@ -1,19 +1,23 @@
 # Update the oix core in OpenClash {#kernel-update}
 
 <figure class="guide-figure">
-  <a href="/illustrations/openclash-version-en.svg?v=20261105-3" target="_blank" rel="noopener" aria-label="OpenClash · Update or replace the oix core in Version Update">
-    <img src="/illustrations/openclash-version-en.svg?v=20261105-3" alt="OpenClash · Update or replace the oix core in Version Update" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/openclash-version-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="OpenClash · Update or replace the oix core in Version Update">
+    <img src="/illustrations/openclash-version-en.svg?v=20261223-4" alt="OpenClash · Update or replace the oix core in Version Update" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>
 
 The oix core is a Mihomo build supporting oixCloud managed nodes; an ordinary Mihomo package is not a substitute. The maintained integration prioritizes it after sign-in. Plugin, core and subscription updates are separate operations.
 
+## Keep a recoverable core before updating {#save-core}
+
+**Small-flash mode stores the core in temporary storage that may be lost on reboot. Neither full nor core-only backups reliably include it.** Export plugin settings, then use a file transfer client to copy the active `/tmp/etc/openclash/core/clash_meta` from the router to your computer. In ordinary mode, check the archive for `/etc/openclash/core/clash_meta`. Record version and architecture. Verify the file is nonempty and matches the source size before replacing it. To roll back, follow the manual replacement steps below using the actual directory for the same mode and check the restored version.
+
 <span id="在线更新内核"></span>
 
 ## Online core update
 
-1. Open **Services → OpenClash → Plugin Settings → Version Update**. Export a backup including the core and save it to your computer first.
+1. Open **Services → OpenClash → Plugin Settings → Version Update**. Save the settings and old core as described above.
 2. Check the CPU build architecture, such as `linux-arm64`, `linux-amd64-v1` or `linux-armv7`.
 3. Click the version link in the Core column and wait for the log to confirm download, validation and replacement using the matching dedicated package.
 4. Return to **Overviews (Running Status)**, start OpenClash if needed, check that the version contains `oix`, and verify a connection from a LAN device.
@@ -42,7 +46,7 @@ Use this only with the matching upload option and the normal core directory. **[
 If online updates fail, download a `.gz` file matching the CPU build architecture from the [mihomo-oix Pre-Alpha release](https://github.com/vernesong/mihomo-oix/releases/tag/Pre-Alpha). Do not use an ordinary Mihomo build, a different CPU architecture or a desktop installer.
 
 ::: warning Back up and check space before replacing
-Export a backup including the old core, and record the architecture and installation path. File size varies by version and architecture; use the actual extracted size. Run `df -h` to check temporary and destination storage. These commands assume ordinary mode and router address `192.168.1.1`. Use your actual address; in small-flash mode, replace the destination with `/tmp/etc/openclash/core/clash_meta`.
+Verify your separate core copy or confirm that the archive contains the old core, and record the architecture and installation path. File size varies by version and architecture; use the actual extracted size. Run `df -h` to check temporary and destination storage. These commands assume ordinary mode and router address `192.168.1.1`. Use your actual address; in small-flash mode, replace the destination with `/tmp/etc/openclash/core/clash_meta`.
 :::
 
 1. Extract on your computer, replacing the placeholder with the actual downloaded filename:
@@ -65,6 +69,6 @@ Export a backup including the old core, and record the architecture and installa
    chmod 4755 /etc/openclash/core/clash_meta
    /etc/openclash/core/clash_meta -v
    ```
-5. Start OpenClash from the web interface, inspect logs and test from a LAN device. If it fails, stop it, extract the old core from your backup and restore it with the same upload and validation steps. Repeated subscription updates do not fix a core that cannot start.
+5. Start OpenClash from the web interface, inspect logs and test from a LAN device. If it fails, stop it, retrieve the old core saved on your computer and restore it with the same upload and validation steps. Repeated subscription updates do not fix a core that cannot start.
 
 After successful verification, remove the uploaded `/tmp/clash_meta.new` if desired. Keep the computer-side backup for recovery.

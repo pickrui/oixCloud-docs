@@ -31,18 +31,20 @@ On OpenWrt, select **Devices → Block IPv6 bypass**. On Merlin, select **高级
 
 TUN requires a working `/dev/net/tun`, full iproute2 (`ip-full` on OpenWrt), IPv4 forwarding, policy routing and firewall support. It enables UDP automatically without Standard mode’s TPROXY requirement. Dual stack also needs IPv6 forwarding, an IPv6 default route, a valid IPv6 address on each managed interface, IPv6 firewall support and IPv6 NAT. The plugin does not install these dependencies for you.
 
-1. On **OpenWrt**, open **Services → oixClash → Devices → Interception**. On **Merlin**, expand **高级设置 → 接管方式** (Advanced settings → Interception). Before choosing dual stack, replace individual IPv4 addresses in both proxy and direct lists with MAC addresses and turn off IPv6 bypass blocking.
+1. On **OpenWrt**, open **Services → oixClash → Advanced routing → Interception**. On **Merlin**, expand **高级设置 → 接管方式** (Advanced settings → Interception). Before choosing dual stack, replace individual IPv4 addresses in both proxy and direct lists with MAC addresses and turn off IPv6 bypass blocking.
 2. Leave **Guest interfaces** (访客网接口) blank for the main LAN only. **Include only networks already allowed online and isolated by the firmware.** Enter up to three active bridge or VLAN device names, each with its own private IPv4 address. Separate names with spaces, e.g. `br-guest br-iot` on OpenWrt or `br1 br2` on Merlin. Do not enter SSIDs, logical network names, uplinks or bridge members.
 3. Save and apply. On OpenWrt, confirming a TUN or guest change starts the service. On Merlin, turn on **开启** (Enable) too. Check status and test from the main LAN and each selected guest network. Test IPv6 separately for dual stack. Confirm guests still cannot access protected LAN resources.
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixclash-openwrt-tun-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Configure dual stack and guest interfaces on OpenWrt">
-    <img src="/illustrations/oixclash-openwrt-tun-en.svg?v=20261223-1" alt="Configure dual stack and guest interfaces on OpenWrt" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/oixclash-openwrt-tun-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="Configure dual stack and guest interfaces on OpenWrt">
+    <img src="/illustrations/oixclash-openwrt-tun-en.svg?v=20261223-4" alt="Configure dual stack and guest interfaces on OpenWrt" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
 Guests share the main LAN’s device policies. The plugin does not create guest networks or capture the router’s own traffic or unselected networks. The core now sends the selected traffic, so retest access restrictions, parental controls and multi-WAN policies. On Merlin, the common-port, QUIC and mainland IP settings still apply.
+
+Check [common ports and QUIC settings](/en/other/oixclash-lan#ports) on both platforms. With automatic traffic sniffing, OpenWrt checks memory and load at startup. It may disable sniffing under pressure, affecting domain routing.
 
 <figure class="guide-figure">
   <a href="/illustrations/oixclash-merlin-tun-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Configure dual stack and guest interfaces on Merlin">

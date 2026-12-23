@@ -1,5 +1,5 @@
 ---
-description: "登录与首次连接的操作步骤、适用范围与常见问题"
+description: "选择 FlClash for oixCloud 安装包，登录个人或团队套餐并连接"
 ---
 
 # 登录与首次连接

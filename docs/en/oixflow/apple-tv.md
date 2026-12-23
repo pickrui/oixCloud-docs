@@ -1,8 +1,10 @@
 ---
-description: "Apple TV setup and sync \u2014 setup, practical steps and troubleshooting"
+description: "Install oixFlow on Apple TV, choose local or mirrored settings and manage chains."
 ---
 
 # Apple TV setup and sync
+
+Related guides · [Surge for iPhone and iPad](/en/other/surge-ios) · [Third-party clients on Apple TV](/en/other/apple-tv)
 
 TV focuses on remote-friendly node selection and connections, not every iPhone/iPad editing feature.
 

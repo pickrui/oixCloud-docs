@@ -36,7 +36,7 @@ Each new connection resolves the groups' current selections and health results; 
 
 A later-hop group can have only one preceding path. It cannot follow different hops in another chain, start a chain, set its own underlying proxy or underlie another group. Every affected chain reports a conflict; selecting the same group elsewhere does not bypass it.
 
-Fix references or restore nodes when a cycle, invalid member or entirely unavailable group is reported. These errors reject new connections rather than silently going direct. After syncing to Apple TV, the TV resolves its own group selections and health results; it has no chain editor.
+Fix invalid members, loops or unavailable groups first. New connections fail without falling back to direct access. Apple TV makes its own group selections and health checks. You can [edit chains on the TV](/en/oixflow/apple-tv#chains) with a local configuration. For an iCloud mirror, edit on the publishing iPhone or iPad.
 
 ## Set a group's underlying proxy {#underlying-proxy}
 

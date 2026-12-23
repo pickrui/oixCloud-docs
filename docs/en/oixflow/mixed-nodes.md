@@ -4,7 +4,7 @@ Standalone nodes, third-party subscriptions and the oixCloud managed subscriptio
 
 In Rule mode, the Home selection handles traffic targeting **Proxy**. Rules explicitly targeting a node, group, Direct or Reject keep their own destinations. Adding a third-party node to the list does not automatically send every website through it.
 
-If you use the built-in **Best Available** group, check **Include All Proxies** and its members under **Proxies → Policies → Best Available**. With include-all enabled, third-party nodes can become candidates too. To keep everyday traffic on managed nodes, turn off include-all and select only the managed members you want before adding website exceptions below.
+In **Proxies → Policies → Best Available**, check **Include All Subscription Proxies**. By default, subscription proxies, including third-party ones, participate except for excluded members and DIRECT entries. Select standalone nodes manually. For managed nodes only, turn this off and select just the managed members you want.
 
 ## Use a third-party outbound for selected websites {#route-third-party}
 

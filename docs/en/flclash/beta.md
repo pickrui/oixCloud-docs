@@ -8,11 +8,17 @@ description: Switch channels and check beta support for subscription trust, sess
 
 1. Open **About → Update channel** on each device. The default is **Stable**. [Back up your profiles](/en/flclash/backup) and note your version and current selection first.
 2. Choosing **Beta** cancels an unfinished download from the previous channel and checks for updates. Read the version and notes before confirming installation. For an older Mac build that cannot replace itself, follow the [manual update guide](/en/flclash/macos).
-3. To go back, select **Stable**, choose **Return to Stable** when prompted and complete installation. Changing channels alone does not downgrade the app. After restarting, verify the version, profile and connection. Some beta settings may be unavailable.
+3. Select **Stable** to go back. Changing the channel alone does not downgrade the app. If in-app replacement is supported, confirm **Return to Stable** when prompted. Restart and verify the build, profile and connection. Some preview settings may be unavailable.
+
+| Desktop package | How to change versions |
+| --- | --- |
+| Windows installer or Linux AppImage | Run the installed app or original AppImage and check the target version before accepting the installer prompt. |
+| Windows ZIP or Linux DEB / RPM | Back up and quit. Download the target build for your architecture. Extract portable builds to a new empty folder or use the original package manager to install the chosen version. |
+| macOS | The ad-hoc signature on 0.9.5 build `2026122223` prevents in-app replacement between that build and 0.9.6-pre.2. Get the target DMG and [install manually](/en/flclash/macos). Use the checksum for the target build. |
 
 <figure class="guide-figure">
-  <a href="/illustrations/flclash-channel-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Check the offered version after switching channels">
-    <img src="/illustrations/flclash-channel-en.svg?v=20261223-3" alt="Check the offered version after switching channels" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/flclash-channel-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="Check the offered version after switching channels">
+    <img src="/illustrations/flclash-channel-en.svg?v=20261223-4" alt="Check the offered version after switching channels" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
