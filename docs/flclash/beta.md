@@ -14,7 +14,7 @@ description: 切换更新通道，了解测试版的订阅信任、会话授权�
 | --- | --- |
 | Windows 安装版、Linux AppImage | 使用原安装位置的程序，出现安装提示后核对目标版本再确认 |
 | Windows ZIP、Linux DEB / RPM | 备份后退出应用，下载目标版本的同架构包。便携版另解压到空目录，系统包用原包管理器安装指定版本 |
-| macOS | 0.9.5 构建 `2026122223` 使用 Ad-hoc 签名，和 0.9.6-pre.2 之间不能在应用内互换。下载对应版本的 DMG，按[手动安装步骤](/flclash/macos)操作，校验值必须取自目标版本 |
+| macOS | 0.9.5 构建 `2026122320` 使用 Ad-hoc 签名，和 0.9.6-pre.2 之间不能在应用内互换。下载对应版本的 DMG，按[手动安装步骤](/flclash/macos)操作，校验值必须取自目标版本 |
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-channel-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="切换更新通道后核对待安装的版本">

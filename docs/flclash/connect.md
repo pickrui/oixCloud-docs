@@ -8,7 +8,7 @@ description: "选择 FlClash for oixCloud 安装包，登录个人或团队套�
 
 [下载与安装](#downloads) · [已安装，直接登录](#managed-login) · [启动代理](#start-proxy) · [Android TV](/flclash/android-tv)
 
-**使用 Mac？** 请看[手动更新到 0.9.5 与首次打开说明](/flclash/macos)，旧版同样显示 0.9.5 时，请核对构建号 `2026122223`
+**使用 Mac？** 请看[手动更新到 0.9.5 与首次打开说明](/flclash/macos)，旧版同样显示 0.9.5 时，请核对构建号 `2026122320`
 
 ## Windows、macOS、Android 与 Linux 下载要求 {#downloads}
 
@@ -21,7 +21,7 @@ description: "选择 FlClash for oixCloud 安装包，登录个人或团队套�
 | Android | v0.9.5 支持 Android 7.0（API 24）及以上 | 通常选 `arm64-v8a.apk`；32 位系统选 `armeabi-v7a.apk`，x86_64 设备或模拟器选 `x86_64.apk` |
 | Linux | 64 位图形环境、glibc 2.35 及以上、GTK 3 等运行库 | 按 `uname -m` 选择 `amd64` / `arm64`，再选 `.deb`、`.rpm` 或 AppImage；ARM64 的 RPM / AppImage 可在 GitHub 发行页获取 |
 
-**macOS 12 Monterey** 无法使用 v0.9.5 构建 `2026122223`。该发行页仅提供 macOS 13 及以上安装包，没有 `macos12` 兼容包
+**macOS 12 Monterey** 无法使用 v0.9.5 构建 `2026122320`。该发行页仅提供 macOS 13 及以上安装包，没有 `macos12` 兼容包
 
 Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理器安装依赖；RPM / AppImage 也仍需要兼容的系统运行库。AppImage 不会绕过 glibc 要求，只有 SSH 的服务器请看本页 [后台与服务器运行](#headless)
 

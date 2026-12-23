@@ -8,7 +8,7 @@ This guide is for **FlClash for oixCloud**. The upstream general-purpose client 
 
 [Download and install](#downloads) · [Sign in](#managed-login) · [Start the proxy](#start-proxy) · [Android TV](/en/flclash/android-tv)
 
-**On a Mac?** [Update to 0.9.5 manually and check the alert if macOS blocks the app](/en/flclash/macos). Use build `2026122223` even if an older build also says 0.9.5.
+**On a Mac?** [Update to 0.9.5 manually and check the alert if macOS blocks the app](/en/flclash/macos). Use build `2026122320` even if an older build also says 0.9.5.
 
 ## Downloads for Windows, macOS, Android and Linux {#downloads}
 
@@ -21,7 +21,7 @@ Use the [download center](https://oixcloud.com/client), or this fork's [latest G
 | Android | Android 7.0 (API 24) or later in v0.9.5 | Usually `arm64-v8a.apk`; use `armeabi-v7a.apk` for a 32-bit OS or `x86_64.apk` for x86_64 devices and emulators. |
 | Linux | 64-bit graphical desktop, glibc 2.35 or later, GTK 3 and other runtime libraries | Match `amd64` / `arm64` to `uname -m`, then choose DEB, RPM or AppImage. ARM64 RPM / AppImage packages are also available on GitHub. |
 
-**macOS 12 Monterey** cannot run v0.9.5 build `2026122223`. Its Mac downloads require macOS 13 or later. This release has no `macos12` package.
+**macOS 12 Monterey** cannot run v0.9.5 build `2026122320`. Its Mac downloads require macOS 13 or later. This release has no `macos12` package.
 
 The DEB declares `libgtk-3-0` and `libsecret-1-0` as dependencies; let the package manager install them. RPM / AppImage packages also need compatible system libraries. AppImage does not bypass the glibc requirement. For SSH-only servers, see [background and server operation](#headless).
 

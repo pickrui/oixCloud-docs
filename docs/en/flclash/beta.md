@@ -14,7 +14,7 @@ description: Switch channels and check beta support for subscription trust, sess
 | --- | --- |
 | Windows installer or Linux AppImage | Run the installed app or original AppImage and check the target version before accepting the installer prompt. |
 | Windows ZIP or Linux DEB / RPM | Back up and quit. Download the target build for your architecture. Extract portable builds to a new empty folder or use the original package manager to install the chosen version. |
-| macOS | The ad-hoc signature on 0.9.5 build `2026122223` prevents in-app replacement between that build and 0.9.6-pre.2. Get the target DMG and [install manually](/en/flclash/macos). Use the checksum for the target build. |
+| macOS | The ad-hoc signature on 0.9.5 build `2026122320` prevents in-app replacement between that build and 0.9.6-pre.2. Get the target DMG and [install manually](/en/flclash/macos). Use the checksum for the target build. |
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-channel-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="Check the offered version after switching channels">

@@ -4,7 +4,7 @@ description: Manually update FlClash for oixCloud on macOS 13 or later, verify t
 
 # Update and open the app on macOS
 
-**Install FlClash for oixCloud 0.9.5 Stable (build `2026122223`) manually.** Download a fresh copy if your build number is older, even if the version already says 0.9.5. This release uses an ad hoc signature, has no Apple Developer ID signature and has not been notarized by Apple. The previous in-app updater cannot replace the app with this build.
+**Install FlClash for oixCloud 0.9.5 Stable (build `2026122320`) manually.** Download a fresh copy if your build number is older, even if the version already says 0.9.5. This release uses an ad hoc signature, has no Apple Developer ID signature and has not been notarized by Apple. The previous in-app updater cannot replace the app with this build.
 
 ## Choose a download {#download}
 
@@ -17,13 +17,13 @@ Open **Apple menu → About This Mac** to check your macOS version and [chip typ
 
 An older DMG may have the same name. To check the new download, type `shasum -a 256` in Terminal, add a space, drag the new DMG into the window and press Return. Compare the entire result before the file path with the checksum for your architecture in `SHA256SUMS` on the release page. Stop if they differ.
 
-::: details SHA-256 checksums for both DMGs in build 2026122223
+::: details SHA-256 checksums for both DMGs in build 2026122320
 ```text
 flclash-macos-arm64.dmg
-b3f77256a279edd238cfdf56db9181ebacc35de52a28c570ef442225f07e9733
+8850eae9f2c680c8149bc6d4f03732da8b3eed24a7885028ac626d1b6c945435
 
 flclash-macos-amd64.dmg
-285190ea7fa9a8dca5279a1e240664bf4b9b61ffbd15d594cc8c05c474fa5897
+f3b8d79e143a09652327fe93b82673708476c80c487e8c270250963a31c76b02
 ```
 :::
 
@@ -31,7 +31,7 @@ flclash-macos-amd64.dmg
 
 1. If the old app still opens, you can [back up your settings](/en/flclash/backup) in **Tools → Backup and Restore**. Disconnect and quit the app from the menu bar. If the old app no longer opens or has been removed, skip to the next step without restoring it.
 2. Open the new DMG and drag **FlClash for oixCloud** to **Applications**. If Finder asks, confirm the existing app is the same client and choose **Replace**. You can leave your data in place. There is no need to uninstall the app or install oixCloud Helper separately.
-3. Open the app from **Applications**. If macOS blocks it, check the alert below. Once it opens, check that **About** shows `v0.9.5+2026122223`. Check the account and selected profile before connecting.
+3. Open the app from **Applications**. If macOS blocks it, check the alert below. Once it opens, check that **About** shows `v0.9.5+2026122320`. Check the account and selected profile before connecting.
 
 ## If macOS blocks the app {#blocked}
 
