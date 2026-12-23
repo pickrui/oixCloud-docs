@@ -28,6 +28,25 @@ export function clientName(relative) {
     : relative.startsWith('other/helper-') || relative === 'other/surge.md' ? 'oixCloud Helper' : ''
 }
 
+// Common questions belong to the page introduction in both language indexes.
+// Keep the visible titles and the exported support guide free of search terms.
+const questions = {
+  'start/quick-start.md': '第一次使用 新手入门 getting started first connection',
+  'start/choose-client.md': '怎么下载 下载客户端 苹果手机 苹果手机怎么下载 电脑怎么用 which client download client',
+  'start/change-device.md': '换手机 换电脑 新手机 new phone change device',
+  'account/register.md': '怎么注册 收不到验证码 how to sign up verification code not received',
+  'account/payment-status.md': '付了钱没到账 充值后没有节点 payment missing',
+  'account/plans.md': '怎么买套餐 买哪个套餐 buy a plan',
+  'account/renewal.md': '取消自动续费 停止自动续费 cancel auto renewal',
+  'account/refund.md': '怎么退款 how to refund',
+  'account/subscriptions.md': '订阅链接在哪里 订阅地址在哪 subscription link',
+  'flclash/connect.md': '安卓手机安装 安卓手机怎么下载 安卓下载 Windows 安装包下载 android install',
+  'flclash/android-tv.md': '安卓电视 Android TV send from phone',
+  'other/shadowrocket.md': '小火箭 小火箭订阅',
+  'flclash/proxies.md': '怎么换节点 换节点 switch nodes',
+  'help/troubleshooting.md': '登录不上 连不上 网速慢 已连接打不开网页 cannot connect slow speed no nodes'
+}
+
 // Search-only content: pair translations by heading order, preserving local URLs/titles.
 export function renderSearch(src, env, md) {
   const html = clean(md.render(src, env))
@@ -46,13 +65,40 @@ export function renderSearch(src, env, md) {
     if (section.level === '1' && client && !plain(heading).toLowerCase().includes(client.toLowerCase())) {
       heading = heading.replace(/(<h1\b[^>]*>)/, '$1' + client + ' · ')
     }
-    const terms = searchableText(section, md) + ' ' + (other[i] ? searchableText(other[i], md, true) : '')
+    const prompts = section.level === '1' ? questions[relative] ?? '' : ''
+    const terms = prompts + ' ' + searchableText(section, md) + ' ' + (other[i] ? searchableText(other[i], md, true) : '')
     return heading + section.content + '<p>' + md.utils.escapeHtml(terms) + '</p>'
   }).join('\n')
 }
 
 // Self-contained: VitePress serializes this same function into the browser config.
-export function tokenizeSearch(text) {
+export function tokenizeSearch(text, field) {
+  // Expand only standalone questions. A query like "Tailscale 连不上" keeps
+  // both of its terms, while an unqualified symptom goes to the general guide.
+  if (!field) {
+    const queries = {
+      '安卓安装': '安卓手机安装',
+      '安卓手机': '安卓手机安装',
+      'android phone': '安卓手机安装',
+      'android install': '安卓手机安装',
+      'download client': '下载客户端',
+      'verification code not received': '注册验证码',
+      'subscription link': '订阅链接在哪里',
+      'cannot connect': '连接与速度排查 troubleshooting',
+      '无法连接': '连接与速度排查 troubleshooting',
+      'new phone': '换手机',
+      '注册': '怎么注册',
+      '收不到验证码': '注册验证码',
+      '已连接打不开网页': '已连接但网页打不开',
+      '连不上': '连接与速度排查 troubleshooting',
+      'no nodes': '节点列表为空',
+      'first connection': '新手入门',
+      'change device': '换手机',
+      'switch nodes': '怎么换节点'
+    }
+    const key = text.trim().toLowerCase().replace(/[?？]+$/, '')
+    if (Object.hasOwn(queries, key)) text = queries[key]
+  }
   const normalized = text.normalize('NFKC').toLowerCase()
     .replace(/\bauth[\s_-]*key\b/g, 'auth key')
     .replace(/\baccess[\s_-]*token\b/g, 'access token')
@@ -67,8 +113,11 @@ export function tokenizeSearch(text) {
     .replace(/\boix[\s_-]*cloud\b/g, 'oixcloud')
     .replace(/\boix[\s_-]*flow\b/g, 'oixflow')
     .replace(/\boix[\s_-]*clash\b/g, 'oixclash')
+    .replace(/安卓/g, ' android ')
+    .replace(/小火箭/g, ' shadowrocket ')
     .replace(/账号|帐号|帐户/g, '账户')
   const aliases = [
+    [/已登录的客户端|signed[ -]in clients\b/g, 'signedinclients'],
     [/节点筛选|节点过滤|node[\s_-]*filters?\b/g, 'nodefilter'],
     [/代理链|链式代理|proxy[\s_-]*chains?\b/g, 'proxychain'],
     [/自动优选|best[\s_-]*available\b/g, 'bestavailable'],

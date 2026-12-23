@@ -5,6 +5,8 @@ description: 按当前任务查找套餐、流量、节点、订阅与账户安�
 
 # 账户与服务
 
+[注册与验证码](/account/register) · [付款后查套餐](/account/payment-status) · [更换设备](/start/change-device)
+
 ## 套餐、付款与权益 {#billing}
 
 | 我想要 | 阅读教程 |

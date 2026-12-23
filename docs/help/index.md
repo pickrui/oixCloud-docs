@@ -5,6 +5,8 @@ description: 先按现象检查，再带上有效信息联系支持
 
 # 故障排查
 
+[收不到验证码](/account/register#email-code) · [付款未到账](/account/payment-status#no-credit) · [已连接打不开网页](/start/verify-connection#connected)
+
 先找到与您遇到的问题相符的现象，再打开对应教程
 
 ## 按现象查找

@@ -2,9 +2,9 @@
 
 相关教程　[Surge iPhone / iPad](/other/surge-ios) · [第三方 Apple TV 配置](/other/apple-tv)
 
-以下适用于 iPhone / iPad。**保存下载的整份配置可能覆盖当前分流、DNS 和资源设置**。先导出原配置并确认可恢复，再继续。团队成员请用[团队地址](/account/team#import)
-
 ## 复制地址并下载 {#import}
+
+以下适用于 iPhone / iPad。**保存下载的整份配置可能覆盖当前分流、DNS 和资源设置**。先导出原配置并确认可恢复，再继续。团队成员请用[团队地址](/account/team#import)
 
 1. 在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选「Quantumult X」，复制「完整配置」网址。这个页签不提供完整配置的一键导入。请勿公开网址或二维码
 2. 在 Quantumult X 点右下角风车进入设置，在配置文件区域找「下载」或「下载配置」。粘贴完整网址，核对来源和内容后点右上角勾号保存

@@ -2,6 +2,8 @@
 
 This page covers personal credentials. Sign in directly with a [team token](/en/account/team#token) in a supported client, or [accept an invitation link](/en/account/team#join). Neither requires creating a personal token.
 
+If you can [sign in to your client](/en/account/client-sign-in#first-client-login) by email and password or Google, a token is optional. Create one for separate control of a device or script. The default 30-day expiry disconnects devices using it.
+
 ## Create an Access Token {#manual-token}
 
 An Access Token can sign in to a client or authenticate third-party clients and scripts. Its full value is shown only once, so have a safe place ready to store it.

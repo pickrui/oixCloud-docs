@@ -6,9 +6,11 @@ description: "选择 FlClash for oixCloud 安装包，登录个人或团队套�
 
 适用于 FlClash for oixCloud；上游通用版的账户入口与本教程不同，请从 [软件中心](https://oixcloud.com/client) 下载
 
+[下载与安装](#downloads) · [已安装，直接登录](#managed-login) · [启动代理](#start-proxy) · [Android TV](/flclash/android-tv)
+
 **使用 Mac？** 请看[手动更新到 0.9.5 与首次打开说明](/flclash/macos)，旧版同样显示 0.9.5 时，请核对构建号 `2026122223`
 
-## 下载与系统要求 {#downloads}
+## Windows、macOS、Android 与 Linux 下载要求 {#downloads}
 
 优先从 [软件中心](https://oixcloud.com/client) 下载；也可使用本分支的 [最新 GitHub 发行页](https://github.com/pickrui/FlClash/releases/latest)，不要误装其他分支的通用版
 
@@ -23,7 +25,14 @@ description: "选择 FlClash for oixCloud 安装包，登录个人或团队套�
 
 Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理器安装依赖；RPM / AppImage 也仍需要兼容的系统运行库。AppImage 不会绕过 glibc 要求，只有 SSH 的服务器请看本页 [后台与服务器运行](#headless)
 
-下载后用同一发行页的 `SHA256SUMS` 核对文件。Windows 缺少运行库时见 [DLL 修复](/flclash/windows-dll)
+下载后用同一发行页的 `SHA256SUMS` 核对文件
+
+### 下载后怎么安装？ {#install}
+
+- **Windows**：双击 `.exe` 完成安装，从开始菜单打开。便携版先完整解压 `.zip`，在解压目录运行应用，保留同目录的文件。Windows 缺少运行库时见 [DLL 修复](/flclash/windows-dll)
+- **macOS**：打开磁盘映像，将应用拖入「应用程序」，再按[首次打开说明](/flclash/macos)操作
+- **Android**：用系统安装器打开 APK。若提示来源权限，只给本次使用的安装工具授权，安装后撤销。电视请看[遥控器操作](/flclash/android-tv)
+- **Linux**：`uname -m` 显示 `x86_64` 选 `amd64`，`aarch64` 选 `arm64`。用系统软件安装器打开匹配发行版的 DEB 或 RPM。AppImage 需先在文件属性的权限中允许执行，再双击运行
 
 ## 操作示意
 
@@ -34,6 +43,8 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
 
+<span id="managed-login"></span>
+
 ## 导入账户配置
 
 <figure class="guide-figure">
@@ -43,7 +54,7 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
 
-1. 从软件中心下载 FlClash for oixCloud，选择适合设备系统与架构的安装包，打开应用中的「oixCloud」页面登录
+1. 打开应用，进入「oixCloud」页面。若没有这个入口，先确认安装的是 FlClash for oixCloud
 2. 默认用邮箱和密码登录。已有 oixCloud 账户也可选「使用 Google 登录」，或在表单底部切换到 Access Token 后粘贴完整令牌。[Google 登录步骤](/account/client-sign-in#google-client-login)
 3. 用网站账户登录的团队成员先[选择团队套餐](#team-plan)。等托管配置下载完成，在「配置」确认已选中 oixCloud，再到「代理」选择节点或策略组。日常使用保持「规则」模式
 
@@ -66,11 +77,14 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
 
+<span id="start-proxy"></span>
+
 ## 让应用使用代理
 
-1. 在仪表盘的「状态」卡片点播放按钮启动，在「出站」选「规则」
-2. 桌面打开仪表盘的「系统代理」。要接管忽略系统代理的应用，开启「虚拟网卡」并按提示授权
-3. Android 在「工具 → 进阶配置 → 网络」开启「VPN」，启动时同意系统请求，并确认目标应用在接管范围内。[按平台验证接管](/flclash/capture#mode)。需要重启解锁后自动连接时，另行开启[开机自启](/flclash/android#start-on-boot)
+- **桌面**：在仪表盘开启「系统代理」，出站选「规则」，再点「状态」卡片的播放按钮。浏览器能用但游戏没有请求时，检查游戏是否忽略系统代理，必要时开启「虚拟网卡」并授权
+- **Android**：先在「工具 → 进阶配置 → 网络」开启「VPN」，再回仪表盘点播放并允许系统请求。确认「工具 → 访问控制」包含目标应用。需要时设置[开机自启](/flclash/android#start-on-boot)
+
+确认「出站」为「规则」，重新打开目标应用，[按平台验证接管](/flclash/capture#mode)
 
 仪表盘顶部的状态按钮可查看内核状态。支持应用内更新的版本也会在这里显示下载进度；点开状态卡后，可以切换卡片查看更新是否已准备好安装
 
@@ -78,7 +92,7 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
 
 ## 验证连接
 
-在「代理」打开目标网站使用的手动选择组，点一个可用节点。重新访问网站，在[请求 → 连接](/flclash/diagnostics#other-platforms-and-routing)核对命中规则与出口。[自动组的首选节点](/flclash/proxies#choose-outbound)可在同一页设置。套餐或节点变化后刷新托管配置即可
+先访问目标网站，在[请求 → 连接](/flclash/diagnostics#other-platforms-and-routing)搜索域名，看命中规则指向哪个组。在「代理」中打开对应手动组并点选成员，再建立新连接核对[实际出口](/start/verify-connection)。也可以设置[自动组的首选节点](/flclash/proxies#choose-outbound)。套餐或节点变化后刷新托管配置
 
 登录失败时保留原始报错与客户端版本，先排查网络、系统时间及账户状态
 

@@ -5,6 +5,8 @@ description: Start with the symptom, then contact support with useful evidence.
 
 # Troubleshooting
 
+[Missing code](/en/account/register#email-code) · [Missing payment](/en/account/payment-status#no-credit) · [Connected but cannot browse](/en/start/verify-connection#connected)
+
 Start with the symptom you see, then open the matching guide.
 
 ## Find your symptom

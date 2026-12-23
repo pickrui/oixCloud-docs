@@ -20,6 +20,8 @@ description: "按登录、套餐、节点、DNS 和速度逐项定位连接故�
 
 ## 无法登录，或节点列表为空
 
+只有团队 Token 或团队订阅地址时，无需登录网站或新增个人 Token，直接[排查团队席位](#team-access)。注册时[收不到验证码](/account/register#email-code)请先检查邮箱
+
 先在 [用户中心](https://oixcloud.com/user) 确认能否登录，再按看到的情况操作
 
 | 你看到的情况 | 下一步 |

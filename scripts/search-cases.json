@@ -1,5 +1,83 @@
 [
   {
+    "terms": ["安卓", "Android", "Windows", "macOS", "Linux"],
+    "targets": ["/flclash/connect.html#downloads"],
+    "top": 1
+  },
+  {
+    "terms": ["连不上", "无法连接", "cannot connect"],
+    "targets": ["/help/troubleshooting.html"],
+    "top": 1
+  },
+  {
+    "terms": ["Tailscale 连不上"],
+    "targets": ["/oixflow/tailscale.html", "/flclash/tailscale.html"]
+  },
+  {
+    "terms": ["第一次使用", "新手入门", "getting started", "first connection"],
+    "targets": ["/start/quick-start.html"]
+  },
+  {
+    "terms": ["怎么下载", "下载客户端", "苹果手机", "苹果手机怎么下载", "电脑怎么用", "which client", "download client"],
+    "targets": ["/start/choose-client.html"]
+  },
+  {
+    "terms": ["换手机", "换电脑", "新手机", "new phone", "change device"],
+    "targets": ["/start/change-device.html"]
+  },
+  {
+    "terms": ["怎么注册", "收不到验证码", "how to sign up", "verification code not received"],
+    "targets": ["/account/register.html"]
+  },
+  {
+    "terms": ["付了钱没到账", "充值后没有节点", "payment missing"],
+    "targets": ["/account/payment-status.html"]
+  },
+  {
+    "terms": ["怎么买套餐", "买哪个套餐", "buy a plan"],
+    "targets": ["/account/plans.html"]
+  },
+  {
+    "terms": ["取消自动续费", "停止自动续费", "cancel auto renewal"],
+    "targets": ["/account/renewal.html"]
+  },
+  {
+    "terms": ["怎么退款", "how to refund"],
+    "targets": ["/account/refund.html"]
+  },
+  {
+    "terms": ["订阅链接在哪里", "订阅地址在哪", "subscription link"],
+    "targets": ["/account/subscriptions.html"]
+  },
+  {
+    "terms": ["安卓安装", "安卓手机怎么下载", "安卓下载", "android install"],
+    "targets": ["/flclash/connect.html"]
+  },
+  {
+    "terms": ["安卓电视", "Android TV", "send from phone"],
+    "targets": ["/flclash/android-tv.html"]
+  },
+  {
+    "terms": ["小火箭", "小火箭订阅"],
+    "targets": ["/other/shadowrocket.html"]
+  },
+  {
+    "terms": ["怎么换节点", "换节点", "switch nodes"],
+    "targets": ["/flclash/proxies.html"]
+  },
+  {
+    "terms": ["登录不上", "网速慢", "已连接打不开网页", "slow speed", "no nodes"],
+    "targets": ["/help/troubleshooting.html"]
+  },
+  {
+    "terms": ["设备数量"],
+    "targets": ["/account/fair-use.html"]
+  },
+  {
+    "terms": ["找回密码"],
+    "targets": ["/account/recovery.html"]
+  },
+  {
     "terms": ["动态成员", "Dynamic Members"],
     "targets": ["/oixflow/policies.html#dynamic-members"]
   },

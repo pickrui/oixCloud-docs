@@ -57,6 +57,9 @@ export default defineConfig({
           },
           searchOptions: {
             combineWith: 'AND',
+            // Prefer installation for a platform name while retaining settings and troubleshooting results.
+            boostDocument: (id, term) => id.endsWith('/flclash/connect.html#downloads') &&
+              ['windows', 'android', 'macos', 'linux'].includes(term) ? 2 : 1,
             boost: { title: 6, text: 1, titles: 1 },
             fuzzy: term => term.length > 4 ? 0.15 : false
           }

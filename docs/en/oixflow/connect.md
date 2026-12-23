@@ -6,11 +6,17 @@ description: "Install or renew a self-signed copy of oixFlow, preserve settings 
 
 For iPhone / iPad. See the separate [Apple TV guide](/en/oixflow/apple-tv).
 
+[First install](#self-sign) · [Update or renew](#renew-signature) · [Sign in](#managed-login) · [Import a subscription](/en/oixflow/import-nodes#third-party-subscription) · [Connect VPN](#capture-mode)
+
 ## Installation and system requirements
 
 You need iOS or iPadOS 18.0 or later. Check the [Software Center](https://oixcloud.com/client#apple) for available oixFlow downloads.
 
 ### Sign and install the IPA {#self-sign}
+
+**First installation**. Prepare a signing tool, certificate and provisioning profiles for the app and VPN extension. [Check the Bundle IDs](#bundle-id), then [sign and install](#sign-install). Without matching signing materials, consider a [third-party app](/en/start/quick-start#import-subscription).
+
+#### Update or renew an installed app {#renew-signature}
 
 oixFlow removed Sign in with Apple in version 1.0 (37). If you previously used only Apple, check that you can access the same account with email and password or an Access Token before updating.
 
@@ -51,9 +57,9 @@ If the field already says `Bundle ID`, keep the initial `com.`. If you only see 
 2. [Check both IDs and profiles](#bundle-id) and **keep the VPN extension**. Give the app and extension the same [App Group](https://developer.apple.com/documentation/xcode/configuring-app-groups) when possible so that the VPN extension can read automation scripts.
 3. Select **Sign**, then **Install**. Install over your existing self-signed copy. If you see a second icon, keep the original app and check the Bundle IDs.
 4. If prompted, enable **Settings → Privacy & Security → [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)**, restart and confirm. Open oixFlow and allow it to add a VPN configuration on first connection.
-5. Quit and reopen oixFlow. Check your nodes, modules, scripts, individual DNS settings and Configuration History. If the issue only occurs after a device restart, restart, unlock and check again.
+5. After a first install, [sign in](#managed-login). After an update or renewal, reopen the app. Check nodes, modules, scripts, DNS and Configuration History. For issues after a restart, restart, unlock and check again.
 
-If onboarding returns or your data appears missing, avoid resetting the app, uninstalling it or replacing backups with empty settings. Check the team, both Bundle IDs and the App Group against the previous installation. Changes can prevent access to earlier data. If local storage fails to open, select **Retry**. When reporting a problem, include the OS version, build number, signing tool and whether it followed an update, app relaunch or device restart.
+**After installing over an existing copy**, if onboarding returns or your data appears missing, avoid resetting the app, uninstalling it or replacing backups with empty settings. Check the team, both Bundle IDs and the App Group against the previous installation. Changes can prevent access to earlier data. If local storage fails to open, select **Retry**. When reporting a problem, include the OS version, build number, signing tool and whether it followed an update, app relaunch or device restart.
 
 iCloud sync depends on the capabilities retained when signing. Without a suitable certificate or profile, you can [import a subscription](/en/start/quick-start#import-subscription) in Surge, Shadowrocket, Loon, Quantumult X or Stash 3.4 or later. For Fusion, check [DNS for your app](/en/account/subscriptions#fusion-dns).
 
@@ -69,6 +75,8 @@ The Software Center currently marks both options as unavailable. Use its links w
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
+
+<span id="managed-login"></span>
 
 ## Managed account
 
@@ -115,6 +123,8 @@ To change resolvers, see [Configure and test DNS](/en/oixflow/dns#configure-dns)
 After a plan or filter change, tap the circular **Refresh Nodes** arrow at the top right of the **oixCloud** account page and wait for the nodes to load. Pulling down refreshes account details. Update third-party subscriptions individually under **Proxies → Servers**.
 
 Open a destination after connecting and check the actual outbound in [requests and diagnostics](/en/oixflow/diagnostics). If sign-in works but the node list is empty, check your plan and node filters.
+
+For example, if a new entry in **Activity → Requests** matches a rule, uses your selected node and the site loads, this request used the proxy. [Interpret other results](/en/start/verify-connection#connected).
 
 ### Adjust the Origin theme {#origin}
 

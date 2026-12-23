@@ -19,7 +19,7 @@ Apple TV requires tvOS 18.0 or later, and the iPhone / iPad publishing the accou
 3. Check that both tvOS profiles allow Packet Tunnel and **both targets are entitled to the same App Group**. If either capability is missing, obtain matching profiles before signing.
 4. Select **Sign**, then install on Apple TV. Install over your existing self-signed copy. If prompted to uninstall, stop and check your signing settings. Allow the VPN configuration on first connection.
 
-If the signature lacks iCloud support, use manual import below. Without a suitable signature you can also [import a subscription](/en/start/quick-start#import-subscription) in a compatible third-party tvOS app and check [DNS for Fusion nodes](/en/account/subscriptions#fusion-dns).
+If the signature lacks iCloud support, [import manually](#manual-import). Managed account sync requires iCloud. Without a suitable signature, use a [third-party TV app](/en/other/apple-tv) and check [DNS for Fusion](/en/account/subscriptions#fusion-dns).
 
 The steps below apply to an Apple TV with oixFlow installed. Managed account sync requires iCloud sync support on both devices.
 
@@ -41,10 +41,14 @@ The steps below apply to an Apple TV with oixFlow installed. Managed account syn
 
 The TV keeps its previous local configuration for restoration when you turn sync off. It keeps its own connection and routing settings. Modules stay on the phone or tablet.
 
+<span id="manual-import"></span>
+
 ## Account source
 
 - **For personal profiles with iCloud Sync on**, sign in on the publishing iPhone or iPad. Save changes under **oixCloud → Node Filter**, or tap **Refresh Nodes**. Update third-party subscriptions under **Proxies → Servers** on that device. Choose an outbound once the new nodes appear under **Proxies** on the TV.
 - **To use the TV independently**, leave **Settings → iCloud Sync** off. Under **Proxies**, select **Add**, enter a node share link or a complete compatible subscription URL, then select **Continue**. Use the update button beside the subscription heading for later updates. Managed account sign-in still goes through the phone or tablet.
+
+After manual import, select a node under **Proxies** on TV, [start the TV VPN](#capture-dns), reopen the target app and check playback or page loading alongside Home traffic.
 
 Tailscale device authorization is separate and cannot sign into the managed oixCloud account.
 

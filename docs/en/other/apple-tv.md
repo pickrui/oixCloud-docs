@@ -21,7 +21,9 @@ Follow the [Stash guide](/en/other/stash#import) to download and select **Clash 
 
 ## Quantumult X {#quantumult}
 
-[Download a full profile](/en/other/quantumult-x#import) on the phone and save it to your own iCloud Drive. In the windmill menu, go to **Other Settings → Resources → Apple TV** and select the cloud profile to share. Load it in the TV app with the same iCloud account and check policy groups and node resources. Files stored only on the phone are not shared automatically. [Sharing instructions](https://doc.repcz.link/quantumultx/other-set/)
+Back up the current phone profile first. [Download a full profile](/en/other/quantumult-x#import) on the phone and save it to your own iCloud Drive. In the windmill menu, go to **Other Settings → Resources → Apple TV** and select the cloud profile to share. Load it in the TV app with the same iCloud account and check policy groups and node resources. Files stored only on the phone are not shared automatically. [Sharing instructions](https://doc.repcz.link/quantumultx/other-set/)
+
+On the TV, select an available node, start Quantumult X and [verify the TV connection](#verify).
 
 ## Verify the TV connection {#verify}
 

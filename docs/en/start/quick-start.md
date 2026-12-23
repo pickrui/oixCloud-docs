@@ -4,36 +4,53 @@ description: "Install a client, sign in or import a subscription and verify your
 
 # Your first connection
 
-Get one normal connection working before enabling advanced features.
+- **New here?** [Choose an app](/en/start/choose-client) → [Register](/en/account/register) → [Buy a plan](/en/account/plans#purchase)
+- **Already paid?** [Check activation](/en/account/payment-status) → [Choose a device](#device) → [Sign in](#login)
+- **Team invite, token or URL?** [Use your team seat](/en/account/team) without buying a personal plan.
+- **Connected but unable to browse?** [Check the request](/en/start/verify-connection#connected).
 
-## Before connecting
+Have a URL? [Import the subscription](#import-subscription). Replacing a device? [Check the migration steps first](/en/start/change-device).
 
-Received a [team token](/en/account/team#token) or [team subscription URL](/en/account/team#import)? Sign in directly in a supported client or import the URL. Skip the registration and purchase steps below.
-
-1. Sign in to the [User Center](https://oixcloud.com/user). When registering by email, you can leave the nickname blank. Enter an invitation or email verification code if prompted.
-2. **Invited to a team?** [Accept the invitation](/en/account/team#join) with the invited email address. On each device, [select the team](/en/account/team#switch) or [import its subscription](/en/account/team#import). You do not need a personal plan. Skip the next two steps.
-3. **Using your own plan?** Open [Plan Management](https://oixcloud.com/user/bought). If a plan is **Active**, continue to your client. If you see only **Pending**, follow the [activation steps](/en/account/plan-changes#manual-activation).
-4. For a first purchase or after a standalone top-up, choose a plan and billing period in the [Plan Store](https://oixcloud.com/user/shop) and confirm. If you already paid through a plan’s checkout, the system will try to complete that purchase. [Check the top-up and plan records](/en/help/support#payment) before ordering again.
-
-## First sign-in to a custom client
-
-Check the [system requirements](/en/clients/#requirements) and download the version for your device from the [Software Center](https://oixcloud.com/client). On iPhone or iPad, you can [sign and install the oixFlow IPA](/en/oixflow/connect#self-sign) or [import a subscription in another app](#import-subscription).
-
-Use email and password, an Access Token or Google, depending on your client. Google requires an existing account. If you previously signed in with Apple, see [older oixFlow builds](/en/account/client-sign-in#apple-client-login). On Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from a signed-in iPhone or iPad.
-
-- For a personal Access Token, select **New Token** in [Access Token Management](https://oixcloud.com/user/token). Save the full value shown once. After signing in, choose your plan and wait for nodes to load before connecting.
-- Already have a [team token](/en/account/team#token)? Use it directly in a supported client and wait for nodes to load. Skip personal token creation and plan selection. See [client sign-in](/en/account/client-sign-in#first-client-login).
+<span id="device"></span>
 
 ## Choose your device
 
 | Device | Guide |
 | --- | --- |
 | <span class="platform gi-apple">iPhone / iPad</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>oixFlow setup](/en/oixflow/connect) |
-| <span class="platform gi-apple">Apple TV</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>Apple TV and sync](/en/oixflow/apple-tv) |
+| <span class="platform gi-apple">Apple TV</span> | [<span class="gi gi-oixflow" aria-hidden="true"></span>Apple TV and sync](/en/oixflow/apple-tv) · [Third-party TV apps](/en/other/apple-tv) |
+| <span class="platform gi-android">Android TV</span> | [Set up FlClash for oixCloud](/en/flclash/android-tv) |
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud setup](/en/flclash/connect) |
-| <span class="platform gi-openwrt">OpenWrt router</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/en/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-openwrt) |
+| <span class="platform gi-openwrt">OpenWrt router</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/en/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-openwrt) · [Compare](/en/start/choose-client#router) |
 | <span class="platform gi-router">Merlin router</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-merlin) |
 | <span class="platform gi-apple">A Mac using Surge</span> | [Import AnyTLS Fusion directly](/en/other/surge#native-fusion) · [<span class="gi gi-helper" aria-hidden="true"></span>oixCloud Helper](/en/other/surge#downloads) |
+
+## Before connecting
+
+Received a [team token](/en/account/team#token) or [team subscription URL](/en/account/team#import)? Sign in directly in a supported client or import the URL. Skip the registration and purchase steps below.
+
+1. [Register and verify your email](/en/account/register) if needed, then sign in to the [User Center](https://oixcloud.com/user). When registering by email, you can leave the nickname blank. Enter an invitation or email verification code if prompted.
+2. **Invited to a team?** [Accept the invitation](/en/account/team#join) with the invited email address. On each device, [select the team](/en/account/team#switch) or [import its subscription](/en/account/team#import). You do not need a personal plan. Skip the next two steps.
+3. **Using your own plan?** Open [Plan Management](https://oixcloud.com/user/bought). If a plan is **Active**, continue to your client. If you see only **Pending**, follow the [activation steps](/en/account/plan-changes#manual-activation).
+4. For a first purchase or after a standalone top-up, choose a plan and billing period in the [Plan Store](https://oixcloud.com/user/shop) and confirm. If you already paid through a plan’s checkout, the system will try to complete that purchase. [Check the top-up and plan records](/en/account/payment-status) before ordering again.
+
+<figure class="guide-figure">
+  <a href="/illustrations/start-first-en.svg" target="_blank" rel="noopener" aria-label="Register, activate a plan and connect">
+    <img src="/illustrations/start-first-en.svg" alt="Register, activate a plan and connect" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>Illustration · Fictional data</figcaption>
+</figure>
+
+<span id="login"></span>
+
+## First sign-in to a custom client
+
+Check the [system requirements](/en/clients/#requirements) and download the version for your device from the [Software Center](https://oixcloud.com/client). On iPhone or iPad, you can [sign and install the oixFlow IPA](/en/oixflow/connect#self-sign) or [import a subscription in another app](#import-subscription).
+
+Use email and password, an Access Token or Google, depending on your client. Google sign-in in a client requires an existing account. You can use email and password without creating a personal token. If you previously signed in with Apple, see [older oixFlow builds](/en/account/client-sign-in#apple-client-login). On Apple TV, [sync the account](/en/oixflow/apple-tv#approval) from a signed-in iPhone or iPad.
+
+- For a personal Access Token, select **New Token** in [Access Token Management](https://oixcloud.com/user/token). Check the expiry (30 days by default). Devices disconnect at expiry. Save the full value shown once. After signing in, choose your plan and wait for nodes to load before connecting.
+- Already have a [team token](/en/account/team#token)? Use it directly in a supported client and wait for nodes to load. Skip personal token creation and plan selection. See [client sign-in](/en/account/client-sign-in#first-client-login).
 
 ## Import a subscription in another client {#import-subscription}
 
@@ -58,7 +75,6 @@ In **Shadowrocket**, [change the ping method from ICMP to CONNECT](/en/account/s
 
 ## Verify
 
-
 <figure class="guide-figure">
   <a href="/illustrations/flclash-connect-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Start from the dashboard">
     <img src="/illustrations/flclash-connect-en.svg?v=20261213-1" alt="Start from the dashboard" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
@@ -69,3 +85,5 @@ In **Shadowrocket**, [change the ping method from ICMP to CONNECT](/en/account/s
 Pause other VPNs, keep the default settings, choose an available node and connect. Open the service you intend to use, then check traffic or connection records. A VPN icon or an enabled switch alone does not prove that the destination works.
 
 If it fails, follow [troubleshooting](/en/help/troubleshooting). Avoid changing your node, DNS, routing mode and subscription options all at once.
+
+Use the [connection example](/en/start/verify-connection#request) to tell missing records, direct connections and node failures apart.

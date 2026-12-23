@@ -32,7 +32,7 @@ Checks cover the active profile, core, listeners, system proxy, TUN, DNS and a f
 
 The system network path may still use TUN; it is not necessarily a physical direct connection. Cancelled checks or profile changes can leave incomplete results.
 
-## How do I check connections and matched rules for a domain on Android or Linux? {#other-platforms-and-routing}
+## Check domains, matched rules and outbounds on any platform {#other-platforms-and-routing}
 
 <span id="其他平台与规则排查"></span>
 
@@ -40,7 +40,9 @@ Open **Requests** in the desktop sidebar. On a phone or compact layout, check th
 
 1. Revisit the site. Under **Connections**, select **All**, **Active** or **Failed** and search by domain. Narrow the results by app, outbound, rule, protocol or IP.
 2. Open a new record to check the matched rule, outbound and timeline. If it failed, check the cause. Use **Copy summary** in the menu if needed.
-3. Switch to [DNS](/en/flclash/dns#configure-dns) to check lookups. Review results promptly: the lists retain the last 2,000 connections and 3,000 DNS queries.
+3. Switch to [DNS](/en/flclash/dns#inspect) to check lookups. Review results promptly: the lists retain the last 2,000 connections and 3,000 DNS queries.
+
+For example, if the site matches the Video group, uses that group’s selected node and loads successfully, the request followed the expected route. [Interpret other results](/en/start/verify-connection#connected).
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-connections-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Find the matched rule and node for a domain">

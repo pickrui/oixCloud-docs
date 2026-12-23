@@ -12,6 +12,7 @@ Profiles, traffic capture and network tools for Windows, macOS, Android and Linu
 | I want to… | Guide |
 | --- | --- |
 | Sign in and connect | [Sign in and connect](/en/flclash/connect) |
+| Install on a TV and send links from a phone | [Set up Android TV](/en/flclash/android-tv) |
 | Add an individual third-party node | [Custom nodes and share links](/en/flclash/import-nodes#single-node) |
 | Use another subscription with oixCloud managed nodes | [Combine nodes and proxy providers](/en/flclash/mixed-nodes) |
 | Import profiles, filter nodes and update subscriptions | [Profiles, subscriptions and updates](/en/flclash/profiles) |

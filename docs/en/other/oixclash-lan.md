@@ -19,6 +19,8 @@ Connect on [OpenWrt](/en/other/oixclash-openwrt) or [Merlin](/en/other/oixclash-
 
 ## Authentication on Merlin {#merlin}
 
+Go to **软件中心 → oixClash → 高级设置 · 代理、DNS 与规则 → 局域网代理认证** (Software Center → oixClash → Advanced settings → LAN proxy authentication).
+
 Devices connecting manually to port `7890` on the router can use **局域网代理认证** (LAN proxy authentication), off by default. **Enabling it disables manual SOCKS5 UDP.** Transparent TCP, UDP and DNS handling continue unchanged. Enter a separate username and password, select **保存并应用** (Save and apply) and use the same credentials for HTTP or SOCKS5 TCP clients. Backups omit credentials. Disabling authentication and saving clears them.
 
 ## Ports for games, calls and browsing {#ports}

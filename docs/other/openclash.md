@@ -6,6 +6,8 @@ description: OpenWrt 上安装 OpenClash、登录账户、选择专用配置并�
 
 适用于 OpenWrt / LuCI。[上游发行页](https://github.com/vernesong/OpenClash/releases/latest) 提供 `.ipk` / `.apk`，但不保证包含下文的 oixCloud 账户集成。使用账户登录流程前，先确认已安装包含该入口的维护版本；通用发行版不能仅靠更换内核增加这个标签
 
+**找不到 oixCloud 标签？** 如果套餐支持普通订阅，可跳到[订阅网址导入](#import-url)。使用仅限托管的线路时，请换用有账户入口的版本或[其他支持登录的客户端](/start/choose-client)，不要反复更换内核
+
 ## 固件与依赖要求
 
 | 项目 | 选择方式 |

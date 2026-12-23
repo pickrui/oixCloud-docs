@@ -2,6 +2,8 @@
 
 On FlClash for oixCloud, you can import third-party nodes or subscriptions without signing in to a managed account. To keep using managed nodes as well, see [using both node sources together](/en/flclash/mixed-nodes).
 
+To extend a profile, [add a custom node](#single-node). With just one share link and no profile, [import it separately](#standalone-node). For a subscription URL or YAML file, choose [Link or File](#other-subscription).
+
 ## Add an individual third-party node {#single-node}
 
 <figure class="guide-figure">
@@ -70,7 +72,7 @@ For an HTTP / HTTPS proxy expressed as an `http://` or `https://` link, use **Cu
 3. Wait for download and validation to succeed, select the new profile in the list, then start or apply the client.
 4. Open **Proxies**, select a node in this profile's groups and verify the rule and outbound with a new connection. To return to managed nodes, select the oixCloud managed profile in **Profiles** again.
 
-On Android TV, choose **Profiles → Add Profile → Send from phone**. Connect the phone and TV to the same network, scan the TV’s QR code with the phone camera, paste the complete link on the page and send it. Confirm **Import** on the TV.
+On Android TV, [send third-party links from a phone](/en/flclash/android-tv#send). The receiver rejects URLs recognized as oixCloud addresses. Sign in on the TV for managed nodes.
 
 For a URL subscription, choose **Sync** in its profile menu or configure automatic updates under **Edit**. To update an imported file, import the new copy.
 

@@ -5,6 +5,8 @@ description: Find help with plans, traffic, nodes, subscriptions and account sec
 
 # Account & service
 
+[Registration and codes](/en/account/register) · [Check payment](/en/account/payment-status) · [Change devices](/en/start/change-device)
+
 ## Plans, payments and benefits {#billing}
 
 | I want to… | Guide |

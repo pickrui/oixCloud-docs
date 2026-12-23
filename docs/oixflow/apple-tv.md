@@ -19,7 +19,7 @@ Apple TV 需要 tvOS 18.0 或更高版本，用于发布账户与配置的 iPhon
 3. 确认两份 tvOS 描述文件都允许 Packet Tunnel，且**主 App 和 VPN 扩展获准使用同一个 App Group（应用组）**。缺少任一权限时先更换匹配的描述文件
 4. 点「签名」，再安装到 Apple TV。已有自签版时覆盖安装，若提示先卸载，请暂停并核对签名设置。首次连接时允许添加 VPN 配置
 
-若签名不支持 iCloud，请使用下文的手动导入方式。没有合适的签名时，也可在兼容的 tvOS 第三方 App 中[导入订阅](/start/quick-start#import-subscription)，并核对 [Fusion 节点的 DNS 设置](/account/subscriptions#fusion-dns)
+签名不支持 iCloud 时，直接[手动导入](#manual-import)，无法同步托管账户。没有合适签名时，也可使用[第三方电视 App](/other/apple-tv)，并核对[Fusion 节点的 DNS 设置](/account/subscriptions#fusion-dns)
 
 下文适用于已安装 oixFlow 的 Apple TV。要同步托管账户，两端还需支持 iCloud 同步
 
@@ -41,10 +41,14 @@ Apple TV 需要 tvOS 18.0 或更高版本，用于发布账户与配置的 iPhon
 
 电视会保留原来的本地配置供关闭同步时恢复。电视的连接与路由设置可独立调整，模块由手机或平板管理
 
+<span id="manual-import"></span>
+
 ## 账户与节点来源
 
 - **同步个人配置**：在发布配置的 iPhone 或 iPad 登录 oixCloud，进入「oixCloud → 节点筛选」保存条件，或点「刷新节点」。第三方订阅在手机或平板的「代理 → 服务器」中更新。等电视「代理」出现新节点，再选择出口
 - **单独使用电视**：保持电视「设置 → iCloud 同步」关闭，在「代理」点添加，输入节点分享链接或兼容订阅的完整网址，点「继续」。以后在该订阅标题旁点更新按钮即可。登录托管账户仍通过手机或平板同步
+
+手动导入后在电视「代理」选择一个节点，[启动电视 VPN](#capture-dns)，重新打开目标应用，核对实际播放或加载结果和主页流量
 
 Tailscale 账户授权是独立功能，不能用来登录 oixCloud 托管账户
 

@@ -13,7 +13,8 @@ Connection, routing, modules and sync for iPhone, iPad and Apple TV.
 | --- | --- |
 | Sign in and make a first connection | [Sign in and connect](/en/oixflow/connect) |
 | Restore Home cards or check usage by node | [Home layout and data usage](/en/oixflow/home) |
-| Add third-party nodes or subscriptions | [Add nodes and subscriptions](/en/oixflow/import-nodes#single-node) |
+| Add a third-party node | [Single node](/en/oixflow/import-nodes#single-node) |
+| Add a third-party subscription | [Subscription URL](/en/oixflow/import-nodes#third-party-subscription) |
 | Use third-party and managed nodes together | [Website exceptions and mixed groups](/en/oixflow/mixed-nodes) |
 | Update third-party subscriptions or managed nodes | [Update each source separately](/en/oixflow/proxies#update-third-party) |
 | Import, filter and organize nodes | [Nodes and subscriptions](/en/oixflow/proxies) |

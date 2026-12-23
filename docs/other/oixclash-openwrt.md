@@ -1,6 +1,6 @@
 # oixClash 在 OpenWrt 上安装与连接 {#openwrt}
 
-先关闭其他透明代理插件。使用软件中心的华硕路由器请看[梅林版](/other/oixclash-merlin)
+使用软件中心的华硕路由器请看[梅林版](/other/oixclash-merlin)
 
 ## 选择安装方式 {#install}
 
@@ -20,6 +20,8 @@
 旧固件没有 ucode 时可使用 IPK 内置的运行环境，仍需匹配架构的 musl、`libjson-c.so.5` 和 `libgcc_s.so.1`。若已装部分 ucode 模块，请从当前固件的软件源补齐原生组件
 
 ### 用脚本安装或上传 IPK {#package}
+
+**切换前**，备份现有插件设置并保留原安装文件。升级 oixClash 时，另存旧版安装脚本，供[回退](#update-openwrt)使用。先核对新包和依赖，准备好从局域网登录路由器。实际安装前再停用其他透明代理，两个插件不能同时接管。若切换失败，先停用新插件，再恢复原插件及设置
 
 **推荐脚本，尤其是 apk 或 firewall3 系统**：下载 v0.0.51 或更新版的 `oixclash-openwrt.sh`，上传到路由器的 `/tmp`。确认脚本版本后，在路由器终端先运行只读检查：
 

@@ -20,6 +20,8 @@ Choose the closest symptom, then work through its checks. Change one condition a
 
 ## Cannot sign in, or no nodes appear
 
+If you only have a team token or team subscription URL, skip website sign-in and personal token creation. [Check the team seat](#team-access). For registration, see [missing email codes](/en/account/register#email-code).
+
 Try signing in to the [User Center](https://oixcloud.com/user) first, then follow the row that matches what you see.
 
 | What you see | What to do |

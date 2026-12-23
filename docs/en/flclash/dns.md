@@ -4,6 +4,10 @@ description: "Set resolvers and check DNS overrides and capture in FlClash for o
 
 # DNS overrides and network settings
 
+## Inspect DNS queries without changing settings {#inspect}
+
+Keep your current profile and visit a domain you have not opened before. Go to [Requests](/en/flclash/diagnostics#other-platforms-and-routing) → DNS, select the domain and check **Upstream** and cache status. A cached result may omit the upstream. Try another domain. Apps using their own encrypted DNS may show no entry here.
+
 <span id="configure-dns"></span>
 
 ## Begin with default DNS

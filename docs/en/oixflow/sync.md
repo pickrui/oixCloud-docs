@@ -57,6 +57,8 @@ On iPhone or iPad, open **Settings → Configuration History**. Starting in 1.0 
 
 Select **Save Current Version**. History covers routing rules, policy groups, network profiles, matching order, global DNS, Strict DNS, Allow System DNS Fallback, Skip DNS Lookups for Routing and IPv6 options. Identical versions are skipped. The device keeps up to 30 days, 10 versions or 32 MB in total, whichever limit comes first.
 
+Return to the list and select the earlier version. Review changes and deselect unwanted categories. Selected rules and settings will be replaced and changes may sync to other devices. Tap **Restore**, confirm and test a new request. Local rollback requires no exported file.
+
 **Export an encrypted file**
 
 1. Open **Encrypted Backup**. Enter and confirm a password of at least 12 characters.

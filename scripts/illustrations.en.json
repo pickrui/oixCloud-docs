@@ -1630,6 +1630,72 @@
       "检查外部资源": "Check external resources",
       "选择配置": "Select the profile",
       "核对策略组": "Check policy groups"
+    },
+    "start-first": {
+      "个人账户": "Personal account",
+      "注册并验证邮箱": "Register and verify",
+      "登录用户中心": "Open User Center",
+      "套餐商店": "Plan Store",
+      "选择套餐和周期": "Choose plan and period",
+      "使用中": "Active",
+      "安装客户端": "Install the app",
+      "登录或导入订阅": "Sign in or import a URL",
+      "连接并验证": "Connect and verify"
+    },
+    "start-devices": {
+      "自签安装": "Sign the IPA",
+      "桌面或安卓设备": "Desktop or Android",
+      "登录账户": "Sign in",
+      "第三方 App": "Third-party app",
+      "选择匹配的订阅格式": "Match the app format",
+      "导入订阅": "Import URL"
+    },
+    "start-registration": {
+      "注册": "Register",
+      "邮箱": "Email",
+      "邮箱验证码": "Email verification code",
+      "获取验证码": "Get code",
+      "密码": "Password",
+      "我已阅读并同意条款与隐私政策": "I agree to the terms and privacy policy"
+    },
+    "start-payment": {
+      "核对时间与金额": "Check time and amount",
+      "套餐管理": "Plan Management",
+      "核对购买记录": "Find the purchase",
+      "确认套餐与周期": "Check plan and period",
+      "套餐状态": "Plan status",
+      "使用中": "Active",
+      "连接客户端": "Connect in the app",
+      "使用收银台": "Paid at checkout",
+      "查看充值记录": "Check Top-up History"
+    },
+    "start-migration": {
+      "旧设备": "Old device",
+      "备份个人设置": "Back up settings",
+      "确认文件可用": "Check the backup",
+      "新设备": "New device",
+      "安装并登录": "Install and sign in",
+      "验证实际连接": "Test a connection",
+      "登录记录": "Sign-in records",
+      "检查关联设备": "Check linked devices",
+      "撤销独立旧登录": "Revoke old sign-in"
+    },
+    "start-verify": {
+      "目标域名": "Destination",
+      "命中规则": "Matched rule",
+      "策略组": "Policy group",
+      "视频": "Video",
+      "实际出口": "Outbound",
+      "节点 A": "Node A",
+      "请求成功": "Request succeeded"
+    },
+    "start-android-tv": {
+      "从手机发送": "Send from phone",
+      "扫码示意": "Scan illustration",
+      "第三方链接": "Third-party link",
+      "发送": "Send",
+      "导入": "Import",
+      "电视端确认": "Confirm on TV"
     }
   },
   "scenes": {
@@ -4996,6 +5062,132 @@
         [
           "Quantumult X",
           "Share the cloud profile. Check policies and resources on TV."
+        ]
+      ]
+    ],
+    "start-first": [
+      "From registration to your first connection",
+      "Website → Device → Client",
+      [
+        [
+          "Check the device",
+          "Check compatibility before registering a personal account."
+        ],
+        [
+          "Check the plan",
+          "Look for an active plan. Team members can skip purchase."
+        ],
+        [
+          "Test a request",
+          "Reopen the site and check its rule and outbound."
+        ]
+      ]
+    ],
+    "start-devices": [
+      "Choose a client for your device",
+      "Client guides → Downloads and requirements",
+      [
+        [
+          "Apple mobile devices",
+          "Prepare signing materials for oixFlow."
+        ],
+        [
+          "Desktop or Android",
+          "Get the build with oixCloud sign-in."
+        ],
+        [
+          "Third-party apps",
+          "Check format and line support before importing the URL."
+        ]
+      ]
+    ],
+    "start-registration": [
+      "Request a registration code",
+      "Website → Register",
+      [
+        [
+          "Check your email",
+          "For email invitations, use the invited address."
+        ],
+        [
+          "Get a code",
+          "Complete verification and check your inbox."
+        ],
+        [
+          "Enter the latest code",
+          "Eight digits, valid for 10 minutes. Keep it private."
+        ]
+      ]
+    ],
+    "start-payment": [
+      "Check the payment and plan records",
+      "Billing → Top-up History / Plan Management",
+      [
+        [
+          "Check the order",
+          "Find the plan first. If charged, do not pay again."
+        ],
+        [
+          "Check credit if needed",
+          "For checkout payments, check the top-up record next."
+        ],
+        [
+          "Check activation",
+          "If pending, check which plan is active now."
+        ]
+      ]
+    ],
+    "start-migration": [
+      "Move your settings to a new device",
+      "Old device → New device → Signed-in clients",
+      [
+        [
+          "Keep the old device",
+          "Save a backup outside the app. Keep its password separately."
+        ],
+        [
+          "Test the new device",
+          "Check your plan and visit a site that uses the proxy."
+        ],
+        [
+          "Check shared access",
+          "Revoking a shared sign-in disconnects all devices using it."
+        ]
+      ]
+    ],
+    "start-verify": [
+      "How a request reaches a node",
+      "Request details → Rule → Outbound",
+      [
+        [
+          "Find the request",
+          "Match the time and domain to your test."
+        ],
+        [
+          "Follow the rule",
+          "The rule selects Video. Check the member selected by that group."
+        ],
+        [
+          "Verify the outbound",
+          "Check the actual node and confirm that the page loads."
+        ]
+      ]
+    ],
+    "start-android-tv": [
+      "Send a third-party link to Android TV",
+      "TV → Profiles → Add Profile → Send from phone",
+      [
+        [
+          "Open the receiver",
+          "Use the same trusted network on both devices."
+        ],
+        [
+          "Scan with the phone",
+          "Send third-party links only. For oixCloud, sign in on TV."
+        ],
+        [
+          "Confirm on TV",
+          "Check the source, import and select the new profile."
         ]
       ]
     ]

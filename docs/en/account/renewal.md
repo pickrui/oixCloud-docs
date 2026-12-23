@@ -4,6 +4,8 @@
 
 Expiry and running out of traffic before expiry follow different paths. Both give priority to eligible plans in the activation queue. With no eligible queued plan, **automatic renewal is attempted only at expiry; running out of traffic before then can trigger automatic traffic reset, but never an early automatic renewal**.
 
+**Want to cancel auto renewal?** Check the price and re-entry conditions before removing a plan from the [renewal queue](#auto-renew). To avoid automatic charges when traffic runs out, also disable [automatic traffic reset](#traffic-reset). Resets leave the expiry date unchanged and can charge more than once per period. Manage dedicated IP renewal separately.
+
 The flow below applies to accounts eligible for continuation. Blocked accounts and accounts suspended for debt do not continue automatically; their active plan ends at expiry and purchased queued plans are kept.
 
 <div class="plan-flow" role="group" aria-label="What happens when a plan expires or runs out of traffic">

@@ -6,11 +6,17 @@ description: "自签安装或续签 oixFlow，保留配置并验证首次 VPN �
 
 适用于 iPhone / iPad，电视端请看 [Apple TV](/oixflow/apple-tv)
 
+[首次安装](#self-sign) · [升级或续签](#renew-signature) · [已安装，直接登录](#managed-login) · [导入自己的订阅](/oixflow/import-nodes#third-party-subscription) · [连接 VPN](#capture-mode)
+
 ## 安装与系统要求
 
 需要 iOS / iPadOS 18.0 或更高版本。先到[软件中心](https://oixcloud.com/client#apple)查看 oixFlow 的可用下载方式
 
 ### 自签安装 IPA {#self-sign}
+
+**第一次安装**：准备签名工具、签名证书、主应用和 VPN 扩展的描述文件。[核对包名](#bundle-id)后按[签名与安装](#sign-install)操作。没有匹配的签名材料时，可改用[第三方 App](/start/quick-start#import-subscription)
+
+#### 升级或续签已有应用 {#renew-signature}
 
 从 1.0（37）起，oixFlow 已移除「通过 Apple 登录」。如果以前只用 Apple 登录，请先确认能用邮箱和密码或 Access Token 登录原账户，再升级
 
@@ -51,9 +57,9 @@ description: "自签安装或续签 oixFlow，保留配置并验证首次 VPN �
 2. 按[上面的示例](#bundle-id)核对两个包名和描述文件，**保留 VPN 扩展**。建议让主 App 和扩展共用同一个 [App Group（应用组）](https://developer.apple.com/documentation/xcode/configuring-app-groups)，以便 VPN 扩展读取自动化脚本
 3. 点「签名」，完成后点「安装」。已有自签版时直接覆盖安装，看到第二个图标请先核对包名，保留原 App
 4. 如系统提示，打开「设置 → 隐私与安全性 → [开发者模式](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)」，重启后确认。打开 oixFlow，首次连接时允许添加 VPN 配置
-5. 退出并重新打开 oixFlow，核对节点、模块、脚本、DNS 各项设置和「配置历史」。如重启后才出现异常，请重启设备、解锁后再检查一次
+5. 首次安装后直接[登录账户](#managed-login)。更新或续签后，重开应用，核对节点、模块、脚本、DNS 和配置历史。若重启后才出现异常，请重启设备、解锁后再检查一次
 
-若出现首次引导或读不到旧配置，先别重置、卸载或用空配置覆盖备份。核对签名前后的团队、两个包名和应用组。更换这些标识可能导致旧数据无法访问。若提示本地数据打不开，先点「重试」。反馈时注明系统版本、构建号、自签工具，以及问题出现在覆盖安装、重开 App 还是设备重启后
+**覆盖安装后**，若出现首次引导或读不到旧配置，先别重置、卸载或用空配置覆盖备份。核对签名前后的团队、两个包名和应用组。更换这些标识可能导致旧数据无法访问。若提示本地数据打不开，先点「重试」。反馈时注明系统版本、构建号、自签工具，以及问题出现在覆盖安装、重开 App 还是设备重启后
 
 自签后能否使用 iCloud 同步取决于签名保留的权限。若没有合适的证书或描述文件，可在 Surge、Shadowrocket、Loon、Quantumult X 或 Stash 3.4 及以上版本中[导入订阅](/start/quick-start#import-subscription)。使用 Fusion 时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作
 
@@ -69,6 +75,8 @@ description: "自签安装或续签 oixFlow，保留配置并验证首次 VPN �
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
+
+<span id="managed-login"></span>
 
 ## 登录托管账户
 
@@ -115,6 +123,8 @@ description: "自签安装或续签 oixFlow，保留配置并验证首次 VPN �
 套餐或筛选有变动时，点「oixCloud」账户页右上角的圆形箭头「刷新节点」，等节点加载完成。下拉只更新账户资料，第三方订阅则在「代理 → 服务器」里单独更新
 
 连接后打开目标网站，在 [请求与诊断](/oixflow/diagnostics) 中核对出口。账户登录成功但没有节点时，先核对套餐和节点筛选条件
+
+例如「活动 → 请求」中的新记录显示规则匹配、路由为所选节点且网站能打开，说明这次访问已走代理。其他结果见[连接判断表](/start/verify-connection#connected)
 
 ### 调整 Origin 主题 {#origin}
 

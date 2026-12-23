@@ -10,6 +10,18 @@
           "link": "/start/quick-start"
         },
         {
+          "text": "按设备选择客户端",
+          "link": "/start/choose-client"
+        },
+        {
+          "text": "确认代理是否生效",
+          "link": "/start/verify-connection"
+        },
+        {
+          "text": "更换手机或电脑",
+          "link": "/start/change-device"
+        },
+        {
           "text": "节点、策略组与分流",
           "link": "/start/concepts"
         }
@@ -184,6 +196,10 @@
               "link": "/flclash/android"
             },
             {
+              "text": "Android TV 安装与配置",
+              "link": "/flclash/android-tv"
+            },
+            {
               "text": "局域网代理与网络排除",
               "link": "/flclash/networks"
             },
@@ -310,6 +326,10 @@
       "collapsed": true,
       "items": [
         {
+          "text": "注册、登录与邮箱验证码",
+          "link": "/account/register"
+        },
+        {
           "text": "购买、续费与切换",
           "link": "/account/plans",
           "collapsed": true,
@@ -317,6 +337,10 @@
             {
               "text": "账户充值与充值码",
               "link": "/account/top-up"
+            },
+            {
+              "text": "付款与套餐状态",
+              "link": "/account/payment-status"
             },
             {
               "text": "充值与购买账单",
@@ -500,6 +524,18 @@
           "link": "/en/start/quick-start"
         },
         {
+          "text": "Choose a client",
+          "link": "/en/start/choose-client"
+        },
+        {
+          "text": "Verify your connection",
+          "link": "/en/start/verify-connection"
+        },
+        {
+          "text": "Move to a new device",
+          "link": "/en/start/change-device"
+        },
+        {
           "text": "Nodes, groups and routing",
           "link": "/en/start/concepts"
         }
@@ -674,6 +710,10 @@
               "link": "/en/flclash/android"
             },
             {
+              "text": "Set up Android TV",
+              "link": "/en/flclash/android-tv"
+            },
+            {
               "text": "LAN proxy and network exclusions",
               "link": "/en/flclash/networks"
             },
@@ -800,6 +840,10 @@
       "collapsed": true,
       "items": [
         {
+          "text": "Registration and email codes",
+          "link": "/en/account/register"
+        },
+        {
           "text": "Plans, renewals and switching",
           "link": "/en/account/plans",
           "collapsed": true,
@@ -807,6 +851,10 @@
             {
               "text": "Add funds and redeem top-up codes",
               "link": "/en/account/top-up"
+            },
+            {
+              "text": "Check payment and activation",
+              "link": "/en/account/payment-status"
             },
             {
               "text": "Top-up and purchase receipts",

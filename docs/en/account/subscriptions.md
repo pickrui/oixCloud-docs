@@ -6,11 +6,24 @@ description: Choose a subscription format, filter nodes, restore defaults and un
 
 Sign in directly with a [team token](/en/account/team#token) in supported clients. If you joined with a website account, [select your team](/en/account/team#switch). In third-party apps, [import a team subscription](/en/account/team#import). The URLs and filters below apply to your own plan.
 
+[Copy a subscription URL](/en/start/quick-start#import-subscription) · [Add a separate URL](#add-url) · [Missing nodes](#missing-nodes) · [Preview filters](#preview-client)
+
 ## Choose how to connect
 
 oixFlow, FlClash for oixCloud, the integrated OpenClash build, oixClash on Merlin or OpenWrt and oixCloud Helper can sign in to retrieve managed profiles. For another compatible client, open [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select your client, copy the **Full Profile** (the **Universal Subscription** for Shadowrocket) and [import it](/en/start/quick-start#import-subscription). Use [Subscription Management](https://oixcloud.com/user/sub_manage) to manage individual URLs and filters. **Copy Token** there copies only the subscription token.
 
 A **Node List** contains only nodes and must be referenced by an existing client profile. It cannot run on its own. An Access Token is a sign-in credential, not a subscription URL.
+
+### Use a separate Access Token to filter nodes on one device {#add-url}
+
+For personal plans in clients that accept Access Tokens. **Devices using the same app share the subscription binding for email and password, Google and legacy Apple sign-ins, even if signed in separately.** To isolate one device, use a manually created Access Token dedicated to that device.
+
+1. Open [Subscription Management → Third-Party Client Subscriptions](https://oixcloud.com/user/sub_manage#personal-subscriptions). Select **Add** or **Add URL** for an empty list. The option disappears at the limit.
+2. Enter a recognizable **Note** such as “Study computer”. Use up to 30 characters and avoid the reserved name `main`. Leave optional parameters blank, select **Confirm** and check the new entry.
+3. Open [Access Token Management](https://oixcloud.com/user/token). [Create a personal token](/en/account/access-tokens#manual-token) or select a manual token used only on this device. Choose the new note under **Subscription Configuration**. Save the full token when creating it and sign in with it on that device. Leave the binding under **Signed-in clients** unchanged.
+4. [Preview and save filters](#preview-client) for the new entry. [Refresh nodes](#apply-filter) on the device and check both lists.
+
+**Copy Token** copies only the subscription identifier. It cannot sign you in or serve as the full URL. For a regular third-party app using the main subscription, copy the full URL for its format from the [User Center](https://oixcloud.com/user#subscription-details). Deletion invalidates the URL and removes filters. Check for other devices using it first.
 
 ### Format changes and Smart policy group warnings {#format-warning}
 

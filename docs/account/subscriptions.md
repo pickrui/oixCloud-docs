@@ -6,11 +6,24 @@ description: 选择订阅格式、设置节点筛选、恢复默认并确认多�
 
 收到[团队 Token](/account/team#token)可直接登录支持的客户端，用网站账户加入的成员请[选择团队套餐](/account/team#switch)。第三方 App 请[导入团队订阅](/account/team#import)。以下地址和筛选用于自己的套餐
 
+[复制订阅网址](/start/quick-start#import-subscription) · [新增独立地址](#add-url) · [找不到节点](#missing-nodes) · [预览筛选](#preview-client)
+
 ## 先选择接入方式
 
 oixFlow、FlClash for oixCloud、集成账户入口的 OpenClash、Merlin 或 OpenWrt 上的 oixClash 和 oixCloud Helper 可以登录账户获取托管配置。其他兼容客户端在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选中所用的客户端，复制「完整配置」（Shadowrocket 为「通用订阅」），再[导入客户端](/start/quick-start#import-subscription)。[订阅管理](https://oixcloud.com/user/sub_manage)用于管理各地址与筛选，列表中的「复制 Token」只复制订阅 Token
 
 「节点列表」只有节点，要由客户端已有的配置引用，不能当作完整配置直接启动。Access Token 是登录凭据，也不是订阅网址
+
+### 用独立 Access Token 给一台设备单独筛选节点 {#add-url}
+
+适用于支持 Access Token 登录的客户端和个人套餐。**同款客户端用邮箱密码、Google 或旧版 Apple 登录时，即使设备分别登录，修改订阅绑定仍会一起生效**。只想改变一台设备时，请使用仅供这台设备使用的手动 Access Token
+
+1. 打开[订阅管理 → 第三方客户端订阅](https://oixcloud.com/user/sub_manage#personal-subscriptions)，点「新增」。列表为空时显示「新增地址」。达到数量上限时不会显示入口
+2. 在「备注」填便于识别的设备名，例如「书房电脑」，不超过 30 个字符，不用保留名 `main`。可选项参数先留空，点「确认」，核对新记录
+3. 进入 [Access Token 管理](https://oixcloud.com/user/token)，[新增个人 Token](/account/access-tokens#manual-token)或选用仅这台设备使用的手动 Token，在「订阅配置」选择刚才的备注。保存完整 Token，在目标设备用它登录。不要修改「已登录的客户端」里的绑定
+4. 在新地址上[预览并保存筛选](#preview-client)，回到目标设备[刷新节点](#apply-filter)，核对两台设备各自的列表
+
+**「复制 Token」只复制订阅标识**，不能用来登录或直接当订阅网址。普通第三方 App 需要主订阅时，请从[用户中心](https://oixcloud.com/user#subscription-details)复制对应格式的完整网址。删除地址会让旧网址失效并移除筛选，先确认没有其他设备使用
 
 ### 格式变更或 Smart 策略组提示 {#format-warning}
 

@@ -8,8 +8,10 @@ description: "Choose system proxy, TUN or VPN and check which apps and routes ar
 
 ## Choose traffic capture {#mode}
 
+Try System Proxy for browsers. For a game that ignores it, try TUN. On Android, [enable VPN](#android-vpn) before starting.
+
 1. Press play in **Dashboard → Status**. Under **Outbound**, choose **Rule**, **Global** or **Direct**. Use Rule for per-site routing. For Global, choose the global group's exit under **Proxies**. Direct sends ordinary captured requests straight to their destinations.
-2. Enable System Proxy, TUN or Android VPN as described below, then reopen the site. Existing connections can keep their previous exit.
+2. On desktop enable System Proxy or TUN as needed. On Android approve the VPN prompt at startup. Reopen the target app to avoid reusing old connections.
 3. Open [Requests → Connections](/en/flclash/diagnostics#other-platforms-and-routing). Find the new record by domain and check its rule and exit. A new record confirms the client captured that request.
 
 ## Desktop System Proxy
@@ -55,7 +57,7 @@ On Windows and macOS, **Tools → Network self-check** can also check TUN routes
 
 ## Verify
 
-If a request appears with the wrong exit, check **Outbound**, the matched rule and the selected group. If it never appears, check traffic capture, excluded apps and other VPNs. To verify the resolver, [inspect a DNS query](/en/flclash/dns#configure-dns).
+If a request appears with the wrong exit, check **Outbound**, the matched rule and the selected group. If it never appears, check traffic capture, excluded apps and other VPNs. To verify the resolver, [inspect a DNS query](/en/flclash/dns#inspect).
 
 ## Proxy conflicts and occupied ports
 

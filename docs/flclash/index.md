@@ -12,6 +12,7 @@ Windows、macOS、Android 与 Linux 的配置、流量接管与网络工具
 | 我想要 | 阅读教程 |
 | --- | --- |
 | 登录账户并连接 | [登录与首次连接](/flclash/connect) |
+| 在电视安装并从手机发送链接 | [Android TV 安装与配置](/flclash/android-tv) |
 | 添加单个第三方节点 | [自定义节点与分享链接](/flclash/import-nodes#single-node) |
 | 将其他订阅与 oixCloud 托管节点一起使用 | [混用节点与代理提供者](/flclash/mixed-nodes) |
 | 导入配置、筛选节点和更新订阅 | [配置、订阅与更新](/flclash/profiles) |

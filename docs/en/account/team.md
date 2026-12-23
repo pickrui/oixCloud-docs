@@ -4,6 +4,8 @@ description: Generate team tokens for account-free access, invite website accoun
 
 # Team plan management
 
+**Joining as a member?** Use the table below. You do not need to buy a personal plan. A team invitation code is for joining a team. [Register](/en/account/register) if the invited email has no account. Skip registration with a team token or subscription URL.
+
 Owners connect with the account that purchased the plan and assign seats under **Services → [Team](https://oixcloud.com/user/team)**. **Never give members the owner's password, personal Access Token or personal subscription URL.**
 
 | What you received | How to connect |

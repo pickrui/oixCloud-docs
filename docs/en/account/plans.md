@@ -4,6 +4,8 @@ description: "Choose a plan and billing period and check purchase, renewal and s
 
 # Plans, renewals and switching
 
+**First purchase?** [Check which client works on your device](/en/start/choose-client), then [choose a plan and period](#purchase). Start with the purchase and pay any shortfall at checkout. A separate top-up is optional. Already paid? [Check activation](/en/account/payment-status).
+
 Owners can generate a [team token](/en/account/team#token) for access without registration or [invite a website account](/en/account/team#account-invite). Both methods use a seat. Members do not need personal plans.
 
 ::: tip Check Plan Management when data runs out or a plan expires

@@ -8,6 +8,8 @@ description: 在 Surge Mac 直接导入 AnyTLS Fusion 订阅，或安装 oixClou
 
 使用 AnyTLS Fusion 时可[直接导入订阅](#native-fusion)。使用托管 IXP 等专用线路时，请安装 [oixCloud Helper](#downloads)
 
+**切换前**，记下 Surge 当前配置名称，导出并确认能恢复。只想添加节点、保留自己的规则时，使用[本地节点列表](/other/surge-routing#keep-profile)。已安装 Helper 可直接[接入并验证](#apply-helper)
+
 ## 在 Surge Mac 直接使用 AnyTLS Fusion {#native-fusion}
 
 套餐包含 Fusion 时，[Surge Mac 6.4.3 及以上版本](https://manual.nssurge.com/policies/anytls.html)可以直接使用提供 AnyTLS 入口的 Fusion 节点，**无需安装 Helper**
@@ -50,6 +52,8 @@ Homebrew 安装请继续使用 Homebrew。依次执行 `brew update` 和 `brew u
 推荐下载 [公开启动包 ZIP](https://github.com/pickrui/oixcloud-external-proxy-program/archive/refs/heads/main.zip)，解压后运行 `启动 oixCloud.command`，启动器会按系统和架构选择当前发行文件。也可按 [公开安装说明](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/configuration.md) 使用 Homebrew 或手动安装。macOS 11 不受支持；Legacy 尚未经过充分实机验证。Surge Mac 当前稳定版也要求 macOS 12.0 及以上，下载见 [Surge 官网](https://nssurge.com/)，系统下限见 [官方更新源](https://nssurge.com/mac/latest/appcast-signed.xml)
 
 ## 安装和登录
+
+先备份当前 Surge 配置，首次登录向导可能直接切换配置
 
 1. 按上表下载启动包，或从 [最新发行页](https://github.com/pickrui/oixcloud-external-proxy-program/releases/latest) 手动选择对应的可执行文件
 2. 使用启动包时双击「启动 oixCloud.command」，首次使用选择「常驻启动」；直接下载发行页可执行文件时，按公开安装说明安装并以 `--tray` 启动
@@ -100,15 +104,19 @@ Homebrew 安装请继续使用 Homebrew。依次执行 `brew update` 和 `brew u
 
 多端口模式下，在「节点」页搜索节点名称或端口，点有效映射可复制本机地址，不会切换出口。单端口模式下，可搜索、收藏或按延迟排序，再选择节点
 
+<span id="apply-helper"></span>
+
 ## 接入 Surge 并验证
 
-1. 确认 Surge Mac 已安装并可运行
+1. 确认 Surge Mac 已安装并可运行，记下当前配置名称并导出备份
 2. 在 Helper 的「概览」或「接入」页点「接入 Surge」，确认 Surge 已切换到这份配置
 3. 在 Surge 开启所需的系统代理或增强模式，首次使用先保留规则模式
 4. 多端口模式在 Surge 策略组选择节点；单端口模式在 Helper 选择节点
 5. 打开目标网站，在 Surge 的连接记录核对命中策略与出口
 
 使用 Helper 生成的配置时，Helper 和 Surge 都需要保持运行。写入配置成功不一定表示 Surge 自动切换成功；遇到提示时在 Surge 手动选择刚写入的配置
+
+**停用 Helper** 时先关闭自动接入，在 Surge 切回原配置，确认新请求已不依赖 Helper 的本地端口，再退出 Helper 并重新测试
 
 ## 筛选、端口与日常更新
 

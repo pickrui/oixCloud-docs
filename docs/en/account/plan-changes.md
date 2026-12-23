@@ -2,6 +2,8 @@
 
 <span id="升级与提前使用下一份套餐"></span>
 
+New purchase marked **Pending**? [Check your active plan](/en/account/payment-status). An additional plan normally waits in the queue. Keep using the current plan without switching. Early activation can cost time and traffic on the current plan. [Check the impact](#manual-activation) first.
+
 Quarterly, semiannual and annual plans can be upgraded or changed when eligible; monthly plans cannot. The target must offer the original billing period, which stays the same after the operation. For example, a quarterly plan remains quarterly after an upgrade.
 
 | Current plan state | Upgrade or change conditions |

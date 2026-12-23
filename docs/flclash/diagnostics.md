@@ -32,7 +32,7 @@ description: "运行网络自检、核对请求并查看 FlClash for oixCloud �
 
 “系统网络路径”仍可能经过 TUN，不一定是物理直连。诊断取消或配置发生变化时，结果可能不完整
 
-## Android / Linux 如何查看域名的连接记录和命中规则？ {#other-platforms-and-routing}
+## 各平台如何查看域名、命中规则和出口？ {#other-platforms-and-routing}
 
 <span id="其他平台与规则排查"></span>
 
@@ -40,7 +40,9 @@ description: "运行网络自检、核对请求并查看 FlClash for oixCloud �
 
 1. 重新访问目标网站，在「连接」选「全部」「活动」或「失败」，按域名搜索。还可按应用、出口、规则、协议或 IP 缩小范围
 2. 点新记录，检查命中规则、出口和时间线。失败时查看原因，按需从菜单点「复制摘要」
-3. 检查解析时切到 [DNS](/flclash/dns#configure-dns)。列表只保留最近 2,000 条连接和 3,000 次 DNS 查询，复现后及时查看
+3. 检查解析时切到 [DNS](/flclash/dns#inspect)。列表只保留最近 2,000 条连接和 3,000 次 DNS 查询，复现后及时查看
+
+例如刚访问的网站命中视频策略组，出口显示该组当前选择的节点，且网页加载成功，说明这次访问走了预期线路。[其他结果怎么判断？](/start/verify-connection#connected)
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-connections-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="按域名查找连接的命中规则和出口">

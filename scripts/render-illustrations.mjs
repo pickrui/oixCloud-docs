@@ -1987,6 +1987,97 @@ add('start','tv-clients','把配置从手机传到 Apple TV','iPhone / iPad → 
    +T(708,y+77,'→',26,'#8297bc',600,'middle')+T(760,y+76,['检查外部资源','选择配置','核对策略组'][i],18,'#334f75',600,'start',255)
  }).join(''))
 
+// Short decision guides use the same numbered callouts as the client screens.
+function guideRows(rows) {
+ return R(30,130,1060,653,'#eef3f9',14)+rows.map(([from,action,result],i)=>{
+  const y=179+i*198
+  return R(76,y,968,158,'#fff',17,'#d6dfe6')+badge(115,y+79,i+1)
+   +T(155,y+86,from,21,'#334f75',600,'start',235)
+   +R(405,y+45,296,68,'#eaf1ff',12)+T(553,y+87,action,19,'#3264b8',600,'middle',274)
+   +T(742,y+87,'→',26,'#8297bc',600,'middle')+T(786,y+86,result,19,'#334f75',600,'start',235)
+ }).join('')
+}
+
+add('start','first','第一次使用，从注册到连接','网站 → 设备 → 客户端',[
+ ['先确认设备','核对系统要求，再注册个人账户'],
+ ['确认套餐','核对使用中的订单，团队成员无需另购'],
+ ['验证新请求','重新访问目标网站，检查规则和出口']
+],()=>guideRows([
+ ['个人账户','注册并验证邮箱','登录用户中心'],
+ ['套餐商店','选择套餐和周期','使用中'],
+ ['安装客户端','登录或导入订阅','连接并验证']
+]))
+
+add('start','devices','按设备选择客户端','客户端教程 → 下载与系统要求',[
+ ['苹果移动设备','使用 oixFlow 需准备自签材料'],
+ ['桌面或安卓','请下载带有 oixCloud 账户入口的版本'],
+ ['已有第三方 App','核对格式和可用线路，再导入完整网址']
+],()=>guideRows([
+ ['iPhone / iPad','oixFlow','自签安装'],
+ ['桌面或安卓设备','FlClash for oixCloud','登录账户'],
+ ['第三方 App','选择匹配的订阅格式','导入订阅']
+]))
+
+add('start','registration','注册时获取邮箱验证码','网站 → 注册',[
+ ['核对邮箱','有指定邮箱的团队邀请时，使用受邀地址'],
+ ['获取验证码','按提示完成人机验证，查看邮箱'],
+ ['填写最新一封','8 位数字，10 分钟内有效，不要转发']
+],()=>R(30,130,1060,653,'#eef3fb',15)+T(560,182,'oixCloud',25,'#344b70',700,'middle')
+ +R(229,210,662,535,'#fff',18,'#d9e2ef')+T(560,272,'注册',26,'#2b405e',650,'middle')
+ +webField(296,319,528,'邮箱','reader@example.com',1)
+ +webField(296,413,322,'邮箱验证码','••••••••',3)+webButton(647,427,177,'获取验证码',2)
+ +webField(296,507,528,'密码','••••••••••••')
+ +R(296,598,19,19,'#fff',4,'#abbdd5')+T(329,613,'我已阅读并同意条款与隐私政策',16,'#445a77')
+ +webButton(296,654,528,'注册'))
+
+add('start','payment','充值、购买和激活分别看哪里？','交易 → 充值记录 / 套餐管理',[
+ ['核对购买','先找对应套餐，已扣款时不要重复支付'],
+ ['按需查充值','通过收银台付款时，再查充值记录'],
+ ['看套餐状态','待激活时先核对当前正在使用的套餐']
+],()=>guideRows([
+ ['套餐管理','核对购买记录','确认套餐与周期'],
+ ['使用收银台','查看充值记录','核对时间与金额'],
+ ['套餐状态','使用中','连接客户端']
+]))
+
+add('start','migration','更换设备时保留原有设置','旧设备 → 新设备 → 已登录的客户端',[
+ ['保留旧设备','把备份存到应用外，单独保管密码'],
+ ['先验证新设备','核对套餐，打开需要代理的网站'],
+ ['核对共用登录','共用同一次登录的设备会一起下线']
+],()=>guideRows([
+ ['旧设备','备份个人设置','确认文件可用'],
+ ['新设备','安装并登录','验证实际连接'],
+ ['登录记录','检查关联设备','撤销独立旧登录']
+]))
+
+add('start','verify','一条请求如何选到代理节点？','请求记录 → 规则 → 出口',[
+ ['找新请求','按操作时间和目标域名定位记录'],
+ ['看规则目标','规则选中视频组，再看组内选了谁'],
+ ['确认出口','核对实际节点，同时确认页面加载成功']
+],()=>R(30,130,1060,653,'#eef3f9',14)
+ +R(97,179,926,551,'#fff',18,'#d6dfe6')+T(156,255,'09:41:00',20,'#607391',500)
+ +T(156,318,'video.example.com',32,'#2b405e',650)+mark(143,273,361,61,1)
+ +R(737,252,226,49,'#e2f6ee',24)+T(850,284,'请求成功',18,'#167050',600,'middle')
+ +L(151,378,963,378)+T(156,435,'命中规则',18,'#65768e',600)
+ +T(156,488,'DOMAIN-SUFFIX,example.com',22,'#334f75',550)
+ +T(756,435,'策略组',18,'#65768e',600)+R(748,453,208,56,'#eaf1ff',12)+T(852,488,'视频',21,'#3264b8',600,'middle')+mark(748,453,208,56,2)
+ +L(151,555,963,555)+T(156,643,'实际出口',19,'#65768e',600)+T(852,645,'节点 A',22,'#334f75',650,'middle')+mark(748,607,208,56,3))
+
+add('start','android-tv','从手机向 Android TV 发送第三方链接','电视 → 配置 → 添加配置 → 从手机发送',[
+ ['电视等待接收','手机与电视连接同一可信局域网'],
+ ['手机扫码','只发送第三方链接，托管用户在电视登录'],
+ ['在电视确认','检查来源，导入后选中新配置']
+],()=>R(30,130,1060,653,'#f6eff2',16)
+ +R(92,212,626,376,'#473c42',20)+R(103,223,604,354,'#fffbfc',12)
+ +T(405,289,'从手机发送',24,'#493740',600,'middle')+badge(571,270,1)
+ +R(328,325,154,154,'#f4e7eb',12)+T(405,414,'扫码示意',17,'#754651',550,'middle')
+ +[0,1,2,3].map(i=>R(339+i%2*108,336+Math.floor(i/2)*108,24,24,'#8a5260',4)).join('')
+ +T(405,538,'Android TV',17,'#756067',500,'middle')+R(340,588,130,12,'#473c42',4)
+ +R(785,182,231,442,'#473c42',30)+R(793,190,215,426,'#fffbfc',23)
+ +T(901,310,'第三方链接',18,'#493740',600,'middle')+R(813,335,174,52,'#fff',8,'#cdbac0')
+ +T(900,368,'••••••••••',19,'#8a5260',500,'middle')+button(819,425,162,'发送',2)
+ +R(92,639,924,99,'#fffbfc',16)+T(149,695,'电视端确认',21,'#493740',600)+button(620,666,325,'导入',3))
+
 for(const original of scenes){
  currentScene=original
  const key=`${original.client}-${original.id}`
@@ -1996,10 +2087,13 @@ for(const original of scenes){
  const phone=isPhoneScene(sc)
  const h=english?(phone?1120:1100):(phone?982:975)
  const brand=sc.id==='signing'?'oixFlow':sc.client==='shadowrocket'?'Shadowrocket':['oixflow','apple-tv'].includes(sc.client)?'oixFlow':['account','start'].includes(sc.client)?'oixCloud':sc.client==='openclash'?'OpenClash':sc.client==='metacubexd'?'MetaCubeXD':sc.client==='helper'?'oixCloud Helper':sc.client==='oixclash'?'oixClash':'FlClash for oixCloud'
- const diagram=['start-signing','start-ixp','start-limits','start-tv-clients','oixflow-controls'].includes(key)
+ const gettingStarted=sc.client==='start' && ['first','devices','registration','payment','migration','verify','android-tv'].includes(sc.id)
+ const diagram=gettingStarted || ['start-signing','start-ixp','start-limits','start-tv-clients','oixflow-controls'].includes(key)
  const description=diagram?(english?'Diagram with example values.':'关系示意图，使用示例数据'):english?(isMerlin(sc)?'English reference with bilingual labels for the Chinese-only plugin UI; fictional data, not a screenshot.':'English interface simulation based on maintained client labels; fictional data, not a screenshot. Layout varies by OS, platform and theme.'):'按维护版本的菜单与表单绘制，非客户端截图；中文界面与虚构数据；界面细节随系统、平台与主题变化'
  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="${h}" viewBox="0 0 1120 ${h}" role="img" aria-labelledby="title desc"><title id="title">${E(brand+' · '+sc.title)}</title><desc id="desc">${E(description)}</desc><g font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',Arial,sans-serif">`
- const platform=sc.id.startsWith('macos-')?'FlClash for oixCloud · macOS':sc.id==='signing'?'oixFlow · iPhone / iPad':sc.client==='shadowrocket'?'Shadowrocket · iPhone / iPad':sc.client==='metacubexd'?'MetaCubeXD · OpenClash / oixClash':sc.client==='account'?(english?'oixCloud · Website':'oixCloud · 网站'):sc.client==='apple-tv'?'oixFlow · Apple TV':sc.client==='openclash'?'OpenClash · OpenWrt / LuCI':sc.client==='oixflow'?'oixFlow · iPhone / iPad':sc.client==='helper'?('oixCloud Helper · '+(sc.id.startsWith('linux')?'Linux / Docker':'macOS')):sc.client==='start'?(english?'oixCloud · Architecture & Concepts':'oixCloud · 架构与概念'):sc.client==='oixclash'?('oixClash · '+(isLuCI(sc)?'OpenWrt':english?'Merlin router':'Merlin 路由器')):'FlClash for oixCloud'+(isPhoneScene(sc)?' · Android':english?' · Desktop':' · 桌面端')
+ const platform=sc.id==='android-tv'?'FlClash for oixCloud · Android TV'
+  :gettingStarted?(english?'oixCloud · Getting started':'oixCloud · 快速开始')
+  :sc.id.startsWith('macos-')?'FlClash for oixCloud · macOS':sc.id==='signing'?'oixFlow · iPhone / iPad':sc.client==='shadowrocket'?'Shadowrocket · iPhone / iPad':sc.client==='metacubexd'?'MetaCubeXD · OpenClash / oixClash':sc.client==='account'?(english?'oixCloud · Website':'oixCloud · 网站'):sc.client==='apple-tv'?'oixFlow · Apple TV':sc.client==='openclash'?'OpenClash · OpenWrt / LuCI':sc.client==='oixflow'?'oixFlow · iPhone / iPad':sc.client==='helper'?('oixCloud Helper · '+(sc.id.startsWith('linux')?'Linux / Docker':'macOS')):sc.client==='start'?(english?'oixCloud · Architecture & Concepts':'oixCloud · 架构与概念'):sc.client==='oixclash'?('oixClash · '+(isLuCI(sc)?'OpenWrt':english?'Merlin router':'Merlin 路由器')):'FlClash for oixCloud'+(isPhoneScene(sc)?' · Android':english?' · Desktop':' · 桌面端')
  s+=R(0,0,1120,h,'#f3f5f8',0)+T(34,38,platform,18,'#697386',600)+T(1085,38,english?(isMerlin(sc)?'English guide · Chinese-only plugin UI':'Illustration · Fictional data'):'操作示意 · 虚构数据',16,'#788392',500,'end')+T(34,87,sc.title,31,'#263245',700)
  drawingUI=true
  s+=sc.draw()

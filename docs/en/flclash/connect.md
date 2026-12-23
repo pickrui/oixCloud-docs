@@ -6,9 +6,11 @@ description: "Choose a FlClash for oixCloud package, sign in and connect with a 
 
 This guide is for **FlClash for oixCloud**. The upstream general-purpose client has different account integration. Download from the [software center](https://oixcloud.com/client).
 
+[Download and install](#downloads) · [Sign in](#managed-login) · [Start the proxy](#start-proxy) · [Android TV](/en/flclash/android-tv)
+
 **On a Mac?** [Update to 0.9.5 manually and check the alert if macOS blocks the app](/en/flclash/macos). Use build `2026122223` even if an older build also says 0.9.5.
 
-## Downloads and system requirements {#downloads}
+## Downloads for Windows, macOS, Android and Linux {#downloads}
 
 Use the [download center](https://oixcloud.com/client), or this fork's [latest GitHub release](https://github.com/pickrui/FlClash/releases/latest). Other forks may lack the account integration used here.
 
@@ -23,7 +25,14 @@ Use the [download center](https://oixcloud.com/client), or this fork's [latest G
 
 The DEB declares `libgtk-3-0` and `libsecret-1-0` as dependencies; let the package manager install them. RPM / AppImage packages also need compatible system libraries. AppImage does not bypass the glibc requirement. For SSH-only servers, see [background and server operation](#headless).
 
-Check the file against `SHA256SUMS` on the same release page. For missing Windows runtimes, see [DLL repair](/en/flclash/windows-dll).
+Check the file against `SHA256SUMS` on the same release page.
+
+### Install your download {#install}
+
+- **Windows**. Run the `.exe` installer and launch from Start. For the portable edition, extract the entire `.zip` first. Run the app in that folder with its companion files. For missing Windows runtimes, see [DLL repair](/en/flclash/windows-dll).
+- **macOS**. Open the disk image, drag the app into Applications and follow the [first launch steps](/en/flclash/macos).
+- **Android**. Open the APK with the system installer. If prompted, grant installation permission only to the tool you used and revoke it afterward. For a TV, [use the remote](/en/flclash/android-tv).
+- **Linux**. If `uname -m` returns `x86_64` choose `amd64`, or choose `arm64` for `aarch64`. Open the matching DEB or RPM in your distribution’s installer. For AppImage, allow execution in file permissions and double-click the file.
 
 ## Illustrated steps
 
@@ -34,6 +43,8 @@ Check the file against `SHA256SUMS` on the same release page. For missing Window
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
 
+<span id="managed-login"></span>
+
 ## Import your account configuration
 
 <figure class="guide-figure">
@@ -43,7 +54,7 @@ Check the file against `SHA256SUMS` on the same release page. For missing Window
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
 
-1. Download FlClash for oixCloud from our download center, choose the package for your operating system and processor architecture, and sign in on the app's oixCloud page.
+1. Open **oixCloud** in the app. If it is missing, check that you installed FlClash for oixCloud.
 2. Sign in with email and password, choose **Sign in with Google** for an existing oixCloud account, or switch to **Access Token** at the bottom of the form and paste the full token. [Google sign-in steps](/en/account/client-sign-in#google-client-login).
 3. Members who joined through a website account should [select their team](#team-plan) first. Wait for the managed profile to download. Check that **oixCloud** is selected under **Profiles**, then choose a node or group under **Proxies**. Keep **Rule** mode for everyday use.
 
@@ -66,11 +77,14 @@ Switching removes the previous managed profile and syncs a new one. Disconnect, 
   <figcaption>Interface illustration · Fictional data</figcaption>
 </figure>
 
+<span id="start-proxy"></span>
+
 ## Capture application traffic
 
-1. Press play in **Dashboard → Status** and select **Rule** under **Outbound**.
-2. On desktop, enable **System proxy** on the dashboard. For apps that ignore the system proxy, enable **TUN** and complete the permission prompt.
-3. On Android, enable **VPN** under **Tools → Advanced configuration → Network**, approve the system request when starting, and include the target app in access control. [Verify capture on your platform](/en/flclash/capture#mode). To reconnect after a restart and unlock, enable [Start on boot](/en/flclash/android#start-on-boot).
+- **Desktop**. Enable **System Proxy** on the dashboard, set Outbound to **Rule**, then press Play in **Status**. If a browser works but a game shows no requests, the game may ignore system proxy settings. Enable **TUN** and grant permission if needed.
+- **Android**. Enable **VPN** in **Tools → Advanced configuration → Network** before pressing Play on the dashboard. Approve the system prompt. Check **Tools → Access Control** for the target app. Optionally enable [Start on boot](/en/flclash/android#start-on-boot).
+
+Check that **Outbound** is set to **Rule**, reopen the target app and [verify traffic capture](/en/flclash/capture#mode).
 
 The status button at the top of the dashboard shows the core state. Builds with an in-app updater also show download progress here. Open the status cards and switch between them to see when an update is ready to install.
 
@@ -78,7 +92,7 @@ Search for settings in **Tools** and favorite frequent ones. On desktop, use the
 
 ## Verify the connection
 
-In **Proxies**, open the site's Select group and choose an available node. Visit the site again and check its matched rule and exit in [Requests → Connections](/en/flclash/diagnostics#other-platforms-and-routing). You can also [set a preferred node in an automatic group](/en/flclash/proxies#choose-outbound). Refresh the managed profile after plan or node changes.
+Visit the target site and search for its domain in [Requests → Connections](/en/flclash/diagnostics#other-platforms-and-routing). Check which group the matched rule selects. Open that Select group under **Proxies**, choose a member and make a fresh connection to [verify the outbound](/en/start/verify-connection). You can also [choose a preferred node for an automatic group](/en/flclash/proxies#choose-outbound). Refresh the managed profile after plan or node changes.
 
 For sign-in failures, retain the exact error and version, then check networking, system time and account status.
 

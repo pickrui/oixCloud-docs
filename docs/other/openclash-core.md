@@ -13,6 +13,8 @@ oix 内核是支持 oixCloud 托管节点的 Mihomo 构建，不能用普通 Mih
 
 **小闪存模式的内核在临时目录，重启可能丢失。完整备份和仅内核备份都不能保证包含它**。先导出插件设置，再用文件传输工具从路由器将当前的 `/tmp/etc/openclash/core/clash_meta` 单独下载到电脑。普通模式则检查备份中是否有 `/etc/openclash/core/clash_meta`。记录当前版本和架构，核对文件非空、大小与源文件一致后再替换。回退时使用相同模式的实际目录，按下方手动替换步骤恢复并核对版本
 
+把电脑上的旧内核单独保存为 `clash_meta.backup`，不要在备份目录解压新文件
+
 <span id="online-core-update"></span>
 
 ## 在线更新内核
@@ -51,11 +53,12 @@ oix 内核是支持 oixCloud 托管节点的 Mihomo 构建，不能用普通 Mih
 
 1. 在电脑上解压，先将占位文件名替换为实际下载的文件名：
    ```sh
-   gzip -dc 'mihomo-<arch>-<version>.gz' > clash_meta
+   gzip -dc 'mihomo-<arch>-<version>.gz' > clash_meta.new
    ```
-2. 在 LuCI「运行状态」停止 OpenClash，再将新文件上传到临时位置：
+   确认命令成功且 `clash_meta.new` 非空，再继续
+2. 在 LuCI「运行状态」停止 OpenClash，再将新文件上传到临时位置。**确认传输成功后再继续，失败时不要使用临时目录里的旧文件**
    ```sh
-   scp clash_meta root@192.168.1.1:/tmp/clash_meta.new
+   scp clash_meta.new root@192.168.1.1:/tmp/clash_meta.new
    ```
 3. 登录路由器 SSH，核对新文件可以运行且版本包含 `oix`：
    ```sh
@@ -69,6 +72,14 @@ oix 内核是支持 oixCloud 托管节点的 Mihomo 构建，不能用普通 Mih
    chmod 4755 /etc/openclash/core/clash_meta
    /etc/openclash/core/clash_meta -v
    ```
-5. 回到网页启动 OpenClash，检查运行日志，并用局域网设备测试。失败时停止服务，取出电脑上留存的旧内核，按同样的上传与校验步骤恢复；不要通过反复更新订阅来解决内核无法启动的问题
+5. 回到网页启动 OpenClash，检查日志和版本，用局域网设备测试
+
+**启动失败时**，停止 OpenClash。在电脑上进入备份目录，确认 `clash_meta.backup` 是之前保存的非空旧文件，按实际地址上传：
+
+```sh
+scp clash_meta.backup root@192.168.1.1:/tmp/clash_meta.new
+```
+
+确认上传成功后重复第 3–5 步，核对临时文件显示的是原版本，再恢复到原目录并验证连接。上传或版本检查失败时不要复制
 
 确认运行正常后，可以删除本次上传的 `/tmp/clash_meta.new`；保留电脑上的备份用于回退

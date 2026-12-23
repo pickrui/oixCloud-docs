@@ -1,6 +1,6 @@
 # Install oixClash on OpenWrt {#openwrt}
 
-Disable other transparent proxies first. For ASUS routers with KoolCenter, see [Merlin](/en/other/oixclash-merlin).
+For ASUS routers with KoolCenter, see [Merlin](/en/other/oixclash-merlin).
 
 ## Choose an installation method {#install}
 
@@ -20,6 +20,8 @@ If both are installed, firewall4 takes priority. Do not replace the system firew
 On older firmware without ucode, the IPK can use its bundled runtime but still needs matching musl, `libjson-c.so.5` and `libgcc_s.so.1`. If only some ucode modules are installed, complete the native installation from the firmware feeds.
 
 ### Run the installer or upload an IPK {#package}
+
+**Before switching**, back up the current plugin settings and keep its installer. For an oixClash upgrade, keep the old script for [rollback](#update-openwrt). Check the new package, dependencies and local admin access first. Disable other transparent proxies just before installation. Run only one at a time. If setup fails, disable the new plugin before restoring the original plugin and settings.
 
 **The script is recommended, especially for apk or firewall3.** Download `oixclash-openwrt.sh` from v0.0.51 or later and upload it to `/tmp` on the router. Verify the script version before running this read-only check in the router terminal:
 

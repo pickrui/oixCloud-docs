@@ -4,6 +4,8 @@ description: "选择套餐与周期，核对购买、续费和套餐切换条件
 
 # 购买、续费与切换
 
+**第一次购买**：先[确认设备能用的客户端](/start/choose-client)，再[选套餐和周期](#purchase)。可以直接购买，余额不足时按提示补款，无需提前单独充值。已经付款请[查套餐状态](/account/payment-status)
+
 购买团队套餐后，所有者可生成[团队 Token](/account/team#token)让成员免注册连接，也可[邀请成员用自己的网站账户加入](/account/team#account-invite)。两种方式都占用席位，成员无需另购个人套餐
 
 ::: tip 流量用完或套餐到期时，先查套餐管理

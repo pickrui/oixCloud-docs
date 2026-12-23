@@ -20,10 +20,10 @@ Use the fiat methods currently shown in checkout, such as Alipay or WeChat Pay. 
 3. On a phone, use the button to open Alipay or WeChat Pay when offered. You can also use the QR code or payment link for that order. Check the actual amount and fees on the payment order.
 4. Return to [Top-up History](https://oixcloud.com/user/code), verify the credit and refresh your balance. For checkout associated with a plan, also verify the resulting purchase in Plan Management.
 
-::: tip Refresh the page if you encounter any fiat payment issue
-For any problem with a fiat top-up, **refresh the checkout page so the system automatically reselects the payment gateway, then try again**. You do not need to choose a gateway manually. The payment-method name can stay the same while the gateway handling it changes.
+::: warning Check the payment first
+**If you were charged or are unsure, do not pay again.** Check the original order and [Top-up History](https://oixcloud.com/user/code), then [verify your plan](/en/account/payment-status). If the credit is missing, keep the order number, time, amount and receipt for a [payment ticket](/en/help/support#payment).
 
-If you have already been charged, check the original order and top-up history after refreshing instead of paying again. If still uncredited, keep the order number, time, amount and receipt for a [payment support ticket](/en/help/support#payment).
+Only retry after confirming that the order failed or closed without a charge. Refresh checkout to let the system select the gateway again. The payment method may keep the same name.
 :::
 
 ## Top-up codes and credit verification {#top-up-records}

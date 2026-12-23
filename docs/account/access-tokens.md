@@ -2,6 +2,8 @@
 
 本页管理个人凭据。收到[团队 Token](/account/team#token)可直接在支持的客户端登录；收到邀请链接请[确认加入](/account/team#join)。两种情况都无需新增个人 Token
 
+能用邮箱和密码或 Google [登录客户端](/account/client-sign-in#first-client-login)时无需另建 Token。需要单独管理某台设备或脚本时再创建，默认有效期 30 天，到期会掉线
+
 ## 新增 Access Token {#manual-token}
 
 Access Token 可以粘贴到客户端登录，也可以给第三方客户端或脚本调用接口。完整内容只显示一次，先准备好保存的位置

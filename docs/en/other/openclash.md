@@ -6,6 +6,8 @@ description: Install OpenClash on OpenWrt, sign in, select the integrated profil
 
 For OpenWrt / LuCI. [Upstream releases](https://github.com/vernesong/OpenClash/releases/latest) provide `.ipk` / `.apk` packages but do not guarantee the oixCloud account integration described below. Confirm that your installed maintained build includes that entry before following the account workflow. Changing only the core cannot add the account tab to a generic build.
 
+**No oixCloud tab?** If your plan supports a regular subscription, [import its URL](#import-url). For managed-only lines, use a build with account sign-in or [choose another supported client](/en/start/choose-client). Changing the core alone cannot add sign-in.
+
 ## Firmware and dependency requirements
 
 | Item | Selection |

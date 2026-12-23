@@ -21,7 +21,9 @@
 
 ## Quantumult X {#quantumult}
 
-在手机[下载完整配置](/other/quantumult-x#import)，将配置保存到自己的 iCloud 云盘。在风车菜单的「其他设置 → 资源 → Apple TV」选择要共享的云端配置。在同一 iCloud 账户的电视版载入后，检查策略组和节点资源。仅存在手机本地的文件不会自动共享。[配置共享说明](https://doc.repcz.link/quantumultx/other-set/)
+先备份手机的原配置。在手机[下载完整配置](/other/quantumult-x#import)，将配置保存到自己的 iCloud 云盘。在风车菜单的「其他设置 → 资源 → Apple TV」选择要共享的云端配置。在同一 iCloud 账户的电视版载入后，检查策略组和节点资源。仅存在手机本地的文件不会自动共享。[配置共享说明](https://doc.repcz.link/quantumultx/other-set/)
+
+在电视上选择可用节点并启动 Quantumult X，继续[验证电视端连接](#verify)
 
 ## 验证电视端连接 {#verify}
 

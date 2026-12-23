@@ -145,11 +145,14 @@ After disabling memory optimization, a core already stored on JFFS stays there. 
 
 <span id="_5-用局域网设备验证"></span>
 
-Under **设备管理 → 展开设备列表** (Device management → Expand device list), clear **使用代理** (Use proxy) for any device that should connect directly, then select **保存并应用** (Save and apply).
+Under **设备管理 → 展开设备列表** (Device management → Expand device list), check **使用代理** (Use proxy) for the test device. Apply any changes with **保存并应用**.
 
-1. Let the test device use the gateway and DNS the router hands out, and turn off the browser's secure DNS before testing.
+1. Use the gateway and DNS assigned by the router. To isolate the effect of secure DNS in the browser, note its setting before temporarily turning it off.
 2. Visit a site that should go direct and one that needs the proxy.
 3. Click **切换节点** (Switch nodes; **打开控制面板** on older versions) (Open Dashboard) and check the destination, matched rule and outbound in the connection list.
+4. Restore secure DNS if you changed it, then test again.
+
+Under **设备管理 → 展开设备列表** (Device management → Expand device list), clear **使用代理** (Use proxy) for any device that should connect directly, then select **保存并应用** (Save and apply).
 
 The router’s own traffic is not captured. Standard mode covers only the main LAN over IPv4. For guest networks or IPv6 proxying, use [TUN](/en/other/oixclash-network#tun). [Blocking IPv6 bypass](/en/other/oixclash-network#ipv6-bypass) restricts IPv6 instead of proxying it. For browser STUN requests, see [WebRTC leak protection](/en/other/oixclash-network#webrtc). The website’s [IPv4 Only](/en/account/unlock#ipv4-only) affects only the remote node’s exit.
 

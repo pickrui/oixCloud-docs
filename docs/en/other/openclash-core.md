@@ -13,6 +13,8 @@ The oix core is a Mihomo build supporting oixCloud managed nodes; an ordinary Mi
 
 **Small-flash mode stores the core in temporary storage that may be lost on reboot. Neither full nor core-only backups reliably include it.** Export plugin settings, then use a file transfer client to copy the active `/tmp/etc/openclash/core/clash_meta` from the router to your computer. In ordinary mode, check the archive for `/etc/openclash/core/clash_meta`. Record version and architecture. Verify the file is nonempty and matches the source size before replacing it. To roll back, follow the manual replacement steps below using the actual directory for the same mode and check the restored version.
 
+Save the old core on your computer as `clash_meta.backup`. Extract the new file in a different directory.
+
 <span id="在线更新内核"></span>
 
 ## Online core update
@@ -51,11 +53,12 @@ Verify your separate core copy or confirm that the archive contains the old core
 
 1. Extract on your computer, replacing the placeholder with the actual downloaded filename:
    ```sh
-   gzip -dc 'mihomo-<arch>-<version>.gz' > clash_meta
+   gzip -dc 'mihomo-<arch>-<version>.gz' > clash_meta.new
    ```
-2. Stop OpenClash in LuCI's Running Status page, then upload the new file to a temporary location:
+   Continue only if extraction succeeded and `clash_meta.new` is nonempty.
+2. Stop OpenClash in LuCI's Running Status page, then upload the new file to a temporary location. **Continue only after a successful transfer. Never use a stale temporary file after a failed upload.**
    ```sh
-   scp clash_meta root@192.168.1.1:/tmp/clash_meta.new
+   scp clash_meta.new root@192.168.1.1:/tmp/clash_meta.new
    ```
 3. Sign in to the router over SSH and confirm the new file runs and its version contains `oix`:
    ```sh
@@ -69,6 +72,14 @@ Verify your separate core copy or confirm that the archive contains the old core
    chmod 4755 /etc/openclash/core/clash_meta
    /etc/openclash/core/clash_meta -v
    ```
-5. Start OpenClash from the web interface, inspect logs and test from a LAN device. If it fails, stop it, retrieve the old core saved on your computer and restore it with the same upload and validation steps. Repeated subscription updates do not fix a core that cannot start.
+5. Start OpenClash in the web interface. Check the logs and version, then test from a LAN device.
+
+**If startup fails**, stop OpenClash. On the computer, open the backup directory and verify that `clash_meta.backup` is your original, nonempty file. Use the router’s actual address below.
+
+```sh
+scp clash_meta.backup root@192.168.1.1:/tmp/clash_meta.new
+```
+
+Only after the transfer succeeds, repeat steps 3–5. Check that the temporary file reports the original version before copying it to the original directory. Stop if the upload or version check fails.
 
 After successful verification, remove the uploaded `/tmp/clash_meta.new` if desired. Keep the computer-side backup for recovery.

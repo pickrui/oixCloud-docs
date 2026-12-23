@@ -4,6 +4,10 @@ description: "在 FlClash for oixCloud 设置域名服务器、检查 DNS 覆写
 
 # DNS 覆写与网络设置
 
+## 查看 DNS 查询，不改设置 {#inspect}
+
+保持现有配置，访问一个此前没有打开过的域名。打开[请求](/flclash/diagnostics#other-platforms-and-routing) → DNS，点对应域名，查看「上游」和缓存状态。命中缓存时可能没有上游信息，可换一个域名重试。应用自己使用加密 DNS 时，查询可能不会显示
+
 <span id="configure-dns"></span>
 
 ## DNS 先保留默认

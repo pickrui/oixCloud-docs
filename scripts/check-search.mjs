@@ -58,9 +58,9 @@ for (const locale of ['root', 'en']) {
     .filter(name => !/^search:\s*false\s*$/m.test(fs.readFileSync(path.join(locale === 'en' ? 'docs/en' : 'docs', name), 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''))
   const expected = sources.map(name => prefix + '/' + name.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html'))
   assert.deepEqual([...pages].sort(), expected.sort(), 'All locale pages must be searchable')
-  for (const { terms, targets } of cases) {
+  for (const { terms, targets, top = 5 } of cases) {
     for (const query of terms) {
-      const results = index.search(query).slice(0, 5)
+      const results = index.search(query).slice(0, top)
       if (!results.some(r => targets.some(target => r.id.startsWith(prefix + target)))) failures.push({ locale, query, results: results.map(r => r.id) })
       queries++
     }
@@ -71,5 +71,5 @@ for (const locale of ['root', 'en']) {
   }
   console.log(`${locale}: ${index.documentCount} sections, ${pages.size} pages, ${gzipSync(data).length} gzip bytes`)
 }
-assert.deepEqual(failures, [], 'Keyword results must include the relevant guide in the top five')
+assert.deepEqual(failures, [], 'Keyword results must include the relevant guide within the expected rank')
 console.log(`Passed ${queries} keyword checks, ${anchors} result-anchor checks and ${bookmarkTargets} bookmark-target checks`)
