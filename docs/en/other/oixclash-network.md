@@ -13,7 +13,7 @@ Proxy mode determines how the core routes requests. Interception determines whic
 
 Revisit a site from a managed device. Filter [Live connections](/en/other/oixclash#connections) by device IP or domain to check the outbound. If a request is missing, check device policies and the default gateway. You do not need to configure a system proxy on each device or enable TUN separately in MetaCubeXD.
 
-On Merlin, **高级设置 → 大陆 IP 直连** (Advanced settings → Direct mainland IPs) is on by default and matches only IPv4. Apart from exceptions such as Play Store connections, the router forwards these requests without sending them through the core. Neither Global mode nor account rules apply to them. To send them through the core, clear the option, save and test a new connection.
+[Mainland China IP bypass](/en/other/oixclash-bypass#mainland) is on by default on both platforms. Real addresses on the list bypass the core even in Global mode. Standard mode and IPv4 TUN check IPv4 only. Dual-stack TUN checks both IPv4 and IPv6.
 
 ### Block IPv6 bypass {#ipv6-bypass}
 
@@ -42,7 +42,7 @@ TUN requires a working `/dev/net/tun`, full iproute2 (`ip-full` on OpenWrt), IPv
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
-Guests share the main LAN’s device policies. The plugin does not create guest networks or capture the router’s own traffic or unselected networks. The core now sends the selected traffic, so retest access restrictions, parental controls and multi-WAN policies. On Merlin, the common-port, QUIC and mainland IP settings still apply.
+Guests share the main LAN’s device policies. The plugin does not create guest networks or capture the router’s own traffic or unselected networks. The core now sends the selected traffic, so retest access restrictions, parental controls and multi-WAN policies. Mainland China IP bypass remains active in TUN mode on both platforms if enabled.
 
 Check [common ports and QUIC settings](/en/other/oixclash-lan#ports) on both platforms. With automatic traffic sniffing, OpenWrt checks memory and load at startup. It may disable sniffing under pressure, affecting domain routing.
 
@@ -85,6 +85,15 @@ For OpenWrt, follow the [LuCI DNS steps](/en/other/oixclash-openwrt#network). Th
 3. Select **保存并应用** (Save and apply). Once running, select **自检** (Self-check). On an included device, query a fresh domain using the router as its DNS server. To confirm a particular upstream, check that domain in the resolver’s own query records. **面板下发的 DNS** always shows the subscription’s original values.
 4. To restore the subscription’s DNS, clear **使用自定义 DNS** and save. The router retains your entries for later use.
 
+### What if DNS returns virtual IPs or times out? {#dns-bypass}
+
+[Mainland China IP bypass](/en/other/oixclash-bypass#mainland) and [custom IP bypass](/en/other/oixclash-bypass#manual) only match real destinations. With Fake-IP, the device connects to a virtual address handled by the core. If a filter returns a real address, the router checks it against the bypass lists.
+
+With mainland China IP bypass enabled, Merlin returns virtual addresses for some Google Play Store domains by default. On OpenWrt in Rule or Global mode, this exception applies even with Redir-Host. It keeps downloads under core control when a CDN would otherwise resolve to a mainland China IP and go direct.
+
+- **Play Store downloads stall.** Check that the device uses the router for DNS. Check whether Private DNS or custom filters change the answer. Close the store app, reconnect to Wi-Fi and try again.
+- **DNS times out across sites.** [Check the core version](/en/other/oixclash#updates). Core `alpha-oix-7c9e463` improves recovery when a resolver is unavailable or one address family responds slowly. In [network tools](/en/other/oixclash#checks), select **DNS** beside a listed site to see the core’s response. Open that site on your device to compare. If you use custom DNS, record your settings, turn it off temporarily and save. Repeat the test, then restore your settings.
+
 ### Return IPv6 addresses for direct domains {#ipv6-dns}
 
 For direct IPv6 access to a NAS, enable **Direct IPv6 DNS** even in Standard mode. This option is off by default and requires v0.0.53 or later with a matching core. It affects DNS requests captured by oixClash. Proxying IPv6 traffic still requires [dual-stack TUN](#tun).
@@ -106,7 +115,7 @@ Direct access to public IPv6 destinations requires IPv6 connectivity. **Turning 
 
 1. Under **Devices → DNS mode**, choose `Fake-IP`. In Standard mode, first install the [firewall-specific components](/en/other/oixclash-openwrt#firewall) and enable UDP forwarding.
 2. Enter one domain per line in **Fake-IP filter**, up to 2048 characters. `nas.example.com` matches that name alone. `+.example.org` matches the base domain and all subdomains. Select **Save & apply**.
-3. Reconnect the device and resolve the names again. Matches should return real addresses. **Filtering does not force a direct connection.** Rules still route new connections. Clearing the field keeps built-in filters. Redir-Host retains the custom list but pauses it. Local backups include the list.
+3. Reconnect the device and resolve the names again. Matches should return real addresses. **Filtering changes DNS answers only.** Real addresses on a bypass list go direct. Proxy mode applies to connections that reach the core. Clearing the field keeps built-in filters. Redir-Host retains the custom list but pauses it. Local backups include the list.
 
 If **Traffic sniffing** is available, normally leave it on **Auto**. Limited resources at startup can reduce sniffing and affect domain rules. Check that the device uses router DNS before adjusting this option and testing new connections.
 

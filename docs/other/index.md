@@ -22,6 +22,7 @@ description: 路由器、oixCloud Helper、Surge 与 iPhone、iPad 和 Apple TV 
 | 在 oixClash 合并订阅、添加本机规则 | [独立订阅](/other/oixclash-subscriptions) |
 | 在 OpenWrt 或梅林编辑账户规则 | [oixClash 账号自定义规则](/other/oixclash-rules) |
 | 只在路由器改规则、DNS 或 Hosts | [oixClash 本机与远程覆写](/other/oixclash-overrides) |
+| 国内网站在全局模式下仍然直连 | [oixClash 大陆 IP 直连](/other/oixclash-bypass#mainland) |
 | 让目标 IP、网段或端口直连 | [oixClash 绕过与 IP 列表订阅](/other/oixclash-bypass) |
 | 在 Surge Mac 使用 Fusion，不安装 Helper | [直接导入 AnyTLS Fusion](/other/surge#native-fusion) |
 | 使用 Helper 接入 Surge | [oixCloud Helper 与 Surge](/other/surge#downloads) |

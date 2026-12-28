@@ -1618,6 +1618,7 @@
     "oixclash-openwrt-lan": {
       "仅代理常用端口": "Common ports only",
       "屏蔽 QUIC": "Block QUIC",
+      "大陆 IP 直连": "Bypass mainland China IPs",
       "局域网代理": "LAN proxy",
       "保存并应用": "Save & apply",
       "代理用户名": "Proxy username",
@@ -5035,7 +5036,7 @@
       [
         [
           "Expand Advanced routing",
-          "Check the QUIC and port options."
+          "Check ports, QUIC and mainland China IP bypass."
         ],
         [
           "Enable LAN proxy",

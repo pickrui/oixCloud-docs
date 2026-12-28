@@ -31,7 +31,7 @@ In **Rule** mode, use a module to keep office domains on a direct route even whe
 3. In **Rule** mode, open new connections to the domain and a subdomain from a managed device. Confirm `DIRECT` in [Live connections](/en/other/oixclash#connections). Test an unrelated site to check that its route is unchanged.
 4. To undo the change, disable the module and save. To delete it permanently, keep a copy first, then select **Remove module** (移除 on Merlin) and apply.
 
-The core checks modules from top to bottom and evaluates each module’s `+rules` in order. The first match wins. Unmatched requests continue to [account rules](/en/other/oixclash-rules) or [independent subscription rules](/en/other/oixclash-subscriptions#local-rules). Connections bypassed by the firewall never reach the core.
+The core checks modules from top to bottom and evaluates each module’s `+rules` in order. The first match wins. Unmatched requests continue to [account rules](/en/other/oixclash-rules) or [independent subscription rules](/en/other/oixclash-subscriptions#local-rules). If a destination is missing from Live connections, check [mainland China and custom IP bypass](/en/other/oixclash-bypass#mainland). Bypassed connections never reach the core.
 
 Use up to 256 rules. Supported types are `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `IP-CIDR`, `IP-CIDR6`, `SRC-IP-CIDR`, `DST-PORT` and `SRC-PORT`. Specify a single number for each port. Targets are `DIRECT`, `REJECT` and `Proxy`.
 
@@ -52,7 +52,7 @@ hosts:
 
 | Goal | Field and check |
 | --- | --- |
-| Return real IPs for office domains | `fake-ip-filter+` extends the existing filter. In Fake-IP mode, resolve the name again and check for an address outside the Fake-IP pool. Routing rules still select the outbound. |
+| Return real IPs for office domains | Add names with `fake-ip-filter+`. In Fake-IP mode, resolve them again and check for addresses outside the Fake-IP pool. A real IP may match the [mainland China list](/en/other/oixclash-bypass#mainland) or a custom bypass entry. |
 | Resolve internal names through office DNS | `nameserver-policy+` accepts a reachable IPv4 resolver or an HTTPS URL with a path. Optional `#DIRECT`, `#Proxy` and `#RULES` control the DNS request route. Test an internal name absent from hosts. |
 | Pin the printer address | Map each exact hostname to one IP under `hosts`. Query the router’s DNS for the sample printer name and expect `192.168.1.30`. |
 
@@ -83,7 +83,9 @@ Use another device’s fixed private IPv4 on a directly connected subnet. Hostna
 
 - If **Update now** is unavailable, review pending device, network and override changes. Save and apply the intended changes, then retry.
 - Public HTTPS tries direct first. From v0.0.63, DNS failure, Fake-IP-only results, connection failure or timeout can trigger one retry through the current `Proxy` node. There is no proxy retry if the service is stopped, OpenWrt is in Direct mode, the local update proxy is unavailable or the policy resolves to direct.
-- HTTP errors, certificate failures, invalid content and size errors do not trigger a route change. Check raw file access. **Local modules, remote modules and bypass subscriptions share a limit of 16 entries** and 12 KiB of JSON including names, switches, URLs and cached content.
+- HTTP errors, certificate failures, invalid content and size errors do not trigger a route change. Check that you can access the raw file.
+- From v0.0.66, each remote file can be up to 64 KiB. **Local modules, remote modules and bypass subscriptions share a limit of 16 entries.** Their combined JSON, including names, switches, URLs and cached content, must also fit within 64 KiB. A file that fits on its own can still exceed the combined limit.
+- [Bypass destinations](/en/other/oixclash-bypass#large-lists) allow up to 1024 entries. The limit for `+rules` remains 256 routing rules.
 - A failed download or validation keeps the last valid content. Unchanged content skips a restart. Changes apply automatically after combined validation. If restart fails, the router attempts to restore the previous configuration.
 
 ## Export and import an override snapshot {#snapshot}
@@ -104,6 +106,8 @@ Use **Export saved overrides** when moving between OpenWrt and Merlin. OpenWrt p
 
 ## Before rolling back {#rollback}
 
-Export a snapshot and record source details first. **Disabling alone is insufficient.** Remove LAN HTTP sources, bypass subscriptions or remote modules unsupported by the target version, then save and apply. Follow the [OpenWrt](/en/other/oixclash-openwrt#update-openwrt) or [Merlin](/en/other/oixclash-merlin#update-merlin) rollback steps. Check [independent profile compatibility](/en/other/oixclash-subscriptions#remote-rules) first if you use linked profiles or remote rule sets.
+Export a snapshot and record source details first. Before reverting from v0.0.66 to v0.0.65, reduce custom bypass destinations to 256 or fewer, keep the manual list within 8192 characters and limit combined module JSON to 12 KiB. Save and verify the configuration before rolling back.
+
+**Disabling alone is insufficient.** Remove LAN HTTP sources, bypass subscriptions or remote modules unsupported by the target version, then save and apply. Follow the [OpenWrt](/en/other/oixclash-openwrt#update-openwrt) or [Merlin](/en/other/oixclash-merlin#update-merlin) rollback steps. Check [independent profile compatibility](/en/other/oixclash-subscriptions#remote-rules) first if you use linked profiles or remote rule sets.
 
 After an upgrade a stale LuCI page may report corrupt overrides. Hard-refresh the page and check both versions. Keep the draft intact.

@@ -52,6 +52,7 @@ const destinations = {
   'account/subscriptions.md#missing-nodes': '节点不全 missingfusionnodes',
   'flclash/macos.md#missing-key': '恢复本地配置 密钥丢失 加密密钥无效 recover local configuration lost key',
   'flclash/diagnostics.md#dns-checks': 'DNS resolution failed DNS 故障 DNS 解析失败 oix DNS timeout',
+  'other/oixclash-bypass.md#mainland': '绕过国内 IP 绕过大陆 IP 全局模式仍直连 国内网站不走代理',
 }
 
 // Search-only content: pair translations by heading order, preserving local URLs/titles.

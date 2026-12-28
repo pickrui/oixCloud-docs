@@ -1,16 +1,16 @@
 # oixClash 局域网代理与高级接管
 
-先按[OpenWrt](/other/oixclash-openwrt)或[梅林](/other/oixclash-merlin)教程连接并核对[插件与内核版本](/other/oixclash#updates)。以下按 [v0.0.65](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.65) 说明。只想让路由器按设备策略自动处理流量时，无需给设备手填代理
+先按[OpenWrt](/other/oixclash-openwrt)或[梅林](/other/oixclash-merlin)教程连接并核对[插件与内核版本](/other/oixclash#updates)。以下按 [v0.0.66](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.66) 说明。只想让路由器按设备策略自动处理流量时，无需给设备手填代理
 
 ## OpenWrt 手动代理 {#openwrt}
 
-1. 在主网打开「服务 → oixClash」，展开「高级接管」。记下原设置，保存时连接可能短暂中断
+1. 在主网打开「服务 → oixClash」，展开「高级接管」。记下原设置，保存时连接可能短暂中断。同一栏的[大陆 IP 直连](/other/oixclash-bypass#mainland)单独控制透明接管，设置手动代理时无需改动
 2. 打开默认关闭的「局域网代理」，填写独立的「代理用户名」和「代理密码」，只用英文、数字和半角符号，用户名不能含冒号，点「保存并应用」。不要使用网站密码。再次编辑时两项都留空可沿用原凭据，要更换请同时填写
 3. 在主网设备的应用里填写首页显示的路由器主网 IPv4、端口 `7890` 和上述凭据，选择 HTTP 或 SOCKS5。只支持 TCP。新建连接并核对出口，失败时检查主网接口、固件防火墙和应用认证支持。不要向公网开放端口
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixclash-openwrt-lan-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="展开高级接管并核对局域网代理">
-    <img src="/illustrations/oixclash-openwrt-lan-zh.svg?v=20261223-4" alt="展开高级接管并核对局域网代理" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/oixclash-openwrt-lan-zh.svg?v=20261228-1" target="_blank" rel="noopener" aria-label="展开高级接管并核对局域网代理">
+    <img src="/illustrations/oixclash-openwrt-lan-zh.svg?v=20261228-1" alt="展开高级接管并核对局域网代理" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>

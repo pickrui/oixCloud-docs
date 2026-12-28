@@ -13,7 +13,7 @@ Choose the guide that matches your router's menus. The packages are not intercha
 
 Already installed? [Set up TUN and guest networks](/en/other/oixclash-network#tun) · [Check WebRTC protection](/en/other/oixclash-network#webrtc) · [Check streaming](#streaming) · [Merge subscriptions](/en/other/oixclash-subscriptions#merge)
 
-For this router only, [add an override module](/en/other/oixclash-overrides), [subscribe to remote overrides](/en/other/oixclash-overrides#remote), [bypass destinations or ports](/en/other/oixclash-bypass) or [transfer a snapshot](/en/other/oixclash-overrides#snapshot).
+For this router only, [bypass mainland China IPs](/en/other/oixclash-bypass#mainland), [bypass destinations or ports](/en/other/oixclash-bypass), [add an override module](/en/other/oixclash-overrides), [subscribe to remote overrides](/en/other/oixclash-overrides#remote) or [transfer a snapshot](/en/other/oixclash-overrides#snapshot).
 
 ## Choose a configuration source {#source}
 
@@ -31,13 +31,15 @@ Usage refreshes automatically while the service runs. A dash indicates unavailab
 
 ## Update the oixClash plugin, core or nodes {#updates}
 
-**Back up before upgrading.** Update the plugin, then check the core against the [release notes](https://github.com/pickrui/oixclash-merlin/releases/latest). Installing a plugin can leave the old core in place. Install the matching core and hard-refresh the admin page. Updating nodes alone does not add features.
+**Save edits and back up first.** Installation can briefly interrupt connections. Check the core version separately after updating the plugin. A lightweight package or in-place upgrade may keep the previous core. Hard-refresh the admin page after updating the core.
+
+On Merlin and OpenWrt, use `alpha-oix-7c9e463` or a later core with [v0.0.66](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.66) for [mainland China IP bypass](/en/other/oixclash-bypass#mainland) and [1024 custom bypass entries](/en/other/oixclash-bypass#large-lists). This core also improves recovery from [DNS resolver failures and timeouts](/en/other/oixclash-network#dns-bypass).
 
 Minimum plugin versions are v0.0.52 for TUN, network tools and subscription merging, v0.0.56 for local overrides, v0.0.58 for remote HTTPS modules and v0.0.64 for LAN HTTP sources and bypass list subscriptions. Each feature also requires a compatible core.
 
 From v0.0.65, use [Advanced routing](/en/other/oixclash-lan) on OpenWrt to configure common ports, QUIC blocking and the LAN proxy. Upgrades retain saved choices.
 
-Update the plugin for interface changes or the core for network fixes. In account mode, update nodes to sync nodes, groups and rules. Refresh independent subscriptions separately or reimport local files. Save edits and back up first. Installation can briefly interrupt connections.
+Updating nodes syncs account nodes, groups and rules. Refresh independent subscriptions separately or reimport local files. These actions leave the plugin and core versions unchanged.
 
 - [OpenWrt: Maintenance](/en/other/oixclash-openwrt#update-openwrt)
 - [Merlin: Diagnostics, backups and updates](/en/other/oixclash-merlin#update-merlin)

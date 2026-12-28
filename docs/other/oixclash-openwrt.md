@@ -31,6 +31,8 @@ sh /tmp/oixclash-openwrt.sh check
 
 **旧脚本没有只读检查模式**。确认固件、架构、防火墙和包管理器符合要求，并检查软件源、内存和可用空间，再运行下方命令安装。脚本会自动选包，firewall3 缺少 `iptables-mod-extra` 时会尝试安装
 
+**覆盖升级前请先应用或撤销路由器上待提交的设置**。v0.0.66 的离线安装脚本完成升级后，如果旧服务仍在运行，会短暂重启服务以加载新的 DNS 和防火墙规则。安装后刷新 LuCI，核对[运行状态](#status)和[插件、内核版本](#update-openwrt)
+
 ```sh
 sh /tmp/oixclash-openwrt.sh
 ```
@@ -107,7 +109,8 @@ v0.0.52 起，配套内核支持[筛选和合并订阅](/other/oixclash-subscrip
 
 - **设备管理**：按名称或 IP 查找设备，选「直连」可让该设备不经代理。批量操作会影响当前筛选结果中的离线设备，请先核对范围
 - **代理模式**：日常选「规则」，账号模式下可[编辑账号规则](/other/oixclash-rules)。全局模式不接管已排除的设备。「直连」仍保留 DNS 等设置，要停止接管请关闭总开关
-- **DNS 模式**：默认 Redir-Host 返回真实地址。在标准模式使用 Fake-IP 前，按[防火墙类型](#firewall)安装对应组件，并开启 UDP 转发；TUN 会自动开启 UDP。应用后重连设备或清理 DNS 缓存
+- **大陆 IP 直连**默认开启，在「设备管理 → 高级接管」调整。若全局模式下国内网站仍然直连，先[检查网段和开关](/other/oixclash-bypass#mainland)
+- **DNS 模式**默认使用 Redir-Host，通常返回真实地址。[Play 商店部分域名例外](/other/oixclash-network#dns-bypass)。标准模式使用 Fake-IP 前，先按[防火墙类型](#firewall)安装相应组件并开启 UDP 转发。TUN 会自动开启 UDP。应用后重连设备或清理 DNS 缓存
 - **自定义 DNS**：每组填 1–4 个地址，用逗号分隔。代理组用带路径的 HTTPS 地址，直连组也可填 IPv4 或 IPv4:端口
 - **IPv6 防绕过**：开启后受影响设备不能访问外部纯 IPv6 服务，并非代理 IPv6。设备例外按 MAC 匹配
 
@@ -121,7 +124,7 @@ v0.0.52 起，配套内核支持[筛选和合并订阅](/other/oixclash-subscrip
 
 下载或启动失败时，先[查看运行日志](/other/oixclash#runtime-logs)，必要时[手动上传或修复内核](/other/oixclash#core-upload)
 
-使用覆写时，回退插件或内核前先[导出快照并移除旧版不支持的订阅](/other/oixclash-overrides#rollback)。升级后强制刷新管理页，若仍提示「覆写数据损坏」，请保留原数据，勿清空草稿
+升级后强制刷新管理页，按[版本要求](/other/oixclash#updates)分别检查插件和内核。若仍提示「覆写数据损坏」，请保留原数据，勿清空草稿。回退前先[导出快照，检查旧版容量与订阅兼容性](/other/oixclash-overrides#rollback)
 
 **安装可能短暂断网**。点顶部版本号或打开「版本与维护」：
 

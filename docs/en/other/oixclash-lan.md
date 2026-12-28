@@ -1,16 +1,16 @@
 # oixClash LAN proxy and advanced routing
 
-Connect on [OpenWrt](/en/other/oixclash-openwrt) or [Merlin](/en/other/oixclash-merlin) and check [plugin and core versions](/en/other/oixclash#updates). These instructions cover [v0.0.65](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.65). Device-based transparent routing works without a manual proxy on the device.
+Connect on [OpenWrt](/en/other/oixclash-openwrt) or [Merlin](/en/other/oixclash-merlin) and check [plugin and core versions](/en/other/oixclash#updates). These instructions cover [v0.0.66](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.66). Device-based transparent routing works without a manual proxy on the device.
 
 ## Manual proxy on OpenWrt {#openwrt}
 
-1. From the primary LAN, open **Services → oixClash** and expand **Advanced routing**. Record current values. Applying changes may briefly interrupt connections.
+1. From the primary LAN, open **Services → oixClash** and expand **Advanced routing**. Record current values. Applying changes may briefly interrupt connections. The [mainland China IP bypass switch](/en/other/oixclash-bypass#mainland) in the same section controls transparent routing. Leave it unchanged when setting up the manual proxy.
 2. Enable **LAN proxy**, off by default. Fill in **Proxy username** and **Proxy password** using printable ASCII. Keep colons out of the username and click **Save & apply**. Keep your website password separate. On later edits, leave both fields empty to keep the credentials or enter both to change them.
 3. In an app on the primary LAN, enter the displayed primary LAN IPv4 address, port `7890` and these credentials. Choose HTTP or SOCKS5. Only TCP is supported. Start a new connection and check the exit. If it fails, check the primary interface, firmware firewall and app authentication support. Keep the port off the public internet.
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixclash-openwrt-lan-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="Open Advanced routing and check LAN proxy settings">
-    <img src="/illustrations/oixclash-openwrt-lan-en.svg?v=20261223-4" alt="Open Advanced routing and check LAN proxy settings" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/oixclash-openwrt-lan-en.svg?v=20261228-1" target="_blank" rel="noopener" aria-label="Open Advanced routing and check LAN proxy settings">
+    <img src="/illustrations/oixclash-openwrt-lan-en.svg?v=20261228-1" alt="Open Advanced routing and check LAN proxy settings" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>

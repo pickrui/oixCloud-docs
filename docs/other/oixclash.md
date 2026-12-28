@@ -13,7 +13,7 @@ description: 在梅林或 OpenWrt 安装 oixClash，登录启用、验证局域�
 
 已安装？[切换接管方式、添加访客网](/other/oixclash-network#tun) · [检查 WebRTC 防泄漏](/other/oixclash-network#webrtc) · [检测流媒体](#streaming) · [合并订阅](/other/oixclash-subscriptions#merge)
 
-只改这台路由器？[添加覆写模块](/other/oixclash-overrides) · [订阅远程覆写](/other/oixclash-overrides#remote) · [绕过目标 IP 或端口](/other/oixclash-bypass) · [迁移覆写快照](/other/oixclash-overrides#snapshot)
+只改这台路由器？[大陆 IP 直连](/other/oixclash-bypass#mainland) · [绕过目标 IP 或端口](/other/oixclash-bypass) · [添加覆写模块](/other/oixclash-overrides) · [订阅远程覆写](/other/oixclash-overrides#remote) · [迁移覆写快照](/other/oixclash-overrides#snapshot)
 
 ## 选择配置来源 {#source}
 
@@ -31,13 +31,15 @@ description: 在梅林或 OpenWrt 安装 oixClash，登录启用、验证局域�
 
 ## 更新 oixClash 插件、内核或节点 {#updates}
 
-**从旧版升级**，先备份，再更新插件。安装插件可能保留旧内核，请按[发布说明](https://github.com/pickrui/oixclash-merlin/releases/latest)更新配套内核，完成后强制刷新管理页。「更新节点」不会增加功能
+**先保存编辑并备份**。安装可能短暂中断代理。更新插件后，单独核对内核版本，轻量包或覆盖安装可能沿用旧内核。更新内核后强制刷新管理页
+
+梅林和 OpenWrt 使用 [v0.0.66](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.66) 的[大陆 IP 直连](/other/oixclash-bypass#mainland)和 [1024 项自定义绕过](/other/oixclash-bypass#large-lists)时，请搭配 `alpha-oix-7c9e463` 或更新的内核。该内核还改进了上游 DNS 不可用时的恢复机制，详见 [DNS 解析超时排查](/other/oixclash-network#dns-bypass)
 
 TUN、网络工具和订阅合并需要 v0.0.52 起的插件，本机覆写需要 v0.0.56，公网 HTTPS 远程覆写需要 v0.0.58，内网 HTTP 和订阅绕过 IP 需要 v0.0.64 或更高版本。各项都需要配套内核
 
 从 v0.0.65 起，OpenWrt 可在[高级接管](/other/oixclash-lan)设置常用端口、屏蔽 QUIC 和局域网代理。升级保留已有设置
 
-需要新版界面或功能时更新插件，修复网络处理问题时更新内核。账号模式点「更新节点」同步节点、策略组和规则。独立订阅用「更新订阅」，本地文件需重新导入。更新前保存编辑并备份，安装可能短暂中断代理
+「更新节点」只同步账号的节点、策略组和规则。独立订阅用「更新订阅」，本地文件需重新导入。这些操作都不会升级插件或内核
 
 - [OpenWrt：版本与维护](/other/oixclash-openwrt#update-openwrt)
 - [梅林：诊断、备份与更新](/other/oixclash-merlin#update-merlin)

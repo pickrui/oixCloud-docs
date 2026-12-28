@@ -31,7 +31,7 @@ description: 在 OpenWrt 和梅林为 oixClash 添加本机或远程覆写，指
 3. 使用「规则」模式，在受接管的设备上重新访问该域名和一个子域名，到[实时连接](/other/oixclash#connections)确认新连接走 `DIRECT`。再测一个无关域名，确认仍按原规则处理
 4. 想撤销时取消勾选并保存。要永久移除，请先留存原文，再点「移除模块」（梅林为「移除」）并应用
 
-**先匹配上方模块，再匹配下方模块**。每个模块的 `+rules` 从上到下匹配，命中即停止。未命中时继续匹配[账号规则](/other/oixclash-rules)或[独立订阅规则](/other/oixclash-subscriptions#local-rules)。已被防火墙绕过的连接不会进入内核
+**先匹配上方模块，再匹配下方模块**。每个模块的 `+rules` 从上到下匹配，命中即停止。未命中时继续匹配[账号规则](/other/oixclash-rules)或[独立订阅规则](/other/oixclash-subscriptions#local-rules)。若「实时连接」中看不到目标，请检查[大陆 IP 直连和自定义绕过](/other/oixclash-bypass#mainland)，已绕过的连接不会进入内核
 
 规则最多 256 条。可用 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR`、`IP-CIDR6`、`SRC-IP-CIDR`、`DST-PORT`、`SRC-PORT`，端口填单个数字。目标可选 `DIRECT`、`REJECT` 或 `Proxy`
 
@@ -52,7 +52,7 @@ hosts:
 
 | 需求 | 字段与验证 |
 | --- | --- |
-| 让办公域名返回真实地址 | `fake-ip-filter+` 追加到现有过滤列表。使用 Fake-IP 模式时重新解析，检查结果已离开 Fake-IP 地址池。出口仍由分流规则决定 |
+| 让办公域名返回真实地址 | 用 `fake-ip-filter+` 追加过滤域名。在 Fake-IP 模式下重新解析，检查结果是否已离开 Fake-IP 地址池。返回的真实 IP 可能命中[直连清单](/other/oixclash-bypass#mainland)或自定义绕过列表 |
 | 让办公 DNS 解析内网域名 | `nameserver-policy+` 指定可达的 IPv4 解析器或带路径的 HTTPS 地址。可加 `#DIRECT`、`#Proxy` 或 `#RULES` 控制 DNS 请求路径。用没有写入 Hosts 的内网域名验证 |
 | 固定打印机地址 | `hosts` 中每个完整域名只填一个 IP。用路由器 DNS 查询示例打印机域名，应返回 `192.168.1.30` |
 
@@ -83,7 +83,9 @@ hosts:
 
 - 「立即更新」不可用时，先处理设备、网络和覆写草稿。确认改动后保存并应用，再重试
 - 公网 HTTPS 先直连。v0.0.63 起，DNS 失败、只得到 Fake-IP、连接失败或超时时，可经当前 `Proxy` 节点重试一次。服务未运行、OpenWrt 处于直连模式、本机更新代理不可用或策略最终直连时，不会经节点重试
-- HTTP 错误、证书验证失败、格式或大小不符时不会换线路。检查能否直接读取原文。**本机模块、远程模块和 IP 订阅合计最多 16 个**，名称、开关、地址和缓存等 JSON 数据合计最多 12 KiB
+- HTTP 错误、证书验证失败、格式或大小不符时不会换线路。先检查能否直接读取原文
+- v0.0.66 起每个远程文件最多 64 KiB。**本机模块、远程模块和 IP 订阅合计最多 16 个**，所有模块的 JSON 合计也不能超过 64 KiB，包含名称、开关、订阅地址和缓存。文件本身未超限，加入后仍可能超过总容量
+- [绕过目标 IP](/other/oixclash-bypass#large-lists)最多 1024 项，`+rules` 分流规则仍限 256 条
 - 下载或校验失败保留上次有效内容。内容未变不会重启，有变化时通过整体校验后自动应用，重启失败会尝试恢复原配置
 
 ## 导出与导入覆写快照 {#snapshot}
@@ -104,6 +106,8 @@ hosts:
 
 ## 回退前检查 {#rollback}
 
-先导出快照并另存来源信息。**仅停用不够**，请移除目标版本不支持的内网 HTTP 来源、IP 列表订阅或远程模块并保存应用，再按 [OpenWrt](/other/oixclash-openwrt#update-openwrt) 或[梅林](/other/oixclash-merlin#update-merlin)步骤回退。若有动态合并或远程规则集，先检查[独立订阅兼容性](/other/oixclash-subscriptions#remote-rules)
+先导出快照并另存来源信息。若从 v0.0.66 回退到 v0.0.65，先将自定义绕过地址精简到 256 项以内，手填列表不超过 8192 个字符，所有模块的 JSON 合计不超过 12 KiB。保存并确认配置可用后再回退
+
+**仅停用不够**，请移除目标版本不支持的内网 HTTP 来源、IP 列表订阅或远程模块并保存应用，再按 [OpenWrt](/other/oixclash-openwrt#update-openwrt) 或[梅林](/other/oixclash-merlin#update-merlin)步骤回退。若有动态合并或远程规则集，先检查[独立订阅兼容性](/other/oixclash-subscriptions#remote-rules)
 
 升级后旧 LuCI 页面可能误报「覆写数据损坏」。先强制刷新，核对插件和内核版本，勿清空草稿

@@ -27,7 +27,9 @@ These links follow the latest stable release. You can also download the [SHA256 
 
 In-plugin updates choose the architecture automatically, including the first update from an older version. Only HND platform packages require you to check the architecture. For those packages, run `uname -m` over SSH on the router. Choose the 32-bit package for `armv7l` or `armv8l` and the 64-bit package for `aarch64`. Both packages include the core. The original `oixclash_hnd.tar.gz` link also works and requires the router to be online to fetch the matching package.
 
-Online updates prefer a lightweight package that reuses a compatible core. If the core is missing or incompatible, the updater switches to the full package. If the installer reports insufficient space, it preserves the previous version and settings. Free the amount of space shown in the log and try again. Models with 512 MB of RAM or more can use the defaults; smaller models, including 256 MB routers, can use [memory optimization](#low-memory), available from 0.0.3. In normal mode, extracting the core into RAM consumes memory in addition to the running proxy, GeoIP data and dashboard. The amount depends on the build and architecture.
+Online updates prefer a lightweight package that reuses a compatible core. If the core is missing or incompatible, the updater switches to the full package. After a lightweight update, open [Core updates](#update-merlin) to check the [required core version](/en/other/oixclash#updates).
+
+If the installer reports insufficient space, it preserves the previous version and settings. Free the amount of space shown in the log and try again. Models with 512 MB of RAM or more can use the defaults; smaller models, including 256 MB routers, can use [memory optimization](#low-memory), available from 0.0.3. In normal mode, extracting the core into RAM consumes memory in addition to the running proxy, GeoIP data and dashboard. The amount depends on the build and architecture.
 
 ## 2. Install offline
 
@@ -154,6 +156,8 @@ Under **设备管理 → 展开设备列表** (Device management → Expand devi
 
 Under **设备管理 → 展开设备列表** (Device management → Expand device list), clear **使用代理** (Use proxy) for any device that should connect directly, then select **保存并应用** (Save and apply).
 
+To bypass only mainland China IPs, keep **使用代理** (Use proxy) selected for the device and check [mainland China IP bypass](/en/other/oixclash-bypass#mainland) under **高级设置** (Advanced settings).
+
 The router’s own traffic is not captured. Standard mode covers only the main LAN over IPv4. For guest networks or IPv6 proxying, use [TUN](/en/other/oixclash-network#tun). [Blocking IPv6 bypass](/en/other/oixclash-network#ipv6-bypass) restricts IPv6 instead of proxying it. For browser STUN requests, see [WebRTC leak protection](/en/other/oixclash-network#webrtc). The website’s [IPv4 Only](/en/account/unlock#ipv4-only) affects only the remote node’s exit.
 
 ## 6. Nodes, filters and updates
@@ -197,7 +201,7 @@ Connections may be interrupted. Save pending edits, export a backup and note the
 
 If download or startup fails, [check runtime logs](/en/other/oixclash#runtime-logs) or [upload and repair the core](/en/other/oixclash#core-upload).
 
-Before rolling back the plugin or core, [export overrides and remove incompatible subscriptions](/en/other/oixclash-overrides#rollback). Hard-refresh the admin page after upgrading. If it still reports corrupt overrides, preserve the data and leave the draft intact.
+After upgrading, hard-refresh the admin page and [check both versions](/en/other/oixclash#updates). If the page still reports corrupt overrides, keep your data and draft intact. Before rolling back, [export a snapshot and check the older version’s size limits and subscription support](/en/other/oixclash-overrides#rollback).
 
 ### Update on Merlin {#update-merlin}
 

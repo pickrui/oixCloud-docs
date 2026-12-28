@@ -170,8 +170,16 @@
     "targets": ["/flclash/diagnostics.html#dns-checks"]
   },
   {
-    "terms": ["绕过 IP 256", "bypass 256"],
+    "terms": ["绕过 IP 256", "bypass 256", "绕过 IP 1024", "bypass 1024"],
     "targets": ["/other/oixclash-bypass.html#large-lists"]
+  },
+  {
+    "terms": ["大陆 IP 直连", "绕过国内IP", "全局模式仍直连", "Bypass mainland China IPs", "geo-lite"],
+    "targets": ["/other/oixclash-bypass.html#mainland"]
+  },
+  {
+    "terms": ["oixClash Play 商店", "oixClash Play Store", "oixClash DNS 超时"],
+    "targets": ["/other/oixclash-network.html#dns-bypass"]
   },
   {
     "terms": ["预览客户端", "Preview client", "HTTP 422", "节点名称语言", "Node name language", "Fusion DNS", "Smart 策略组", "Smart policy groups"],

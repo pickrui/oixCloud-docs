@@ -31,6 +31,8 @@ sh /tmp/oixclash-openwrt.sh check
 
 **Older scripts do not have a read-only check mode.** Confirm firmware, architecture, firewall and package manager compatibility. Check package feeds, RAM and free space before installing below. The script selects the package and tries to install missing `iptables-mod-extra` on firewall3.
 
+**Apply or discard pending router settings before upgrading.** After a successful upgrade, the v0.0.66 offline installer briefly restarts the service if the old instance is still running, so the new DNS and firewall rules take effect. Refresh LuCI and check [service status](#status) and [both versions](#update-openwrt).
+
 ```sh
 sh /tmp/oixclash-openwrt.sh
 ```
@@ -107,7 +109,8 @@ Under **Advanced routing → Interception**, [set up TUN, dual stack or guest ne
 
 - **Devices:** Find a device by name or IP and choose Direct to exclude it. Verify the filter before bulk changes: matching offline devices are included.
 - **Proxy mode:** Use Rule for everyday traffic. In account mode, [edit account rules](/en/other/oixclash-rules) if needed. Global does not include excluded devices. Direct keeps DNS settings active. Turn off the main switch to stop capture.
-- **DNS mode:** Redir-Host returns real addresses by default. For Fake-IP in Standard mode, install the [packages for your firewall](#firewall) and enable UDP forwarding first. TUN enables UDP automatically. Reconnect devices or clear their DNS cache after applying.
+- **Bypass mainland China IPs** is on by default under **Devices → Advanced routing**. If sites still go direct in Global mode, [check this setting and the loaded networks](/en/other/oixclash-bypass#mainland).
+- **DNS mode** defaults to Redir-Host, which normally returns real addresses. [Some Play Store domains are exceptions](/en/other/oixclash-network#dns-bypass). For Fake-IP in Standard mode, install the [packages for your firewall](#firewall) and enable UDP forwarding first. TUN enables UDP automatically. Reconnect devices or clear their DNS cache after applying.
 - **Custom DNS:** Enter one to four comma-separated addresses per group. Use HTTPS URLs with a path for proxy DNS. Direct DNS also accepts IPv4 or IPv4:port.
 - **IPv6 bypass protection:** Enabling this blocks access to external IPv6-only services for affected devices. It does not proxy IPv6. Device exceptions match by MAC address.
 
@@ -121,7 +124,7 @@ The LAN proxy switch and credentials do not migrate. Set them up again if needed
 
 If download or startup fails, [check runtime logs](/en/other/oixclash#runtime-logs) or [upload and repair the core](/en/other/oixclash#core-upload).
 
-Before rolling back the plugin or core, [export overrides and remove incompatible subscriptions](/en/other/oixclash-overrides#rollback). Hard-refresh the admin page after upgrading. If it still reports corrupt overrides, preserve the data and leave the draft intact.
+After upgrading, hard-refresh the admin page and [check both versions](/en/other/oixclash#updates). If the page still reports corrupt overrides, keep your data and draft intact. Before rolling back, [export a snapshot and check the older version’s size limits and subscription support](/en/other/oixclash-overrides#rollback).
 
 **Installation can briefly interrupt connections.** Click a version at the top or open **Maintenance**:
 

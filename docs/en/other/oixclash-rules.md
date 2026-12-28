@@ -35,6 +35,7 @@ The router editor handles up to 8192 UTF-8 bytes. Some characters use multiple b
 
 | Message or situation | What to do |
 | --- | --- |
+| Traffic goes direct in Global mode or a new connection misses a rule | Check [mainland China IP bypass](/en/other/oixclash-bypass#mainland) and custom bypass lists. Connections forwarded directly by the firewall skip the core. Retest with a new connection after any changes. |
 | Another page changed the rules | Keep a separate copy of your draft, read the latest rules, then merge your changes instead of overwriting the newer content. |
 | Saved to the panel, but not applied on the router | The website list has changed. Fix the rule or network problem, then click **更新节点** and verify a connection. |
 | Reading fails, or this version has no editor | Edit account rules on the website, then click **更新节点**. Reading and saving within the plugin also require support from the website. |

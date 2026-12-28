@@ -22,6 +22,7 @@ Routers, oixCloud Helper, Surge and third-party apps for iPhone, iPad and Apple 
 | Merge subscriptions or add local rules in oixClash | [Independent subscriptions](/en/other/oixclash-subscriptions) |
 | Edit account rules on OpenWrt or Merlin | [Account rules in oixClash](/en/other/oixclash-rules) |
 | Change rules, DNS or hosts on one router | [oixClash local and remote overrides](/en/other/oixclash-overrides) |
+| Mainland China sites still go direct in Global mode | [oixClash mainland China IP bypass](/en/other/oixclash-bypass#mainland) |
 | Send destination IPs, networks or ports directly | [oixClash bypass lists](/en/other/oixclash-bypass) |
 | Use Fusion in Surge Mac without Helper | [Import AnyTLS Fusion directly](/en/other/surge#native-fusion) |
 | Connect Surge through Helper | [oixCloud Helper and Surge](/en/other/surge#downloads) |
