@@ -37,30 +37,40 @@ oixCloud Helper 在本机连接托管节点，Surge 通过 Helper 的本地代�
 
 Helper 的系统要求与 FlClash for oixCloud 不同，不要混用安装包
 
-| macOS | Helper 文件 | 处理器 |
+| macOS | 处理器 | 完整应用 ZIP |
 | --- | --- | --- |
-| 14 及以上 | `oixcloud-external-proxy-program-arm64` | Apple Silicon |
-| 14 及以上 | `oixcloud-external-proxy-program-amd64` | Intel |
-| 12 / 13 | `oixcloud-external-proxy-program-legacy` | 通用版，支持 Apple Silicon 与 Intel |
+| 14 及以上 | Apple Silicon | `oixcloud-helper-arm64.zip` |
+| 14 及以上 | Intel | `oixcloud-helper-amd64.zip` |
+| 12 / 13 | Apple Silicon 与 Intel 通用 | `oixcloud-helper-legacy.zip` |
+
+首次使用可直接[下载启动包 ZIP](https://github.com/pickrui/oixcloud-external-proxy-program/archive/refs/heads/main.zip)，启动器会自动选择版本。手动安装应用时才需要在[发行页](https://github.com/pickrui/oixcloud-external-proxy-program/releases/latest)按上表选文件。只用独立命令的用户可查看[对应架构的命令文件与校验步骤](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#手动安装应用或独立命令)
+
+macOS 11 不受支持，Legacy 尚未经过充分实机验证。Surge Mac 当前稳定版要求 macOS 12.0 及以上，下载见 [Surge 官网](https://nssurge.com/)，系统下限见 [官方更新源](https://nssurge.com/mac/latest/appcast-signed.xml)
 
 ::: warning 从 v0.1.6 或更早版本升级
 macOS Helper 从 v0.1.7 起更换签名，旧更新器和启动器无法验证。右键菜单栏图标，选「退出 oixCloud Helper」，**不要点「注销」，否则会清除自动端口映射**。保留原配置路径、设备标识和数据目录。启动包或手动安装用户需重新下载启动包或手动替换一次，以后可用内置更新。旧令牌若只存在钥匙串中，升级后用原账户重新登录，核对席位与映射。见[旧版迁移步骤](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#从旧版迁移)
 :::
 
-Homebrew 安装请继续使用 Homebrew。依次执行 `brew update` 和 `brew upgrade oixcloud-external-proxy-program`。用服务启动时再执行 `brew services restart oixcloud-external-proxy-program`，手动启动时按原方式重新打开
-
-推荐下载 [公开启动包 ZIP](https://github.com/pickrui/oixcloud-external-proxy-program/archive/refs/heads/main.zip)，解压后运行 `启动 oixCloud.command`，启动器会按系统和架构选择当前发行文件。也可按 [公开安装说明](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/configuration.md) 使用 Homebrew 或手动安装。macOS 11 不受支持；Legacy 尚未经过充分实机验证。Surge Mac 当前稳定版也要求 macOS 12.0 及以上，下载见 [Surge 官网](https://nssurge.com/)，系统下限见 [官方更新源](https://nssurge.com/mac/latest/appcast-signed.xml)
-
 ## 安装和登录
 
 先备份当前 Surge 配置，首次登录向导可能直接切换配置
 
-1. 按上表下载启动包，或从 [最新发行页](https://github.com/pickrui/oixcloud-external-proxy-program/releases/latest) 手动选择对应的可执行文件
-2. 使用启动包时双击「启动 oixCloud.command」，首次使用选择「常驻启动」；直接下载发行页可执行文件时，按公开安装说明安装并以 `--tray` 启动
+1. 选择一种安装方式。使用启动包时解压并双击 `启动 oixCloud.command`，首次使用可选「常驻启动」。手动安装时先核对发行页的 SHA-256，再解压相应的应用 ZIP，打开 `oixCloud Helper.app`。已有 Homebrew 安装的用户请沿用[原启动方式](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/configuration.md#homebrew-安装)
+2. 确认菜单栏出现 oixCloud 图标。若已安装，只需[检查更新](#update-helper)，无需再启动另一份 Helper
 3. 左键点按菜单栏的 oixCloud 图标，在控制面板选「概览 → 登录」。用邮箱和密码登录，或粘贴在网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)。已有账户也可点「使用 Google 登录」，在这台 Mac 的浏览器中选择相同邮箱
 4. 用网站账户登录的团队成员先[选择团队套餐](#team-plan)，再等节点加载。若出现「开始使用」，可直接选接入模式并点「接入 Surge」。刚开通套餐或仍看不到节点时，点控制面板底部的刷新箭头「更新节点」
 
 登录成功后 Helper 即可获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)
+
+## 更新 Helper {#update-helper}
+
+右键点按菜单栏的 oixCloud 图标，在「工具」查看当前运行版本。**「检查更新」查看程序新版本，「更新节点」刷新节点列表**
+
+- **Homebrew 安装，v0.1.10 起**　选择「工具 → 检查更新」，等索引刷新。点「立即更新」才会安装，点「稍后」可保留当前版本。如果 Homebrew 已安装新版，点「立即重启」即可切换。版本号相同也可能有配方修订
+- **Homebrew 安装，早于 v0.1.10**　依次运行 `brew update` 和 `brew upgrade oixcloud-external-proxy-program`。成功后，原来通过服务运行的执行 `brew services restart oixcloud-external-proxy-program`，手动启动的退出后按原命令重新打开。详见 [Homebrew 安装与服务](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/configuration.md#homebrew-安装)
+- **启动器或手动安装**　v0.1.7 及以上选择「工具 → 检查更新」。如果菜单已显示「更新…」，直接点该项，按提示安装并重启。更早版本先按[旧版迁移说明](#downloads)操作
+
+**已安装但仍显示旧版？** 先完成登录或结算，保存固定端口和节点筛选修改。右键打开「工具」，点「已安装 v…，点击重启」。重启后核对版本、套餐与端口。若提示校验失败，保留当前进程，按[更新排错步骤](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#更新失败)核对安装来源后再重试
 
 ## 切换团队套餐 {#team-plan}
 
@@ -120,6 +130,8 @@ Homebrew 安装请继续使用 Homebrew。依次执行 `brew update` 和 `brew u
 
 ## 筛选、端口与日常更新
 
+升级应用请看[更新 Helper](/other/surge#update-helper)。下面的操作只更新节点和接入配置
+
 团队线路由[所有者分配](/account/team#manage)，以下筛选步骤用于自己的套餐
 
 1. 打开「节点 → 节点筛选」，按线路、地区或名称选择，等预览显示要保留的节点，再点「保存」。要恢复智能优选，点「恢复默认」并确认，再「保存」
@@ -132,7 +144,7 @@ Homebrew 安装请继续使用 Homebrew。依次执行 `brew update` 和 `brew u
 
 ### 区分节点更新与网络出口 {#egress}
 
-- 「设置 → 节点自动更新」默认每 24 小时获取节点。修改间隔后保存即可生效，也可以点「节点 → 更新节点」立即刷新。是否把新节点写入 Surge 由「节点更新后自动接入 Surge」单独控制
+- 「设置 → 节点自动更新」默认每 24 小时获取节点。点选新间隔后即保存并生效，也可以点「节点 → 更新节点」立即刷新。是否把新节点写入 Surge 由「节点更新后自动接入 Surge」单独控制
 - 多网卡时，在「设置 → 网络出口」选择网卡，保存并重启 Helper。节点连接和节点 DNS 会使用该网卡，浏览器与系统代理设置不变。**网卡不可用时不会自动改走其他出口**。需要恢复时选「自动选择」，保存并重启，再测试节点
 
 ## 商店、已购和充值 {#store}
@@ -170,4 +182,6 @@ Homebrew 安装请继续使用 Homebrew。依次执行 `brew update` 和 `brew u
 | DNS、TLS、证书时间或登录门户报错 | 按具体提示检查解析、系统时间及当前网络，完成网络登录；不要跳过 HTTPS 证书校验 |
 | Token 或套餐受限 | 核对账户状态、套餐和凭据，不要把所有失败都当成节点故障 |
 
-点控制面板底部的「诊断」检查当前模式；原始日志在 `~/Library/Logs/oixcloud/`，分享前检查隐私内容。更多发行说明见 [Helper 公开文档](https://github.com/pickrui/oixcloud-external-proxy-program)
+在控制面板底部点「诊断」。单端口模式检测当前节点，多端口模式最多抽检 5 个映射。HTTP 204 表示测试请求成功，UDP 和其他节点需另测。只有某个节点异常时，右键点按该行，选「检测此节点」或「检测此端口」
+
+记录发生时间和版本，保留报告中的 `managed_dns` 一行。日志位置取决于[启动方式](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#日志)。分享前遮盖凭据、订阅地址和私人节点信息

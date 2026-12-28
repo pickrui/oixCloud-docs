@@ -33,7 +33,7 @@ For token access, [configure the team token](#team-plan) and run the commands in
 ```sh
 docker compose pull
 docker compose run --rm --no-deps helper --check-config --config /config/config.json
-docker compose run --rm --no-deps helper --diagnose-config --map --listen 127.0.0.1:6172 --config /config/config.json
+docker compose run --rm --no-deps helper --diagnose-config --map --listen 0.0.0.0:6172 --bind 0.0.0.0 --config /config/config.json
 docker compose up -d
 docker compose ps
 ```
@@ -71,7 +71,7 @@ docker compose exec helper oixcloud-external-proxy-program --action status
 
 The Linux service exposes traffic, connections and port mappings at `/manage`. By default only loopback inside the container is allowed. Even a host request to a published port may be treated as remote. **This page uses HTTP. Keep it off the public internet.**
 
-For a trusted LAN, configure `lanAuth` first and restrict the published host address and firewall sources. Add `--web-lan` to the Compose `command`, [check the volume](#migration) and recreate. Visit `http://HOST:6172/manage` with the actual LAN address and published port. Remove the flag and recreate when LAN management is no longer needed.
+For a trusted LAN, configure `lanAuth` first and restrict the published host address and firewall sources. Add `--web-lan` to the Compose `command`, [check the volume](#migration) and recreate. Visit `http://HOST:6172/manage` with the actual LAN address and published port. Use an IP address or `localhost` as the hostname. Remove the flag and recreate the container when LAN management is no longer needed.
 
 ### Where to choose nodes and set rules {#routing}
 
@@ -104,8 +104,8 @@ If a `/clash` subscription via a published Docker port or LAN returns nodes but 
 ## Filters and troubleshooting
 
 1. In [Subscription Management](https://oixcloud.com/user/sub_manage), edit the URL the container actually uses, or change the filter in macOS Helper using **that same URL**. For a manually created Access Token, check its [subscription binding](/en/account/subscriptions).
-2. After saving, run `docker compose exec helper oixcloud-external-proxy-program --action refresh` to request a refresh. `accepted` acknowledges the request. Wait for completion before fetching the local profile or node list again in downstream clients.
-3. Run `--action status`. Check for `nodeRefreshResult` of `ok` and a newer `lastSuccessAt`. Verify `nodeCount` and `mappingCount`, then connect through a retained node. Reading status shows the last result.
+2. Choose **Refresh nodes** in the [dashboard](#manage) or run `docker compose exec helper oixcloud-external-proxy-program --action refresh`. The reply `accepted` acknowledges the request. If a refresh is running or the last request was accepted less than 10 seconds ago, the command returns `busy` and the web request returns HTTP 429. Try again later.
+3. Run `--action status`. Check that `nodeRefreshResult` is `ok` and `lastSuccessAt` has advanced. Verify `nodeCount` and `mappingCount`, refresh downstream profiles and test a retained node. **Pause updates** stops page polling only. Scheduled node refreshes continue.
 
 <figure class="guide-figure">
   <a href="/illustrations/helper-linux-refresh-en.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="Check node and mapping status after requesting a refresh">

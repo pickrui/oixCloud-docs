@@ -33,7 +33,7 @@ Linux / NAS 使用公开容器镜像 `ghcr.io/pickrui/oixcloud-external-proxy-pr
 ```sh
 docker compose pull
 docker compose run --rm --no-deps helper --check-config --config /config/config.json
-docker compose run --rm --no-deps helper --diagnose-config --map --listen 127.0.0.1:6172 --config /config/config.json
+docker compose run --rm --no-deps helper --diagnose-config --map --listen 0.0.0.0:6172 --bind 0.0.0.0 --config /config/config.json
 docker compose up -d
 docker compose ps
 ```
@@ -71,7 +71,7 @@ docker compose exec helper oixcloud-external-proxy-program --action status
 
 Linux 服务的 `/manage` 可查看流量、连接和端口映射。默认仅接受容器内回环访问，宿主机访问已映射端口也可能被视为远程。**管理页使用 HTTP，不要暴露到公网**
 
-确需在可信局域网查看时，先配置 `lanAuth`，限制宿主机发布地址和防火墙来源。在 Compose 的 `command` 中加入 `--web-lan`，完成[数据检查](#migration)后重建。用浏览器访问 `http://路由器或主机的局域网地址:6172/manage`，替换为实际主机地址与端口。不再需要时移除该参数并重建
+确需在可信局域网查看时，先配置 `lanAuth`，限制宿主机发布地址和防火墙来源。在 Compose 的 `command` 中加入 `--web-lan`，完成[数据检查](#migration)后重建。用浏览器访问 `http://路由器或主机的局域网地址:6172/manage`，替换为实际主机地址与端口。管理页只接受 IP 地址或 `localhost` 作为主机名。无需远程访问时移除该参数并重建
 
 ### 在哪里选择节点和设置规则 {#routing}
 
@@ -104,8 +104,8 @@ Linux 服务的 `/manage` 可查看流量、连接和端口映射。默认仅接
 ## 更新筛选与定位问题
 
 1. 在网站[订阅管理](https://oixcloud.com/user/sub_manage)编辑容器实际使用的订阅地址，或在使用**同一条地址**的 macOS Helper 调整筛选。手动 Access Token 可在网站的[订阅配置](/account/subscriptions)核对绑定
-2. 保存后可执行 `docker compose exec helper oixcloud-external-proxy-program --action refresh` 主动请求更新。`accepted` 只表示请求已受理，等待刷新完成后再让下游客户端重新获取本地配置或节点列表
-3. 用 `--action status` 查看 `nodeRefreshResult` 是否为 `ok`、`lastSuccessAt` 是否更新，再核对 `nodeCount` 和 `mappingCount`，再连接一个保留的节点。读取状态只显示上次结果
+2. 保存后点[管理页](#manage)的「更新节点」，或执行 `docker compose exec helper oixcloud-external-proxy-program --action refresh`。`accepted` 表示已受理。刷新进行中或距上次受理不足 10 秒时，命令返回 `busy`，网页请求返回 HTTP 429，稍后再试
+3. 用 `--action status` 确认 `nodeRefreshResult` 为 `ok` 且 `lastSuccessAt` 已更新，核对 `nodeCount` 和 `mappingCount`，再让下游客户端重新获取配置并连接一个保留的节点。管理页的「暂停刷新」只暂停页面轮询，后台仍按计划更新节点
 
 <figure class="guide-figure">
   <a href="/illustrations/helper-linux-refresh-zh.svg?v=20261223-4" target="_blank" rel="noopener" aria-label="请求刷新后再次查询节点和映射状态">

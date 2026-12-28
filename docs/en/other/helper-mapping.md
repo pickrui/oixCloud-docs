@@ -28,8 +28,8 @@ The default configuration service is `http://127.0.0.1:6172`:
 | `/clash` | Clash YAML Provider to reference from a full configuration |
 | `/opensurge` | OpenSurge import configuration |
 | `/map` | Menu-bar mode's port-mapping configuration |
-| `/health` | HTTP-service liveness check |
-| `/status` | Runtime and mapping status |
+| `/health` | Unauthenticated HTTP liveness check. Test the proxy separately after receiving `ok`. |
+| `/status` | Running version, readiness and mapping count. Non-loopback listeners require `lanAuth` and valid credentials. |
 
 Under **Setup** in the dashboard, choose the action you need:
 
@@ -38,13 +38,15 @@ Under **Setup** in the dashboard, choose the action you need:
 
 ## Access from trusted LAN devices
 
-**Enabling LAN access clears individual bind addresses for fixed listeners. Changing access or authentication restarts the menu-bar app.** Record bindings and check firewall limits first. After restart, recheck each listener and reapply the Surge configuration.
+**Turning LAN access on or off clears custom bind addresses for all fixed listeners, including disabled ones.** Record those addresses and restrict firewall access to trusted sources before changing this setting.
 
 1. Set a dedicated username and password under **Settings → LAN authentication…**.
 2. Enable **Allow LAN access** and permit the required trusted-LAN traffic through the system firewall.
 3. On the other device, use the Helper computer's LAN IP, not `127.0.0.1`. Choose the configuration or proxy port according to the task.
 4. Supply HTTP Basic credentials when retrieving protected profiles, or HTTP/SOCKS5 proxy credentials for the proxy protocol in use.
 5. Refresh the receiving client's configuration and test a new connection. Update it again when the Mac's IP, port or authentication changes.
+
+**Check the listeners after restarting.** Local port, LAN access and authentication changes take effect when Helper restarts. If Settings shows **off after restart**, the old LAN listener may still be active. Finish signing in, saving edits or checking out, then [restart using your usual method](https://github.com/pickrui/oixcloud-external-proxy-program/blob/main/docs/troubleshooting.md#restart-the-menu-bar-app). Verify that the pending restart label is gone and check listener addresses and authentication before reapplying in Surge.
 
 Allow only the network scope you need; do not expose these ports publicly through router forwarding. LAN authentication is separate from your oixCloud sign-in credentials.
 
