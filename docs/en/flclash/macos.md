@@ -4,7 +4,7 @@ description: Manually update FlClash for oixCloud on macOS 13 or later, verify t
 
 # Update and open the app on macOS
 
-**Install FlClash for oixCloud 0.9.5 Stable (build `2026122320`) manually.** Download a fresh copy if your build number is older, even if the version already says 0.9.5. This release uses an ad hoc signature, has no Apple Developer ID signature and has not been notarized by Apple. The previous in-app updater cannot replace the app with this build.
+**Install FlClash for oixCloud 0.9.5 Stable (build `2026122802`) manually.** Download a fresh copy if your build number is older, even if the version already says 0.9.5. This release uses an ad hoc signature, has no Apple Developer ID signature and has not been notarized by Apple. The previous in-app updater cannot replace the app with this build.
 
 ## Choose a download {#download}
 
@@ -17,13 +17,13 @@ Open **Apple menu → About This Mac** to check your macOS version and [chip typ
 
 An older DMG may have the same name. To check the new download, type `shasum -a 256` in Terminal, add a space, drag the new DMG into the window and press Return. Compare the entire result before the file path with the checksum for your architecture in `SHA256SUMS` on the release page. Stop if they differ.
 
-::: details SHA-256 checksums for both DMGs in build 2026122320
+::: details SHA-256 checksums for both DMGs in build 2026122802
 ```text
 flclash-macos-arm64.dmg
-8850eae9f2c680c8149bc6d4f03732da8b3eed24a7885028ac626d1b6c945435
+384a50099963299fe7550bed1a1a72c2812587fdbf1bb99d2d21d7ebedaf278b
 
 flclash-macos-amd64.dmg
-f3b8d79e143a09652327fe93b82673708476c80c487e8c270250963a31c76b02
+917fba5d810be711edc7aa5d5f5a3d9b03ff99a0a8307169590f8985505fc9f7
 ```
 :::
 
@@ -31,12 +31,14 @@ f3b8d79e143a09652327fe93b82673708476c80c487e8c270250963a31c76b02
 
 1. If the old app still opens, you can [back up your settings](/en/flclash/backup) in **Tools → Backup and Restore**. Disconnect and quit the app from the menu bar. If the old app no longer opens or has been removed, skip to the next step without restoring it.
 2. Open the new DMG and drag **FlClash for oixCloud** to **Applications**. If Finder asks, confirm the existing app is the same client and choose **Replace**. You can leave your data in place. There is no need to uninstall the app or install oixCloud Helper separately.
-3. Open the app from **Applications**. If macOS blocks it, check the alert below. Once it opens, check that **About** shows `v0.9.5+2026122320`. Check the account and selected profile before connecting.
+3. Open the app from **Applications**. If macOS blocks it, check the alert below. Once it opens, check that **About** shows `v0.9.5+2026122802`. Check the account and selected profile before connecting.
+
+If the app opens and reports a [missing or invalid encryption key](#missing-key), follow the recovery steps below. Reinstalling the app will not recover the key.
 
 ## If macOS blocks the app {#blocked}
 
 ::: danger The app will damage your computer, contains malware, is damaged or was automatically moved to the Trash
-Stop installing that file. Do not restore it from the Trash or try to open it anyway. Include the macOS version, chip, installer filename, download channel and exact alert text in a [support ticket](https://oixcloud.com/user/ticket). Crop screenshots to the alert and hide personal details. Leave out download links with query parameters, tokens and subscription URLs.
+Stop installing that file. Do not restore it from the Trash or try to open it anyway, even if the SHA-256 checksum matches. Include the macOS version, chip, installer filename, download channel and exact alert text in a [support ticket](https://oixcloud.com/user/ticket). Crop screenshots to the alert and hide personal details. Leave out download links with query parameters, tokens and subscription URLs.
 :::
 
 <figure class="guide-figure">
@@ -64,3 +66,18 @@ These alerts mean Apple could not verify the app. Only allow this specific app i
 If **Open Anyway** is missing, check the exact message. If more than an hour has passed, try opening the app once more from **Applications**. On a Mac managed by work or school, contact the administrator. If the option is still missing, [contact support](/en/help/support) and leave system protections enabled.
 
 See Apple’s [instructions for opening an app from an unknown developer](https://support.apple.com/en-us/guide/mac-help/mh40616/mac) and [explanation of macOS security alerts](https://support.apple.com/en-us/102445).
+
+## Missing configuration key {#missing-key}
+
+Continue only if the message says “The encryption key for your existing configuration is missing or invalid.” Other errors can also show only **Retry** and **Exit**. For those errors, follow the message and leave the data folder unchanged.
+
+Choose **Exit**. Check that you are using the original Mac and macOS user account. To recover the old configuration, look for a system backup made before the error. Retrying or reinstalling cannot recreate a lost key.
+
+::: warning Continue only if you accept setting up the app again
+The app will create a new data folder. Renaming the original folder preserves its contents but cannot decrypt them. Check that you have a usable encrypted backup and can import your subscriptions again. Keep your Keychain and preferences intact. Never share the data folder.
+:::
+
+1. Quit FlClash for oixCloud completely. In Finder, press **Shift + Command + G**, enter `~/Library/Application Support/` and press Return.
+2. Rename only the `com.oixcloud.clash` folder to `com.oixcloud.clash-old`. If the name is taken, choose an unused name. Do not merge folders. Stop if you cannot find the original folder.
+3. Reopen the app. Some preferences and your sign-in may persist. If signed in, select **Refresh nodes** under **oixCloud**. Otherwise, [sign in again](/en/flclash/connect#managed-login). Import ordinary subscriptions from their original sources or restore a usable [app backup](/en/flclash/backup).
+4. If the error persists, keep the renamed folder and [contact support](/en/help/support) with the exact message and the step you reached.

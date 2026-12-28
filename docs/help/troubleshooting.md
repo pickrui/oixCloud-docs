@@ -70,14 +70,16 @@ description: "按登录、套餐、节点、DNS 和速度逐项定位连接故�
 ## 显示已连接，但网页打不开
 
 1. 暂停其他 VPN 或代理，先确认当前网络能打开平时可直连的网站
-2. 连接客户端，打开一次出错的网站，再查看连接记录。iPhone / iPad 用 [oixFlow 的网络检测与请求记录](/oixflow/diagnostics#network-check)；FlClash for oixCloud 在 Windows / macOS 可运行 [工具 → 网络自检](/flclash/diagnostics)，Android / Linux 查看连接与日志
+2. 连接客户端，打开一次出错的网站，再查看连接记录。iPhone / iPad 用 [oixFlow 的网络检测与请求记录](/oixflow/diagnostics#network-check)；FlClash for oixCloud 在 Windows / macOS 可运行 [工具 → 网络自检](/flclash/diagnostics)，系统 DNS 正常但其他解析超时时请[分开检查内核 DNS 和 oix DNS](/flclash/diagnostics#dns-checks)。Android / Linux 查看连接与日志
 3. 找不到这次请求时，检查应用是否使用系统代理，或是否被 VPN / TUN 排除。能找到请求时，查看它命中的规则和实际出口，再用同一网站对比另一个可用节点
 
 在中国大陆直连 Edge 或 Home ISP 遇到问题时，可在同一网络和客户端上换用套餐内的 CIA、Fusion、GIA 或[托管 IXP 节点](/account/ixp#ixp-access)，再访问同一个网站。若是从云主机连接面板给出的 IXP 地址，按 [IXP 分段排查](/account/ixp#ixp-troubleshooting) 检查本机到前置机、前置机到 IXP 的连接
 
 ## 能用，但速度慢或延迟高
 
-核对剩余高速额度、按量设置、是否进入低速或公平使用限制；在同一网络与时间段对比少量节点。测速会消耗流量，延迟、带宽和流媒体表现应分别判断，不要只根据一次测速更改全部配置
+先核对剩余高速额度、按量设置和公平使用限制。**需要保持出口 IP 稳定时，请保留当前节点**。如果能接受出口变化，可在同一网络与时间段对比少量节点，分别观察延迟、带宽和实际播放表现
+
+提交已有测速结果时，写明测试时间和时区、所在地区、运营商、节点、测速服务器及单连接或多连接。套餐标注的 Mbps 数值是速率上限，不同测试服务器的结果无法单独定位拥塞点，无需反复消耗流量测速
 
 ### 流量用光或到期后没续上 {#plan-continuation}
 

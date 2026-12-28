@@ -68,6 +68,12 @@ WAN_AC_BLACK_PORTS = 5349
 
 Manual entries, subscriptions and enabled modules are combined and deduplicated. The limits are 256 addresses or networks and 64 ports in total. List subscriptions also count toward [module and size limits](/en/other/oixclash-overrides#refresh).
 
+### What if my bypass list exceeds 256 entries? {#large-lists}
+
+Splitting a list across subscriptions still uses the same limit. For services with changing addresses, try [domain rules](/en/other/oixclash-overrides#rules). These rules may miss connections made directly to an IP address.
+
+For a large game update, you can temporarily bypass the router proxy if **all other apps on that device can also go direct**. Note the original device policy. Saving also checks other edits, so undo any pending changes that exceed the limit or disable the oversized list first. [Set the device to go direct](#bypass), save and apply, then restart the download. Restore the previous policy, save and reconnect when finished. Check any proxy configured on the device separately.
+
 ## Verify and troubleshoot {#verify}
 
 1. Close existing connections and reconnect to the destination from the same managed device. If available, check the server’s access records for your direct exit address. Visit a site that normally uses the proxy and confirm its route in [Live connections](/en/other/oixclash#connections). Absence from the connection list alone cannot confirm success.

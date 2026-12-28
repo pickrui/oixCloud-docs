@@ -26,6 +26,13 @@ Use the fiat methods currently shown in checkout, such as Alipay or WeChat Pay. 
 Only retry after confirming that the order failed or closed without a charge. Refresh checkout to let the system select the gateway again. The payment method may keep the same name.
 :::
 
+### WeChat Pay or Alipay shows a page error or -1005 after scanning {#scan-error}
+
+Check the transaction in the payment app first. A QR code can appear before the payment is complete.
+
+- **Charged or unsure** — Keep the original order and stop scanning. Provide the payment method, transaction ID, time and amount. Hide payment codes, QR codes and verification codes.
+- **No charge and the original order has failed or closed** — Sign in on your phone’s browser and check the billing period and amount in the original purchase flow. Select the Alipay or WeChat Pay button if offered and follow the instructions on the payment page or in the app. Avoid reusing the old QR code.
+
 ## Top-up codes and credit verification {#top-up-records}
 
 <figure class="guide-figure">

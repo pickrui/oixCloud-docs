@@ -32,6 +32,14 @@ Checks cover the active profile, core, listeners, system proxy, TUN, DNS and a f
 
 The system network path may still use TUN; it is not necessarily a physical direct connection. Cancelled checks or profile changes can leave incomplete results.
 
+### System DNS passes but core DNS or oix DNS times out {#dns-checks}
+
+A result such as `0/2` or `0/3` means none of the probes in that group passed. A successful system DNS check covers only the sampled lookups on that path. These results alone cannot identify a node, network or account issue.
+
+1. Check that the connection is running on the dashboard. If your browser uses the system proxy, check that **System Proxy** is on. Open the affected site to see whether only the latency test failed.
+2. For **core DNS** failures, check DNS overrides in the active profile. For **oix DNS** failures, check the system clock and full version in **About**, refresh nodes under **oixCloud** and reconnect. Keep the existing subscription URL.
+3. If the problem persists, include the time and time zone, ISP, node name and exact failed checks. Hide account details, device addresses and subscription URLs in screenshots. Leave out full browsing logs.
+
 ## Check domains, matched rules and outbounds on any platform {#other-platforms-and-routing}
 
 <span id="其他平台与规则排查"></span>

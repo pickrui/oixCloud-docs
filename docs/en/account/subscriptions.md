@@ -80,7 +80,7 @@ If you enable the **oix DNS module** (listed as **oixCloud DNS**) in Shadowrocke
 
 ## A node appears in the website’s node list but is missing from the client’s proxy list {#missing-nodes}
 
-1. Search for the node in your account’s [node list](https://oixcloud.com/user/node). If it is missing there too, check the active plan and the lines it includes.
+1. Browse the [node list](https://oixcloud.com/user/node) by line. Open [Fusion (Advanced)](https://oixcloud.com/user/node?node_level=Fusion_Advanced) and [Fusion (Premium)](https://oixcloud.com/user/node?node_level=Fusion_Premium) separately. Node names may omit the tier suffix. If an entire tier is missing, check the lines included in your active plan. Team members should also ask the owner to check their assigned permissions.
 2. Open the **subscription this device uses**. [Preview the filters by client type](#preview-client) on the website and check whether the line, region and name filters keep the node. For a default smart subscription, check which lines your plan receives by default in the section below.
 3. On the **oixCloud** account page, select **Refresh Nodes** in oixFlow on iPhone or iPad, or **Refresh nodes** in FlClash for oixCloud. In older FlClash for oixCloud builds with separate **Refresh** and **Sync** actions, select **Sync**. In an ordinary subscription client, update the imported URL and select the updated profile.
 4. Search for the same name again in the client. If it is still missing, include the client version, subscription format and whether the node appeared in the preview when contacting support. Keep the full subscription URL private.

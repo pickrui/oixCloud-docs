@@ -154,6 +154,26 @@
     "targets": ["/account/nodes.html"]
   },
   {
+    "terms": ["扫码失败", "微信扫码支付不了", "-1005", "QR code payment failed"],
+    "targets": ["/account/top-up.html#scan-error"]
+  },
+  {
+    "terms": ["找不到 Fusion 节点", "missing Fusion nodes"],
+    "targets": ["/account/subscriptions.html#missing-nodes"]
+  },
+  {
+    "terms": ["恢复本地配置", "原配置的加密密钥缺失或无效", "missing configuration key"],
+    "targets": ["/flclash/macos.html#missing-key"]
+  },
+  {
+    "terms": ["oix DNS 超时", "DNS resolution failed", "oix DNS timeout"],
+    "targets": ["/flclash/diagnostics.html#dns-checks"]
+  },
+  {
+    "terms": ["绕过 IP 256", "bypass 256"],
+    "targets": ["/other/oixclash-bypass.html#large-lists"]
+  },
+  {
     "terms": ["预览客户端", "Preview client", "HTTP 422", "节点名称语言", "Node name language", "Fusion DNS", "Smart 策略组", "Smart policy groups"],
     "targets": ["/account/subscriptions.html"]
   },

@@ -80,7 +80,7 @@ oix DNS 模块只在套餐含 Fusion 且对应客户端有可用模块时显示�
 
 ## 网站节点列表能看到的节点，在客户端代理列表里找不到 {#missing-nodes}
 
-1. 在 [节点列表](https://oixcloud.com/user/node) 确认当前账户能看到目标节点。网站也找不到时，先核对已激活套餐和线路权限
+1. 在[节点列表](https://oixcloud.com/user/node)按线路分类查找。找不到高级或旗舰节点时，分别打开 [Fusion (Advanced)](https://oixcloud.com/user/node?node_level=Fusion_Advanced) 和 [Fusion (Premium)](https://oixcloud.com/user/node?node_level=Fusion_Premium)。卡片名称可能省略档位后缀。若整档缺失，先核对当前套餐的线路权限，团队成员还需请所有者核对分配的权限
 2. 打开**这台设备实际使用的订阅**。在网站[按客户端类型预览](#preview-client)，核对线路、地区和名称条件，检查该节点是否被保留。使用默认智能订阅时，在下方「空筛选与恢复默认」查看套餐的默认线路
 3. 在 oixFlow（iPhone / iPad）或 FlClash for oixCloud 的「oixCloud」账户页点「刷新节点」。旧版 FlClash for oixCloud 分开显示「刷新」和「同步」时，选「同步」。普通订阅客户端则更新已导入的地址，并选中更新后的配置
 4. 回到客户端节点列表搜索同一名称。仍然缺少时，记录客户端版本、订阅格式以及节点是否出现在预览中，提交服务单时隐藏完整订阅地址

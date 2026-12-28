@@ -47,6 +47,13 @@ const questions = {
   'help/troubleshooting.md': '登录不上 连不上 网速慢 已连接打不开网页 cannot connect slow speed no nodes'
 }
 
+const destinations = {
+  'account/top-up.md#scan-error': '扫码失败 扫码支付不了 支付宝 微信扫码报错 QR code payment failed',
+  'account/subscriptions.md#missing-nodes': '节点不全 missingfusionnodes',
+  'flclash/macos.md#missing-key': '恢复本地配置 密钥丢失 加密密钥无效 recover local configuration lost key',
+  'flclash/diagnostics.md#dns-checks': 'DNS resolution failed DNS 故障 DNS 解析失败 oix DNS timeout',
+}
+
 // Search-only content: pair translations by heading order, preserving local URLs/titles.
 export function renderSearch(src, env, md) {
   const html = clean(md.render(src, env))
@@ -66,7 +73,9 @@ export function renderSearch(src, env, md) {
       heading = heading.replace(/(<h1\b[^>]*>)/, '$1' + client + ' · ')
     }
     const prompts = section.level === '1' ? questions[relative] ?? '' : ''
-    const terms = prompts + ' ' + searchableText(section, md) + ' ' + (other[i] ? searchableText(other[i], md, true) : '')
+    const zh = env.relativePath.startsWith('en/') ? other[i] : section
+    const target = relative + '#' + zh?.heading.match(/id="([^"]+)"/)?.[1]
+    const terms = (destinations[target] ?? '') + ' ' + prompts + ' ' + searchableText(section, md) + ' ' + (other[i] ? searchableText(other[i], md, true) : '')
     return heading + section.content + '<p>' + md.utils.escapeHtml(terms) + '</p>'
   }).join('\n')
 }
@@ -92,6 +101,9 @@ export function tokenizeSearch(text, field) {
       '已连接打不开网页': '已连接但网页打不开',
       '连不上': '连接与速度排查 troubleshooting',
       'no nodes': '节点列表为空',
+      '找不到 fusion 节点': 'missingfusionnodes',
+      '找不到fusion节点': 'missingfusionnodes',
+      'missing fusion nodes': 'missingfusionnodes',
       'first connection': '新手入门',
       'change device': '换手机',
       'switch nodes': '怎么换节点'

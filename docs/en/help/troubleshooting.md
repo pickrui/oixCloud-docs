@@ -70,14 +70,16 @@ If a first import rejects a personal subscription URL, [copy the full subscripti
 ## Connected, but websites do not load
 
 1. Pause other VPNs or proxies. Check that a site you normally reach directly opens on the current network.
-2. Connect the client and open the affected site once. On iPhone or iPad, use [oixFlow’s Network Check and request history](/en/oixflow/diagnostics#network-check). In FlClash for oixCloud, run the [network self-check](/en/flclash/diagnostics) on Windows or macOS, or inspect connections and logs on Android or Linux.
+2. Connect the client and open the affected site once. On iPhone or iPad, use [oixFlow’s Network Check and request history](/en/oixflow/diagnostics#network-check). In FlClash for oixCloud, run the [network self-check](/en/flclash/diagnostics) on Windows or macOS. If system DNS passes but other lookups time out, [check core DNS and oix DNS separately](/en/flclash/diagnostics#dns-checks). On Android or Linux, inspect connections and logs.
 3. If the request is missing, check whether the app uses the system proxy or is excluded from the VPN or TUN. If the request appears, check the matched rule and outbound, then try the same site on another available node.
 
 If a direct connection to Edge or Home ISP fails from mainland China, try the same site on the same network and client using a CIA, Fusion, GIA or [managed IXP node](/en/account/ixp#ixp-access) included in your plan. If you use a cloud server to reach the IXP address from the panel, follow [IXP connection troubleshooting](/en/account/ixp#ixp-troubleshooting) to check the path from the device to the forwarder and from the forwarder to IXP.
 
 ## It works, but speed is low or latency is high
 
-Check your remaining high-speed allowance, pay-as-you-go settings, and whether low-speed or fair-use restrictions apply. Compare a few nodes on the same network and at roughly the same time. Speed tests consume traffic. Assess latency, bandwidth, and streaming access separately, and avoid changing every setting based on one test.
+Check your remaining high-speed allowance, pay-as-you-go settings, and whether low-speed or fair-use restrictions apply. **Keep the current node selected if you need a stable exit IP.** If a change of exit IP is acceptable, compare a few nodes on the same network at roughly the same time. Assess latency, bandwidth and playback separately.
+
+Share existing results with the time and time zone, region, ISP, node, test server and whether the test used one or multiple connections. A plan’s listed Mbps rate is an upper limit. Results from different servers alone cannot locate congestion. There is no need to spend more data repeating the tests.
 
 ### Data ran out or renewal did not happen {#plan-continuation}
 
