@@ -1,6 +1,6 @@
 # Third-party apps on Apple TV
 
-Choose one of the third-party apps on Apple TV and test its profile on iPhone or iPad first. **Save your current configuration before deployment or sync to avoid overwriting TV settings.** Use a [team subscription](/en/account/team#import) for a team seat. For oixFlow, use its [Apple TV guide](/en/oixflow/apple-tv).
+Choose one of the third-party apps on Apple TV and test its profile on iPhone or iPad first. **Save your current configuration before deployment or sync to avoid overwriting TV settings.** Use a [team subscription](/en/account/team-member#import) for a team seat. For oixFlow, use its [Apple TV guide](/en/oixflow/apple-tv).
 
 ## Surge tvOS 6 {#surge}
 
@@ -27,4 +27,4 @@ On the TV, select an available node, start Quantumult X and [verify the TV conne
 
 ## Verify the TV connection {#verify}
 
-Allow the VPN if prompted, reopen the target app on TV and check the node and new requests. A connected phone does not confirm TV connectivity. Some Fusion nodes require compatible versions and specific DNS. If using only a node list, check [DNS requirements by client](/en/account/subscriptions#fusion-dns). Keep profiles and QR codes off public websites.
+Allow the VPN if prompted, reopen the target app on TV and check the node and new requests. A connected phone does not confirm TV connectivity. Some Fusion nodes require compatible versions and specific DNS. If using only a node list, check [DNS requirements by client](/en/account/fusion-dns#fusion-dns). Keep profiles and QR codes off public websites.

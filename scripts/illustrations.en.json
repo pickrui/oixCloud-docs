@@ -1983,7 +1983,7 @@
           "Managed nodes load right after sign-in, and your account receives a new-device alert."
         ],
         [
-          "Use an Access Token",
+          "Or use an Access Token",
           "Switch to token sign-in at the bottom of the page."
         ]
       ]
@@ -1993,16 +1993,16 @@
       "Home → Current node card",
       [
         [
-          "Use the power button",
-          "Start the VPN after loading nodes. Allow the first VPN configuration request."
-        ],
-        [
           "Open the node card",
           "Select a node. If a network profile fixes the outbound, change that profile first."
         ],
         [
-          "Check mode and new requests",
-          "Connection state, mode and Final Route are separate. Verify the actual exit."
+          "Choose Rule mode",
+          "Check the selected mode before connecting."
+        ],
+        [
+          "Use the power button",
+          "Allow the VPN configuration on first use. Verify the exit with a new request."
         ]
       ]
     ],
@@ -2271,7 +2271,7 @@
           "Existing users can also choose Google sign-in."
         ],
         [
-          "Use an Access Token",
+          "Or use an Access Token",
           "Select the token link at the bottom of the form."
         ]
       ]
@@ -2793,8 +2793,8 @@
           "The note, expiry and subscription stay the same; the old value stops working at once."
         ],
         [
-          "Sign out under Signed-in clients",
-          "Every device sharing this sign-in must sign in again."
+          "Separate action: sign out",
+          "Only to end a sign-in. All devices sharing it must sign in again."
         ]
       ]
     ],

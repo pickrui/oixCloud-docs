@@ -35,7 +35,7 @@ Home ISP 与 Edge 使用相同套餐权限，在 [节点列表](https://oixcloud
 1. 在 oixFlow 或 FlClash for oixCloud 打开「oixCloud → 节点筛选」，或在网页 [订阅管理](https://oixcloud.com/user/sub_manage) 编辑对应地址
 2. 将 **ISP** 设为「仅保留」。使用客户端代理链时，将入口所属线路也设为「仅保留」，否则入口可能被筛掉
 3. 核对地区、名称条件和节点预览，确认需要的入口与出口都在保留列表中
-4. 保存并等待客户端完成节点更新；各客户端的自动刷新与手动同步入口见 [订阅与筛选](/account/subscriptions)
+4. 保存并等待客户端完成节点更新；各客户端的自动刷新与手动同步入口见 [订阅与筛选](/account/node-filters#apply-filter)
 
 ISP 与 Edge 是两条独立线路；只选 Edge，或只按地区、名称筛选，不会加入未默认下发的 ISP
 

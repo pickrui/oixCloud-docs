@@ -52,16 +52,16 @@ While at low speed, adding an eligible queued plan causes automatic switching fi
 
 ## Automatic renewal {#auto-renew}
 
+::: warning Check the price before removing a renewal
+The [Terms of Service](https://oixcloud.com/tos) say that turning renewal off forfeits the original price and cannot be reversed. To keep that price, leave the record in the queue. If the panel and terms disagree, contact support before removing any records.
+:::
+
 <figure class="guide-figure">
   <a href="/illustrations/account-renewal-en.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="Preferred and backup purchases in the renewal queue">
     <img src="/illustrations/account-renewal-en.svg?v=20261127-1" alt="Preferred and backup purchases in the renewal queue" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Two purchases of the same plan with example prices</figcaption>
 </figure>
-
-::: warning Check the price before removing a renewal
-The [Terms of Service](https://oixcloud.com/tos) say that turning renewal off forfeits the original price and cannot be reversed. To keep that price, leave the record in the queue. If the panel and terms disagree, contact support before removing any records.
-:::
 
 1. Open [Plan Management](https://oixcloud.com/user/bought) and turn on **Renewal queue** for the purchase you want to renew. New purchases start with it off. Purchases with the same plan type, tier, node permissions and billing period can share a queue. **Team plans must also have the same seat count.** New entries go last.
 2. In **Renewal queue**, check the **Preferred** record and its price. Drag records, use the up or down arrow key, or select **Sort cheapest first** to sort once at current prices. Select **Remove** to stop renewing one record. Empty the queue to stop automatic plan renewals. Turn off dedicated IP renewals and automatic traffic resets separately.

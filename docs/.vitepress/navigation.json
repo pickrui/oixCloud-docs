@@ -223,6 +223,14 @@
           "collapsed": true,
           "items": [
             {
+              "text": "OpenClash 登录、导入与启动",
+              "link": "/other/openclash-connect"
+            },
+            {
+              "text": "OpenClash 更新、筛选与排查",
+              "link": "/other/openclash-update"
+            },
+            {
               "text": "OpenClash 流量接管与 DNS",
               "link": "/other/openclash-network"
             },
@@ -247,7 +255,18 @@
             },
             {
               "text": "梅林安装与配置",
-              "link": "/other/oixclash-merlin"
+              "link": "/other/oixclash-merlin",
+              "collapsed": true,
+              "items": [
+                {
+                  "text": "oixClash 梅林登录、启动与节点筛选",
+                  "link": "/other/oixclash-merlin-connect"
+                },
+                {
+                  "text": "oixClash 梅林备份、更新与排查",
+                  "link": "/other/oixclash-merlin-update"
+                }
+              ]
             },
             {
               "text": "TUN、访客网、DNS 与节点",
@@ -280,6 +299,14 @@
           "link": "/other/surge",
           "collapsed": true,
           "items": [
+            {
+              "text": "Surge Mac 直接导入 Fusion",
+              "link": "/other/surge-fusion"
+            },
+            {
+              "text": "oixCloud Helper 接入 Surge 与日常使用",
+              "link": "/other/helper-surge"
+            },
             {
               "text": "Surge Mac 流量接管、DNS 与分流",
               "link": "/other/surge-routing"
@@ -374,7 +401,14 @@
         },
         {
           "text": "团队套餐管理",
-          "link": "/account/team"
+          "link": "/account/team",
+          "collapsed": true,
+          "items": [
+            {
+              "text": "加入团队与使用团队套餐",
+              "link": "/account/team-member"
+            }
+          ]
         },
         {
           "text": "奖励链接与购买赠礼",
@@ -424,7 +458,18 @@
         },
         {
           "text": "订阅与筛选",
-          "link": "/account/subscriptions"
+          "link": "/account/subscriptions",
+          "collapsed": true,
+          "items": [
+            {
+              "text": "筛选节点与恢复默认",
+              "link": "/account/node-filters"
+            },
+            {
+              "text": "第三方客户端的 Fusion DNS 与测速",
+              "link": "/account/fusion-dns"
+            }
+          ]
         },
         {
           "text": "Home ISP 使用指南",
@@ -737,6 +782,14 @@
           "collapsed": true,
           "items": [
             {
+              "text": "OpenClash sign-in, import and startup",
+              "link": "/en/other/openclash-connect"
+            },
+            {
+              "text": "OpenClash updates, filters and troubleshooting",
+              "link": "/en/other/openclash-update"
+            },
+            {
               "text": "OpenClash traffic capture and DNS",
               "link": "/en/other/openclash-network"
             },
@@ -761,7 +814,18 @@
             },
             {
               "text": "Merlin setup",
-              "link": "/en/other/oixclash-merlin"
+              "link": "/en/other/oixclash-merlin",
+              "collapsed": true,
+              "items": [
+                {
+                  "text": "oixClash on Merlin: sign in, start and filter nodes",
+                  "link": "/en/other/oixclash-merlin-connect"
+                },
+                {
+                  "text": "oixClash on Merlin: backup, updates and troubleshooting",
+                  "link": "/en/other/oixclash-merlin-update"
+                }
+              ]
             },
             {
               "text": "TUN, guests, DNS and nodes",
@@ -794,6 +858,14 @@
           "link": "/en/other/surge",
           "collapsed": true,
           "items": [
+            {
+              "text": "Import Fusion directly in Surge Mac",
+              "link": "/en/other/surge-fusion"
+            },
+            {
+              "text": "Connect oixCloud Helper to Surge and manage nodes",
+              "link": "/en/other/helper-surge"
+            },
             {
               "text": "Surge Mac traffic capture, DNS and routing",
               "link": "/en/other/surge-routing"
@@ -888,7 +960,14 @@
         },
         {
           "text": "Team plan management",
-          "link": "/en/account/team"
+          "link": "/en/account/team",
+          "collapsed": true,
+          "items": [
+            {
+              "text": "Join a team and use a team plan",
+              "link": "/en/account/team-member"
+            }
+          ]
         },
         {
           "text": "Reward links and purchase gifts",
@@ -938,7 +1017,18 @@
         },
         {
           "text": "Subscriptions and filters",
-          "link": "/en/account/subscriptions"
+          "link": "/en/account/subscriptions",
+          "collapsed": true,
+          "items": [
+            {
+              "text": "Filter nodes and restore defaults",
+              "link": "/en/account/node-filters"
+            },
+            {
+              "text": "Fusion DNS and speed tests in third-party apps",
+              "link": "/en/account/fusion-dns"
+            }
+          ]
         },
         {
           "text": "Home ISP user guide",

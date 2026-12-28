@@ -5,7 +5,7 @@
 ## 在客户端选择托管 IXP 节点 {#ixp-access}
 
 1. 打开[节点列表](https://oixcloud.com/user/node)，选择 **IXP**，找到目标节点。Pass Alu、Pass Bronze 及更高等级套餐通常包含 IXP，具体以账户权限为准。卡片提示购买或升级套餐时，先核对当前生效的套餐
-2. 在[软件中心](https://oixcloud.com/client)提供的专用客户端登录并更新托管节点。oixFlow（iPhone / iPad）和 FlClash for oixCloud 都可在「oixCloud」账户页点「刷新节点」。普通第三方订阅不下发 IXP。如果托管配置里也找不到它，按[缺少节点的排查步骤](/account/subscriptions#missing-nodes)检查智能优选和线路筛选
+2. 在[软件中心](https://oixcloud.com/client)提供的专用客户端登录并更新托管节点。oixFlow（iPhone / iPad）和 FlClash for oixCloud 都可在「oixCloud」账户页点「刷新节点」。普通第三方订阅不下发 IXP。如果托管配置里也找不到它，按[缺少节点的排查步骤](/account/node-filters#missing-nodes)检查智能优选和线路筛选
 3. 在 oixFlow 主页选择这个节点，或在 FlClash for oixCloud 的「代理」中打开目标网站使用的手动策略组，选中这个节点。连接后重新打开目标网站，在请求或连接记录中核对实际选中的节点
 
 ## 用 GOST 在前置机上设置 IXP 端口转发 {#ixp-connectivity}

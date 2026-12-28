@@ -34,17 +34,17 @@ IPv4 Only 不保证提速，实际速度取决于 IPv4 线路质量，部分流�
 
 ## 为节点开启 WARP
 
+1. 打开 [WARP](https://oixcloud.com/user/warp)，找到需要调整的节点
+2. 开启前先记录仍需保留的中继：启用 WARP 会移除以该逻辑节点为来源或目标的内部中继，以及以它为来源的外部中继
+3. 切换 WARP 开关，若出现清理中继的提示，阅读影响后再确认。开关会自动提交，等待保存结果；再按需求调整「智能回退」和「出口偏好」并核对结果
+4. 若移除了中继，更新客户端配置；等待节点同步后，断开旧连接并重新连接该节点，用目标网站核对结果
+
 <figure class="guide-figure">
   <a href="/illustrations/account-warp-zh.svg?v=20261107-1" target="_blank" rel="noopener" aria-label="oixCloud · 核对 WARP 回退与 IPv4 Only 联动">
     <img src="/illustrations/account-warp-zh.svg?v=20261107-1" alt="oixCloud · 核对 WARP 回退与 IPv4 Only 联动" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
-
-1. 打开 [WARP](https://oixcloud.com/user/warp)，找到需要调整的节点
-2. 开启前先记录仍需保留的中继：启用 WARP 会移除以该逻辑节点为来源或目标的内部中继，以及以它为来源的外部中继
-3. 切换 WARP 开关，若出现清理中继的提示，阅读影响后再确认。开关会自动提交，等待保存结果；再按需求调整「智能回退」和「出口偏好」并核对结果
-4. 若移除了中继，更新客户端配置；等待节点同步后，断开旧连接并重新连接该节点，用目标网站核对结果
 
 关闭 WARP 不会恢复已删除的中继规则。WARP 可能改变出口 IP 和地区，增加的转发路径也可能提高延迟或降低速度，不能保证提速或解锁成功
 

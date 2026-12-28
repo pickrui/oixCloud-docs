@@ -44,9 +44,9 @@ docker compose ps
 
 ## 切换团队套餐 {#team-plan}
 
-**[团队 Token](/account/team#token)**：在 `config.json` 的 `accessToken` 填入团队 Token，不设 `teamMemberID` 或 `--team-member-id`，跳过团队查询。无需切换套餐，以下切换步骤仅适用于网站账户
+**[团队 Token](/account/team-member#sign-in)**：在 `config.json` 的 `accessToken` 填入团队 Token，不设 `teamMemberID` 或 `--team-member-id`，跳过团队查询。无需切换套餐，以下切换步骤仅适用于网站账户
 
-要用[团队席位](/account/team#switch)，请在启动服务前单独列出当前登录账户的团队记录，不要把查询命令和服务启动参数一起使用：
+要用[团队席位](/account/team-member#switch)，请在启动服务前单独列出当前登录账户的团队记录，不要把查询命令和服务启动参数一起使用：
 
 ```sh
 docker compose run --rm --no-deps helper --config /config/config.json --teams

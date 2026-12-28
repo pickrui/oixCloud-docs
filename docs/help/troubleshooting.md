@@ -38,32 +38,32 @@ description: "按登录、套餐、节点、DNS 和速度逐项定位连接故�
 收到陌生设备提醒时，核对提醒中的登录记录，再按[新设备登录与提醒](/account/client-sign-in#device-approval)撤销相应凭据
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-tokens-zh.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="已登录的客户端中共用登录的设备与自行创建的 Access Token 分开显示">
-    <img src="/illustrations/account-tokens-zh.svg?v=20261127-1" alt="已登录的客户端中共用登录的设备与自行创建的 Access Token 分开显示" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/account-tokens-zh.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="已登录的客户端中共用登录的设备与自行创建的 Access Token 分开显示">
+    <img src="/illustrations/account-tokens-zh.svg?v=mobile-1" alt="已登录的客户端中共用登录的设备与自行创建的 Access Token 分开显示" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>示例中 iPhone 和 Apple TV 共用一次登录，路由器使用单独的 Access Token</figcaption>
 </figure>
 
 ### 团队席位或订阅不可用 {#team-access}
 
-**用[团队 Token](/account/team#token)登录**：没有套餐切换列表是正常的。提示暂停或不可用时，请所有者检查席位和套餐状态。Token 遗失或泄露请所有者[重置](/account/team#manage)；已重置请改用新 Token 或新订阅地址，已移除则需重新分配席位
+**用[团队 Token](/account/team-member#sign-in)登录**：没有套餐切换列表是正常的。提示暂停或不可用时，请所有者检查席位和套餐状态。Token 遗失或泄露请所有者[重置](/account/team#manage)；已重置请改用新 Token 或新订阅地址，已移除则需重新分配席位
 
 **用网站账户加入**：打开[团队管理](https://oixcloud.com/user/team)。没有个人套餐不代表团队失效，不要为了刷新而退出团队
 
 | 看到的情况 | 下一步 |
 | --- | --- |
-| 没有团队订阅 | 核对登录邮箱和[邀请领取结果](/account/team#join)。网页有、客户端没有时，刷新账户，确认版本支持团队并在这台设备上[选择团队](/account/team#switch) |
+| 没有团队订阅 | 核对登录邮箱和[邀请领取结果](/account/team-member#join)。网页有、客户端没有时，刷新账户，确认版本支持团队并在这台设备上[选择团队](/account/team-member#switch) |
 | 已暂停或超出当前席位 | 请所有者核对成员记录。已暂停需要手动恢复；超出范围请检查新套餐席位数和[可用空位](/account/team#seats) |
 | 共享流量已用尽 | 请所有者检查[流量重置与套餐接续](/account/renewal)。用尽不等于被移除，能否继续使用以当前授权为准 |
 | 套餐已结束、当前不可用或没有可用线路 | 核对双方账户状态和团队有效期，请所有者检查分配的线路与设备是否兼容。修改个人筛选不会增加团队线路 |
-| 权限恢复后仍无节点 | 重新选择或刷新对应团队；第三方 App 更新[团队订阅](/account/team#import)。如果凭据已重置，需改用新地址 |
+| 权限恢复后仍无节点 | 重新选择或刷新对应团队；第三方 App 更新[团队订阅](/account/team-member#import)。如果凭据已重置，需改用新地址 |
 
 ### 网站有节点，订阅里找不到 {#missing-subscription}
 
 1. 在网站[节点列表](https://oixcloud.com/user/node)搜索同一名称。网站也没有时，核对「使用中」的套餐和线路权限
-2. 网站有该节点时，核对[接入方式](/account/nodes#fusion-access)。套餐含 Fusion 时，专用客户端的智能优选可能不显示 IXP；[Surge Mac](/other/surge#native-fusion) 和 iPhone、iPad、Apple TV 上的兼容第三方 App 如果能获取 Fusion 节点，默认不显示 Edge 等其他线路
-3. 找到**这台设备实际使用的订阅**，按[客户端类型预览](/account/subscriptions#preview-client)。第三方预览是多个 App 的汇总。把需要的线路都设为「仅保留」，再核对地区、节点原名和预计保留数量
-4. 保存后[更新客户端](/account/subscriptions#apply-filter)。若第三方订阅提示「筛选后没有适用于此客户端的节点」或 HTTP 422，放宽筛选后重新保存并更新。节点已出现但连不上时，检查[对应 App 的 DNS 设置](/account/subscriptions#fusion-dns)
+2. 网站有该节点时，核对[接入方式](/account/nodes#fusion-access)。套餐含 Fusion 时，专用客户端的智能优选可能不显示 IXP；[Surge Mac](/other/surge-fusion#native-fusion) 和 iPhone、iPad、Apple TV 上的兼容第三方 App 如果能获取 Fusion 节点，默认不显示 Edge 等其他线路
+3. 找到**这台设备实际使用的订阅**，按[客户端类型预览](/account/node-filters#preview-client)。第三方预览是多个 App 的汇总。把需要的线路都设为「仅保留」，再核对地区、节点原名和预计保留数量
+4. 保存后[更新客户端](/account/node-filters#apply-filter)。若第三方订阅提示「筛选后没有适用于此客户端的节点」或 HTTP 422，放宽筛选后重新保存并更新。节点已出现但连不上时，检查[对应 App 的 DNS 设置](/account/fusion-dns#fusion-dns)
 
 个人订阅首次导入提示地址无效时，按[复制完整订阅地址](/start/quick-start#import-subscription)重试。「更换地址」后，使用旧地址的设备要换上新地址；如果还重置了账户连接凭据，所有客户端都要刷新订阅或托管配置。发现地址泄露时，按[泄露后的对应处理](/account/security#泄露后的对应处理)操作
 

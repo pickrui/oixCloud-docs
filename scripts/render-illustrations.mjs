@@ -5,8 +5,7 @@ import path from 'node:path'
 // Simulations drawn from the maintained SwiftUI/Material/Merlin screen structure.
 // Data is fictional. Only public UI labels and drawing primitives belong here.
 const out = fileURLToPath(new URL('../docs/public/illustrations/', import.meta.url))
-mkdirSync(out, { recursive: true })
-const english = process.argv.includes('--en')
+let english, points
 const translations = JSON.parse(readFileSync(new URL('./illustrations.en.json', import.meta.url), 'utf8'))
 let drawingUI = false
 let currentScene
@@ -46,7 +45,13 @@ const lines=(x,y,s,size=19,color='#667085',max=24)=>wrap(ui(s),max).map((s,i)=>T
 const check=(x,y,c='#007aff')=>`<path d="M${x} ${y}l5 5 11-13" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
 const chevron=(x,y,c='#aaa')=>`<path d="M${x} ${y}l5 5-5 5" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`
 const toggle=(x,y,on=true,fl=false)=>R(x,y,50,29,on?(fl?'#8a5260':'#34c759'):'#d3d3d8',16)+circ(x+(on?35:15),y+14.5,11,'#fff')
-const badge=(x,y,n)=>circ(x,y,15,'#c55a18','#fff',2)+T(x,y+5,n,16,'#fff',700,'middle')
+function marker(n) {
+ return currentScene.client==='account' && currentScene.id==='tokens' ? 'ABC'[n-1] : String(n)
+}
+function badge(x,y,n){
+ if(drawingUI)points[n]=[x-(currentScene.client==='account' && currentScene.id!=='recovery'?100:0), y]
+ return circ(x,y,15,'#c55a18','#fff',2)+T(x,y+5,marker(n),16,'#fff',700,'middle')
+}
 const mark=(x,y,w,h,n)=>R(x-4,y-4,w+8,h+8,'none',10,'#d27336')+badge(x+w,y,n)
 const power=(x,y)=>circ(x,y,40,'#e3edff')+`<path d="M${x-17} ${y-15}a25 25 0 1 0 34 0M${x} ${y-27}v28" fill="none" stroke="#007aff" stroke-width="6" stroke-linecap="round"/>`
 const icon=(x,y,label,c='#75808b')=>T(x,y,label,23,c,500,'middle')
@@ -86,7 +91,7 @@ const sheetHead=(m,title,saveMark)=>T(m.x+24,m.y+42,'‹',26,'#8a5260')+T(m.x+m.
 function chips(x,y,names,selected=0,fl=false){const selectedSet=new Set(Array.isArray(selected)?selected:[selected]);return names.map((v,i)=>{const active=selectedSet.has(i);return R(x+i*123,y,113,36,active?(fl?'#f0d9df':'#dfebff'):'#f4f5f8',18,active?(fl?'#bd8d9b':'#8db7ff'):'#dbdce2')+T(x+i*123+56,y+24,v,15,active?(fl?'#794c59':'#0068d8'):'#646771',500,'middle')}).join('')}
 
 add('oixflow','login','登录账户','oixCloud → 登录',[
- ['填写邮箱和密码','已有账户也可以使用 Google 登录'],['点登录','登录后即可获取托管节点，账户会收到新设备提醒'],['用令牌登录','已有 Access Token 时，从页面底部切换登录方式']
+ ['填写邮箱和密码','已有账户也可以使用 Google 登录'],['点登录','登录后即可获取托管节点，账户会收到新设备提醒'],['或改用令牌登录','已有 Access Token 时，从页面底部切换登录方式']
 ],()=>ios('oixCloud',{large:true,tab:'oixCloud'})
  +group(288,[{label:'reader@example.com',n:1},{label:'••••••••'},{label:'忘记密码？',blue:true}])
  +R(68,472,403,51,'#007aff',13)+T(270,505,'登录',18,'#fff',600,'middle')+badge(468,472,2)
@@ -95,8 +100,8 @@ add('oixflow','login','登录账户','oixCloud → 登录',[
  +T(74,690,'创建账号',17,'#007aff',500)+T(455,690,'Access Token',17,'#007aff',500,'end')+badge(465,664,3))
 
 add('oixflow','connect','主页连接与节点选择','主页 → 当前节点卡片',[
- ['点电源按钮','已有节点时启动 VPN，首次使用允许系统添加 VPN 配置'],['点节点选择卡片','打开节点列表；预设指定出口时先调整网络预设'],['核对模式与新请求','状态、模式、兜底路由是不同设置；连接后验证实际出口']
-],()=>ios('主页',{large:true,tab:'主页'})+R(67,264,406,227,'#fff',22)+T(89,297,'状态',17,'#727279',600)+R(149,278,88,27,'#eeeef2',14)+T(193,297,'未连接',14,'#727279',500,'middle')+T(89,342,'已运行',15,'#85858d')+T(89,375,'—',24,'#333',600)+T(221,342,'连接数',15,'#85858d')+T(221,375,'—',24,'#333',600)+power(406,353)+badge(450,279,1)+T(89,433,'↑  —     上传',16,'#85858d')+T(265,433,'↓  —     下载',16,'#85858d')+group(515,[{label:'香港 · 示例 A',sub:'oixCloud',chev:true,n:2}])+segmented(69,618,402,['规则','全局','直连'],0)+badge(467,618,3)+group(704,[{label:'自动优选',value:'延迟优先',chev:true},{label:'兜底路由',value:'代理',chev:true}]))
+ ['点节点选择卡片','打开节点列表；预设指定出口时先调整网络预设'],['选择规则模式','连接前核对当前模式'],['点电源按钮','首次使用允许系统添加 VPN 配置，连接后用新请求核对出口']
+],()=>ios('主页',{large:true,tab:'主页'})+R(67,264,406,227,'#fff',22)+T(89,297,'状态',17,'#727279',600)+R(149,278,88,27,'#eeeef2',14)+T(193,297,'未连接',14,'#727279',500,'middle')+T(89,342,'已运行',15,'#85858d')+T(89,375,'—',24,'#333',600)+T(221,342,'连接数',15,'#85858d')+T(221,375,'—',24,'#333',600)+power(406,353)+badge(450,279,3)+T(89,433,'↑  —     上传',16,'#85858d')+T(265,433,'↓  —     下载',16,'#85858d')+group(515,[{label:'香港 · 示例 A',sub:'oixCloud',chev:true,n:1}])+segmented(69,618,402,['规则','全局','直连'],0)+badge(467,618,2)+group(704,[{label:'自动优选',value:'延迟优先',chev:true},{label:'兜底路由',value:'代理',chev:true}]))
 
 add('oixflow','proxies','选择节点与自动优选','主页 → 当前节点卡片 → 搜索',[
  ['搜索节点','在主页卡片展开的列表中点搜索，按节点名查找'],['自动优选或策略组','点组名即可把该组设为主页出口'],['选择一个节点','点节点后会回到主页，用新请求核对出口']
@@ -116,7 +121,7 @@ add('oixflow','chains','按顺序创建代理链','代理 → 链式代理 → �
 
 add('oixflow','rules','为网站添加路由规则','路由规则 → ＋ → 添加规则',[
  ['选择域名尾缀','输入 example.com，不带协议或路径'],['选择实际目标','示例选用已有的「工作」策略组'],['点添加','保存后重新访问网站，在请求详情核对规则和出口']
-],()=>ios('路由规则',{back:'策略'})+R(45,234,450,688,'#00000022',20)+R(45,364,450,574,'#f2f2f7',26)+R(238,374,65,5,'#c6c6ce',3)+T(71,416,'取消',18,'#007aff')+T(270,416,'添加规则',21,'#111',600,'middle')+T(467,416,'添加',18,'#007aff',600,'end')+badge(482,438,3)+group(454,[{label:'类型',value:'域名尾缀',chev:true,n:1},{label:'example.com'},{label:'扩展匹配',on:false}])+group(668,[{label:'路由到',value:'工作',chev:true,n:2}]))
+],()=>ios('路由规则',{back:'策略'})+R(45,234,450,688,'#00000022',20)+R(45,364,450,574,'#f2f2f7',26)+R(238,374,65,5,'#c6c6ce',3)+T(71,416,'取消',18,'#007aff')+T(270,416,'添加规则',21,'#111',600,'middle')+T(467,416,'添加',18,'#007aff',600,'end')+badge(483,389,3)+group(454,[{label:'类型',value:'域名尾缀',chev:true,n:1},{label:'example.com'},{label:'扩展匹配',on:false}])+group(668,[{label:'路由到',value:'工作',chev:true,n:2}]))
 add('oixflow','dns','添加分流 DNS 规则','设置 → DNS → 新增 DNS 规则',[
  ['选匹配方式','示例使用后缀，匹配一个内部域名'],['选分流 DNS','仅将匹配的域名交给指定服务器解析'],['确认服务器可达','图中 192.0.2.53 是文档示例地址，需换成你可达的 DNS']
 ],()=>ios('DNS 规则',{back:'DNS',action:'保存'})+group(260,[{label:'已启用',on:true}])+T(82,366,'匹配方式',15,'#747780')+segmented(79,383,382,['精确','后缀','通配符'],1)+badge(467,379,1)+group(438,[{label:'corp.example.com'}])+group(544,[{label:'操作',value:'分流 DNS',chev:true,n:2},{label:'192.0.2.53',n:3}])+lines(84,698,'此规则只用于匹配的域名；其他请求继续按原有设置解析',16,'#85858d',22))
@@ -148,10 +153,10 @@ add('oixflow','requests','查看请求的路由判定','活动 → 请求 → �
 ],()=>ios('请求',{back:'请求'})+group(270,[{label:'主机',value:'example.com',n:1},{label:'端口',value:'443'},{label:'协议',value:'HTTPS'},{label:'时间',value:'09:41:00'}],{title:'连接'})+group(536,[{label:'结果',value:'代理',n:2},{label:'路由',value:'香港 · 示例 A'},{label:'原因',value:'规则匹配'},{label:'匹配规则',sub:'DOMAIN-SUFFIX,example.com',n:3}],{title:'判定'}))
 add('oixflow','mitm-generate','首次生成 MITM 证书','设置 → MITM → MITM 证书',[
  ['检查此设备','没有本机证书时显示生成入口'],['点生成证书','生成后才出现安装信任描述文件等操作'],['继续安装与信任','安装本机描述文件，再到 iOS 设置完成完全信任']
-],()=>ios('MITM 证书',{back:'MITM'})+group(287,[{label:'生成证书',blue:true,n:2}],{title:'此设备'})+badge(469,268,1)+T(83,377,'此处的更改仅影响此设备',15,'#85858d')+group(454,[{label:'状态',value:'尚未登录'},{label:'创建并用于此设备',disabled:true},{label:'将 PKCS#12 导入账号',disabled:true}],{title:'oixCloud'})+T(83,661,'示例：尚未登录，账户证书操作不可用',15,'#85858d'))
+],()=>ios('MITM 证书',{back:'MITM'})+group(287,[{label:'生成证书',blue:true,n:2}],{title:'此设备'})+badge(227,265,1)+T(83,377,'此处的更改仅影响此设备',15,'#85858d')+group(454,[{label:'状态',value:'尚未登录'},{label:'创建并用于此设备',disabled:true},{label:'将 PKCS#12 导入账号',disabled:true}],{title:'oixCloud'})+T(83,661,'示例：尚未登录，账户证书操作不可用',15,'#85858d'))
 
 add('flclash','login','登录账户','侧栏 oixCloud → 登录',[
- ['填写邮箱和密码','默认使用邮箱登录，忘记密码时可从表单重设'],['点登录','已有账户也可选择 Google 登录'],['用令牌登录','已有 Access Token 时，从表单底部切换']
+ ['填写邮箱和密码','默认使用邮箱登录，忘记密码时可从表单重设'],['点登录','已有账户也可选择 Google 登录'],['或改用令牌登录','已有 Access Token 时，从表单底部切换']
 ],()=>{
  const m=modal('登录',548,450)
  return material('oixCloud','oixCloud')+m.s
@@ -596,7 +601,7 @@ add('account','activity','在最近活动中找到请求与节点','网站 → �
 ],()=>website('账户信息')+R(245,305,808,91,'#fff',12)+T(271,338,'最近活动',17,'#657b97')+T(271,375,'2',26,'#476994',650)+T(537,338,'订阅访问',17,'#657b97')+T(537,375,'1',26,'#476994',650)+T(804,338,'登录记录',17,'#657b97')+T(804,375,'1',26,'#476994',650)+R(245,420,808,280,'#fff',12)+T(267,457,'最近活动记录',21,'#405675',600)+R(245,475,808,43,'#edf2fa',0)+T(265,503,'长连接',16)+T(412,503,'活动请求',16)+T(567,503,'Working nodes',16)+T(763,503,'上行/下行',16)+T(936,503,'时间',16)+T(275,557,'8',19)+T(437,557,'24',19)+T(620,557,'2 ⌄',19,'#4277c8',600)+mark(602,529,66,42,3)+T(753,557,'1 / 5 MiB',17)+T(925,557,'10:00',17)+mark(909,529,105,42,1)+mark(402,480,312,34,2)+R(551,582,331,89,'#f0f5fd',9)+T(570,617,'香港 · 示例 A',18)+T(570,650,'日本 · 示例 B',18))
 
 add('account','tokens','重新生成 Token 或让一次登录下线','网站 → Access Token 管理',[
- ['按备注和尾号找到 Token','完整内容只在新增和重新生成时显示一次'],['重新生成换一个新值','备注、有效期和订阅都不变，旧值失效'],['在已登录的客户端下线','共用这次登录的设备都需要重新登录']
+ ['按备注和尾号找到 Token','完整内容只在新增和重新生成时显示一次'],['重新生成换一个新值','备注、有效期和订阅都不变，旧值失效'],['单独操作：让登录下线','仅在要撤销登录时使用，共用该登录的设备都要重新登录']
 ],()=>website('Access Token')+R(245,305,808,196,'#fff',12)+T(267,343,'Access Token',21,'#405675',600)+R(267,362,763,43,'#f6f8fc',7,'#d9e1ed')+T(284,390,'家里路由器',18)+webButton(808,363,126,'重新生成',2)+T(950,390,'删除',17,'#bb636f')+T(284,443,'Token 尾号',16,'#657b97')+R(376,421,62,30,'#f1f5fb',6,'#d9e1ed')+T(407,442,'9f3c',16,'#202124',500,'middle')+mark(276,419,170,34,1)+T(284,480,'用这个 Token 登录的设备：oixClash · 路由器',15,'#657b97')+R(245,521,808,204,'#fff',12)+T(267,559,'已登录的客户端',21,'#405675',600)+R(267,578,763,43,'#f6f8fc',7,'#d9e1ed')+T(284,606,'oixFlow',18,'#202124',600)+T(370,606,'2 台设备',15,'#74859a')+T(284,650,'iPhone',18,'#202124',600)+T(284,676,'2026-11-23 登录 · 最近使用：今天 09:12',15,'#657b97')+T(284,704,'Apple TV 也在使用这个登录',15,'#657b97')+R(920,642,94,34,'#fff',7,'#e3a1aa')+T(967,665,'下线',16,'#bb636f',600,'middle',80)+mark(920,642,94,34,3))
 
 function routeTabs(active) {
@@ -2078,7 +2083,12 @@ add('start','android-tv','从手机向 Android TV 发送第三方链接','电视
  +T(900,368,'••••••••••',19,'#8a5260',500,'middle')+button(819,425,162,'发送',2)
  +R(92,639,924,99,'#fffbfc',16)+T(149,695,'电视端确认',21,'#493740',600)+button(620,666,325,'导入',3))
 
-for(const original of scenes){
+// Build the mobile legend from exactly the scene and coordinates used by the SVG.
+export function illustrations(inEnglish, write = false) {
+ english = inEnglish
+ const result = new Map()
+ for(const original of scenes){
+ points = {}
  currentScene=original
  const key=`${original.client}-${original.id}`
  const localized=english?translations.scenes[key]:null
@@ -2099,6 +2109,10 @@ for(const original of scenes){
  s+=sc.draw()
  if(sc.client==='account' && sc.id!=='recovery')s+='</g>'
  drawingUI=false
+ result.set(key, { phone, route: sc.route, title: sc.title, notes: sc.notes.map(([title, body], i) => ({
+   title, body, label: marker(i + 1), point: points[i + 1]
+ })) })
+ if(!write)continue
  if(phone){
   s+=T(552,175,english?'Where to go':'操作位置',17,'#748092',600)+lines(552,214,sc.route,21,'#233955',24)
   sc.notes.forEach(([title,body],i)=>{let y=336+i*(english?220:176);s+=badge(568,y,i+1)
@@ -2115,4 +2129,11 @@ for(const original of scenes){
  s+='</g></svg>\n'
  writeFileSync(path.join(out,`${sc.client}-${sc.id}-${english?'en':'zh'}.svg`),s)
 }
-console.log(`Rendered ${scenes.length} ${english?'English':'Chinese'} client illustrations`)
+ return result
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+ mkdirSync(out, { recursive: true })
+ illustrations(process.argv.includes('--en'), true)
+ console.log(`Rendered ${scenes.length} ${english?'English':'Chinese'} client illustrations`)
+}

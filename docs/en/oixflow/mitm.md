@@ -9,8 +9,8 @@ For iPhone / iPad. Ordinary proxy access does not require MITM.
 ## Install and trust
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-mitm-generate-en.svg?v=20261123-1" target="_blank" rel="noopener" aria-label="oixFlow · Generate your first MITM certificate">
-    <img src="/illustrations/oixflow-mitm-generate-en.svg?v=20261123-1" alt="oixFlow · Generate your first MITM certificate" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-mitm-generate-en.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="oixFlow · Generate your first MITM certificate">
+    <img src="/illustrations/oixflow-mitm-generate-en.svg?v=mobile-1" alt="oixFlow · Generate your first MITM certificate" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
@@ -21,16 +21,16 @@ For iPhone / iPad. Ordinary proxy access does not require MITM.
 4. Under **General → About → Certificate Trust Settings**, enable full trust for that root certificate.
 5. Return to the app, enable MITM as prompted, and check the intended hosts and rules.
 
+::: warning Trust a replacement certificate again
+Replacing the local certificate requires installing and trusting the new one; an old installed profile will not trust it. Regenerating certificates is not a general fix for connection failures.
+:::
+
 <figure class="guide-figure">
   <a href="/illustrations/oixflow-mitm-en.svg?v=20261123-1" target="_blank" rel="noopener" aria-label="oixFlow · Install this device’s MITM certificate">
     <img src="/illustrations/oixflow-mitm-en.svg?v=20261123-1" alt="oixFlow · Install this device’s MITM certificate" width="1120" height="1120" loading="lazy">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
-
-::: warning Trust a replacement certificate again
-Replacing the local certificate requires installing and trusting the new one; an old installed profile will not trust it. Regenerating certificates is not a general fix for connection failures.
-:::
 
 Installing the profile and trusting its root are separate steps. See [Apple's certificate-trust instructions](https://support.apple.com/en-us/102390).
 

@@ -19,7 +19,7 @@ Apple TV requires tvOS 18.0 or later, and the iPhone / iPad publishing the accou
 3. Check that both tvOS profiles allow Packet Tunnel and **both targets are entitled to the same App Group**. If either capability is missing, obtain matching profiles before signing.
 4. Select **Sign**, then install on Apple TV. Install over your existing self-signed copy. If prompted to uninstall, stop and check your signing settings. Allow the VPN configuration on first connection.
 
-If the signature lacks iCloud support, [import manually](#manual-import). Managed account sync requires iCloud. Without a suitable signature, use a [third-party TV app](/en/other/apple-tv) and check [DNS for Fusion](/en/account/subscriptions#fusion-dns).
+If the signature lacks iCloud support, [import manually](#manual-import). Managed account sync requires iCloud. Without a suitable signature, use a [third-party TV app](/en/other/apple-tv) and check [DNS for Fusion](/en/account/fusion-dns#fusion-dns).
 
 The steps below apply to an Apple TV with oixFlow installed. Managed account sync requires iCloud sync support on both devices.
 
@@ -62,9 +62,9 @@ After the TV uses a sign-in synced from an iPhone or iPad (email and password, G
 
 ## Switch team plans {#team-plan}
 
-With a [team token](/en/account/team#token), sign in on iPhone or iPad, enable **Sync to Apple TV** and turn on iCloud sync on the TV. Once signed in, refresh nodes under **Connection plan → Team member**. No plan selection is needed. The switching steps below apply only to website accounts.
+With a [team token](/en/account/team-member#sign-in), sign in on iPhone or iPad, enable **Sync to Apple TV** and turn on iCloud sync on the TV. Once signed in, refresh nodes under **Connection plan → Team member**. No plan selection is needed. The switching steps below apply only to website accounts.
 
-The [team plan](/en/account/team#switch) selected on your phone does not sync to the TV. On a supported version, disconnect and select your team or **Personal** in **oixCloud → Connection plan** on the TV. Select the current seat again to refresh it. Check the nodes before reconnecting.
+The [team plan](/en/account/team-member#switch) selected on your phone does not sync to the TV. On a supported version, disconnect and select your team or **Personal** in **oixCloud → Connection plan** on the TV. Select the current seat again to refresh it. Check the nodes before reconnecting.
 
 <figure class="guide-figure">
   <a href="/illustrations/apple-tv-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Choose or refresh a team on Apple TV">

@@ -2,6 +2,9 @@ import DefaultTheme from 'vitepress/theme-without-fonts'
 import { h, onMounted, onUnmounted } from 'vue'
 import movedSections from '../moved-sections.json'
 import DocMedia from './DocMedia.vue'
+import DocTools from './DocTools.vue'
+import RelatedGuides from './RelatedGuides.vue'
+import SearchHints from './SearchHints.vue'
 import DocTrail from './DocTrail.vue'
 import HomeDirectory from './HomeDirectory.vue'
 import HomeSearch from './HomeSearch.vue'
@@ -32,13 +35,19 @@ function redirectLegacyPage() {
     return
   }
   const sections = movedSections[path]
-  if (!sections) return
   let id
   try {
     id = decodeURIComponent(hash.slice(1))
   } catch {
     return
   }
+  const translated = document.querySelector(`.vp-doc [data-translation="${CSS.escape(id)}"]`)
+  if (translated) {
+    history.replaceState(history.state, '', '#' + encodeURIComponent(translated.id))
+    window.dispatchEvent(new HashChangeEvent('hashchange', { newURL: location.href }))
+    return
+  }
+  if (!sections) return
   for (const [page, anchors] of Object.entries(sections)) {
     if (anchors.includes(id)) {
       window.location.replace(pathname.slice(0, pathname.lastIndexOf('/') + 1) + page + '.html' + search + hash)
@@ -56,7 +65,8 @@ export default {
     'home-hero-info-after': () => h(HomeSearch),
     'home-features-before': () => h(HomeDirectory),
     'doc-before': () => h(DocTrail),
-    'layout-bottom': () => h(DocMedia)
+    'doc-after': () => h(RelatedGuides),
+    'layout-bottom': () => [h(DocMedia), h(DocTools), h(SearchHints)]
   }),
   enhanceApp({ app, router }) {
     // Search excerpts use an isolated Vue app, so their images stay lazy.

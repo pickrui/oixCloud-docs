@@ -4,7 +4,7 @@
 
 ## 登录、退出与访问令牌
 
-收到[团队 Token](/account/team#token)时，在支持的客户端选「Access Token」登录，无需选择套餐。遗失或泄露时请团队所有者重置，不在个人账户中管理
+收到[团队 Token](/account/team-member#sign-in)时，在支持的客户端选「Access Token」登录，无需选择套餐。遗失或泄露时请团队所有者重置，不在个人账户中管理
 
 网站账户的登录凭据分为两类，均可在 [Access Token 管理](https://oixcloud.com/user/token) 页面查看：
 
@@ -23,9 +23,9 @@
 
 - 邮箱和密码
 - 客户端提供的「使用 Google 登录」，步骤见 [使用 Google 登录客户端](#google-client-login)
-- 个人 Access Token 可在网站[新增](/account/access-tokens#manual-token)。已有[团队 Token](/account/team#token)可直接使用，无需另建个人 Token。在「Access Token」栏粘贴完整 Token，勿填订阅网址
+- 个人 Access Token 可在网站[新增](/account/access-tokens#manual-token)。已有[团队 Token](/account/team-member#sign-in)可直接使用，无需另建个人 Token。在「Access Token」栏粘贴完整 Token，勿填订阅网址
 
-使用团队 Token 登录后直接等待节点加载，无需选套餐。使用个人账户登录后选好套餐，等待托管节点加载。受邀成员在每台设备上[单独选择团队](/account/team#switch)，不要使用所有者的登录凭据。同款客户端换设备时，在新设备重新登录或粘贴已保存的 Access Token，网站不提供登录凭据的完整值
+使用团队 Token 登录后直接等待节点加载，无需选套餐。使用个人账户登录后选好套餐，等待托管节点加载。受邀成员在每台设备上[单独选择团队](/account/team-member#switch)，不要使用所有者的登录凭据。同款客户端换设备时，在新设备重新登录或粘贴已保存的 Access Token，网站不提供登录凭据的完整值
 
 提供 Google 登录的维护版本包括 oixFlow（iPhone / iPad）、FlClash for oixCloud、macOS Helper、带账户集成的 OpenClash 和 Merlin 的 oixClash。Apple TV 从 [iPhone 或 iPad 同步账户](/oixflow/apple-tv#approval)。Linux Helper 在[配置文件](/other/helper-linux)中填写凭据
 
@@ -51,8 +51,8 @@
 - 用 Access Token 登录的设备列在「Access Token」中对应的 Token 下面
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-tokens-zh.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="按登录记录核对 iPhone 与 Apple TV 是否会一起下线">
-    <img src="/illustrations/account-tokens-zh.svg?v=20261127-1" alt="按登录记录核对 iPhone 与 Apple TV 是否会一起下线" width="1120" height="975" loading="lazy">
+  <a href="/illustrations/account-tokens-zh.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="按登录记录核对 iPhone 与 Apple TV 是否会一起下线">
+    <img src="/illustrations/account-tokens-zh.svg?v=mobile-1" alt="按登录记录核对 iPhone 与 Apple TV 是否会一起下线" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>

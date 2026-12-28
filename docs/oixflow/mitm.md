@@ -9,8 +9,8 @@ description: "安装和信任 MITM 证书，设置 HTTPS 重写范围并排查�
 ## 准备证书
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-mitm-generate-zh.svg?v=20261123-1" target="_blank" rel="noopener" aria-label="oixFlow · 首次生成 MITM 证书">
-    <img src="/illustrations/oixflow-mitm-generate-zh.svg?v=20261123-1" alt="oixFlow · 首次生成 MITM 证书" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-mitm-generate-zh.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="oixFlow · 首次生成 MITM 证书">
+    <img src="/illustrations/oixflow-mitm-generate-zh.svg?v=mobile-1" alt="oixFlow · 首次生成 MITM 证书" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
@@ -21,16 +21,16 @@ description: "安装和信任 MITM 证书，设置 HTTPS 重写范围并排查�
 4. 在系统的「通用 → 关于本机 → 证书信任设置」中，对这张根证书启用完全信任
 5. 返回应用，按提示开启 MITM，并核对需要处理的主机与规则
 
+::: warning 更换证书需要重新信任
+替换本机证书后，旧的已安装描述文件不能信任新证书，需要重新安装并信任；普通连接失败时不要把重新生成证书当作通用修复
+:::
+
 <figure class="guide-figure">
   <a href="/illustrations/oixflow-mitm-zh.svg?v=20261123-1" target="_blank" rel="noopener" aria-label="oixFlow · 生成并安装 MITM 证书">
     <img src="/illustrations/oixflow-mitm-zh.svg?v=20261123-1" alt="oixFlow · 生成并安装 MITM 证书" width="1120" height="982" loading="lazy">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>
-
-::: warning 更换证书需要重新信任
-替换本机证书后，旧的已安装描述文件不能信任新证书，需要重新安装并信任；普通连接失败时不要把重新生成证书当作通用修复
-:::
 
 安装描述文件与信任根证书是两步，缺少信任时 HTTPS 重写不能正常工作，系统操作可参照 [Apple 的证书信任说明](https://support.apple.com/zh-cn/102390)
 

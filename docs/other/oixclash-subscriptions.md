@@ -2,7 +2,7 @@
 
 如果只想把一个网站分到指定策略组，直接给这份订阅加[本机优先规则](#local-rules)，不必重新导入。用 oixCloud 登录时，请改用[账号自定义规则](/other/oixclash-rules)
 
-以下功能需要 v0.0.52 或更新的插件和[配套内核](/other/oixclash#updates)。先按 [OpenWrt](/other/oixclash-openwrt#subscription) 或[梅林](/other/oixclash-merlin#subscription)的步骤导入，再回到「独立订阅」列表
+以下功能需要 v0.0.52 或更新的插件和[配套内核](/other/oixclash#updates)。先按 [OpenWrt](/other/oixclash-openwrt#subscription) 或[梅林](/other/oixclash-merlin-connect#subscription)的步骤导入，再回到「独立订阅」列表
 
 ## 只保留需要的节点 {#merge}
 

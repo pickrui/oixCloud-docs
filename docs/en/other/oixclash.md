@@ -11,6 +11,8 @@ Choose the guide that matches your router's menus. The packages are not intercha
 | LuCI → System → Software | [OpenWrt: script or IPK](/en/other/oixclash-openwrt) | [Devices, DNS and nodes](/en/other/oixclash-openwrt#network) |
 | KoolCenter → Software Center → Offline installation | [Merlin: upload the archive](/en/other/oixclash-merlin) | [Capture, DNS and nodes](/en/other/oixclash-network) |
 
+Merlin shortcuts · [Sign in and start](/en/other/oixclash-merlin-connect) · [Back up, update and troubleshoot](/en/other/oixclash-merlin-update)
+
 Already installed? [Set up TUN and guest networks](/en/other/oixclash-network#tun) · [Check WebRTC protection](/en/other/oixclash-network#webrtc) · [Check streaming](#streaming) · [Merge subscriptions](/en/other/oixclash-subscriptions#merge)
 
 For this router only, [bypass mainland China IPs](/en/other/oixclash-bypass#mainland), [bypass destinations or ports](/en/other/oixclash-bypass), [add an override module](/en/other/oixclash-overrides), [subscribe to remote overrides](/en/other/oixclash-overrides#remote) or [transfer a snapshot](/en/other/oixclash-overrides#snapshot).
@@ -18,11 +20,11 @@ For this router only, [bypass mainland China IPs](/en/other/oixclash-bypass#main
 ## Choose a configuration source {#source}
 
 - **oixCloud account or team token:** Sign in to use managed nodes. Team members should [check their sign-in method](#team-plan) first.
-- **Independent subscriptions (v0.0.51 and later):** No oixCloud sign-in is needed. Both plugin and core must support imports. Stop the service before switching. See [OpenWrt import](/en/other/oixclash-openwrt#subscription) or [Merlin import](/en/other/oixclash-merlin#subscription).
+- **Independent subscriptions (v0.0.51 and later):** No oixCloud sign-in is needed. Both plugin and core must support imports. Stop the service before switching. See [OpenWrt import](/en/other/oixclash-openwrt#subscription) or [Merlin import](/en/other/oixclash-merlin-connect#subscription).
 
 ## Team plans {#team-plan}
 
-Sign in directly with a [team token](/en/account/team#token). No plan selection is needed. If you joined with a website account, disable automatic activation at sign-in and select your team on [OpenWrt](/en/other/oixclash-openwrt#team-plan) or [Merlin](/en/other/oixclash-merlin#team-plan).
+Sign in directly with a [team token](/en/account/team-member#sign-in). No plan selection is needed. If you joined with a website account, disable automatic activation at sign-in and select your team on [OpenWrt](/en/other/oixclash-openwrt#team-plan) or [Merlin](/en/other/oixclash-merlin-connect#team-plan).
 
 Usage refreshes automatically while the service runs. A dash indicates unavailable data. Check the selected plan before assuming zero usage.
 
@@ -42,7 +44,7 @@ From v0.0.65, use [Advanced routing](/en/other/oixclash-lan) on OpenWrt to confi
 Updating nodes syncs account nodes, groups and rules. Refresh independent subscriptions separately or reimport local files. These actions leave the plugin and core versions unchanged.
 
 - [OpenWrt: Maintenance](/en/other/oixclash-openwrt#update-openwrt)
-- [Merlin: Diagnostics, backups and updates](/en/other/oixclash-merlin#update-merlin)
+- [Merlin: Diagnostics, backups and updates](/en/other/oixclash-merlin-update#update-merlin)
 
 ### Upload or repair the core manually {#core-upload}
 

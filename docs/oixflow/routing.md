@@ -9,8 +9,8 @@ description: "为网站设置直连或代理，调整规则来源和匹配顺序
 ## 操作示意
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-rules-zh.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="oixFlow · 为网站添加路由规则">
-    <img src="/illustrations/oixflow-rules-zh.svg?v=20261127-4" alt="oixFlow · 为网站添加路由规则" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-rules-zh.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="oixFlow · 为网站添加路由规则">
+    <img src="/illustrations/oixflow-rules-zh.svg?v=mobile-1" alt="oixFlow · 为网站添加路由规则" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>中文模拟界面 · 虚构数据</figcaption>
 </figure>

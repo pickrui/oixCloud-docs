@@ -4,7 +4,7 @@
 
 ## Sign-in, sign-out, and Access Tokens
 
-With a [team token](/en/account/team#token), choose **Access Token** in a supported client. No plan selection is needed. Ask the owner to reset a lost or exposed token. It is not managed in your personal account.
+With a [team token](/en/account/team-member#sign-in), choose **Access Token** in a supported client. No plan selection is needed. Ask the owner to reset a lost or exposed token. It is not managed in your personal account.
 
 Website account credentials appear in two sections of [Access Token Management](https://oixcloud.com/user/token):
 
@@ -23,9 +23,9 @@ Choose a method offered on your device:
 
 - Email and password.
 - **Sign in with Google**, if the client offers it. See [Sign in to a client with Google](#google-client-login).
-- [Create a personal Access Token](/en/account/access-tokens#manual-token) or use your existing [team token](/en/account/team#token) directly. Paste the full token in **Access Token**. Subscription URLs do not work here.
+- [Create a personal Access Token](/en/account/access-tokens#manual-token) or use your existing [team token](/en/account/team-member#sign-in) directly. Paste the full token in **Access Token**. Subscription URLs do not work here.
 
-With a team token, wait for nodes to load without choosing a plan. With a personal account, select a plan and wait for managed nodes to load. Invited members [select their team on each device](/en/account/team#switch) using their own login, not the owner’s. On a new device, sign in again or paste your saved Access Token. You cannot copy a client sign-in credential from the website.
+With a team token, wait for nodes to load without choosing a plan. With a personal account, select a plan and wait for managed nodes to load. Invited members [select their team on each device](/en/account/team-member#switch) using their own login, not the owner’s. On a new device, sign in again or paste your saved Access Token. You cannot copy a client sign-in credential from the website.
 
 Maintained versions of oixFlow for iPhone/iPad, FlClash for oixCloud, macOS Helper, OpenClash with account integration and oixClash for Merlin offer Google sign-in. Apple TV [receives the account from an iPhone or iPad](/en/oixflow/apple-tv#approval). Linux Helper reads credentials from its [configuration file](/en/other/helper-linux).
 
@@ -51,8 +51,8 @@ Open [Access Token Management → Signed-in clients](https://oixcloud.com/user/t
 - Devices that use an Access Token are listed under that token in **Access Tokens**.
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-tokens-en.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="Check whether ending an iPhone sign-in will also sign out Apple TV">
-    <img src="/illustrations/account-tokens-en.svg?v=20261127-1" alt="Check whether ending an iPhone sign-in will also sign out Apple TV" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-tokens-en.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="Check whether ending an iPhone sign-in will also sign out Apple TV">
+    <img src="/illustrations/account-tokens-en.svg?v=mobile-1" alt="Check whether ending an iPhone sign-in will also sign out Apple TV" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>

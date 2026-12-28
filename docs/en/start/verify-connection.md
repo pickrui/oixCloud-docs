@@ -12,8 +12,8 @@ The VPN icon tells you the tunnel is running. Check a **new request** to see whi
 | --- | --- |
 | [oixFlow](/en/oixflow/diagnostics) | Activity → Requests → select the domain |
 | [FlClash for oixCloud](/en/flclash/diagnostics#other-platforms-and-routing) | Requests → Connections → All. On narrow screens, try Tools → More. |
-| [OpenClash](/en/other/openclash) or oixClash | Visit the site from a LAN device. Check the source device in the dashboard connection list. [OpenWrt](/en/other/oixclash-openwrt#status) · [Merlin](/en/other/oixclash-merlin) |
-| [Surge Mac](/en/other/surge#apply-helper) | Check the matched policy in Surge. For Helper with multiple ports, [match the port to the node](/en/other/helper-mapping). |
+| [OpenClash](/en/other/openclash-connect#_4-verify-from-a-lan-device) or oixClash | Visit the site from a LAN device. Check the source device in the dashboard connection list. [OpenWrt](/en/other/oixclash-openwrt#status) · [Merlin](/en/other/oixclash-merlin-connect#_5-verify-with-a-lan-device) |
+| [Surge Mac](/en/other/helper-surge#apply-helper) | Check the matched policy in Surge. For Helper with multiple ports, [match the port to the node](/en/other/helper-mapping). |
 
 <figure class="guide-figure">
   <a href="/illustrations/start-verify-en.svg" target="_blank" rel="noopener" aria-label="Follow a domain through a policy group to its outbound">

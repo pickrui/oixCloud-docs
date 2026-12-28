@@ -108,6 +108,6 @@ Use **Export saved overrides** when moving between OpenWrt and Merlin. OpenWrt p
 
 Export a snapshot and record source details first. Before reverting from v0.0.66 to v0.0.65, reduce custom bypass destinations to 256 or fewer, keep the manual list within 8192 characters and limit combined module JSON to 12 KiB. Save and verify the configuration before rolling back.
 
-**Disabling alone is insufficient.** Remove LAN HTTP sources, bypass subscriptions or remote modules unsupported by the target version, then save and apply. Follow the [OpenWrt](/en/other/oixclash-openwrt#update-openwrt) or [Merlin](/en/other/oixclash-merlin#update-merlin) rollback steps. Check [independent profile compatibility](/en/other/oixclash-subscriptions#remote-rules) first if you use linked profiles or remote rule sets.
+**Disabling alone is insufficient.** Remove LAN HTTP sources, bypass subscriptions or remote modules unsupported by the target version, then save and apply. Follow the [OpenWrt](/en/other/oixclash-openwrt#update-openwrt) or [Merlin](/en/other/oixclash-merlin-update#update-merlin) rollback steps. Check [independent profile compatibility](/en/other/oixclash-subscriptions#remote-rules) first if you use linked profiles or remote rule sets.
 
 After an upgrade a stale LuCI page may report corrupt overrides. Hard-refresh the page and check both versions. Keep the draft intact.

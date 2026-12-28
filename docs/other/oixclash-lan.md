@@ -1,6 +1,6 @@
 # oixClash 局域网代理与高级接管
 
-先按[OpenWrt](/other/oixclash-openwrt)或[梅林](/other/oixclash-merlin)教程连接并核对[插件与内核版本](/other/oixclash#updates)。以下按 [v0.0.66](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.66) 说明。只想让路由器按设备策略自动处理流量时，无需给设备手填代理
+先按[OpenWrt](/other/oixclash-openwrt)或[梅林](/other/oixclash-merlin-connect)教程连接并核对[插件与内核版本](/other/oixclash#updates)。以下按 [v0.0.66](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.66) 说明。只想让路由器按设备策略自动处理流量时，无需给设备手填代理
 
 ## OpenWrt 手动代理 {#openwrt}
 

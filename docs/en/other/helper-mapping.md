@@ -71,7 +71,7 @@ Allow only the network scope you need; do not expose these ports publicly throug
 
 In CLI configuration, omitting `listeners` enables automatic mappings, `[]` creates no mapped listeners, and a nonempty array creates only declared listeners. A fixed node name must exactly match the current list; filtering it out prevents that listener from being created.
 
-After changing the [node name language](/en/account/subscriptions#node-language), recheck the names in fixed mappings. Automatic mappings change with the node list. Do not assume an automatic port permanently identifies one node. Use fixed mappings for applications requiring stable ports and confirm the target node remains available.
+After changing the [node name language](/en/account/node-filters#node-language), recheck the names in fixed mappings. Automatic mappings change with the node list. Do not assume an automatic port permanently identifies one node. Use fixed mappings for applications requiring stable ports and confirm the target node remains available.
 
 ## UDP and reachability
 

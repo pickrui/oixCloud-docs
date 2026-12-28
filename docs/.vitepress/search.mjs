@@ -35,6 +35,8 @@ const questions = {
   'start/choose-client.md': '怎么下载 下载客户端 苹果手机 苹果手机怎么下载 电脑怎么用 which client download client',
   'start/change-device.md': '换手机 换电脑 新手机 new phone change device',
   'account/register.md': '怎么注册 收不到验证码 how to sign up verification code not received',
+  'account/team-member.md': '加入团队 团队订阅 team subscription join team',
+  'account/node-filters.md': '节点筛选 节点过滤 Node Filter 能预览 保存失败',
   'account/payment-status.md': '付了钱没到账 充值后没有节点 payment missing',
   'account/plans.md': '怎么买套餐 买哪个套餐 buy a plan',
   'account/renewal.md': '取消自动续费 停止自动续费 cancel auto renewal',
@@ -49,12 +51,16 @@ const questions = {
 
 const destinations = {
   'account/top-up.md#scan-error': '扫码失败 扫码支付不了 支付宝 微信扫码报错 QR code payment failed',
-  'account/subscriptions.md#missing-nodes': '节点不全 missingfusionnodes',
+  'account/node-filters.md#missing-nodes': '节点不全 missingfusionnodes',
   'flclash/macos.md#missing-key': '恢复本地配置 密钥丢失 加密密钥无效 recover local configuration lost key',
   'flclash/diagnostics.md#dns-checks': 'DNS resolution failed DNS 故障 DNS 解析失败 oix DNS timeout',
+  'oixflow/connect.md#self-sign': 'ios ipados iphone ipad vpn install download 安装 下载 苹果手机安装 手机下载',
   'other/oixclash-bypass.md#mainland': '绕过国内 IP 绕过大陆 IP 全局模式仍直连 国内网站不走代理',
+  'other/shadowrocket.md#import': '小火箭 导入 订阅 import',
+  'account/register.md#email-code': 'emailcodefailure',
+  'help/troubleshooting.md#显示已连接-但网页打不开': 'connectedoffline',
+  'help/troubleshooting.md#无法登录-或节点列表为空': 'signinfailure'
 }
-
 // Search-only content: pair translations by heading order, preserving local URLs/titles.
 export function renderSearch(src, env, md) {
   const html = clean(md.render(src, env))
@@ -87,6 +93,9 @@ export function tokenizeSearch(text, field) {
   // both of its terms, while an unqualified symptom goes to the general guide.
   if (!field) {
     const queries = {
+      '怎么下载': '下载客户端',
+      'how to sign up': '怎么注册',
+      '怎么退款': 'how to refund',
       '安卓安装': '安卓手机安装',
       '安卓手机': '安卓手机安装',
       'android phone': '安卓手机安装',
@@ -109,8 +118,17 @@ export function tokenizeSearch(text, field) {
       'change device': '换手机',
       'switch nodes': '怎么换节点'
     }
-    const key = text.trim().toLowerCase().replace(/[?？]+$/, '')
-    if (Object.hasOwn(queries, key)) text = queries[key]
+    const key = text.normalize('NFKC').trim().toLowerCase()
+      .replace(/\?+$/, '').replace(/^(?:请问[，, ]*|如何解决|how do i )/, '').replace(/怎么办$/, '').trim()
+    // Only route complete symptoms. Keep qualifiers such as Tailscale, team or Google.
+    const symptom = key.replace(/^(?:iphone|ipad|ios|android|安卓|windows|macos|linux)\s*/, '').replace(/^(?:fl[ -]?clash(?: for oixcloud)?|oix[ -]?flow|openclash|oixclash|vpn)\s*/i, '')
+    if (/^(?:(?:注册|邮箱|邮件|手机|email|verification)\s*)*(?:收不到|没(?:有)?收到|无法收到)(?:注册|邮箱|邮件)?验证码$|^(?:(?:email|verification) )*code (?:not received|missing)$/.test(symptom)) text = 'emailcodefailure'
+    else if (/^(?:登录失败|无法登录|登不上|登录不上|(?:login|sign[ -]?in) failed|can(?:not|'t) (?:log|sign) in)$/.test(symptom)) text = 'signinfailure'
+    else if (/^(?:已?连接(?:成功)?(?:了)?(?:但|却)?(?:没网|没有网络|无法上网|打不开网页|网页打不开)|connected (?:but )?(?:no internet|offline|cannot browse))$/.test(symptom)) text = 'connectedoffline'
+    else if (/^(?:连不上|连接失败|无法连接|连接超时|不能连接|cannot connect|can't connect|connection (?:failed|timeout|timed out))$/.test(symptom)) text = queries['无法连接']
+    else if (/^(?:(?:how to )?(?:install|download) (?:on )?)?(?:iphone|ipad|ios|ipados)(?: *(?:vpn|安装|下载|install|download))?$/.test(key)) text = key.replace(/^(?:how to )?/, '').replace(' on ', ' ')
+    else if (Object.hasOwn(queries, key)) text = queries[key]
+    else text = key.replace(/(?:如何|怎么(?:样|办)?|怎样|在哪(?:里)?|\bhow (?:do i|to)\b)/g, ' ').trim() || key
   }
   const normalized = text.normalize('NFKC').toLowerCase()
     .replace(/\bauth[\s_-]*key\b/g, 'auth key')

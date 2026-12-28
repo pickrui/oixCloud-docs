@@ -1,6 +1,6 @@
 # oixClash LAN proxy and advanced routing
 
-Connect on [OpenWrt](/en/other/oixclash-openwrt) or [Merlin](/en/other/oixclash-merlin) and check [plugin and core versions](/en/other/oixclash#updates). These instructions cover [v0.0.66](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.66). Device-based transparent routing works without a manual proxy on the device.
+Connect on [OpenWrt](/en/other/oixclash-openwrt) or [Merlin](/en/other/oixclash-merlin-connect) and check [plugin and core versions](/en/other/oixclash#updates). These instructions cover [v0.0.66](https://github.com/pickrui/oixclash-merlin/releases/tag/v0.0.66). Device-based transparent routing works without a manual proxy on the device.
 
 ## Manual proxy on OpenWrt {#openwrt}
 

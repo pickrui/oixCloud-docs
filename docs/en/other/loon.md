@@ -1,6 +1,6 @@
 # Loon full profiles and DNS plugins
 
-For a personal plan on iPhone or iPad, decide whether to keep your own routing rules. Applying a full profile changes active rules and groups. Save the original first. Team members should use a [team URL](/en/account/team#import).
+For a personal plan on iPhone or iPad, decide whether to keep your own routing rules. Applying a full profile changes active rules and groups. Save the original first. Team members should use a [team URL](/en/account/team-member#import).
 
 ## Start with a full profile {#import}
 

@@ -22,7 +22,7 @@
 
 - **账户或团队 Token**：优先选能登录的客户端。用网站账户加入团队后，在每台设备选择团队。团队 Token 登录后直接等待节点加载
 - **订阅网址**：在兼容 App 里添加订阅。只有网址时无需寻找账户密码。先确认[线路兼容性](/account/nodes#fusion-access)，普通订阅无法获取全部托管线路
-- **Mac 已装 Surge**：只需要兼容的 AnyTLS Fusion 时[直接导入](/other/surge#native-fusion)。需要托管 IXP 等专用线路时[使用 Helper](/other/surge#downloads)
+- **Mac 已装 Surge**：只需要兼容的 AnyTLS Fusion 时[直接导入](/other/surge-fusion#native-fusion)。需要托管 IXP 等专用线路时[使用 Helper](/other/surge#downloads)
 
 ## OpenWrt 选哪个？ {#router}
 

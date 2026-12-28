@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 import navigation from './navigation.json' with { type: 'json' }
 import { renderSearch, tokenizeSearch } from './search.mjs'
 import { writeGuideIndex } from './guide-index.mjs'
-import { tableBlocks } from './markdown.mjs'
+import { guideMarkdown } from './markdown.mjs'
 
 export default defineConfig({
   title: 'oixCloud',
@@ -10,7 +10,7 @@ export default defineConfig({
   description: '连接、客户端设置、账户与故障排查 · Setup, client configuration, accounts and troubleshooting',
   base: '/',
   cleanUrls: false,
-  markdown: { config: tableBlocks },
+  markdown: { config: guideMarkdown },
   sitemap: { hostname: 'https://docs.dler.io' },
   buildEnd: writeGuideIndex,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
@@ -22,7 +22,7 @@ export default defineConfig({
         nav: [{ text: '快速开始', link: '/start/' }, { text: '客户端教程', link: '/clients/' }, { text: '账户与服务', link: '/account/' }, { text: '故障排查', link: '/help/' }],
         sidebar: navigation.zh,
         outline: { label: '本页目录', level: [2, 3] },
-        docFooter: { prev: '上一篇', next: '下一篇' },
+        docFooter: { prev: false, next: false },
         sidebarMenuLabel: '分类目录', returnToTopLabel: '返回顶部', darkModeSwitchLabel: '外观',
         langMenuLabel: '语言', skipToContentLabel: '跳转到正文',
         footer: {
@@ -35,6 +35,7 @@ export default defineConfig({
       label: 'English', lang: 'en', title: 'oixCloud',
       themeConfig: {
         siteTitle: 'oixCloud User Guide',
+        docFooter: { prev: false, next: false },
         nav: [{ text: 'Start here', link: '/en/start/' }, { text: 'Client guides', link: '/en/clients/' }, { text: 'Account & service', link: '/en/account/' }, { text: 'Troubleshooting', link: '/en/help/' }],
         sidebar: navigation.en,
         outline: { label: 'On this page', level: [2, 3] },
@@ -51,6 +52,7 @@ export default defineConfig({
       provider: 'local',
       options: {
         _render: renderSearch,
+        disableQueryPersistence: true,
         miniSearch: {
           options: {
             tokenize: tokenizeSearch
@@ -58,10 +60,13 @@ export default defineConfig({
           searchOptions: {
             combineWith: 'AND',
             // Prefer installation for a platform name while retaining settings and troubleshooting results.
-            boostDocument: (id, term) => id.endsWith('/flclash/connect.html#downloads') &&
-              ['windows', 'android', 'macos', 'linux'].includes(term) ? 2 : 1,
+            boostDocument: (id, term) => {
+              if (id.endsWith('/flclash/connect.html#downloads') && ['windows', 'android', 'macos', 'linux'].includes(term)) return 2
+              if (id.endsWith('/oixflow/connect.html#self-sign') && ['ios', 'iphone', 'ipad', 'ipados'].includes(term)) return 24
+              return 1
+            },
             boost: { title: 6, text: 1, titles: 1 },
-            fuzzy: term => term.length > 4 ? 0.15 : false
+            fuzzy: term => term.length > 4 && !['iphone', 'macos', 'linux', 'windows', 'android', 'ipados'].includes(term) ? 0.15 : false
           }
         },
         locales: {

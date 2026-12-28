@@ -34,41 +34,32 @@ Check the file against `SHA256SUMS` on the same release page.
 - **Android**. Open the APK with the system installer. If prompted, grant installation permission only to the tool you used and revoke it afterward. For a TV, [use the remote](/en/flclash/android-tv).
 - **Linux**. If `uname -m` returns `x86_64` choose `amd64`, or choose `arm64` for `aarch64`. Open the matching DEB or RPM in your distribution’s installer. For AppImage, allow execution in file permissions and double-click the file.
 
-## Illustrated steps
-
-<figure class="guide-figure">
-  <a href="/illustrations/flclash-connect-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Start from the dashboard">
-    <img src="/illustrations/flclash-connect-en.svg?v=20261213-1" alt="FlClash for oixCloud · Start from the dashboard" width="1120" height="1100" loading="lazy">
-  </a>
-  <figcaption>English interface simulation · Fictional data</figcaption>
-</figure>
-
 <span id="managed-login"></span>
 
 ## Import your account configuration
-
-<figure class="guide-figure">
-  <a href="/illustrations/flclash-login-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Sign in to your account">
-    <img src="/illustrations/flclash-login-en.svg?v=20261213-1" alt="FlClash for oixCloud · Sign in to your account" width="1120" height="1100" loading="lazy">
-  </a>
-  <figcaption>English interface simulation · Fictional data</figcaption>
-</figure>
 
 1. Open **oixCloud** in the app. If it is missing, check that you installed FlClash for oixCloud.
 2. Sign in with email and password, choose **Sign in with Google** for an existing oixCloud account, or switch to **Access Token** at the bottom of the form and paste the full token. [Google sign-in steps](/en/account/client-sign-in#google-client-login).
 3. Members who joined through a website account should [select their team](#team-plan) first. Wait for the managed profile to download. Check that **oixCloud** is selected under **Profiles**, then choose a node or group under **Proxies**. Keep **Rule** mode for everyday use.
 
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-login-en.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Sign in to your account">
+    <img src="/illustrations/flclash-login-en.svg?v=mobile-1" alt="FlClash for oixCloud · Sign in to your account" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>English interface simulation · Fictional data</figcaption>
+</figure>
+
 A first sign-in on a new device sends an account alert. A successful sign-in gives access to nodes included in your plan. For a personal token, [create and save the full Access Token](/en/account/access-tokens#manual-token) when it is shown on the website. To use your own subscription, go straight to [Import another subscription](/en/flclash/import-nodes#other-subscription).
 
-With an administrator-issued [team token](/en/account/team#token), paste it under **Access Token**. Skip registration, personal token creation and seat selection. The account page separates member usage from shared team data. Contact the administrator if the seat is suspended.
+With an administrator-issued [team token](/en/account/team-member#sign-in), paste it under **Access Token**. Skip registration, personal token creation and seat selection. The account page separates member usage from shared team data. Contact the administrator if the seat is suspended.
 
 After a plan or filter change, select **Refresh nodes** on the **oixCloud** page. In older builds with separate **Refresh** and **Sync** actions, select **Sync**.
 
 ## Switch team plans {#team-plan}
 
-With a [team token](/en/account/team#token), choose **Access Token** on the oixCloud sign-in screen and wait for the managed profile to download. No plan selection is needed. The switching steps below apply only to website accounts.
+With a [team token](/en/account/team-member#sign-in), choose **Access Token** on the oixCloud sign-in screen and wait for the managed profile to download. No plan selection is needed. The switching steps below apply only to website accounts.
 
-Switching removes the previous managed profile and syncs a new one. Disconnect, sign in with the [account that joined the team](/en/account/team#join) and select a team or **Personal plan** directly on the **oixCloud** page. A checkmark indicates your selection. Wait for sync, verify the managed profile under **Profiles**, select a node and start. Personal node filters are hidden for teams.
+Switching removes the previous managed profile and syncs a new one. Disconnect, sign in with the [account that joined the team](/en/account/team-member#join) and select a team or **Personal plan** directly on the **oixCloud** page. A checkmark indicates your selection. Wait for sync, verify the managed profile under **Profiles**, select a node and start. Personal node filters are hidden for teams.
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-team-en.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="Switch plans on the account page">
@@ -83,6 +74,16 @@ Switching removes the previous managed profile and syncs a new one. Disconnect, 
 
 - **Desktop**. Enable **System Proxy** on the dashboard, set Outbound to **Rule**, then press Play in **Status**. If a browser works but a game shows no requests, the game may ignore system proxy settings. Enable **TUN** and grant permission if needed.
 - **Android**. Enable **VPN** in **Tools → Advanced configuration → Network** before pressing Play on the dashboard. Approve the system prompt. Check **Tools → Access Control** for the target app. Optionally enable [Start on boot](/en/flclash/android#start-on-boot).
+
+<span id="操作示意"></span>
+<span id="illustrated-steps"></span>
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-connect-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Start from the dashboard">
+    <img src="/illustrations/flclash-connect-en.svg?v=20261213-1" alt="FlClash for oixCloud · Start from the dashboard" width="1120" height="1100" loading="lazy">
+  </a>
+  <figcaption>English interface simulation · Fictional data</figcaption>
+</figure>
 
 Check that **Outbound** is set to **Rule**, reopen the target app and [verify traffic capture](/en/flclash/capture#mode).
 

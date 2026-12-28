@@ -34,41 +34,32 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
 - **Android**：用系统安装器打开 APK。若提示来源权限，只给本次使用的安装工具授权，安装后撤销。电视请看[遥控器操作](/flclash/android-tv)
 - **Linux**：`uname -m` 显示 `x86_64` 选 `amd64`，`aarch64` 选 `arm64`。用系统软件安装器打开匹配发行版的 DEB 或 RPM。AppImage 需先在文件属性的权限中允许执行，再双击运行
 
-## 操作示意
-
-<figure class="guide-figure">
-  <a href="/illustrations/flclash-connect-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 仪表盘启动与接管">
-    <img src="/illustrations/flclash-connect-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 仪表盘启动与接管" width="1120" height="975" loading="lazy">
-  </a>
-  <figcaption>中文模拟界面 · 虚构数据</figcaption>
-</figure>
-
 <span id="managed-login"></span>
 
 ## 导入账户配置
-
-<figure class="guide-figure">
-  <a href="/illustrations/flclash-login-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 登录账户">
-    <img src="/illustrations/flclash-login-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 登录账户" width="1120" height="975" loading="lazy">
-  </a>
-  <figcaption>中文模拟界面 · 虚构数据</figcaption>
-</figure>
 
 1. 打开应用，进入「oixCloud」页面。若没有这个入口，先确认安装的是 FlClash for oixCloud
 2. 默认用邮箱和密码登录。已有 oixCloud 账户也可选「使用 Google 登录」，或在表单底部切换到 Access Token 后粘贴完整令牌。[Google 登录步骤](/account/client-sign-in#google-client-login)
 3. 用网站账户登录的团队成员先[选择团队套餐](#team-plan)。等托管配置下载完成，在「配置」确认已选中 oixCloud，再到「代理」选择节点或策略组。日常使用保持「规则」模式
 
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-login-zh.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 登录账户">
+    <img src="/illustrations/flclash-login-zh.svg?v=mobile-1" alt="FlClash for oixCloud · 登录账户" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>中文模拟界面 · 虚构数据</figcaption>
+</figure>
+
 新设备首次登录会收到账户提醒，成功后即可使用套餐内的节点。个人 Access Token 需在网站[新增并保存完整令牌](/account/access-tokens#manual-token)，只显示一次。只想导入自己的订阅，可直接按[普通订阅导入步骤](/flclash/import-nodes#other-subscription)操作
 
-管理员直接发放[团队 Token](/account/team#token)时，选「Access Token」粘贴即可，无需注册、生成个人令牌或另选席位。账户页分别显示成员用量与团队共享流量，席位暂停时联系管理员
+管理员直接发放[团队 Token](/account/team-member#sign-in)时，选「Access Token」粘贴即可，无需注册、生成个人令牌或另选席位。账户页分别显示成员用量与团队共享流量，席位暂停时联系管理员
 
 套餐或筛选变动后，在「oixCloud」页点「刷新节点」。旧版若分开显示「刷新」和「同步」，选「同步」
 
 ## 切换团队套餐 {#team-plan}
 
-**[团队 Token](/account/team#token)**：在 oixCloud 登录页选「Access Token」，登录后等待托管配置下载。无需切换套餐，以下切换步骤仅适用于网站账户
+**[团队 Token](/account/team-member#sign-in)**：在 oixCloud 登录页选「Access Token」，登录后等待托管配置下载。无需切换套餐，以下切换步骤仅适用于网站账户
 
-切换会移除旧的托管配置并重新同步。先断开连接，用[已加入团队的账户](/account/team#join)登录，在「oixCloud」页直接点团队或「个人套餐」。勾号表示当前选择。等同步完成，在「配置」核对选中的托管配置，再选节点并启动。团队模式下不显示个人节点筛选
+切换会移除旧的托管配置并重新同步。先断开连接，用[已加入团队的账户](/account/team-member#join)登录，在「oixCloud」页直接点团队或「个人套餐」。勾号表示当前选择。等同步完成，在「配置」核对选中的托管配置，再选节点并启动。团队模式下不显示个人节点筛选
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在账户页切换团队套餐">
@@ -83,6 +74,16 @@ Linux 的 DEB 包声明依赖 `libgtk-3-0` 和 `libsecret-1-0`，应由包管理
 
 - **桌面**：在仪表盘开启「系统代理」，出站选「规则」，再点「状态」卡片的播放按钮。浏览器能用但游戏没有请求时，检查游戏是否忽略系统代理，必要时开启「虚拟网卡」并授权
 - **Android**：先在「工具 → 进阶配置 → 网络」开启「VPN」，再回仪表盘点播放并允许系统请求。确认「工具 → 访问控制」包含目标应用。需要时设置[开机自启](/flclash/android#start-on-boot)
+
+<span id="操作示意"></span>
+<span id="illustrated-steps"></span>
+
+<figure class="guide-figure">
+  <a href="/illustrations/flclash-connect-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · 仪表盘启动与接管">
+    <img src="/illustrations/flclash-connect-zh.svg?v=20261213-1" alt="FlClash for oixCloud · 仪表盘启动与接管" width="1120" height="975" loading="lazy">
+  </a>
+  <figcaption>中文模拟界面 · 虚构数据</figcaption>
+</figure>
 
 确认「出站」为「规则」，重新打开目标应用，[按平台验证接管](/flclash/capture#mode)
 

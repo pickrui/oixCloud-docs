@@ -52,16 +52,16 @@
 
 ## 自动续费 {#auto-renew}
 
+::: warning 移出前先核对续费价
+[服务条款](https://oixcloud.com/tos)提示关闭后会失去原续费价，且无法重新开启。若想保留原价，请先不要移出或清空队列。页面提示与条款不一致时，先联系支持确认
+:::
+
 <figure class="guide-figure">
   <a href="/illustrations/account-renewal-zh.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="在续费队列查看首选、备选和续费价格">
     <img src="/illustrations/account-renewal-zh.svg?v=20261127-1" alt="在续费队列查看首选、备选和续费价格" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>同类套餐的两条购买记录，金额为示例</figcaption>
 </figure>
-
-::: warning 移出前先核对续费价
-[服务条款](https://oixcloud.com/tos)提示关闭后会失去原续费价，且无法重新开启。若想保留原价，请先不要移出或清空队列。页面提示与条款不一致时，先联系支持确认
-:::
 
 1. 打开[套餐管理](https://oixcloud.com/user/bought)，在要续的购买记录上开启「续费队列」。新购默认关闭，套餐类型、等级、节点权限和计费周期相同的记录可以一起加入，**团队套餐还要求席位数相同**。新加入的排在末尾
 2. 在下方「续费队列」核对「首选」和续费价。拖动记录或用上下方向键调整顺序，也可点「低价优先排序」排一次。只想停续一份就点它的「移出」，要停止所有套餐自动续费就清空队列。独享 IP 续费和自动重置流量需分别关闭

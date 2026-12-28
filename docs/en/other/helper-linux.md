@@ -44,9 +44,9 @@ The container loads managed nodes after it starts, without device approval. The 
 
 ## Switch team plans {#team-plan}
 
-With a [team token](/en/account/team#token), set `accessToken` in `config.json`, omit both `teamMemberID` and `--team-member-id` and skip the team lookup. No plan selection is needed. The switching steps below apply only to website accounts.
+With a [team token](/en/account/team-member#sign-in), set `accessToken` in `config.json`, omit both `teamMemberID` and `--team-member-id` and skip the team lookup. No plan selection is needed. The switching steps below apply only to website accounts.
 
-To use a [team seat](/en/account/team#switch), list teams for the signed-in account before starting the service. Run this command separately from the service startup options:
+To use a [team seat](/en/account/team-member#switch), list teams for the signed-in account before starting the service. Run this command separately from the service startup options:
 
 ```sh
 docker compose run --rm --no-deps helper --config /config/config.json --teams

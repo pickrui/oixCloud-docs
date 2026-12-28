@@ -1,6 +1,6 @@
 # Apple TV 第三方客户端
 
-选择已安装的电视版 App，先在 iPhone 或 iPad 验证同一份配置。**部署或同步前保留原配置，避免覆盖电视端已有设置**。团队成员使用[团队订阅](/account/team#import)。使用 oixFlow 请看[电视版专用教程](/oixflow/apple-tv)
+选择已安装的电视版 App，先在 iPhone 或 iPad 验证同一份配置。**部署或同步前保留原配置，避免覆盖电视端已有设置**。团队成员使用[团队订阅](/account/team-member#import)。使用 oixFlow 请看[电视版专用教程](/oixflow/apple-tv)
 
 ## Surge tvOS 6 {#surge}
 
@@ -27,4 +27,4 @@
 
 ## 验证电视端连接 {#verify}
 
-按系统提示允许 VPN，在电视重新打开目标应用，核对节点和新请求。手机已连接不能证明电视已连接。部分 Fusion 节点需要兼容版本与相应 DNS，只有节点列表时先检查[各客户端的 DNS 要求](/account/subscriptions#fusion-dns)。不要将配置或二维码上传到公开网站
+按系统提示允许 VPN，在电视重新打开目标应用，核对节点和新请求。手机已连接不能证明电视已连接。部分 Fusion 节点需要兼容版本与相应 DNS，只有节点列表时先检查[各客户端的 DNS 要求](/account/fusion-dns#fusion-dns)。不要将配置或二维码上传到公开网站

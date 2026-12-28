@@ -17,7 +17,7 @@ description: Find connection and settings guides for your device and app
 | <span class="platform gi-windows">Windows</span> <span class="platform gi-apple">macOS</span> <span class="platform gi-android">Android</span> <span class="platform gi-linux">Linux</span> | [<span class="gi gi-flclash" aria-hidden="true"></span>FlClash for oixCloud](/en/flclash/) |
 | <span class="platform gi-openwrt">OpenWrt router</span> | [<span class="gi gi-openclash" aria-hidden="true"></span>OpenClash](/en/other/openclash) · [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-openwrt) |
 | <span class="platform gi-router">Merlin router</span> | [<span class="gi gi-oixclash" aria-hidden="true"></span>oixClash](/en/other/oixclash-merlin) |
-| <span class="platform gi-apple">Mac running Surge</span> | [Import AnyTLS Fusion directly](/en/other/surge#native-fusion) · [<span class="gi gi-helper" aria-hidden="true"></span>oixCloud Helper](/en/other/surge#downloads) |
+| <span class="platform gi-apple">Mac running Surge</span> | [Import AnyTLS Fusion directly](/en/other/surge-fusion#native-fusion) · [<span class="gi gi-helper" aria-hidden="true"></span>oixCloud Helper](/en/other/surge#downloads) |
 
 ## Downloads and system requirements {#requirements}
 
@@ -37,8 +37,8 @@ The [Software Center](https://oixcloud.com/client#apple) currently lists the App
 | I want to… | Guide |
 | --- | --- |
 | Get started | [Your first connection](/en/start/quick-start) |
-| Import my own subscription URL | [oixFlow](/en/oixflow/import-nodes#third-party-subscription) · [FlClash for oixCloud](/en/flclash/import-nodes#other-subscription) · [OpenClash](/en/other/openclash#import-url) · [oixClash OpenWrt](/en/other/oixclash-openwrt#subscription) · [oixClash Merlin](/en/other/oixclash-merlin#subscription) |
-| Filter or refresh managed oixCloud nodes | [Find the controls for each client](/en/account/subscriptions#apply-filter) |
+| Import my own subscription URL | [oixFlow](/en/oixflow/import-nodes#third-party-subscription) · [FlClash for oixCloud](/en/flclash/import-nodes#other-subscription) · [OpenClash](/en/other/openclash-connect#import-url) · [oixClash OpenWrt](/en/other/oixclash-openwrt#subscription) · [oixClash Merlin](/en/other/oixclash-merlin-connect#subscription) |
+| Filter or refresh managed oixCloud nodes | [Find the controls for each client](/en/account/node-filters#apply-filter) |
 | Import a subscription into another compatible client | [Subscriptions and filters](/en/account/subscriptions) |
 | Switch modes or enable a system proxy, VPN or TUN | [iPhone / iPad](/en/oixflow/connect#capture-mode) · [Apple TV](/en/oixflow/apple-tv#capture-dns) · [FlClash for oixCloud](/en/flclash/capture#mode) · [OpenClash](/en/other/openclash-network#capture-mode) · [oixClash OpenWrt](/en/other/oixclash-openwrt#network) · [oixClash Merlin](/en/other/oixclash-network#capture-mode) · [Surge Mac](/en/other/surge-routing#capture-mode) |
 | Change DNS and verify the resolver | [iPhone / iPad](/en/oixflow/dns#configure-dns) · [Apple TV](/en/oixflow/apple-tv#capture-dns) · [FlClash for oixCloud](/en/flclash/dns#configure-dns) · [OpenClash](/en/other/openclash-network#configure-dns) · [oixClash OpenWrt](/en/other/oixclash-openwrt#network) · [oixClash Merlin](/en/other/oixclash-network#configure-dns) · [Surge Mac](/en/other/surge-routing#configure-dns) |
@@ -50,6 +50,9 @@ The [Software Center](https://oixcloud.com/client#apple) currently lists the App
 | Fix browsing after connecting | [Connection and speed troubleshooting](/en/help/troubleshooting) |
 | Repair missing DLLs on Windows | [FlClash for oixCloud: missing DLL repair](/en/flclash/windows-dll) |
 | Replace or update the OpenClash oix core | [Replace or update the oix core](/en/other/openclash-core) |
+| Sign in and start the router plugin | [OpenClash](/en/other/openclash-connect) · [oixClash on Merlin](/en/other/oixclash-merlin-connect) |
+| Update and troubleshoot a router plugin | [OpenClash](/en/other/openclash-update) · [oixClash on Merlin](/en/other/oixclash-merlin-update) |
+| Connect Helper to Surge Mac | [Choose a mode and verify](/en/other/helper-surge) |
 | Use Home ISP residential exits via relays or chains | [Home ISP user guide](/en/account/home-isp) |
 | Find Helper ports and LAN settings | [Helper local ports and LAN access](/en/other/helper-mapping) |
 | Run Helper on Linux | [Helper on Linux and diagnostics](/en/other/helper-linux) |

@@ -7,7 +7,7 @@ Check the [Software Center](https://oixcloud.com/client#apple) and install Surge
 **Switching profiles changes active rules, DNS and policy groups.** Save your original profile and selections before proceeding. Keep your own file separate.
 
 1. For a personal plan, open [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details) in Safari. Choose **Surge → Full Profile → Import** and allow Surge to open. If the format changed, [check subscription settings](/en/account/subscriptions#format-warning) first.
-2. For manual import, copy the full profile URL. In the Surge profile list, download from the URL and select the profile. Team members should use the [team Surge URL](/en/account/team#import). Pick one import method.
+2. For manual import, copy the full profile URL. In the Surge profile list, download from the URL and select the profile. Team members should use the [team Surge URL](/en/account/team-member#import). Pick one import method.
 3. Update inside Surge, choose Rule mode and select a node in a policy group. Start and allow the VPN configuration. Visit a site that should use the proxy and check the matched policy and node in recent requests.
 
 <figure class="guide-figure">
@@ -23,5 +23,5 @@ If your profile uses an external policy group, reference the **Node List** URL t
 
 ## Missing nodes after updating {#check}
 
-- Refresh inside Surge on the target device. Avoid fetching through a browser or converter. If only Fusion appears, [keep additional lines in the filter](/en/account/subscriptions#preview-client).
+- Refresh inside Surge on the target device. Avoid fetching through a browser or converter. If only Fusion appears, [keep additional lines in the filter](/en/account/node-filters#preview-client).
 - If your rules stopped applying, switch back to your saved profile, reconnect and check new requests. For TV, follow the [Surge tvOS deployment steps](/en/other/apple-tv#surge).

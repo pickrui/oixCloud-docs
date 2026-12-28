@@ -112,3 +112,21 @@
 @media (max-width: 639px) {
   .vp-doc .custom-block { padding: 14px 16px; }
 }
+
+@media (max-width: 639px) {
+  .vp-doc h2 { margin: 32px 0 14px; padding-top: 18px; }
+  .vp-doc h3 { margin: 26px 0 12px; }
+  .vp-doc p { margin: 14px 0; }
+  .vp-doc .table-block, .vp-doc .custom-block { margin: 18px 0; }
+}
+@media (max-width: 767px), (any-pointer: coarse) {
+  .vp-doc div[class*='language-'] { padding-top: 52px; }
+  .vp-doc div[class*='language-'] > button.copy { opacity: 1; top: 5px; right: 6px; width: 44px; height: 44px; }
+  :lang(zh) .vp-doc { --vp-code-copy-copied-text-content: '已复制'; }
+  .vp-doc div[class*='language-'] > span.lang { left: 14px; top: 14px; right: auto; }
+  .vp-doc div[class*='language-'] pre { padding-top: 6px; overscroll-behavior-x: contain; }
+  .vp-doc .code-wide::after {
+    display: block; content: '↔ Swipe for the full line'; color: var(--vp-c-text-2); padding: 0 14px 10px; font-size: 13px;
+  }
+  :lang(zh) .vp-doc .code-wide::after { content: '↔ 左右滑动查看完整内容'; }
+}

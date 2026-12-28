@@ -19,7 +19,7 @@
 ## 在新设备上连接 {#reconnect}
 
 1. [选择并安装客户端](/start/choose-client)。已有本地设置先备份。恢复同款应用的备份时，oixFlow 先核对差异，FlClash for oixCloud 优先选择性恢复，确认替换或删除范围后再继续
-2. 用原账户重新登录。网站账户加入的团队需要[重新选择团队](/account/team#switch)。团队 Token 直接登录，遗失时请所有者重置。第三方 App 请[重新导入订阅](/start/quick-start#import-subscription)
+2. 用原账户重新登录。网站账户加入的团队需要[重新选择团队](/account/team-member#switch)。团队 Token 直接登录，遗失时请所有者重置。第三方 App 请[重新导入订阅](/start/quick-start#import-subscription)
 3. 核对当前配置、节点、规则和应用范围，按提示授权系统代理或 VPN，再[验证新请求](/start/verify-connection)
 
 ## 最后处理旧设备 {#old-device}

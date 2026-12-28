@@ -22,14 +22,14 @@ Final purchase prices follow the displayed rounding rules. Upgrades, application
 
 ## Apply a coupon after purchase {#bind-coupon}
 
+**Applying a coupon settles the current period immediately: one-time codes require a balance refund; recurring codes may also charge balance.** **Apply Coupon** normally requires a paid record that is still Active or Pending and is within 3 days of its original purchase. Upgrading does not restart that window. Special converted records are excluded. If a one-use late-application allowance has been granted separately, follow the available button; successful application consumes that allowance.
+
 <figure class="guide-figure">
   <a href="/illustrations/account-coupon-bind-en.svg?v=20261112-1" target="_blank" rel="noopener" aria-label="Check the settlement before applying a coupon">
     <img src="/illustrations/account-coupon-bind-en.svg?v=20261112-1" alt="Check the settlement before applying a coupon" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Interface simulation · Fictional prices and unusable example code</figcaption>
 </figure>
-
-**Applying a coupon settles the current period immediately: one-time codes require a balance refund; recurring codes may also charge balance.** **Apply Coupon** normally requires a paid record that is still Active or Pending and is within 3 days of its original purchase. Upgrading does not restart that window. Special converted records are excluded. If a one-use late-application allowance has been granted separately, follow the available button; successful application consumes that allowance.
 
 1. Open [Plan Management](https://oixcloud.com/user/bought), check the original purchase record and select **Apply Coupon** to open **Apply Coupon Code**.
 2. Enter a system code eligible for this action, or an unused code you generated yourself, then select **Verify**. Another person's new-user code cannot be applied to an existing purchase.

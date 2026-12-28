@@ -9,11 +9,14 @@ hero:
       text: 快速开始
       link: /start/quick-start
     - theme: alt
-      text: 客户端教程
-      link: /clients/
-    - theme: alt
       text: 下载客户端
       link: https://oixcloud.com/client
+    - theme: alt
+      text: 账户与套餐
+      link: /account/
+    - theme: alt
+      text: 故障排查
+      link: /help/
 ---
 
 ::: info 阅读前先确认平台

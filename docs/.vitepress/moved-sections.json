@@ -48,19 +48,32 @@
   "other/openclash": {
     "openclash-network": ["capture-mode", "configure-dns"],
     "openclash-routing": ["routing", "routing-rules", "create-chain"],
-    "openclash-core": ["kernel-update", "在线更新内核", "手动上传与替换内核", "online-core-update", "manual-core-replacement-via-ssh"]
+    "openclash-core": ["kernel-update", "在线更新内核", "手动上传与替换内核", "online-core-update", "manual-core-replacement-via-ssh"],
+    "openclash-connect": ["_2-登录-oixcloud", "team-plan", "_3-选择配置并启动", "import-url", "user-agent", "common-ports", "_4-用局域网设备验证", "_2-sign-in-to-oixcloud", "_3-select-the-profile-and-start", "_4-verify-from-a-lan-device"],
+    "openclash-update": ["_5-更新与节点筛选", "连接后的设置", "常见问题", "_5-updates-and-node-filters", "after-the-first-connection", "troubleshooting"]
   },
   "other/oixclash": {
     "oixclash-openwrt": ["openwrt", "update-openwrt"],
-    "oixclash-merlin": [
-      "merlin", "low-memory", "settings-backup", "update-merlin",
-      "_1-选择安装包", "_2-离线安装", "_3-登录-oixcloud", "_4-开启代理", "_5-用局域网设备验证", "_6-节点、筛选与更新", "连接后的设置", "常见问题",
-      "_1-choose-the-package", "_2-install-offline", "_3-sign-in-to-oixcloud", "_4-turn-on-the-proxy", "_5-verify-with-a-lan-device", "_6-nodes-filters-and-updates", "after-the-first-connection", "troubleshooting"
-    ],
+    "oixclash-merlin": ["merlin", "_1-选择安装包", "_2-离线安装", "_1-choose-the-package", "_2-install-offline"],
     "oixclash-network": ["capture-mode", "configure-dns", "routing"],
-    "oixclash-rules": ["_7-编辑账号自定义规则", "routing-rules", "_7-edit-account-custom-rules"]
+    "oixclash-rules": ["_7-编辑账号自定义规则", "routing-rules", "_7-edit-account-custom-rules"],
+    "oixclash-merlin-connect": ["low-memory", "_3-登录-oixcloud", "_4-开启代理", "_5-用局域网设备验证", "_6-节点、筛选与更新", "连接后的设置", "_3-sign-in-to-oixcloud", "_4-turn-on-the-proxy", "_5-verify-with-a-lan-device", "_6-nodes-filters-and-updates", "after-the-first-connection"],
+    "oixclash-merlin-update": ["settings-backup", "update-merlin", "常见问题", "troubleshooting"]
   },
   "other/surge": {
-    "surge-routing": ["capture-mode", "configure-dns", "routing", "routing-rules"]
+    "surge-routing": ["capture-mode", "configure-dns", "routing", "routing-rules"],
+    "surge-fusion": ["native-fusion"],
+    "helper-surge": ["选择接入模式", "apply-helper", "接入-surge-并验证", "筛选、端口与日常更新", "egress", "store", "activity", "连接后的设置", "常见问题", "choose-an-integration-mode", "apply-in-surge-and-verify", "filters-ports-and-maintenance", "after-the-first-connection", "troubleshooting"]
+  },
+  "account/subscriptions": {
+    "node-filters": ["missing-nodes", "preview-client", "设置节点筛选", "apply-filter", "node-language", "空筛选与恢复默认", "home-isp", "常见问题", "configure-a-filter", "empty-filters-and-restoring-defaults", "troubleshooting"],
+    "fusion-dns": ["fusion-dns", "shadowrocket-connect"]
+  },
+  "account/team": {
+    "team-member": ["join", "switch", "import"]
+  },
+  "other/oixclash-merlin": {
+    "oixclash-merlin-connect": ["_3-登录-oixcloud", "_3-sign-in-to-oixcloud", "team-plan", "subscription", "_4-开启代理", "_4-turn-on-the-proxy", "low-memory", "_5-用局域网设备验证", "_5-verify-with-a-lan-device", "_6-节点、筛选与更新", "_6-nodes-filters-and-updates", "连接后的设置", "after-the-first-connection"],
+    "oixclash-merlin-update": ["settings-backup", "updates", "update-merlin", "verify-update", "常见问题", "troubleshooting"]
   }
 }

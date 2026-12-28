@@ -8,13 +8,6 @@
   height: 180px;
   transform: translate(-50%, -50%);
 }
-/* Phones: a smaller mark keeps the directory near the first screen */
-@media (max-width: 639px) {
-  .VPHero .image-container { width: 220px; height: 220px; }
-  .VPHero .image-bg { width: 132px; height: 132px; }
-  .hero-mark { width: 112px; height: 112px; }
-}
-
 /* Search box: opens the same local search as the navigation bar */
 .home-search {
   display: flex;
@@ -60,10 +53,8 @@
 @media (min-width: 640px) { .home-directory { padding: 0 48px; } }
 @media (min-width: 960px) { .home-directory { padding: 0 64px; } }
 .home-directory-grid { display: grid; gap: 16px; }
-.home-directory-column { display: contents; }
 @media (min-width: 768px) {
   .home-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
-  .home-directory-column { display: flex; flex-direction: column; gap: 20px; }
 }
 .home-section {
   border: 1px solid var(--vp-c-divider);
@@ -136,3 +127,27 @@
 
 /* Notes written below the directory in index.md */
 .VPHome .vp-doc { margin-top: 28px; }
+
+.home-expand, .home-shortcuts { display: none; }
+@media (max-width: 959px) {
+  .VPHome .VPHero { padding-top: calc(var(--vp-nav-height) + 16px); padding-bottom: 12px; }
+  .VPHome .VPHero .image { margin: 0 0 6px; }
+  .VPHome .VPHero .image-container, .hero-mark { width: 62px; height: 62px; }
+  .VPHome .VPHero .image-bg { width: 90px; height: 90px; }
+  .VPHome .VPHero .name { font-size: clamp(23px, 7vw, 32px); line-height: 1.4; }
+  .home-search { margin-top: 16px; }
+  .VPHome .VPHero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 14px; margin: 0 auto; max-width: 520px; }
+  .VPHome .VPHero .action { padding: 0; }
+  .VPHome .VPHero .action a { min-height: 44px; width: 100%; padding: 0 4px; line-height: 42px; }
+  .home-shortcuts { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; color: var(--vp-c-brand-1); margin-bottom: 14px; }
+  .home-shortcuts a, .home-expand { padding: 10px 8px; min-height: 44px; font-size: 14px; font-weight: 550; }
+  .home-section-list a { min-height: 44px; }
+}
+@media (max-width: 767px) {
+  .home-section-list:not(.expanded) li:nth-child(n+5) { display: none; }
+  .home-expand { display: block; width: 100%; color: var(--vp-c-brand-1); border-top: 1px solid var(--vp-c-divider); }
+}
+@media (max-width: 359px) {
+  .VPHome .VPHero, .home-directory { padding-inline: 16px; }
+  .VPHome .VPHero .action a { font-size: 13px; }
+}

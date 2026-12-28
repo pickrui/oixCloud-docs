@@ -8,6 +8,10 @@ Open **Tools → Backup and Restore**.
 
 ## Back up current data first
 
+::: warning Back up before restoring
+Create a local backup before major changes or restoring another backup, save it somewhere you control and verify success. Backups contain ordinary subscriptions and personal settings; keep them private.
+:::
+
 <figure class="guide-figure">
   <a href="/illustrations/flclash-backup-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Back up before restoring">
     <img src="/illustrations/flclash-backup-en.svg?v=20261223-2" alt="FlClash for oixCloud · Back up before restoring" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
@@ -15,11 +19,11 @@ Open **Tools → Backup and Restore**.
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
 
-::: warning Back up before restoring
-Create a local backup before major changes or restoring another backup, save it somewhere you control and verify success. Backups contain ordinary subscriptions and personal settings; keep them private.
-:::
-
 ## Choose strategy and scope
+
+::: warning Check what will be replaced or deleted
+Replacing or deleting a profile clears its local history, routing modules, network scenarios, temporary rules, saved filters, tracked apps, favorite nodes and recent selections. Keep a current backup and review the changes before confirming.
+:::
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-restore-en.svg?v=20261223-2" target="_blank" rel="noopener" aria-label="FlClash for oixCloud · Choose the restore scope">
@@ -27,10 +31,6 @@ Create a local backup before major changes or restoring another backup, save it 
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>
-
-::: warning Check what will be replaced or deleted
-Replacing or deleting a profile clears its local history, routing modules, network scenarios, temporary rules, saved filters, tracked apps, favorite nodes and recent selections. Keep a current backup and review the changes before confirming.
-:::
 
 1. Under **Options → Restore strategy**, choose **Compatible** or **Override**. Compatible merges data and may update profiles with matching IDs. If a script ID matches, it keeps the original and saves the imported script separately. Override replaces profiles, scripts, rules, custom nodes, modules, resources and icon sets. Items missing from the backup are removed.
 2. For local restores, choose the scope before selecting the file. For WebDAV, choose a backup by device and time first, then the scope.

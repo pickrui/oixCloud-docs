@@ -1,6 +1,6 @@
 # 创建、更新与停用 Access Token {#access-tokens}
 
-本页管理个人凭据。收到[团队 Token](/account/team#token)可直接在支持的客户端登录；收到邀请链接请[确认加入](/account/team#join)。两种情况都无需新增个人 Token
+本页管理个人凭据。收到[团队 Token](/account/team-member#sign-in)可直接在支持的客户端登录；收到邀请链接请[确认加入](/account/team-member#join)。两种情况都无需新增个人 Token
 
 能用邮箱和密码或 Google [登录客户端](/account/client-sign-in#first-client-login)时无需另建 Token。需要单独管理某台设备或脚本时再创建，默认有效期 30 天，到期会掉线
 
@@ -19,14 +19,14 @@ Access Token 可以粘贴到客户端登录，也可以给第三方客户端或�
 
 ## 重新生成 Access Token {#refresh-client-token}
 
+Token 丢失或怀疑泄露时可以重新生成：备注、有效期和订阅配置不变，换成一个新值并再显示一次。旧值立即失效，用它登录的设备和调用接口的脚本都要换用新值
+
 <figure class="guide-figure">
-  <a href="/illustrations/account-tokens-zh.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="oixCloud · 重新生成 Token 或让一次登录下线">
-    <img src="/illustrations/account-tokens-zh.svg?v=20261127-1" alt="oixCloud · 重新生成 Token 或让一次登录下线" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/account-tokens-zh.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="oixCloud · 重新生成 Token 或让一次登录下线">
+    <img src="/illustrations/account-tokens-zh.svg?v=mobile-1" alt="oixCloud · 重新生成 Token 或让一次登录下线" width="1120" height="975" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>按维护版本绘制的界面示意 · 虚构数据</figcaption>
 </figure>
-
-Token 丢失或怀疑泄露时可以重新生成：备注、有效期和订阅配置不变，换成一个新值并再显示一次。旧值立即失效，用它登录的设备和调用接口的脚本都要换用新值
 
 1. 打开 [Access Token 管理](https://oixcloud.com/user/token)，在「Access Token」中按备注和末 4 位找到目标 Token
 2. 点「重新生成」，核对影响范围，在弹窗里用 Passkey 或当前登录密码确认

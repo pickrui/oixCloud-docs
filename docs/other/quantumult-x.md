@@ -4,7 +4,7 @@
 
 ## 复制地址并下载 {#import}
 
-以下适用于 iPhone / iPad。**保存下载的整份配置可能覆盖当前分流、DNS 和资源设置**。先导出原配置并确认可恢复，再继续。团队成员请用[团队地址](/account/team#import)
+以下适用于 iPhone / iPad。**保存下载的整份配置可能覆盖当前分流、DNS 和资源设置**。先导出原配置并确认可恢复，再继续。团队成员请用[团队地址](/account/team-member#import)
 
 1. 在[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)选「Quantumult X」，复制「完整配置」网址。这个页签不提供完整配置的一键导入。请勿公开网址或二维码
 2. 在 Quantumult X 点右下角风车进入设置，在配置文件区域找「下载」或「下载配置」。粘贴完整网址，核对来源和内容后点右上角勾号保存
@@ -25,4 +25,4 @@
 
 保存最新版前，先导出正在使用的配置，另存自定义规则、资源地址和本地文件。只更新节点时刷新已有的节点资源即可。要更新整份配置，重新按上方步骤下载，逐项核对自定义资源的引用、启用状态和策略组。若更新后分流异常，载入之前导出的配置，刷新资源并用新请求验证
 
-[官方配置示例](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf) · [下载配置操作参考](https://qx.atlucky.me/shi-yong-fang-fa/xia-zai-pei-zhi) · [核对 Fusion 筛选](/account/subscriptions#preview-client)
+[官方配置示例](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf) · [下载配置操作参考](https://qx.atlucky.me/shi-yong-fang-fa/xia-zai-pei-zhi) · [核对 Fusion 筛选](/account/node-filters#preview-client)

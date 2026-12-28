@@ -9,8 +9,8 @@ In **Proxies → Policies → Best Available**, check **Include All Subscription
 ## Use a third-party outbound for selected websites {#route-third-party}
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-rules-en.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="Route example.com to a group with only third-party nodes">
-    <img src="/illustrations/oixflow-rules-en.svg?v=20261127-4" alt="Route example.com to a group with only third-party nodes" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-rules-en.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="Route example.com to a group with only third-party nodes">
+    <img src="/illustrations/oixflow-rules-en.svg?v=mobile-1" alt="Route example.com to a group with only third-party nodes" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>

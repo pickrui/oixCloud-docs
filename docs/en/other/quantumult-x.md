@@ -4,7 +4,7 @@ Related guides · [Surge for iPhone and iPad](/en/other/surge-ios) · [Third-par
 
 ## Copy the URL and download {#import}
 
-For iPhone and iPad. **Saving a downloaded profile can replace your routing rules, DNS and resources.** Export your current profile and check that you can restore it first. Team members should use a [team URL](/en/account/team#import).
+For iPhone and iPad. **Saving a downloaded profile can replace your routing rules, DNS and resources.** Export your current profile and check that you can restore it first. Team members should use a [team URL](/en/account/team-member#import).
 
 1. In [User Center → Subscription URLs](https://oixcloud.com/user#subscription-details), select **Quantumult X** and copy **Full Profile**. This tab has no one-tap profile import. Keep the URL and QR code private.
 2. Tap the bottom-right windmill in Quantumult X to open settings. Find the download option in the profile section. Paste the complete URL, check the source and contents, then tap the top-right checkmark to save.
@@ -25,4 +25,4 @@ For iPhone and iPad. **Saving a downloaded profile can replace your routing rule
 
 Before saving a new version, export the active profile and keep copies of custom rules, resource URLs and local files. For node changes alone, refresh existing node resources. For a full update, download again as above and check custom references, enabled states and policy groups. If routing breaks, load your export, refresh resources and test a new request.
 
-[Official example profile](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf) · [Community download instructions](https://qx.atlucky.me/shi-yong-fang-fa/xia-zai-pei-zhi) · [Check Fusion filters](/en/account/subscriptions#preview-client)
+[Official example profile](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf) · [Community download instructions](https://qx.atlucky.me/shi-yong-fang-fa/xia-zai-pei-zhi) · [Check Fusion filters](/en/account/node-filters#preview-client)

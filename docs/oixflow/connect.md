@@ -1,4 +1,5 @@
 ---
+outline: [2, 4]
 description: "自签安装或续签 oixFlow，保留配置并验证首次 VPN 连接"
 ---
 
@@ -61,43 +62,44 @@ description: "自签安装或续签 oixFlow，保留配置并验证首次 VPN �
 
 **覆盖安装后**，若出现首次引导或读不到旧配置，先别重置、卸载或用空配置覆盖备份。核对签名前后的团队、两个包名和应用组。更换这些标识可能导致旧数据无法访问。若提示本地数据打不开，先点「重试」。反馈时注明系统版本、构建号、自签工具，以及问题出现在覆盖安装、重开 App 还是设备重启后
 
-自签后能否使用 iCloud 同步取决于签名保留的权限。若没有合适的证书或描述文件，可在 Surge、Shadowrocket、Loon、Quantumult X 或 Stash 3.4 及以上版本中[导入订阅](/start/quick-start#import-subscription)。使用 Fusion 时，按[对应 App 的 DNS 说明](/account/subscriptions#fusion-dns)操作
+自签后能否使用 iCloud 同步取决于签名保留的权限。若没有合适的证书或描述文件，可在 Surge、Shadowrocket、Loon、Quantumult X 或 Stash 3.4 及以上版本中[导入订阅](/start/quick-start#import-subscription)。使用 Fusion 时，按[对应 App 的 DNS 说明](/account/fusion-dns#fusion-dns)操作
 
 ### App Store 与 TestFlight {#testflight}
 
 软件中心目前将这两个入口标为「暂不可用」。恢复后请从软件中心进入；TestFlight 还需有测试名额及未过期、兼容当前系统的构建
 
-## 操作示意
-
-<figure class="guide-figure">
-  <a href="/illustrations/oixflow-connect-zh.svg?v=20261123-1" target="_blank" rel="noopener" aria-label="oixFlow · 主页连接与节点选择">
-    <img src="/illustrations/oixflow-connect-zh.svg?v=20261123-1" alt="oixFlow · 主页连接与节点选择" width="1120" height="982" loading="lazy">
-  </a>
-  <figcaption>中文模拟界面 · 虚构数据</figcaption>
-</figure>
-
 <span id="managed-login"></span>
 
 ## 登录托管账户
-
-<figure class="guide-figure">
-  <a href="/illustrations/oixflow-login-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="oixFlow · 登录账户">
-    <img src="/illustrations/oixflow-login-zh.svg?v=20261223-1" alt="oixFlow · 登录账户" width="1120" height="982" loading="lazy">
-  </a>
-  <figcaption>中文模拟界面 · 虚构数据</figcaption>
-</figure>
 
 1. 首次启动若看到引导页，按需设置「国家/地区分流」或选「禁用」。使用托管节点选「登录 oixCloud」，自有节点选「添加自己的服务器」。也可以「直接进入主页」，稍后打开「oixCloud」账户页
 2. 默认用邮箱和密码登录，也可从底部切换到 Access Token。已有账户可选[使用 Google 登录](/account/client-sign-in#google-client-login)。用网站账户登录的团队成员先[选择团队套餐](#team-plan)。核对当前套餐，等待托管节点加载
 3. 在主页点当前节点卡片，[选一个节点或策略组](/oixflow/policies#choose-outbound)，保持「规则」模式并点状态卡片的电源按钮；首次连接时，按系统提示允许添加 VPN 配置
 
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-login-zh.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="oixFlow · 登录账户">
+    <img src="/illustrations/oixflow-login-zh.svg?v=mobile-1" alt="oixFlow · 登录账户" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>中文模拟界面 · 虚构数据</figcaption>
+</figure>
+
+<span id="操作示意"></span>
+<span id="illustrated-steps"></span>
+
+<figure class="guide-figure">
+  <a href="/illustrations/oixflow-connect-zh.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="oixFlow · 主页连接与节点选择">
+    <img src="/illustrations/oixflow-connect-zh.svg?v=mobile-1" alt="oixFlow · 主页连接与节点选择" width="1120" height="982" loading="lazy">
+  </a>
+  <figcaption>中文模拟界面 · 虚构数据</figcaption>
+</figure>
+
 登录成功后即可获取托管节点，不需要批准设备；新设备第一次登录时账户会收到提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)。要用 Access Token 登录，先在网站 [新增 Access Token](/account/access-tokens#manual-token)，完整内容只显示一次
 
 ## 切换团队套餐 {#team-plan}
 
-**[团队 Token](/account/team#token)**：选「Access Token」登录，直接使用该席位。无需切换套餐，以下切换步骤仅适用于网站账户
+**[团队 Token](/account/team-member#sign-in)**：选「Access Token」登录，直接使用该席位。无需切换套餐，以下切换步骤仅适用于网站账户
 
-在支持团队的版本中，用[已加入团队的账户](/account/team#join)登录。先断开 VPN，在「oixCloud → 连接套餐」选择团队，等节点刷新后再连接。团队模式下不显示个人节点筛选。切回时先断开，在同一位置选「个人」
+在支持团队的版本中，用[已加入团队的账户](/account/team-member#join)登录。先断开 VPN，在「oixCloud → 连接套餐」选择团队，等节点刷新后再连接。团队模式下不显示个人节点筛选。切回时先断开，在同一位置选「个人」
 
 <figure class="guide-figure">
   <a href="/illustrations/oixflow-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在这台设备上选择团队">

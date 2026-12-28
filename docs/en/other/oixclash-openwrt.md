@@ -44,7 +44,7 @@ sh /tmp/oixclash-openwrt.sh
 Refresh LuCI and open **Services → oixClash**. Without an account, skip sign-in and [import an independent subscription](#subscription). Use the globe to select English or Chinese. **If you joined a team with a website account, clear the option to enable after sign-in first** to avoid using personal data.
 
 - **Email:** Enter your email and password and select **Sign in & enable**. Allow time for core preparation on first use.
-- **Use a token:** Paste a [personal Access Token](/en/account/access-tokens#manual-token) or a [team token](/en/account/team#token). A team token connects directly to its seat.
+- **Use a token:** Paste a [personal Access Token](/en/account/access-tokens#manual-token) or a [team token](/en/account/team-member#sign-in). A team token connects directly to its seat.
 - **Sign in with Google:** Open LuCI at the router’s LAN address, allow pop-ups, choose an existing account email and return after authorization.
 
 <figure class="guide-figure">

@@ -34,17 +34,17 @@ IPv4 Only does not guarantee higher speeds: performance depends on the IPv4 rout
 
 ## Enable WARP for a node
 
+1. Open [WARP](https://oixcloud.com/user/warp) and locate the node.
+2. Record relays you still need before enabling WARP: it removes internal relays using this logical node as source or destination, and external relays using it as their source.
+3. Toggle WARP. If a relay-cleanup notice appears, review its effect before confirming. Changes submit automatically; wait for the save result, then adjust **Smart Fallback** and **Egress preference** as needed and check the results.
+4. If relays were removed, refresh the client profile. Wait for node synchronization, close old connections and reconnect through that node, then check the target website.
+
 <figure class="guide-figure">
   <a href="/illustrations/account-warp-en.svg?v=20261107-1" target="_blank" rel="noopener" aria-label="Check WARP fallback and the IPv4 Only override">
     <img src="/illustrations/account-warp-en.svg?v=20261107-1" alt="Check WARP fallback and the IPv4 Only override" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>
-
-1. Open [WARP](https://oixcloud.com/user/warp) and locate the node.
-2. Record relays you still need before enabling WARP: it removes internal relays using this logical node as source or destination, and external relays using it as their source.
-3. Toggle WARP. If a relay-cleanup notice appears, review its effect before confirming. Changes submit automatically; wait for the save result, then adjust **Smart Fallback** and **Egress preference** as needed and check the results.
-4. If relays were removed, refresh the client profile. Wait for node synchronization, close old connections and reconnect through that node, then check the target website.
 
 Disabling WARP does not restore deleted relays. WARP may change the exit IP and region, and its additional forwarding path may increase latency or reduce speed. It does not guarantee faster access or successful streaming unlock.
 

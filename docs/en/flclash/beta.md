@@ -56,11 +56,11 @@ Also from pre.1, inbound access is off by default. **Allowing local access, adve
 
 Starting in [v0.9.6-pre.2](https://github.com/pickrui/FlClash/releases/tag/v0.9.6-pre.2), sign in and open **Tools → Backup and Restore → Options**. Enable **Include oixCloud account**, off by default. Start a local or WebDAV backup. In the dialog, enter and confirm a separate 12–256 character passphrase, store it safely and choose **Backup**.
 
+**The passphrase encrypts only the sign-in credentials.** Protect the rest of the backup too. Without the passphrase you cannot recover the account from that file. On the new device, select **Restore oixCloud account**, enter the passphrase, complete credential checks and device registration, then sync managed nodes. An existing signed-in account stays in place.
+
 <figure class="guide-figure">
   <a href="/illustrations/flclash-beta-account-en.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="Set a separate passphrase for credentials in a beta backup">
     <img src="/illustrations/flclash-beta-account-en.svg?v=20261223-3" alt="Set a separate passphrase for credentials in a beta backup" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
-
-**The passphrase encrypts only the sign-in credentials.** Protect the rest of the backup too. Without the passphrase you cannot recover the account from that file. On the new device, select **Restore oixCloud account**, enter the passphrase, complete credential checks and device registration, then sync managed nodes. An existing signed-in account stays in place.

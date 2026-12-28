@@ -12,8 +12,8 @@ VPN 图标表示隧道已启动。要知道某个网站是否经过代理，需�
 | --- | --- |
 | [oixFlow](/oixflow/diagnostics) | 活动 → 请求 → 点域名 |
 | [FlClash for oixCloud](/flclash/diagnostics#other-platforms-and-routing) | 请求 → 连接 → 全部。窄屏可从「工具 → 更多」进入 |
-| [OpenClash](/other/openclash) 或 oixClash | 在局域网设备上访问，打开控制面板的连接记录，核对来源设备。[OpenWrt](/other/oixclash-openwrt#status) · [梅林](/other/oixclash-merlin) |
-| [Surge Mac](/other/surge#apply-helper) | 在 Surge 查看请求匹配的策略。使用 Helper 多端口时，继续核对[端口对应的节点](/other/helper-mapping) |
+| [OpenClash](/other/openclash-connect#_4-用局域网设备验证) 或 oixClash | 在局域网设备上访问，打开控制面板的连接记录，核对来源设备。[OpenWrt](/other/oixclash-openwrt#status) · [梅林](/other/oixclash-merlin-connect#_5-用局域网设备验证) |
+| [Surge Mac](/other/helper-surge#apply-helper) | 在 Surge 查看请求匹配的策略。使用 Helper 多端口时，继续核对[端口对应的节点](/other/helper-mapping) |
 
 <figure class="guide-figure">
   <a href="/illustrations/start-verify-zh.svg" target="_blank" rel="noopener" aria-label="从目标域名追踪到策略组和实际出口">

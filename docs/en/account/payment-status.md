@@ -23,6 +23,6 @@
 | Standalone top-up credited, no purchase | Check for unfinished plan orders before [buying a plan](/en/account/plans#purchase) with the credit. |
 | Checkout credited, no plan yet | The system tries to finish the original purchase. Do not order again while retries are pending. If notified that retries have stopped, check your balance before buying manually or contacting support. |
 | New order pending | It may be queued behind the current plan. Review the [cost and conditions of early activation](/en/account/plan-changes#manual-activation) before switching. |
-| Active but no nodes | Check the account and selected plan. Refresh nodes or update the subscription. If still empty, check [filters and compatibility](/en/account/subscriptions#missing-nodes). |
+| Active but no nodes | Check the account and selected plan. Refresh nodes or update the subscription. If still empty, check [filters and compatibility](/en/account/node-filters#missing-nodes). |
 
 Once active, [connect your device](/en/start/choose-client) and [verify the outbound](/en/start/verify-connection).

@@ -35,7 +35,7 @@ Default inclusion is set per Home ISP node for both static and dynamic IPs. Plan
 1. Open **oixCloud → Node Filter** in oixFlow or FlClash for oixCloud, or edit the corresponding address in [Subscription Management](https://oixcloud.com/user/sub_manage).
 2. Set **ISP** to **Only**. For a client proxy chain, set the entry node's line to **Only** too, or the filter may remove the entry.
 3. Check region and name conditions and confirm that both the required entry and exit appear in the preview.
-4. Save and wait for node updates. See [Subscriptions and filters](/en/account/subscriptions) for each client's automatic refresh and manual sync controls.
+4. Save and wait for node updates. See [Subscriptions and filters](/en/account/node-filters#apply-filter) for each client's automatic refresh and manual sync controls.
 
 ISP and Edge are separate lines. Selecting only Edge, a region or a name does not add ISP nodes excluded by default.
 

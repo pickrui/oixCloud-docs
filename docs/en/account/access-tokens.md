@@ -1,6 +1,6 @@
 # Create, rotate and revoke Access Tokens {#access-tokens}
 
-This page covers personal credentials. Sign in directly with a [team token](/en/account/team#token) in a supported client, or [accept an invitation link](/en/account/team#join). Neither requires creating a personal token.
+This page covers personal credentials. Sign in directly with a [team token](/en/account/team-member#sign-in) in a supported client, or [accept an invitation link](/en/account/team-member#join). Neither requires creating a personal token.
 
 If you can [sign in to your client](/en/account/client-sign-in#first-client-login) by email and password or Google, a token is optional. Create one for separate control of a device or script. The default 30-day expiry disconnects devices using it.
 
@@ -19,14 +19,14 @@ An account can keep up to 10 valid Access Tokens, including tokens with no expir
 
 ## Regenerate an Access Token {#refresh-client-token}
 
+If a token is lost or may have leaked, regenerate it. The note, expiry and subscription configuration stay the same, and the token gets a new value that is shown once. The old value stops working immediately, so every device and script using it must switch to the new value.
+
 <figure class="guide-figure">
-  <a href="/illustrations/account-tokens-en.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="Regenerate a token or end a client sign-in">
-    <img src="/illustrations/account-tokens-en.svg?v=20261127-1" alt="Regenerate a token or end a client sign-in" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/account-tokens-en.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="Regenerate a token or end a client sign-in">
+    <img src="/illustrations/account-tokens-en.svg?v=mobile-1" alt="Regenerate a token or end a client sign-in" width="1120" height="1100" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>Interface simulation based on the maintained version · Fictional data</figcaption>
 </figure>
-
-If a token is lost or may have leaked, regenerate it. The note, expiry and subscription configuration stay the same, and the token gets a new value that is shown once. The old value stops working immediately, so every device and script using it must switch to the new value.
 
 1. Open [Access Token Management](https://oixcloud.com/user/token) and find the token under **Access Tokens** by its note and last 4 characters.
 2. Select **Regenerate**, review the impact and confirm with a passkey or your current sign-in password in the dialog.

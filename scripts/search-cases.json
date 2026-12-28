@@ -111,7 +111,7 @@
   },
   {
     "terms": ["OpenClash User-Agent"],
-    "targets": ["/other/openclash.html#user-agent"]
+    "targets": ["/other/openclash-connect.html#user-agent"]
   },
   {
     "terms": ["Shadowrocket 通用订阅", "Shadowrocket Universal Subscription"],
@@ -135,7 +135,7 @@
   },
   {
     "terms": ["Shadowrocket oix DNS", "Shadowrocket 批量测速", "延迟测试方法", "Shadowrocket CONNECT", "Shadowrocket ping method", "Shadowrocket Connectivity Test"],
-    "targets": ["/account/subscriptions.html#shadowrocket-connect"]
+    "targets": ["/account/fusion-dns.html#shadowrocket-connect"]
   },
   {
     "terms": ["可选项参数", "Optional Parameters", "mihomo=true"],
@@ -146,7 +146,11 @@
     "targets": ["/help/troubleshooting.html"]
   },
   {
-    "terms": ["团队套餐管理", "团队 Token", "Generate team token", "团队订阅", "加入团队", "邀请成员", "共享流量", "团队席位", "Team plan management", "Team subscription", "Invite a member", "Seats on cooldown", "Shared data", "调整席位"],
+    "terms": ["加入团队", "团队订阅", "Team subscription"],
+    "targets": ["/account/team-member.html"]
+  },
+  {
+    "terms": ["团队套餐管理", "团队 Token", "Generate team token", "邀请成员", "共享流量", "团队席位", "Team plan management", "Invite a member", "Seats on cooldown", "Shared data", "调整席位"],
     "targets": ["/account/team.html"]
   },
   {
@@ -154,12 +158,16 @@
     "targets": ["/account/nodes.html"]
   },
   {
+    "terms": ["预览客户端", "Preview client", "HTTP 422", "节点名称语言", "Node name language"],
+    "targets": ["/account/node-filters.html"]
+  },
+  {
     "terms": ["扫码失败", "微信扫码支付不了", "-1005", "QR code payment failed"],
     "targets": ["/account/top-up.html#scan-error"]
   },
   {
     "terms": ["找不到 Fusion 节点", "missing Fusion nodes"],
-    "targets": ["/account/subscriptions.html#missing-nodes"]
+    "targets": ["/account/node-filters.html#missing-nodes"]
   },
   {
     "terms": ["恢复本地配置", "原配置的加密密钥缺失或无效", "missing configuration key"],
@@ -182,7 +190,11 @@
     "targets": ["/other/oixclash-network.html#dns-bypass"]
   },
   {
-    "terms": ["预览客户端", "Preview client", "HTTP 422", "节点名称语言", "Node name language", "Fusion DNS", "Smart 策略组", "Smart policy groups"],
+    "terms": ["Fusion DNS"],
+    "targets": ["/account/fusion-dns.html"]
+  },
+  {
+    "terms": ["Smart 策略组", "Smart policy groups"],
     "targets": ["/account/subscriptions.html"]
   },
   {
@@ -215,11 +227,11 @@
   },
   {
     "terms": ["Surge Mac AnyTLS Fusion"],
-    "targets": ["/other/surge.html#native-fusion"]
+    "targets": ["/other/surge-fusion.html#native-fusion"]
   },
   {
     "terms": ["Helper 菜单栏显示网速", "Helper Show speed in menu bar"],
-    "targets": ["/other/surge.html"]
+    "targets": ["/other/helper-surge.html"]
   },
   {
     "terms": ["oixClash OpenWrt 安装", "oixClash OpenWrt install", "oixClash OpenWrt Fake-IP", "oixClash OpenWrt 设备管理", "oixClash firewall3", "OpenWrt 独立订阅", "OpenWrt independent subscription"],
@@ -258,8 +270,12 @@
     "targets": ["/other/oixclash.html"]
   },
   {
-    "terms": ["oixClash 本机设置备份", "oixClash local settings backup", "梅林 独立订阅", "Merlin independent subscription"],
-    "targets": ["/other/oixclash-merlin.html"]
+    "terms": ["oixClash 本机设置备份", "oixClash local settings backup"],
+    "targets": ["/other/oixclash-merlin-update.html"]
+  },
+  {
+    "terms": ["梅林 独立订阅", "Merlin independent subscription"],
+    "targets": ["/other/oixclash-merlin-connect.html"]
   },
   {
     "terms": ["oixClash 阻止 IPv6 绕过", "oixClash Block IPv6 bypass"],
@@ -326,17 +342,8 @@
     ]
   },
   {
-    "terms": [
-      "节点筛选",
-      "Node Filter",
-      "NodeFilter",
-      "节点过滤"
-    ],
-    "targets": [
-      "/account/subscriptions.html",
-      "/oixflow/proxies.html",
-      "/other/openclash.html"
-    ]
+    "terms": ["节点筛选", "Node Filter", "NodeFilter", "节点过滤"],
+    "targets": ["/account/node-filters.html", "/oixflow/proxies.html", "/other/openclash-update.html"]
   },
   {
     "terms": [
@@ -402,14 +409,8 @@
     ]
   },
   {
-    "terms": [
-      "恢复默认",
-      "Restore Default"
-    ],
-    "targets": [
-      "/account/subscriptions.html",
-      "/oixflow/routing.html"
-    ]
+    "terms": ["恢复默认", "Restore Default"],
+    "targets": ["/account/node-filters.html", "/oixflow/routing.html"]
   },
   {
     "terms": [
@@ -578,14 +579,8 @@
     ]
   },
   {
-    "terms": [
-      "Helper LAN authentication",
-      "Helper 局域网"
-    ],
-    "targets": [
-      "/other/helper-mapping.html",
-      "/other/surge.html"
-    ]
+    "terms": ["Helper LAN authentication", "Helper 局域网"],
+    "targets": ["/other/helper-mapping.html", "/other/helper-surge.html"]
   },
   {
     "terms": [
@@ -653,13 +648,12 @@
     ]
   },
   {
-    "terms": [
-      "OpenClash smart",
-      "OpenClash 登录"
-    ],
-    "targets": [
-      "/other/openclash.html"
-    ]
+    "terms": ["OpenClash 登录"],
+    "targets": ["/other/openclash-connect.html"]
+  },
+  {
+    "terms": ["OpenClash smart"],
+    "targets": ["/other/openclash-connect.html"]
   },
   {
     "terms": [
@@ -919,29 +913,16 @@
     ]
   },
   {
-    "terms": [
-      "Local port mapping",
-      "Single port",
-      "单端口",
-      "Apply in Surge",
-      "Lean rules",
-      "精简规则"
-    ],
-    "targets": [
-      "/other/surge.html",
-      "/other/helper-mapping.html"
-    ]
+    "terms": ["Local port mapping", "Single port", "单端口", "Apply in Surge", "Lean rules", "精简规则"],
+    "targets": ["/other/helper-surge.html", "/other/helper-mapping.html"]
   },
   {
-    "terms": [
-      "Common ports only",
-      "仅代理常用端口",
-      "Memory optimization",
-      "内存优化"
-    ],
-    "targets": [
-      "/other/oixclash-merlin.html"
-    ]
+    "terms": ["Common ports only", "仅代理常用端口"],
+    "targets": ["/other/oixclash-merlin-update.html"]
+  },
+  {
+    "terms": ["Memory optimization", "内存优化"],
+    "targets": ["/other/oixclash-merlin-connect.html"]
   },
   {
     "terms": [
@@ -974,15 +955,8 @@
     ]
   },
   {
-    "terms": [
-      "oixClash arm64",
-      "arm64 内核",
-      "oixClash 速度慢",
-      "oixClash slower than phone"
-    ],
-    "targets": [
-      "/other/oixclash-merlin.html"
-    ]
+    "terms": ["oixClash arm64", "arm64 内核", "oixClash 速度慢", "oixClash slower than phone"],
+    "targets": ["/other/oixclash-merlin-update.html"]
   },
   {
     "terms": [
@@ -999,17 +973,8 @@
     ]
   },
   {
-    "terms": [
-      "ISP 订阅",
-      "ISP subscription",
-      "ISP 流量路由",
-      "ISP WARP"
-    ],
-    "targets": [
-      "/account/home-isp.html",
-      "/account/subscriptions.html",
-      "/account/unlock.html"
-    ]
+    "terms": ["ISP 订阅", "ISP subscription", "ISP 流量路由", "ISP WARP"],
+    "targets": ["/account/home-isp.html", "/account/node-filters.html", "/account/unlock.html"]
   },
   {
     "terms": [
@@ -1293,5 +1258,25 @@
   {
     "terms": ["Apple TV 第三方客户端", "Third-party apps on Apple TV"],
     "targets": ["/other/apple-tv.html"]
+  },
+  {
+    "terms": ["请问邮箱收不到验证码", "邮箱收不到验证码怎么办", "没有收到邮箱验证码", "邮箱收不到验证码", "没收到邮箱验证码", "email verification code not received"],
+    "targets": ["/account/register.html#email-code"],
+    "top": 1
+  },
+  {
+    "terms": ["小火箭怎么导入", "如何导入小火箭订阅"],
+    "targets": ["/other/shadowrocket.html#import"],
+    "top": 1
+  },
+  {
+    "terms": ["苹果手机安装", "iPhone VPN", "iPhone", "how do I install on iPhone", "iPad 安装", "iOS install", "how to install iPhone"],
+    "targets": ["/oixflow/connect.html#self-sign"],
+    "top": 1
+  },
+  {
+    "terms": ["请问连接超时", "iPhone 连接超时", "FlClash 连不上怎么办", "oixFlow 连不上", "FlClash 连不上", "连接超时", "VPN connected but no internet", "login failed", "登录失败", "oixFlow cannot connect"],
+    "targets": ["/help/troubleshooting.html"],
+    "top": 1
   }
 ]

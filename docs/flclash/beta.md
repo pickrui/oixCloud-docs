@@ -56,11 +56,11 @@ description: 切换更新通道，了解测试版的订阅信任、会话授权�
 
 从 [v0.9.6-pre.2](https://github.com/pickrui/FlClash/releases/tag/v0.9.6-pre.2) 起，登录后打开「工具 → 备份与恢复 → 选项」，开启默认关闭的「包含 oixCloud 账号」。选择本地或 WebDAV 备份，在弹窗单独设置并确认 12–256 个字符的备份口令，妥善保存口令，再点「备份」
 
+**口令只加密登录凭据，其他备份内容仍须妥善保管**。丢失口令无法从该文件恢复账号。新设备恢复时选「恢复 oixCloud 账号」，输入口令，完成凭据验证与设备登记，再同步托管节点。已登录的账号不会被替换
+
 <figure class="guide-figure">
   <a href="/illustrations/flclash-beta-account-zh.svg?v=20261223-3" target="_blank" rel="noopener" aria-label="测试版备份时为登录凭据设置单独口令">
     <img src="/illustrations/flclash-beta-account-zh.svg?v=20261223-3" alt="测试版备份时为登录凭据设置单独口令" width="1120" height="975" loading="lazy">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
-
-**口令只加密登录凭据，其他备份内容仍须妥善保管**。丢失口令无法从该文件恢复账号。新设备恢复时选「恢复 oixCloud 账号」，输入口令，完成凭据验证与设备登记，再同步托管节点。已登录的账号不会被替换

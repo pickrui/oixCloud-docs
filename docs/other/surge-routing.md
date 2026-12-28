@@ -15,7 +15,7 @@
 
 ## 设置和测试 Surge DNS {#configure-dns}
 
-如果只是为了连接 AnyTLS Fusion，直接导入的完整配置已包含所需设置。自用配置只引用节点列表时，先检查 Surge 中的 [oix DNS 模块](/account/subscriptions#fusion-dns)，不用更换全局 DNS
+如果只是为了连接 AnyTLS Fusion，直接导入的完整配置已包含所需设置。自用配置只引用节点列表时，先检查 Surge 中的 [oix DNS 模块](/account/fusion-dns#fusion-dns)，不用更换全局 DNS
 
 打开 Surge 当前可编辑的配置，选「在文本编辑器中编辑」，在已有的 `[General]` 中修改对应项。普通 DNS 使用 `dns-server`，加密 DNS 使用 `encrypted-dns-server`，例如 `encrypted-dns-server = https://1.1.1.1/dns-query`。保存，回到 Surge 重新载入配置。使用只读托管配置时，可在 Surge 创建关联配置，引用原代理和策略组，自己维护 `[General]`。[DNS 设置](https://manual.nssurge.com/dns/dns-server.html) · [托管与关联配置](https://kb.nssurge.com/surge-knowledge-base/faq/common-faqs)
 
@@ -23,7 +23,7 @@
 
 ## 选择节点与策略组 {#routing}
 
-[直接导入 AnyTLS Fusion](/other/surge#native-fusion) 后，点菜单栏的 Surge 图标，在对应的手动策略组中选择节点。只有通过 Helper 接入时，才需要按下面的端口模式选节点
+[直接导入 AnyTLS Fusion](/other/surge-fusion#native-fusion) 后，点菜单栏的 Surge 图标，在对应的手动策略组中选择节点。只有通过 Helper 接入时，才需要按下面的端口模式选节点
 
 <figure class="guide-figure">
   <a href="/illustrations/helper-nodes-zh.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="在单端口模式的 Helper 节点菜单中选择自动或具体节点">

@@ -1,13 +1,13 @@
 # 注册、登录与邮箱验证码 {#register}
 
-已有账户请直接[登录网站](https://oixcloud.com/auth/login)。收到[团队 Token 或团队订阅地址](/account/team)可免注册使用
+已有账户请直接[登录网站](https://oixcloud.com/auth/login)。收到[团队 Token 或团队订阅地址](/account/team-member)可免注册使用
 
 ## 怎么注册？ {#sign-up}
 
-1. 打开[注册页](https://oixcloud.com/auth/register)。如果先要求邀请码，填写**注册邀请码**并点「下一步」。推荐链接请在同一浏览器打开并完成注册。[团队邀请码](/account/team#join)用于登录后加入团队
+1. 打开[注册页](https://oixcloud.com/auth/register)。如果先要求邀请码，填写**注册邀请码**并点「下一步」。推荐链接请在同一浏览器打开并完成注册。[团队邀请码](/account/team-member#join)用于登录后加入团队
 2. 昵称可以留空。填入长期使用的邮箱，避免临时邮箱或 Gmail 的 `+` 别名。收到指定邮箱的团队邀请时用受邀地址
 3. 如果有「邮箱验证码」，点「获取验证码」，按提示完成人机验证。回到原页面填入邮件里的 8 位数字
-4. 按页面要求设置独立密码，阅读并同意条款后点「注册」。登录[用户中心](https://oixcloud.com/user)，核对邮箱。使用个人套餐时继续[选择套餐](/account/plans#purchase)，受邀成员直接[确认加入](/account/team#join)
+4. 按页面要求设置独立密码，阅读并同意条款后点「注册」。登录[用户中心](https://oixcloud.com/user)，核对邮箱。使用个人套餐时继续[选择套餐](/account/plans#purchase)，受邀成员直接[确认加入](/account/team-member#join)
 
 <figure class="guide-figure">
   <a href="/illustrations/start-registration-zh.svg" target="_blank" rel="noopener" aria-label="获取邮箱验证码并返回注册页填写">

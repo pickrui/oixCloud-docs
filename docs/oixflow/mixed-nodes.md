@@ -9,8 +9,8 @@
 ## 只让指定网站走第三方出口 {#route-third-party}
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-rules-zh.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="为 example.com 设置域名尾缀规则，选择仅含第三方节点的策略组">
-    <img src="/illustrations/oixflow-rules-zh.svg?v=20261127-4" alt="为 example.com 设置域名尾缀规则，选择仅含第三方节点的策略组" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-rules-zh.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="为 example.com 设置域名尾缀规则，选择仅含第三方节点的策略组">
+    <img src="/illustrations/oixflow-rules-zh.svg?v=mobile-1" alt="为 example.com 设置域名尾缀规则，选择仅含第三方节点的策略组" width="1120" height="982" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>

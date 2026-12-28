@@ -2,7 +2,7 @@
 
 Related guides · [Surge for iPhone and iPad](/en/other/surge-ios) · [Third-party clients on Apple TV](/en/other/apple-tv)
 
-For a personal plan on iPhone or iPad, use Stash 3.4 or later for AnyTLS Fusion as recommended by the [oixCloud download center](https://oixcloud.com/client#apple). Team members should use a [team URL](/en/account/team#import).
+For a personal plan on iPhone or iPad, use Stash 3.4 or later for AnyTLS Fusion as recommended by the [oixCloud download center](https://oixcloud.com/client#apple). Team members should use a [team URL](/en/account/team-member#import).
 
 ## Download and select a full profile {#import}
 
@@ -23,4 +23,4 @@ Reference **Node List** as a proxy provider in your profile and assign it to a g
 
 If listed nodes fail to connect, check `hosts`, `proxy-server-nameserver-policy` and `proxy-server-nameserver` in [resolver order](https://stash.wiki/features/dns-server). Domain policies take priority. Removing only the last field while retaining the policy can prevent loading. Back up first. Refresh and reconnect with the default full profile for comparison before removing the two custom DNS fields together.
 
-[Stash setup guide](https://stash.wiki/en/get-started) · [Fusion nodes and filters](/en/account/subscriptions#fusion-dns)
+[Stash setup guide](https://stash.wiki/en/get-started) · [Fusion nodes and filters](/en/account/fusion-dns#fusion-dns)

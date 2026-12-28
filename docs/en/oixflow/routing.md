@@ -9,8 +9,8 @@ For iPhone / iPad. Apple TV mainly consumes synced rules and allows rule-set des
 ## Illustrated steps
 
 <figure class="guide-figure">
-  <a href="/illustrations/oixflow-rules-en.svg?v=20261127-4" target="_blank" rel="noopener" aria-label="oixFlow · Add a routing rule for a website">
-    <img src="/illustrations/oixflow-rules-en.svg?v=20261127-4" alt="oixFlow · Add a routing rule for a website" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
+  <a href="/illustrations/oixflow-rules-en.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="oixFlow · Add a routing rule for a website">
+    <img src="/illustrations/oixflow-rules-en.svg?v=mobile-1" alt="oixFlow · Add a routing rule for a website" width="1120" height="1120" :loading="$isGuidePage ? 'eager' : 'lazy'" :fetchpriority="$isGuidePage ? 'high' : 'auto'">
   </a>
   <figcaption>English interface simulation · Fictional data</figcaption>
 </figure>

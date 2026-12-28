@@ -16,6 +16,7 @@ description: Find help with plans, traffic, nodes, subscriptions and account sec
 | Pay with cryptocurrency or report a missing payment | [Crypto top-ups](/en/account/crypto-payments) |
 | Choose a plan or check a purchase | [Plans, renewals and switching](/en/account/plans) |
 | Generate team tokens, invite members or check shared usage | [Team plan management](/en/account/team) |
+| Use a team token, subscription or invitation | [Join a team](/en/account/team-member) |
 | Manage the renewal queue or reset traffic | [Automatic renewal and traffic resets](/en/account/renewal) |
 | Upgrade or activate a queued plan now | [Upgrade, change or activate a plan](/en/account/plan-changes) |
 | Return an unused plan for account credit | [Refund a plan to balance](/en/account/refund) |
@@ -39,6 +40,8 @@ description: Find help with plans, traffic, nodes, subscriptions and account sec
 | Understand dedicated IPs, purchases, renewals and deposits | [Dedicated IPs](/en/account/dedicated-ip) |
 | Check or correct the region Google assigns to a dedicated IP | [Google IP location guide](/en/account/google-ip-location) |
 | Set subscription formats, filters and account rules | [Subscriptions and filters](/en/account/subscriptions) |
+| Find missing nodes, filter or restore defaults | [Node filters](/en/account/node-filters) |
+| Check Fusion DNS and speed tests in other apps | [Fusion DNS](/en/account/fusion-dns) |
 | Use residential broadband IPs via internal relays or proxy chains | [Home ISP user guide](/en/account/home-isp) |
 | Set up an internal relay or match a domain | [Relays and your own destinations](/en/account/relay) |
 | Forward traffic to your own host and port | [Set up an external relay](/en/account/external-relay) |

@@ -2,7 +2,7 @@
 
 To route a site through a specific group, add a [local priority rule](#local-rules) without importing again. Signed in to oixCloud instead? Use [account rules](/en/other/oixclash-rules).
 
-These features require plugin v0.0.52 or later and a [compatible core](/en/other/oixclash#updates). Import on [OpenWrt](/en/other/oixclash-openwrt#subscription) or [Merlin](/en/other/oixclash-merlin#subscription), then return to **Independent subscriptions** (独立订阅). Merlin labels are in Chinese.
+These features require plugin v0.0.52 or later and a [compatible core](/en/other/oixclash#updates). Import on [OpenWrt](/en/other/oixclash-openwrt#subscription) or [Merlin](/en/other/oixclash-merlin-connect#subscription), then return to **Independent subscriptions** (独立订阅). Merlin labels are in Chinese.
 
 ## Keep only the nodes you need {#merge}
 

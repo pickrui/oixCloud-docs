@@ -7,7 +7,7 @@
 **切换配置会改变当前规则、DNS 和策略组**。先保留原配置，记下原来的选择，不要覆盖自己维护的文件
 
 1. 个人套餐在 Safari 打开[用户中心 → 订阅地址](https://oixcloud.com/user#subscription-details)，选择「Surge」，在「完整配置」一行点「导入」，确认由 Surge 打开。若提示格式变化，先[核对订阅设置](/account/subscriptions#format-warning)
-2. 手动导入时复制完整配置网址，打开 Surge 的配置列表，从 URL 下载并选用这份配置。团队成员改用[团队的 Surge 地址](/account/team#import)。两种导入方法选一种即可
+2. 手动导入时复制完整配置网址，打开 Surge 的配置列表，从 URL 下载并选用这份配置。团队成员改用[团队的 Surge 地址](/account/team-member#import)。两种导入方法选一种即可
 3. 在 Surge 内更新配置，使用规则模式，在策略组中选择节点。启动并允许系统添加 VPN 配置，访问应走代理的网站，在请求记录中核对命中策略和节点
 
 <figure class="guide-figure">
@@ -23,5 +23,5 @@
 
 ## 更新后没有预期节点 {#check}
 
-- 在目标设备的 Surge 内更新，避免用浏览器或转换服务代取。若只见 Fusion，按[筛选教程](/account/subscriptions#preview-client)同时保留所需线路
+- 在目标设备的 Surge 内更新，避免用浏览器或转换服务代取。若只见 Fusion，按[筛选教程](/account/node-filters#preview-client)同时保留所需线路
 - 原规则不再生效时，在配置列表切回之前保存的配置，重连并核对新请求。要在电视上使用，按[Surge tvOS 部署步骤](/other/apple-tv#surge)操作

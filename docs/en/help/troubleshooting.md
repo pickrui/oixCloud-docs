@@ -38,32 +38,32 @@ Try signing in to the [User Center](https://oixcloud.com/user) first, then follo
 If a new-device alert is unfamiliar, check the sign-in it identifies and follow the [steps for revoking that credential](/en/account/client-sign-in#device-approval).
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-tokens-en.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="Signed-in clients sharing one sign-in are listed separately from manually created Access Tokens">
-    <img src="/illustrations/account-tokens-en.svg?v=20261127-1" alt="Signed-in clients sharing one sign-in are listed separately from manually created Access Tokens" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-tokens-en.svg?v=mobile-1" target="_blank" rel="noopener" aria-label="Signed-in clients sharing one sign-in are listed separately from manually created Access Tokens">
+    <img src="/illustrations/account-tokens-en.svg?v=mobile-1" alt="Signed-in clients sharing one sign-in are listed separately from manually created Access Tokens" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>The iPhone and Apple TV share a sign-in in this example. The router uses a separate Access Token.</figcaption>
 </figure>
 
 ### Team seat or subscription unavailable {#team-access}
 
-**Signed in with a [team token](/en/account/team#token)?** No plan list is needed. For paused or unavailable access, ask the owner to check the seat and plan. Have the owner [reset a lost or exposed token](/en/account/team#manage). After a reset, use the new token or URL. Removed members need a new seat assignment.
+**Signed in with a [team token](/en/account/team-member#sign-in)?** No plan list is needed. For paused or unavailable access, ask the owner to check the seat and plan. Have the owner [reset a lost or exposed token](/en/account/team#manage). After a reset, use the new token or URL. Removed members need a new seat assignment.
 
 **Joined with a website account?** Open [Team](https://oixcloud.com/user/team). A missing personal plan does not mean your team access has expired. Do not leave the team to refresh it.
 
 | Symptom | Next step |
 | --- | --- |
-| No team subscription | Check the email you used and [whether you joined](/en/account/team#join). If the website shows the team but the app does not, refresh the account, check version support and [select the team on this device](/en/account/team#switch). |
+| No team subscription | Check the email you used and [whether you joined](/en/account/team-member#join). If the website shows the team but the app does not, refresh the account, check version support and [select the team on this device](/en/account/team-member#switch). |
 | Paused or outside the seat limit | Ask the owner to check your record. Paused members need to be resumed manually. For a lower seat limit, check the new plan and [available seats](/en/account/team#seats). |
 | Shared data depleted | Ask the owner to check [resets and the next plan](/en/account/renewal). Depletion does not remove you. Continued access depends on current permissions. |
 | Plan ended, unavailable or no allowed lines | Check both accounts and the plan expiry. Ask the owner to verify that your device supports the assigned lines. Personal filters cannot grant team access. |
-| Nodes still missing after access returns | Select or refresh the team again. In third-party apps, update the [team subscription](/en/account/team#import). If credentials were reset, import the new URL. |
+| Nodes still missing after access returns | Select or refresh the team again. In third-party apps, update the [team subscription](/en/account/team-member#import). If credentials were reset, import the new URL. |
 
 ### A website node is missing from the subscription {#missing-subscription}
 
 1. Search for the same name in the website’s [node list](https://oixcloud.com/user/node). If it is missing there too, check the **Active** plan and its included lines.
-2. If the website lists the node, check the [connection method](/en/account/nodes#fusion-access). On plans with Fusion, Smart Selection in a dedicated client may omit IXP. [Surge Mac](/en/other/surge#native-fusion) and compatible apps on iPhone, iPad or Apple TV hide other lines such as Edge by default if compatible Fusion nodes are available.
-3. Find the **URL this device uses** and [preview the filters by client type](/en/account/subscriptions#preview-client). The third-party preview combines results across apps. Set all the lines you want to **Keep Only**, then check the regions, original node names and **Kept** count.
-4. Save and [refresh the client](/en/account/subscriptions#apply-filter). If a third-party subscription returns HTTP 422 or reports that no nodes match, relax the filter, save and update again. If the node appears but will not connect, check [DNS for your app](/en/account/subscriptions#fusion-dns).
+2. If the website lists the node, check the [connection method](/en/account/nodes#fusion-access). On plans with Fusion, Smart Selection in a dedicated client may omit IXP. [Surge Mac](/en/other/surge-fusion#native-fusion) and compatible apps on iPhone, iPad or Apple TV hide other lines such as Edge by default if compatible Fusion nodes are available.
+3. Find the **URL this device uses** and [preview the filters by client type](/en/account/node-filters#preview-client). The third-party preview combines results across apps. Set all the lines you want to **Keep Only**, then check the regions, original node names and **Kept** count.
+4. Save and [refresh the client](/en/account/node-filters#apply-filter). If a third-party subscription returns HTTP 422 or reports that no nodes match, relax the filter, save and update again. If the node appears but will not connect, check [DNS for your app](/en/account/fusion-dns#fusion-dns).
 
 If a first import rejects a personal subscription URL, [copy the full subscription URL](/en/start/quick-start#import-subscription) and try again. After **Replace URL**, update devices using the old URL. If you also reset account connection credentials, refresh the subscription or managed profile on every client. If a URL was exposed, follow the [steps for that type of leak](/en/account/security#match-the-response-to-the-leak).
 

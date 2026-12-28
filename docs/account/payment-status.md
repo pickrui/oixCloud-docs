@@ -23,6 +23,6 @@
 | 单独充值成功，没有购买记录 | 余额已增加。确认没有未完成的套餐订单，再去[套餐商店购买](/account/plans#purchase) |
 | 购买时补款成功，暂无套餐 | 系统会尝试完成原购买。仍在重试时不要再买。收到已停止重试的通知后，核对余额，再手动购买或联系支持 |
 | 新订单待激活 | 通常在等待当前套餐结束。想提前使用，先了解[切换损耗与激活条件](/account/plan-changes#manual-activation) |
-| 使用中，客户端没有节点 | 核对账户与所选套餐，刷新节点或更新订阅。仍为空时查[节点筛选和兼容性](/account/subscriptions#missing-nodes) |
+| 使用中，客户端没有节点 | 核对账户与所选套餐，刷新节点或更新订阅。仍为空时查[节点筛选和兼容性](/account/node-filters#missing-nodes) |
 
 确认使用中后，按[设备教程](/start/choose-client)连接，再[检查实际出口](/start/verify-connection)

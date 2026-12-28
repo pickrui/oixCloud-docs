@@ -16,6 +16,7 @@ description: 按当前任务查找套餐、流量、节点、订阅与账户安�
 | 用虚拟货币付款或反馈未到账 | [虚拟货币充值](/account/crypto-payments) |
 | 选购套餐或查看购买记录 | [购买、续费与切换](/account/plans) |
 | 生成团队 Token、邀请成员或核对共享流量 | [团队套餐管理](/account/team) |
+| 收到团队 Token、订阅或邀请 | [加入团队与使用团队套餐](/account/team-member) |
 | 设置续费队列或自动重置流量 | [自动续费与流量重置](/account/renewal) |
 | 升级套餐或立即使用待激活套餐 | [升级、更换与手动激活](/account/plan-changes) |
 | 将从未使用的套餐退回余额 | [退款至余额](/account/refund) |
@@ -39,6 +40,8 @@ description: 按当前任务查找套餐、流量、节点、订阅与账户安�
 | 了解独享 IP、购买续费与保证金 | [独享 IP](/account/dedicated-ip) |
 | 关闭 Google 定位、防送中或申请纠正 IP 地区 | [独享 IP 防送中指南](/account/google-ip-location) |
 | 设置订阅格式、节点筛选与自定义规则 | [订阅与筛选](/account/subscriptions) |
+| 找不到节点、修改筛选或恢复默认 | [节点筛选](/account/node-filters) |
+| 检查第三方 App 的 Fusion DNS 和测速 | [Fusion DNS](/account/fusion-dns) |
 | 使用家庭宽带住宅 IP，配置内部中继或链式代理 | [Home ISP 使用指南](/account/home-isp) |
 | 配置站内中继或按域名转发 | [中继与自建落地](/account/relay) |
 | 将站内入口转发到自建主机和端口 | [创建外部中继](/account/external-relay) |

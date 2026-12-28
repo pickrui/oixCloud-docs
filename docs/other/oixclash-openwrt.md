@@ -44,7 +44,7 @@ sh /tmp/oixclash-openwrt.sh
 刷新 LuCI，打开「服务 → oixClash」。不用账号时请跳过登录，直接[导入独立订阅](#subscription)。顶部地球按钮可切换中文和 English。**接受网站邀请的成员先取消「登录后启用」**，以免先用个人流量
 
 - **邮箱登录**：输入邮箱和密码，点「登录并启用」。首次连接要准备内核，请等进度完成
-- **令牌登录**：点「用令牌登录」，粘贴[个人 Access Token](/account/access-tokens#manual-token) 或[团队 Token](/account/team#token)。团队 Token 直接使用该席位
+- **令牌登录**：点「用令牌登录」，粘贴[个人 Access Token](/account/access-tokens#manual-token) 或[团队 Token](/account/team-member#sign-in)。团队 Token 直接使用该席位
 - **使用 Google 登录**：通过路由器局域网地址打开 LuCI，允许弹窗，选择已注册的邮箱，授权后返回原页面
 
 <figure class="guide-figure">

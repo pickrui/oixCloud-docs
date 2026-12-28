@@ -1,13 +1,13 @@
 # Register, sign in and verify your email {#register}
 
-Already registered? [Sign in on the website](https://oixcloud.com/auth/login). You can use a [team token or team subscription URL](/en/account/team) without registering.
+Already registered? [Sign in on the website](https://oixcloud.com/auth/login). You can use a [team token or team subscription URL](/en/account/team-member) without registering.
 
 ## How to sign up {#sign-up}
 
-1. Open [Register](https://oixcloud.com/auth/register). If prompted, enter a **registration invite code** and select **Next**. For a referral link, complete registration in the browser that opened it. Use a [team invitation code](/en/account/team#join) after signing in.
+1. Open [Register](https://oixcloud.com/auth/register). If prompted, enter a **registration invite code** and select **Next**. For a referral link, complete registration in the browser that opened it. Use a [team invitation code](/en/account/team-member#join) after signing in.
 2. Nickname is optional. Use a permanent email address. Avoid temporary mailboxes and Gmail `+` aliases. For an invitation tied to an address, use that exact address.
 3. If **Email verification code** appears, select **Get code** and complete any human verification. Return to the form and enter the eight digits from the email.
-4. Set a unique password that meets the requirements, read and accept the terms and select **Register**. Sign in to the [User Center](https://oixcloud.com/user) and check the email address. [Choose a personal plan](/en/account/plans#purchase) or [accept your team invitation](/en/account/team#join).
+4. Set a unique password that meets the requirements, read and accept the terms and select **Register**. Sign in to the [User Center](https://oixcloud.com/user) and check the email address. [Choose a personal plan](/en/account/plans#purchase) or [accept your team invitation](/en/account/team-member#join).
 
 <figure class="guide-figure">
   <a href="/illustrations/start-registration-en.svg" target="_blank" rel="noopener" aria-label="Request an email code and enter it on the registration form">

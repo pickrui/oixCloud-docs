@@ -15,7 +15,7 @@
 
 ## Set and test Surge DNS {#configure-dns}
 
-For AnyTLS Fusion, the full profile already includes the required DNS settings. If your own profile uses only the node list, check the [oix DNS module](/en/account/subscriptions#fusion-dns) in Surge before changing any global DNS settings.
+For AnyTLS Fusion, the full profile already includes the required DNS settings. If your own profile uses only the node list, check the [oix DNS module](/en/account/fusion-dns#fusion-dns) in Surge before changing any global DNS settings.
 
 Open the active editable Surge profile and select **Edit in Text Editor**. In the existing `[General]` section, edit `dns-server` for plain DNS or `encrypted-dns-server` for encrypted DNS, for example `encrypted-dns-server = https://1.1.1.1/dns-query`. Save and reload the profile in Surge. With a read-only managed profile, create a Linked Profile that references its proxies and policy groups and keeps an editable `[General]` section. [DNS settings](https://manual.nssurge.com/dns/dns-server.html) · [Managed and linked profiles](https://kb.nssurge.com/surge-knowledge-base/faq/common-faqs)
 
@@ -23,7 +23,7 @@ On versions that support DNS lookup, run `surge-cli dns lookup example.com` with
 
 ## Choose a node or policy group {#routing}
 
-If you [imported AnyTLS Fusion directly](/en/other/surge#native-fusion), click the Surge menu bar icon and choose a node in the relevant Select group. The port modes below apply only to Helper.
+If you [imported AnyTLS Fusion directly](/en/other/surge-fusion#native-fusion), click the Surge menu bar icon and choose a node in the relevant Select group. The port modes below apply only to Helper.
 
 <figure class="guide-figure">
   <a href="/illustrations/helper-nodes-en.svg?v=20261213-1" target="_blank" rel="noopener" aria-label="Select Auto-select or a specific node in the single-port Helper menu">

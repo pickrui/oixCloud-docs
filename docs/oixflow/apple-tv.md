@@ -19,7 +19,7 @@ Apple TV 需要 tvOS 18.0 或更高版本，用于发布账户与配置的 iPhon
 3. 确认两份 tvOS 描述文件都允许 Packet Tunnel，且**主 App 和 VPN 扩展获准使用同一个 App Group（应用组）**。缺少任一权限时先更换匹配的描述文件
 4. 点「签名」，再安装到 Apple TV。已有自签版时覆盖安装，若提示先卸载，请暂停并核对签名设置。首次连接时允许添加 VPN 配置
 
-签名不支持 iCloud 时，直接[手动导入](#manual-import)，无法同步托管账户。没有合适签名时，也可使用[第三方电视 App](/other/apple-tv)，并核对[Fusion 节点的 DNS 设置](/account/subscriptions#fusion-dns)
+签名不支持 iCloud 时，直接[手动导入](#manual-import)，无法同步托管账户。没有合适签名时，也可使用[第三方电视 App](/other/apple-tv)，并核对[Fusion 节点的 DNS 设置](/account/fusion-dns#fusion-dns)
 
 下文适用于已安装 oixFlow 的 Apple TV。要同步托管账户，两端还需支持 iCloud 同步
 
@@ -60,9 +60,9 @@ Apple TV 继续通过 iPhone / iPad 的「同步到 Apple TV」登录：手机�
 
 ## 切换团队套餐 {#team-plan}
 
-**[团队 Token](/account/team#token)**：先在 iPhone 或 iPad 登录并开启「同步到 Apple TV」，在电视开启 iCloud 同步。收到登录状态后，可在「连接套餐」点「团队成员」刷新节点。无需切换套餐，以下切换步骤仅适用于网站账户
+**[团队 Token](/account/team-member#sign-in)**：先在 iPhone 或 iPad 登录并开启「同步到 Apple TV」，在电视开启 iCloud 同步。收到登录状态后，可在「连接套餐」点「团队成员」刷新节点。无需切换套餐，以下切换步骤仅适用于网站账户
 
-手机选中的[团队套餐](/account/team#switch)不会同步到电视。在支持团队的版本中，先断开连接，在电视的「oixCloud → 连接套餐」选择团队或「个人」。再次点已选席位可刷新，核对节点后再连接
+手机选中的[团队套餐](/account/team-member#switch)不会同步到电视。在支持团队的版本中，先断开连接，在电视的「oixCloud → 连接套餐」选择团队或「个人」。再次点已选席位可刷新，核对节点后再连接
 
 <figure class="guide-figure">
   <a href="/illustrations/apple-tv-team-zh.svg?v=20261213-2" target="_blank" rel="noopener" aria-label="在电视选择或刷新团队">

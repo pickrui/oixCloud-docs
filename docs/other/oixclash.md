@@ -11,6 +11,8 @@ description: 在梅林或 OpenWrt 安装 oixClash，登录启用、验证局域�
 | LuCI → 系统 → 软件包 | [OpenWrt：脚本或 IPK](/other/oixclash-openwrt) | [设备、DNS 与节点](/other/oixclash-openwrt#network) |
 | KoolCenter 软件中心 → 离线安装 | [梅林 Merlin：上传压缩包](/other/oixclash-merlin) | [接管、DNS 与节点](/other/oixclash-network) |
 
+梅林日常操作　[登录与启动](/other/oixclash-merlin-connect) · [备份、更新与排查](/other/oixclash-merlin-update)
+
 已安装？[切换接管方式、添加访客网](/other/oixclash-network#tun) · [检查 WebRTC 防泄漏](/other/oixclash-network#webrtc) · [检测流媒体](#streaming) · [合并订阅](/other/oixclash-subscriptions#merge)
 
 只改这台路由器？[大陆 IP 直连](/other/oixclash-bypass#mainland) · [绕过目标 IP 或端口](/other/oixclash-bypass) · [添加覆写模块](/other/oixclash-overrides) · [订阅远程覆写](/other/oixclash-overrides#remote) · [迁移覆写快照](/other/oixclash-overrides#snapshot)
@@ -18,11 +20,11 @@ description: 在梅林或 OpenWrt 安装 oixClash，登录启用、验证局域�
 ## 选择配置来源 {#source}
 
 - **oixCloud 账号或团队 Token**：登录后使用托管节点。团队成员请先核对[登录方式](#team-plan)
-- **独立订阅（v0.0.51 起）**：不用登录 oixCloud。插件和内核都要支持导入，切换前需停用服务。按系统查看：[OpenWrt 导入](/other/oixclash-openwrt#subscription) · [梅林导入](/other/oixclash-merlin#subscription)
+- **独立订阅（v0.0.51 起）**：不用登录 oixCloud。插件和内核都要支持导入，切换前需停用服务。按系统查看：[OpenWrt 导入](/other/oixclash-openwrt#subscription) · [梅林导入](/other/oixclash-merlin-connect#subscription)
 
 ## 团队套餐 {#team-plan}
 
-收到[团队 Token](/account/team#token)直接用令牌登录，不需要再选择套餐。使用网站邀请时，先取消登录后自动启用，再按平台切换：[OpenWrt](/other/oixclash-openwrt#team-plan) · [梅林](/other/oixclash-merlin#team-plan)
+收到[团队 Token](/account/team-member#sign-in)直接用令牌登录，不需要再选择套餐。使用网站邀请时，先取消登录后自动启用，再按平台切换：[OpenWrt](/other/oixclash-openwrt#team-plan) · [梅林](/other/oixclash-merlin-connect#team-plan)
 
 服务运行时，账号用量会自动刷新。显示 `—` 表示暂时没有可用数据，请先核对套餐，不要按零用量计算
 
@@ -42,7 +44,7 @@ TUN、网络工具和订阅合并需要 v0.0.52 起的插件，本机覆写需�
 「更新节点」只同步账号的节点、策略组和规则。独立订阅用「更新订阅」，本地文件需重新导入。这些操作都不会升级插件或内核
 
 - [OpenWrt：版本与维护](/other/oixclash-openwrt#update-openwrt)
-- [梅林：诊断、备份与更新](/other/oixclash-merlin#update-merlin)
+- [梅林：诊断、备份与更新](/other/oixclash-merlin-update#update-merlin)
 
 ### 手动上传或修复内核 {#core-upload}
 

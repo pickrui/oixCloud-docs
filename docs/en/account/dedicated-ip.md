@@ -118,7 +118,7 @@ Do not send bulk email, scan ports, run P2P/BitTorrent downloads or access unaut
 ## Verify a dedicated-IP purchase
 
 1. Click **Buy**, choose the months and check the expiry and total. For a single term, uncheck **Auto Renewal**. Read the term and [deposit rules](#ip-deposit) before confirming; submission charges immediately and assigns one address.
-2. Check the assigned address and expiry, confirm the address is retained in the [subscription filter](/en/account/subscriptions) preview, then refresh the client configuration.
+2. Check the assigned address and expiry, confirm the address is retained in the [subscription filter](/en/account/node-filters#preview-client) preview, then refresh the client configuration.
 3. Select the IP, establish a new connection and verify the exit in your actual application.
 
 To renew manually: expand the IP list → check the full address → **Renew** → choose the months and confirm the total. A product going off sale does not prevent existing IPs from being used or renewed.

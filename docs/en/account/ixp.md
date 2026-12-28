@@ -5,7 +5,7 @@ For everyday use on a phone or computer, select a [managed IXP node in the clien
 ## Select a managed IXP node in the client {#ixp-access}
 
 1. Open the [node list](https://oixcloud.com/user/node), select **IXP** and find the node you want. Pass Alu, Pass Bronze and higher tiers normally include IXP. If the card asks you to buy or upgrade a plan, check which plan is active on your account.
-2. Sign in to a dedicated client from the [download center](https://oixcloud.com/client) and refresh its managed nodes. Use **Refresh Nodes** on the oixCloud account page in oixFlow on iPhone or iPad, or **Refresh nodes** on the same page in FlClash for oixCloud. Ordinary third-party subscriptions omit IXP. If the managed profile is also missing the node, check Smart Selection and line filters under [missing nodes](/en/account/subscriptions#missing-nodes).
+2. Sign in to a dedicated client from the [download center](https://oixcloud.com/client) and refresh its managed nodes. Use **Refresh Nodes** on the oixCloud account page in oixFlow on iPhone or iPad, or **Refresh nodes** on the same page in FlClash for oixCloud. Ordinary third-party subscriptions omit IXP. If the managed profile is also missing the node, check Smart Selection and line filters under [missing nodes](/en/account/node-filters#missing-nodes).
 3. Select the node on the oixFlow home screen. In FlClash for oixCloud, open **Proxies** and select the node in the manual group that handles your destination. Connect, reopen the site and check which node handled the new request in the request or connection history.
 
 ## Set up IXP port forwarding with GOST {#ixp-connectivity}

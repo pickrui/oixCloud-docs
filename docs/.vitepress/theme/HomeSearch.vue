@@ -4,7 +4,7 @@ import { useData } from 'vitepress'
 
 const { lang } = useData()
 const text = computed(() => lang.value.startsWith('en')
-  ? 'Search guides, settings or error messages'
+  ? 'Search guides or errors'
   : '搜索教程、设置项或报错信息')
 const shortcut = ref('Ctrl K')
 

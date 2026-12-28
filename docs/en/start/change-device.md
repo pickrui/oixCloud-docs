@@ -19,7 +19,7 @@
 ## Connect the new device {#reconnect}
 
 1. [Install a compatible client](/en/start/choose-client). Back up any existing settings first. When restoring to the same app, review differences in oixFlow or start with selective restore in FlClash for oixCloud. Check what will be replaced or deleted.
-2. Sign in to the original account. Website team members must [select the team again](/en/account/team#switch). Use a team token directly, or ask the owner to reset a lost one. In third-party apps, [import the subscription again](/en/start/quick-start#import-subscription).
+2. Sign in to the original account. Website team members must [select the team again](/en/account/team-member#switch). Use a team token directly, or ask the owner to reset a lost one. In third-party apps, [import the subscription again](/en/start/quick-start#import-subscription).
 3. Check the active profile, nodes, rules and app selection. Allow system proxy or VPN access as prompted, then [verify a new request](/en/start/verify-connection).
 
 ## Retire the old device {#old-device}

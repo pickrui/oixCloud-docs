@@ -108,6 +108,6 @@ hosts:
 
 先导出快照并另存来源信息。若从 v0.0.66 回退到 v0.0.65，先将自定义绕过地址精简到 256 项以内，手填列表不超过 8192 个字符，所有模块的 JSON 合计不超过 12 KiB。保存并确认配置可用后再回退
 
-**仅停用不够**，请移除目标版本不支持的内网 HTTP 来源、IP 列表订阅或远程模块并保存应用，再按 [OpenWrt](/other/oixclash-openwrt#update-openwrt) 或[梅林](/other/oixclash-merlin#update-merlin)步骤回退。若有动态合并或远程规则集，先检查[独立订阅兼容性](/other/oixclash-subscriptions#remote-rules)
+**仅停用不够**，请移除目标版本不支持的内网 HTTP 来源、IP 列表订阅或远程模块并保存应用，再按 [OpenWrt](/other/oixclash-openwrt#update-openwrt) 或[梅林](/other/oixclash-merlin-update#update-merlin)步骤回退。若有动态合并或远程规则集，先检查[独立订阅兼容性](/other/oixclash-subscriptions#remote-rules)
 
 升级后旧 LuCI 页面可能误报「覆写数据损坏」。先强制刷新，核对插件和内核版本，勿清空草稿

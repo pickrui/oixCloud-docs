@@ -9,11 +9,14 @@ hero:
       text: Start here
       link: /en/start/quick-start
     - theme: alt
-      text: Client guides
-      link: /en/clients/
-    - theme: alt
-      text: Download clients
+      text: Download
       link: https://oixcloud.com/client
+    - theme: alt
+      text: Account & plans
+      link: /en/account/
+    - theme: alt
+      text: Troubleshooting
+      link: /en/help/
 ---
 
 ::: info Check your platform first

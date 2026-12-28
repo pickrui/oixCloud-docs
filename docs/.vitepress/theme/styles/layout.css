@@ -1,4 +1,4 @@
-/* Page frame: navigation bar, sidebar, article column, outline and pager */
+/* Page frame: navigation bar, sidebar, article column, outline and related guides */
 
 /* Logo: the mark of /logo.svg in the brand color (index.js places it) */
 .brand-mark {
@@ -48,9 +48,60 @@
   .VPDocAsideOutline .VPDocOutlineItem.root > li:has(.outline-link.active) > .VPDocOutlineItem { display: block; }
 }
 
-.VPDocFooter .pager-link {
-  border-radius: var(--guide-radius);
-  padding: 14px 18px;
-  transition: border-color 0.2s, background-color 0.2s;
+.heading-alias { scroll-margin-top: 128px; }
+.guide-related { display: grid; margin-top: 36px; border-top: 1px solid var(--vp-c-divider); padding-top: 20px; gap: 4px; }
+.guide-related a { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--vp-c-brand-1); min-height: 44px; padding: 6px 0; }
+.guide-related a:hover { text-decoration: underline; }
+.reading-tools { display: none; }
+.reading-progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--vp-c-brand-1); transform-origin: left; }
+.VPLocalNav .VPLocalNavOutlineDropdown { padding: 0 16px; }
+.VPLocalNav .VPLocalNavOutlineDropdown button { min-height: 46px; font-size: 14px; }
+.VPLocalNavOutlineDropdown .items { grid-template-columns: minmax(0, 1fr); top: 46px; overscroll-behavior: contain; }
+.VPLocalNavOutlineDropdown .outline { min-width: 0; }
+.VPLocalNavOutlineDropdown .VPDocOutlineItem .outline-link {
+  white-space: normal; text-overflow: clip; overflow-wrap: anywhere; padding-block: 11px; min-height: 44px; line-height: 1.5;
 }
-.VPDocFooter .pager-link:hover { background-color: var(--vp-c-bg-soft); }
+.VPLocalNavOutlineDropdown .outline-link[aria-current] { font-weight: 650; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
+@media (max-width: 959px) {
+  .VPLocalNav .menu { min-height: 46px; font-size: 14px; padding: 0 16px; }
+  .VPLocalNav .VPLocalNavOutlineDropdown { order: 1; }
+  .reading-tools { display: flex; align-items: center; }
+  .reading-tools button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--vp-c-text-2); }
+  .copy-status { position: absolute; border-radius: 22px; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); box-shadow: var(--guide-shadow); }
+  .copy-status { top: 52px; left: 50%; transform: translateX(-50%); padding: 6px 14px; font-size: 14px; }
+  .VPSidebar .VPSidebarItem .item, .VPSidebar .VPSidebarItem .link { min-height: 44px; }
+  .VPSidebar .VPSidebarItem .link { display: flex; align-items: center; }
+  .VPSidebar .VPSidebarItem .caret { min-width: 44px; min-height: 44px; }
+  .VPNavScreen .VPNavScreenTranslations:not(.open) { height: 44px; }
+  .VPNavScreenTranslations :is(button.title,a.link) { min-height: 44px; }
+  .VPNavScreenTranslations:not(.open) .list { visibility: hidden; }
+}
+@media (max-width: 359px) {
+  .VPLocalNav :is(.menu, .VPLocalNavOutlineDropdown) { padding-inline: 8px; }
+  .VPLocalNav .menu-icon { display: none; }
+  .VPNavBarTitle .title { font-size: 14px; }
+}
+@media print { .reading-top, .reading-tools { display: none; } }
+
+.VPLocalSearchBox .result .titles { gap: 2px 6px; line-height: 1.45; overflow-wrap: anywhere; }
+.VPLocalSearchBox .titles .title-icon { display: none; }
+.VPLocalSearchBox .titles .title:not(.main) { font-size: 13px; color: var(--vp-c-text-2); }
+.VPLocalSearchBox .titles .title.main { flex-basis: 100%; font-weight: 600; }
+.VPLocalSearchBox .no-results { overflow-wrap: anywhere; }
+.guide-search-hints { order: 1; padding: 0 4px 12px; overflow-y: auto; font-size: 14px; }
+.guide-search-hints > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.guide-search-hints :is(a,button) { display: inline-flex; align-items: center; text-align: left; min-height: 44px; padding: 6px 12px; color: var(--vp-c-brand-1); }
+.guide-search-hints > a { display: flex; padding-inline: 0; }
+.guide-search-hints > div button { border-radius: 10px; background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); }
+.guide-search-hints p { margin-bottom: 12px; }
+.guide-search-hints p + button { display: flex; padding-left: 0; }
+.guide-search-hints :is(button,a):focus-visible { outline: var(--guide-focus); outline-offset: -2px; }
+.VPLocalSearchBox .search-keyboard-shortcuts { order: 2; }
+@media (max-width: 767px) {
+  .VPLocalSearchBox .shell { height: 100dvh; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); gap: 10px; }
+  .VPLocalSearchBox .search-bar { padding-inline: 2px; flex-shrink: 0; }
+  .VPLocalSearchBox .search-actions { gap: 0; }
+  .VPLocalSearchBox .search-actions button { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+  .VPLocalSearchBox input.search-input { min-width: 0; font-size: 16px; }
+  .VPLocalSearchBox .results .result { border-radius: 10px; }
+}

@@ -11,7 +11,7 @@
 
 1. In LuCI, open **Services → OpenClash → Overviews**. Under **Proxy Mode**, choose **Rule** for per-site routing, **Global** to send ordinary captured connections through the global group, or **Direct** for a direct exit.
 2. To use the router’s virtual interface, select **TUN** under **Running Mode** on the same page. Wait for the service to resume. Fake-IP / Redir-Host controls the kind of DNS answer returned and can keep its current value.
-3. On a device using this router as its gateway and included in access control, revisit a website. In the dashboard’s **Connections**, find the new record by hostname or device IP and check its exit. If it is missing, check the [port scope](/en/other/openclash#common-ports) and bypass settings.
+3. On a device using this router as its gateway and included in access control, revisit a website. In the dashboard’s **Connections**, find the new record by hostname or device IP and check its exit. If it is missing, check the [port scope](/en/other/openclash-connect#common-ports) and bypass settings.
 
 ## Choose which LAN devices use the proxy {#devices}
 

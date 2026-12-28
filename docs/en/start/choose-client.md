@@ -22,7 +22,7 @@ Check the [system requirements](/en/clients/#requirements) before buying a plan.
 
 - **Account or team token**. Choose a client with sign-in. If you joined with a website account, select the team on each device. With a team token, just wait for nodes to load.
 - **Subscription URL**. Add it in a compatible app. You do not need a password to import the URL. Check [line compatibility](/en/account/nodes#fusion-access) because regular subscriptions omit some managed lines.
-- **Already using Surge on Mac?** [Import directly](/en/other/surge#native-fusion) for compatible AnyTLS Fusion nodes. Use [Helper](/en/other/surge#downloads) for dedicated lines such as managed IXP.
+- **Already using Surge on Mac?** [Import directly](/en/other/surge-fusion#native-fusion) for compatible AnyTLS Fusion nodes. Use [Helper](/en/other/surge#downloads) for dedicated lines such as managed IXP.
 
 ## Which OpenWrt plugin? {#router}
 

@@ -138,17 +138,3 @@
   -webkit-mask: var(--gi-external) center / contain no-repeat;
   mask: var(--gi-external) center / contain no-repeat;
 }
-
-/* Illustration zoom hint: components.css draws the box in ::after, the glyph sits above it */
-.guide-figure a::before {
-  content: '';
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  z-index: 1;
-  width: 16px;
-  height: 16px;
-  background-color: var(--vp-c-text-1);
-  -webkit-mask: var(--gi-zoom) center / contain no-repeat;
-  mask: var(--gi-zoom) center / contain no-repeat;
-}
