@@ -41,6 +41,17 @@ macOS Helper 从 v0.1.7 起更换签名，旧更新器和启动器无法验证�
 
 登录成功后 Helper 即可获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)
 
+### macOS 反复拦截 Helper {#helper-alert}
+
+如果警告中出现 `oixcloud-external-proxy-program`，可能是以前设置的常驻服务在尝试启动。仅凭文件名无法确认来源。若提示含有恶意软件、文件已损坏或已移到废纸篓，请保留拦截，不要还原文件或重新运行启动器
+
+**仅在不再使用独立 Helper 时**，请先让 Surge 或其他客户端切回不依赖 Helper 的配置。新旧版本可能共用启动项，停用后依赖本地映射端口的节点会断开。保留 Helper 的配置和数据，不要点「注销」
+
+- **通过启动器或菜单栏设置了自动启动**　在「系统设置 → 通用 → [登录项与扩展](https://support.apple.com/zh-cn/guide/mac-help/mh15189/mac)」中，只移除能确认属于 oixCloud Helper 的登录项，或关闭它的后台运行开关
+- **通过 Homebrew 服务启动**　在终端执行 `brew services stop oixcloud-external-proxy-program`，停止服务并取消登录时启动
+
+停用后重启 Mac，在打开代理应用前观察是否仍有警告。仍需使用 Helper、无法确认启动项或仍有弹窗时，请[提交服务单](/help/support)，附上提示原文和已知的安装方式。请勿删除 FlClash for oixCloud 的 `FlClashHelperService`
+
 ## 更新 Helper {#update-helper}
 
 右键点按菜单栏的 oixCloud 图标，在「工具」查看当前运行版本。**「检查更新」查看程序新版本，「更新节点」刷新节点列表**

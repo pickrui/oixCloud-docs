@@ -4,7 +4,9 @@ description: 在 macOS 13 及以上手动更新 FlClash for oixCloud，核对安
 
 # macOS 手动更新与首次打开
 
-**FlClash for oixCloud 0.9.5 正式版（构建号 `2026122815`）需要手动安装**。即使旧版也显示 0.9.5，只要构建号较早，就要重新下载安装包。此版改用 Ad-hoc 签名，未使用 Apple 开发者证书，也未经 Apple 公证。旧版无法在应用内自动替换为此版本
+**FlClash for oixCloud 0.9.5 正式版需要手动安装**。更新时请从正式发行页重新下载 DMG，即使旧版也显示 0.9.5。此版使用 Ad-hoc 签名，未使用 Apple 开发者证书，也未经 Apple 公证
+
+**已收到恶意软件或文件损坏警告，或文件已被系统移到废纸篓？** 请停止安装，直接查看[如何处理安全警告](#blocked)
 
 ## 选择安装包 {#download}
 
@@ -17,29 +19,36 @@ description: 在 macOS 13 及以上手动更新 FlClash for oixCloud，核对安
 
 请使用刚下载的 DMG，旧安装包可能同名。要校验 SHA-256，在「终端」输入 `shasum -a 256`，留一个空格，把 DMG 拖入窗口，按回车。对照发行页 `SHA256SUMS` 里对应架构的文件，文件名前的 64 个字符应逐一相同。若不一致，请停止安装
 
-::: details 查看两个 DMG 的 SHA-256 校验值（构建号 2026122815）
+::: details 查看两个 DMG 的 SHA-256 校验值
 ```text
 flclash-macos-arm64.dmg
-c8fe04c981e42bb075abb85c5427911f936f607cbd63a537f1495ca5bea93566
+ba6a35cf7780dbcd8fc5f71cf96ce40a4cb6f06afdf0b8702d140ec73db47da3
 
 flclash-macos-amd64.dmg
-a90eabaaed448041593900a20f52922d444e8c7f499057a5f54719eeda07722a
+d90ef7b1c656bf9a773b558f363115013988d4a9e264a30146cdf37393aa15d4
 ```
 :::
 
 ## 覆盖安装 {#install}
 
-1. 旧版仍能打开时，可先在「工具 → 备份与恢复」[备份个人设置](/flclash/backup)，然后断开连接，从菜单栏退出应用。旧版已打不开或被移除时，直接进行下一步，无需恢复旧文件
+1. 旧版仍能打开时，可先在「工具 → 备份与恢复」[备份个人设置](/flclash/backup)，然后断开连接，从菜单栏退出应用。若 macOS 提示安全风险，请先[核对警告内容](#blocked)。没有安全警告且旧版已打不开或已移除时，可跳过备份，无需恢复旧文件
 2. 打开新 DMG，将 **FlClash for oixCloud** 拖到「应用程序」。如提示已有同名应用，确认是同一款客户端后选「替换」。无需卸载、清除数据或另外安装 oixCloud Helper
-3. 从「应用程序」打开新装的应用。若被阻止，先看下方的提示分类。成功打开后，在「关于」确认显示 `v0.9.5+2026122815`，再检查当前账户和配置并连接
+3. 从「应用程序」打开新装的应用。若被阻止，先看下方的提示分类。成功打开后，在「关于」确认显示 `v0.9.5`，再检查当前账户和配置并连接
 
 如果应用已打开并明确提示[原配置的加密密钥缺失或无效](#missing-key)，请按下方说明处理，无需反复覆盖安装
 
 ## macOS 阻止打开时 {#blocked}
 
 ::: danger 提示「将损坏你的电脑」「包含恶意软件」「已损坏」，或系统已自动移到废纸篓
-停止安装该文件，不要从废纸篓还原，也不要尝试放行。即使 SHA-256 一致，也请保留系统拦截。请在[服务单](https://oixcloud.com/user/ticket)中提供 macOS 版本、芯片类型、安装包文件名、下载渠道和提示原文。截图只需截取提示框，遮住个人信息。请勿发送带参数的下载链接、令牌或订阅地址
+停止安装，不要从废纸篓还原或尝试放行。即使 SHA-256 一致，也请保留系统拦截。无需为截图重新下载或再次打开文件
 :::
+
+请在[服务单](https://oixcloud.com/user/ticket)中注明 macOS 版本和芯片类型，分开填写以下信息。请勿发送带参数的下载链接、令牌或订阅地址
+
+- **弹窗中的文件名**　提供提示原文，尤其是引号里的名称。说明警告最早出现在哪一步，例如打开 DMG、启动应用或开启虚拟网卡。如有截图，请只保留提示框并遮住个人信息
+- **下载的安装包名**　提供 DMG 文件名、下载渠道和大致时间。新旧安装包可能同名。原 DMG 还在时，可附上 SHA-256，或在访达中选中文件，按 **Command + I** [显示简介](https://support.apple.com/zh-cn/guide/mac-help/mchlp1774/mac)，只抄下「大小」中的字节数。文件已移除就跳过这一步
+
+若弹窗反复提到 `oixcloud-external-proxy-program`，请查看[独立 Helper 的启动项](/other/surge#helper-alert)。FlClash for oixCloud 的虚拟网卡使用随包提供的 `FlClashHelperService`，无需另装 oixCloud Helper
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-macos-alerts-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="先辨认 macOS 的安全提示">

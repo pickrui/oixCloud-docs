@@ -51,7 +51,7 @@ First identify the device that retains complete data. Repeatedly deleting cloud 
 
 ## Configuration History and encrypted backups {#configuration-history}
 
-On iPhone or iPad, open **Settings → Configuration History**. Starting in 1.0 (40), you can restore individual categories. Save a full backup outside the app before switching devices or changing signing details.
+On iPhone or iPad, open **Settings → Configuration History**. If you see a list of categories when restoring, select just the ones you need. Save a full backup outside the app before switching devices or changing signing details.
 
 **Roll back settings on this device**
 

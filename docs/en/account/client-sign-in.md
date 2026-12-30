@@ -68,7 +68,7 @@ To sign out every device at once, [change your password](/en/account/security#ch
 
 ## Sign in with Apple on older oixFlow builds {#apple-client-login}
 
-oixFlow removed **Sign in with Apple** in 1.0 (37). Even if an older build shows the button, use another method for the same account. Keep a device signed in and [verify your original email and plan](/en/account/recovery#apple) before updating or renewing. Historical sign-in records still help identify and sign out devices.
+Current versions of oixFlow no longer offer **Sign in with Apple**. Even if an older build shows the button, use another method for the same account. Keep a device signed in and [verify your original email and plan](/en/account/recovery#apple) before updating or renewing. Historical sign-in records still help identify and sign out devices.
 
 ## Sign in to a client with Google {#google-client-login}
 

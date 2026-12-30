@@ -68,7 +68,7 @@
 
 ## 旧版 oixFlow 的 Apple 登录 {#apple-client-login}
 
-oixFlow 从 1.0（37）起移除「通过 Apple 登录」。旧版即使显示按钮也请改用原账户的其他登录方式。先保留已登录设备，按[原账户恢复步骤](/account/recovery#apple)核对邮箱和套餐，确认能登录后再升级或续签。网站上的历史登录记录仍可用来核对和下线设备
+新版 oixFlow 已移除「通过 Apple 登录」。旧版即使显示按钮也请改用原账户的其他登录方式。先保留已登录设备，按[原账户恢复步骤](/account/recovery#apple)核对邮箱和套餐，确认能登录后再升级或续签。网站上的历史登录记录仍可用来核对和下线设备
 
 ## 使用 Google 登录客户端 {#google-client-login}
 

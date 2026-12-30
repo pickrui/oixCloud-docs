@@ -22,7 +22,7 @@ For a connection issue, note the device, OS and client version, then reproduce t
 </figure>
 
 1. Choose the issue type. For a payment issue, use the [payment checklist](#payment). For a connection issue, enter your physical location (including province in mainland China), provider, OS, client name and version, and the node you tested.
-2. If the node list will not load, choose **Node not listed / unable to load the node list**. For FlClash for oixCloud, include the build number shown in the app if available. If a third-party client fails, try the same account in the [Software Center client](https://oixcloud.com/client) and report the result.
+2. If the node list will not load, choose **Node not listed / unable to load the node list**. For FlClash for oixCloud, include the app version and download source. If a third-party client fails, try the same account in the [Software Center client](https://oixcloud.com/client) and report the result.
 3. In the description, include the time and time zone, what you opened, the exact error and what happened after the checks. If **Related guides** appears as you type, you can open a guide in a new tab and return to your draft. If installation or sign-in failed, give the step where you stopped. Confirm you followed the relevant guide and complete verification when prompted.
 
 After checking the troubleshooting confirmation, wait 30 seconds before submitting. You can open the guide or announcements during the wait. The ticket list opens on active tickets. Use the closed tab to find an earlier case.

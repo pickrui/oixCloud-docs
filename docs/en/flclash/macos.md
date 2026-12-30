@@ -4,11 +4,13 @@ description: Manually update FlClash for oixCloud on macOS 13 or later, verify t
 
 # Update and open the app on macOS
 
-**Install FlClash for oixCloud 0.9.5 Stable (build `2026122815`) manually.** Download a fresh copy if your build number is older, even if the version already says 0.9.5. This release uses an ad hoc signature, has no Apple Developer ID signature and has not been notarized by Apple. The previous in-app updater cannot replace the app with this build.
+**Install FlClash for oixCloud 0.9.5 Stable manually.** When updating, download a fresh DMG from the stable release page even if the installed version also says 0.9.5. This release uses an ad hoc signature, has no Apple Developer ID signature and has not been notarized by Apple.
+
+**Did macOS report malware or damage, or move the file to the Trash?** Stop the installation and [check the alert](#blocked).
 
 ## Choose a download {#download}
 
-Open **Apple menu → About This Mac** to check your macOS version and [chip type](https://support.apple.com/en-us/116943). Both installers require **macOS 13 or later**. This release has no macOS 12 build.
+Open **Apple menu → About This Mac** to check your macOS version and [chip type](https://support.apple.com/en-us/116943). Both installers require **macOS 13 or later**. This release has no macOS 12 installer.
 
 | About This Mac shows | Download from the [0.9.5 release](https://github.com/pickrui/FlClash/releases/tag/v0.9.5) |
 | --- | --- |
@@ -17,29 +19,36 @@ Open **Apple menu → About This Mac** to check your macOS version and [chip typ
 
 An older DMG may have the same name. To check the new download, type `shasum -a 256` in Terminal, add a space, drag the new DMG into the window and press Return. Compare the entire result before the file path with the checksum for your architecture in `SHA256SUMS` on the release page. Stop if they differ.
 
-::: details SHA-256 checksums for both DMGs in build 2026122815
+::: details SHA-256 checksums for both DMGs
 ```text
 flclash-macos-arm64.dmg
-c8fe04c981e42bb075abb85c5427911f936f607cbd63a537f1495ca5bea93566
+ba6a35cf7780dbcd8fc5f71cf96ce40a4cb6f06afdf0b8702d140ec73db47da3
 
 flclash-macos-amd64.dmg
-a90eabaaed448041593900a20f52922d444e8c7f499057a5f54719eeda07722a
+d90ef7b1c656bf9a773b558f363115013988d4a9e264a30146cdf37393aa15d4
 ```
 :::
 
 ## Replace the installed app {#install}
 
-1. If the old app still opens, you can [back up your settings](/en/flclash/backup) in **Tools → Backup and Restore**. Disconnect and quit the app from the menu bar. If the old app no longer opens or has been removed, skip to the next step without restoring it.
+1. If the old app still opens, you can [back up your settings](/en/flclash/backup) in **Tools → Backup and Restore**. Disconnect and quit the app from the menu bar. If macOS shows a security alert, [check the message](#blocked) first. If there is no alert and the old app is missing or will not open, skip the backup. You do not need to restore the old app.
 2. Open the new DMG and drag **FlClash for oixCloud** to **Applications**. If Finder asks, confirm the existing app is the same client and choose **Replace**. You can leave your data in place. There is no need to uninstall the app or install oixCloud Helper separately.
-3. Open the app from **Applications**. If macOS blocks it, check the alert below. Once it opens, check that **About** shows `v0.9.5+2026122815`. Check the account and selected profile before connecting.
+3. Open the app from **Applications**. If macOS blocks it, check the alert below. Once it opens, check that **About** shows `v0.9.5`. Check the account and selected profile before connecting.
 
 If the app opens and reports a [missing or invalid encryption key](#missing-key), follow the recovery steps below. Reinstalling the app will not recover the key.
 
 ## If macOS blocks the app {#blocked}
 
 ::: danger The app will damage your computer, contains malware, is damaged or was automatically moved to the Trash
-Stop installing that file. Do not restore it from the Trash or try to open it anyway, even if the SHA-256 checksum matches. Include the macOS version, chip, installer filename, download channel and exact alert text in a [support ticket](https://oixcloud.com/user/ticket). Crop screenshots to the alert and hide personal details. Leave out download links with query parameters, tokens and subscription URLs.
+Stop the installation. Do not restore the file from the Trash or override the alert, even if the SHA-256 checksum matches. You do not need to download or open the file again to capture a screenshot.
 :::
+
+In your [support ticket](https://oixcloud.com/user/ticket), include your macOS version and chip type. List the two filenames separately. Leave out download links with query parameters, tokens and subscription URLs.
+
+- **Name in the alert.** Include the exact wording, especially the name in quotes. Say when the alert first appeared, for example when opening the DMG, starting the app or enabling TUN. If you have a screenshot, crop it to the alert and hide personal details.
+- **Name of the download.** Include the DMG filename, where you downloaded it and roughly when. Older downloads may have the same filename. If you still have the original DMG, send its SHA-256 checksum or select it in Finder and press **Command + I** to [get info](https://support.apple.com/en-us/guide/mac-help/mchlp1774/mac). Copy only the byte count under **Size**. Skip this check if the file is gone.
+
+If the alert repeatedly names `oixcloud-external-proxy-program`, check the [login items for the standalone Helper](/en/other/surge#helper-alert). FlClash for oixCloud uses the bundled `FlClashHelperService` for TUN. You do not need to install oixCloud Helper separately.
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-macos-alerts-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Identify the macOS alert before proceeding">

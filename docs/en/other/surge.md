@@ -41,6 +41,17 @@ Back up your active Surge profile first. The first-run wizard can switch profile
 
 Once signed in, Helper can load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval).
 
+### Repeated macOS alerts about Helper {#helper-alert}
+
+If the alert names `oixcloud-external-proxy-program`, a previously configured service may be trying to start. The filename alone cannot establish where the file came from. If macOS reports malware, damage or automatic removal to the Trash, keep the block in place. Do not restore the file or run the launcher again.
+
+**If you no longer use the standalone Helper**, first switch Surge or any other client to a profile that works without Helper. Old and new versions may share a login item. Stopping Helper disconnects nodes that use its local ports. Keep your Helper configuration and data, and do not sign out.
+
+- **Automatic startup set up through the launcher or menu bar.** In **System Settings → General → [Login Items & Extensions](https://support.apple.com/en-us/guide/mac-help/mh15189/mac)**, remove only a login item you can identify as oixCloud Helper or turn off its background activity.
+- **Homebrew service.** In Terminal, run `brew services stop oixcloud-external-proxy-program` to stop the service and prevent it from starting at login.
+
+After stopping the service, restart your Mac and check for alerts before opening any proxy app. If you still need Helper, cannot identify the login item or see the alert again, [contact support](/en/help/support) with the exact message and how you installed Helper, if known. Leave the `FlClashHelperService` that comes with FlClash for oixCloud in place.
+
 ## Update Helper {#update-helper}
 
 Right-click the oixCloud menu bar icon and open **Tools** to see the running version. Use **Check for updates** to look for a new app version and **Refresh nodes** to reload the node list.

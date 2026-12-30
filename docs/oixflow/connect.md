@@ -19,9 +19,9 @@ description: "自签安装或续签 oixFlow，保留配置并验证首次 VPN �
 
 #### 升级或续签已有应用 {#renew-signature}
 
-从 1.0（37）起，oixFlow 已移除「通过 Apple 登录」。如果以前只用 Apple 登录，请先确认能用邮箱和密码或 Access Token 登录原账户，再升级
+新版 oixFlow 已移除「通过 Apple 登录」。如果以前只用 Apple 登录，请先确认能用邮箱和密码或 Access Token 登录原账户，再升级
 
-**升级或续签前，请保留旧 App，先[导出加密备份](./sync#configuration-history)**。从 1.0（40）起，建议开启「完整备份」。如果旧版没有这个选项，请另存订阅、个人节点、模块和脚本来源，并记录 DNS 与其他设置
+**升级或续签前，请保留旧 App，先[导出加密备份](./sync#configuration-history)**。如有「完整备份」选项，建议开启。如果旧版没有这个选项，请另存订阅、个人节点、模块和脚本来源，并记录 DNS 与其他设置
 
 沿用原签名团队、主 App 和 VPN 扩展各自的包名（Bundle ID）及原有的 App Group，关闭随机修改包名和「移除扩展」选项。若工具要求先卸载，请暂停并核对签名设置
 
@@ -60,7 +60,7 @@ description: "自签安装或续签 oixFlow，保留配置并验证首次 VPN �
 4. 如系统提示，打开「设置 → 隐私与安全性 → [开发者模式](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)」，重启后确认。打开 oixFlow，首次连接时允许添加 VPN 配置
 5. 首次安装后直接[登录账户](#managed-login)。更新或续签后，重开应用，核对节点、模块、脚本、DNS 和配置历史。若重启后才出现异常，请重启设备、解锁后再检查一次
 
-**覆盖安装后**，若出现首次引导或读不到旧配置，先别重置、卸载或用空配置覆盖备份。核对签名前后的团队、两个包名和应用组。更换这些标识可能导致旧数据无法访问。若提示本地数据打不开，先点「重试」。反馈时注明系统版本、构建号、自签工具，以及问题出现在覆盖安装、重开 App 还是设备重启后
+**覆盖安装后**，若出现首次引导或读不到旧配置，先别重置、卸载或用空配置覆盖备份。核对签名前后的团队、两个包名和应用组。更换这些标识可能导致旧数据无法访问。若提示本地数据打不开，先点「重试」。反馈时注明系统版本、应用版本、自签工具，以及问题出现在覆盖安装、重开 App 还是设备重启后
 
 自签后能否使用 iCloud 同步取决于签名保留的权限。若没有合适的证书或描述文件，可在 Surge、Shadowrocket、Loon、Quantumult X 或 Stash 3.4 及以上版本中[导入订阅](/start/quick-start#import-subscription)。使用 Fusion 时，按[对应 App 的 DNS 说明](/account/fusion-dns#fusion-dns)操作
 

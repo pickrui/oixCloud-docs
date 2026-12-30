@@ -19,9 +19,9 @@ You need iOS or iPadOS 18.0 or later. Check the [Software Center](https://oixclo
 
 #### Update or renew an installed app {#renew-signature}
 
-oixFlow removed Sign in with Apple in version 1.0 (37). If you previously used only Apple, check that you can access the same account with email and password or an Access Token before updating.
+Current versions of oixFlow no longer offer Sign in with Apple. If you previously used only Apple, check that you can access the same account with email and password or an Access Token before updating.
 
-**Keep the installed app and [export an encrypted backup](./sync#configuration-history) before updating or renewing your signature.** In 1.0 (40) or later, leave **Full Backup** on. If your current version lacks this option, save your subscriptions, personal nodes, module and script sources separately. Record DNS and other settings.
+**Keep the installed app and [export an encrypted backup](./sync#configuration-history) before updating or renewing your signature.** If **Full Backup** is available, keep it on. If your current version lacks this option, save your subscriptions, personal nodes, module and script sources separately. Record DNS and other settings.
 
 Use the original signing team, the same Bundle IDs for the app and VPN extension, and the existing App Group. Turn off options that randomize IDs or remove extensions. If asked to uninstall, stop and check the signing settings.
 
@@ -60,7 +60,7 @@ If the field already says `Bundle ID`, keep the initial `com.`. If you only see 
 4. If prompted, enable **Settings → Privacy & Security → [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)**, restart and confirm. Open oixFlow and allow it to add a VPN configuration on first connection.
 5. After a first install, [sign in](#managed-login). After an update or renewal, reopen the app. Check nodes, modules, scripts, DNS and Configuration History. For issues after a restart, restart, unlock and check again.
 
-**After installing over an existing copy**, if onboarding returns or your data appears missing, avoid resetting the app, uninstalling it or replacing backups with empty settings. Check the team, both Bundle IDs and the App Group against the previous installation. Changes can prevent access to earlier data. If local storage fails to open, select **Retry**. When reporting a problem, include the OS version, build number, signing tool and whether it followed an update, app relaunch or device restart.
+**After installing over an existing copy**, if onboarding returns or your data appears missing, avoid resetting the app, uninstalling it or replacing backups with empty settings. Check the team, both Bundle IDs and the App Group against the previous installation. Changes can prevent access to earlier data. If local storage fails to open, select **Retry**. When reporting a problem, include the OS version, app version, signing tool and whether it followed an update, app relaunch or device restart.
 
 iCloud sync depends on the capabilities retained when signing. Without a suitable certificate or profile, you can [import a subscription](/en/start/quick-start#import-subscription) in Surge, Shadowrocket, Loon, Quantumult X or Stash 3.4 or later. For Fusion, check [DNS for your app](/en/account/fusion-dns#fusion-dns).
 
