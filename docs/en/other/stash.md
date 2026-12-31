@@ -17,6 +17,14 @@ For a personal plan on iPhone or iPad, use Stash 3.4 or later for AnyTLS Fusion 
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
+### Downloaded profile shows `yaml: unmarshal errors` {#yaml-error}
+
+The profile hasn’t loaded yet. If the message includes `cannot unmarshal !!seq into string`, a field expecting a string received a list. The line number alone can’t identify a DNS setting or node as the cause.
+
+1. Check the Stash version **on the affected device**. On iPhone or iPad, update to 3.4 or later first. Keep the original profile.
+2. [Download the default full profile](#import) directly in Stash. Avoid browsers and converters because the service adapts the DNS format to the client version. **Node List** and **DNS Override** are separate inputs.
+3. Select and start the new profile. If loading still fails, [report](/en/help/support) the OS, Stash version, import type, line number and redacted error. Leave out the full YAML and URL.
+
 ## Add nodes to your own profile {#dns}
 
 Reference **Node List** as a proxy provider in your profile and assign it to a group. With this setup, some Fusion nodes also need **DNS Override** from the same tab. Import it and enable `oixCloud DNS` for the active Stash profile. Keep both URLs private.

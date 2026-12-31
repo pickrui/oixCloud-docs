@@ -22,6 +22,16 @@
 - [Select nodes, add rules or chain proxies](/en/other/openclash-routing)
 - [Update or manually replace the oix core](/en/other/openclash-core)
 
+## Signed in, but the subscription update failed {#validation}
+
+“Existing configuration was kept” means the update left the previous file intact. Check the active profile on the status page. Keep any working profile and your sign-in. No factory reset is needed.
+
+| Message | Next step |
+| --- | --- |
+| Subscription download timed out | Check the router clock and network, then retry **Plugin Settings → oixCloud → Update Config**. |
+| Subscription validation could not run | Check that `ruby` and `ruby-yaml` are installed, then review the [other firmware dependencies](/en/other/openclash). |
+| Subscription failed core validation | [Back up first](/en/other/openclash#restore). Check for LuCI plugin updates under **Plugin Settings → Version Update**. Separately verify the [oix core version and architecture](/en/other/openclash-core). Retry after updating and confirm that `oixCloud.yaml` loads. |
+
 ## Troubleshooting
 
 | Symptom | Next step |
@@ -29,6 +39,8 @@
 | No oixCloud tab | Confirm that the maintained build includes account integration; a generic upstream package or a core-only update does not guarantee the tab. |
 | Core download/start fails | Read the current log, then check CPU architecture, time, space and dependencies. The dedicated core has its own download source; GitHub reachability alone is inconclusive. |
 | Signed in but no profile | Check the plan or team seat and choose **Update Config**. Restart sign-in if verification was interrupted. For timeouts, check the router clock and network first. Contact the administrator for a suspended seat. Verify `oixCloud.yaml` afterwards. |
-| Router running but device fails | Check device gateway, DNS, access controls and IPv6, then inspect connections. |
+| Router running but device fails | Check the gateway, DNS, access controls and IPv6. For `198.18.x.x` answers, check [Fake-IP and connections](/en/other/openclash-network#fake-ip). |
 
-Before reporting, generate debug logs from **Running Log → Generate Log** and include plugin/core versions, mode and reproduction time, with credentials removed. References: [maintained OpenClash integration](https://github.com/pickrui/OpenClash/tree/dev) and [OpenClash upstream installation guide](https://github.com/vernesong/OpenClash#快速开始).
+Report the firmware, full LuCI plugin and core versions, device model, mode and reproduction time. Include only the relevant errors from **Running Log**. Remove account details, tokens, subscription URLs and node credentials. Keep profiles and backups private.
+
+See the [maintained OpenClash integration](https://github.com/pickrui/OpenClash/tree/dev) and [OpenClash upstream installation guide](https://github.com/vernesong/OpenClash#快速开始).

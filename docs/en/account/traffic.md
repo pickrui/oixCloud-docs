@@ -45,8 +45,10 @@ These numbers illustrate the calculation only. Check the node page for its actua
 </figure>
 
 1. Check the active plan, allowance, validity and low-speed status in the user center.
-2. Open traffic statistics, locate the growth period and compare the multiplier of the node used then.
-3. Inspect client connections for background sync, cloud storage, large downloads or repeated speed tests. Traffic can continue without a browser page open.
-4. Pause the identified task and observe new records; one download-speed reading cannot explain billing over an entire period.
+2. Once usage is recorded, select **View usage trend** in the [User Center](https://oixcloud.com/user). Start with the 10-day view. If the spike was in the last 24 hours, switch to hourly data. Check the multiplier of the node used at that time.
+3. Team owners can switch between **Shared pool** and **Main account only**. Gaps in the pool chart indicate missing consecutive hourly samples. Main account data includes anyone using its subscription and excludes independent seats.
+4. The chart can’t identify a device. Compare records from the same period on each device, such as [local usage in FlClash for oixCloud](/en/flclash/diagnostics#usage). Check cloud sync, downloads and repeated speed tests. Pause the identified task and watch for a change.
+
+If an old device might still be active, [check its sign-in, subscription URL and downloaded profile](/en/start/change-device#old-device). Creating an Access Token leaves existing tokens valid.
 
 Read [plan-switching rules](/en/account/plan-changes#manual-activation) before activating a queued plan merely to see a new allowance. Pay-as-you-go users should also check balance, commission and the product's traffic price.

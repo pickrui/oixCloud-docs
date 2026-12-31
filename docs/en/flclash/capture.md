@@ -28,10 +28,16 @@ On Windows, macOS or Linux, enable **System Proxy** on the dashboard or under **
 | Platform | How to check the system proxy |
 | --- | --- |
 | Windows | In **Settings → Network & internet → Proxy**, check the manual proxy address and port. |
-| macOS | Run `scutil --proxy` in Terminal. Check whether HTTP and HTTPS proxies are enabled and inspect their addresses and ports. |
+| macOS | In [System Settings → Network → active Wi-Fi or Ethernet → Details → Proxies](https://support.apple.com/guide/mac-help/mchlp2591/mac), check Web Proxy (HTTP) and Secure Web Proxy (HTTPS). You can also run `scutil --proxy` in Terminal. |
 | Linux desktop | Open the desktop environment’s network proxy settings. Check the HTTP and HTTPS addresses and ports, then test with an app that uses those settings. |
 
-The address should point to this device and the port should match the mixed port under **Tools → General → Port**. For an app with its own proxy settings, enter that port in the app or enable TUN below.
+The address should point to this device and the port should match the mixed port under **Tools → General → Port**. For an app with its own proxy settings, enter that port in the app or enable [TUN](#tun) if needed.
+
+### No internet after quitting or uninstalling {#offline-after-exit}
+
+1. If the app is running, stop the connection and choose **Exit** from the menu bar or system tray. Closing the window may only hide it. If you already uninstalled it, go straight to the system settings.
+2. Use the table above to check the active network’s manual proxy. Record the existing settings. **Restore or turn off only entries you can trace to the stopped client.** Compare both the address and port with the previous local proxy. On Mac, also check SOCKS Proxy. Keep managed proxies, PAC, exceptions and VPN settings intact. Ask your administrator if unsure.
+3. Reopen the browser and try a site reachable directly. If just one app is still offline, check its own proxy settings. If the OS reports a disabled proxy while connected, follow the [network self-check](/en/flclash/diagnostics#system-proxy).
 
 ## TUN
 

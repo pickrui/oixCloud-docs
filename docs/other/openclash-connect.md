@@ -4,11 +4,11 @@
 
 ## 登录 oixCloud {#_2-登录-oixcloud}
 
-登录成功后，插件会下载 `oixCloud.yaml`，切换到这份配置并启动或重启 OpenClash。路由器正在代理流量时，切换会短暂中断连接
+登录后，插件会尝试下载 `oixCloud.yaml`。下载和校验成功后，插件会切换到这份配置并启动或重启 OpenClash。路由器正在代理流量时，切换会短暂中断连接
 
 1. 通过路由器的局域网地址打开 LuCI，进入「服务 → OpenClash → 插件设置 → oixCloud」
 2. 用邮箱和密码登录，或选「使用 Google 登录」，允许弹窗并在其中选择已有 oixCloud 账户的邮箱。用个人令牌时选「Token 登录」，粘贴网站[新增时显示的完整 Access Token](/account/access-tokens#manual-token)
-3. 保持 LuCI 页面打开，等配置下载并启动。在「运行状态」确认当前配置为 `oixCloud.yaml`。网站账户只有团队席位时，先[切换套餐](#team-plan)。配置下载失败时，回到 oixCloud 标签点「更新配置」查看结果
+3. 保持 LuCI 页面打开，等配置下载并启动。在「运行状态」确认当前配置为 `oixCloud.yaml`。网站账户只有团队席位时，先[切换套餐](#team-plan)。若已登录但配置更新失败，先[按报错检查下载或校验步骤](/other/openclash-update#validation)
 
 登录成功后路由器即可获取托管节点，不需要批准设备；首次登录时账户会收到新设备登录提醒，见 [新设备登录与提醒](/account/client-sign-in#device-approval)。0.48.014 及更早的插件不区分设备，网站「已登录的客户端」里会和其他同样旧版的路由器合在一行，更新插件后重新登录即可单独列出
 

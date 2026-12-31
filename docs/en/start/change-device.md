@@ -24,4 +24,8 @@
 
 ## Retire the old device {#old-device}
 
-**Revoking a shared sign-in disconnects every device using it.** Check [signed-in clients](/en/account/client-sign-in#signed-in-clients) and revoke only a record used exclusively by the old device. If they share a personal Access Token, move the new device and active scripts to separate credentials before revoking it. Keep any subscription URL still used elsewhere.
+**Revoking a shared sign-in invalidates it on every device using it.** Check [signed-in clients](/en/account/client-sign-in#signed-in-clients) and revoke only a record used exclusively by the old device. If they share a personal Access Token, move the new device and active scripts to separate credentials before revoking it. Creating a new token leaves old tokens valid.
+
+**Can the old device still connect?** A downloaded profile may still work. If you have the device, try refreshing nodes without signing in again. A working connection alone can’t confirm that the sign-in is still valid.
+
+If the device holds a personal subscription URL, check which other devices use it before replacing it. To invalidate downloaded profiles too, [reset account connection credentials](/en/account/security#match-the-response-to-the-leak). **Every device sharing those credentials must then refresh its profile.** You can skip the reset for a routine move.

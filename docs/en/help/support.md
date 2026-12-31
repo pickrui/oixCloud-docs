@@ -64,7 +64,7 @@ If you have paid but the plan is not active, separately provide the order ID, pa
 
 | What you see | What to do |
 | --- | --- |
-| The checkout failed before you paid | For a fiat payment, [refresh checkout to select a gateway again](/en/account/top-up#fiat-top-up). Before a crypto transfer, check the [asset, network and amount](/en/account/crypto-payments). |
+| The checkout failed before you paid | For a fiat payment, check the original order and payment status, then follow the [limit or channel instructions](/en/account/top-up#payment-limit). Before a crypto transfer, check the [asset, network and amount](/en/account/crypto-payments). |
 | Your card or other fiat payment was charged, but the top-up is missing | Keep the order and receipt. Reply in the same ticket with the order ID, amount, payment time and time zone so support can check before you pay again. |
 | You sent crypto, but the top-up is missing | Use **Report missing payment** under **Crypto Order Records** on the full Cashier page. Enter the original transaction hash. The first request can be submitted from three minutes after order creation until the 48-hour window closes. [Payment feedback steps](/en/account/crypto-payments#crypto-payment-feedback). |
 | The top-up is recorded, but the plan is missing | Compare [top-up history](https://oixcloud.com/user/code) with [Plan Management](https://oixcloud.com/user/bought). A standalone top-up adds funds and settles any outstanding debt first. Checkout opened from a plan purchase attempts to complete that order. Wait while it is pending. If you receive **Automatic purchase was not completed** and retries have stopped, check your balance before purchasing or contacting support. |

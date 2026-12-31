@@ -4,6 +4,13 @@ Coupon codes apply to plan purchases, eligible changes/upgrades or application a
 
 System codes may restrict dates, plans, billing periods, account eligibility, usage scenes, total uses and per-user uses. A code accepted for a new purchase may not support upgrades or application after purchase. Copy codes you generated from **My Discount Codes** in the [Benefits Center](https://oixcloud.com/user/benefits). Currently these are one-time codes for your own use or a new user with no purchase records. Generating one consumes the displayed benefit credits and cannot be undone; a used code cannot be reused.
 
+## Why is renewal more expensive than the promotion? {#promo-price}
+
+Store promotions don’t automatically apply to existing orders. In [Plan Management](https://oixcloud.com/user/bought), check the original billing period, renewal price and recurring discount. Verify the new code in the store for **the same plan and period**. Compare the amount due now, data per period and next renewal price separately.
+
+- **Keep the original order.** If **Apply Coupon** is available, [check the refund or charge](#bind-coupon) first. A one-time code affects only this period. An eligible recurring code can update the renewal price.
+- **Buy the next period separately.** Check [how queued purchases start](/en/account/renewal#renewal-estimate) before buying. Then check the preferred record in the renewal queue. Auto-renewal is off by default for the new order.
+
 ## Use a code when buying {#coupon-use}
 
 <figure class="guide-figure">
@@ -22,7 +29,7 @@ Final purchase prices follow the displayed rounding rules. Upgrades, application
 
 ## Apply a coupon after purchase {#bind-coupon}
 
-**Applying a coupon settles the current period immediately: one-time codes require a balance refund; recurring codes may also charge balance.** **Apply Coupon** normally requires a paid record that is still Active or Pending and is within 3 days of its original purchase. Upgrading does not restart that window. Special converted records are excluded. If a one-use late-application allowance has been granted separately, follow the available button; successful application consumes that allowance.
+**Applying a coupon settles the current period immediately: one-time codes require a balance refund; recurring codes may also charge balance.** **Apply Coupon** normally requires a paid record that is still Active or Pending and is within 3 days of its original purchase. Time spent pending counts toward those 3 days. Activation and upgrades do not restart the clock. Special converted records are excluded. If a one-use late-application allowance has been granted separately, follow the available button; successful application consumes that allowance.
 
 <figure class="guide-figure">
   <a href="/illustrations/account-coupon-bind-en.svg?v=20261112-1" target="_blank" rel="noopener" aria-label="Check the settlement before applying a coupon">

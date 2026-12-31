@@ -26,6 +26,12 @@
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
+### DNS returns 198.18.x.x but ping fails {#fake-ip}
+
+Check the status page for Fake-IP mode. An address in the default `198.18.x.x` range may be a virtual address assigned by the core. A failed ping alone doesn’t diagnose a DNS problem.
+
+On the same LAN device, open the site by its **original hostname**. In the dashboard’s **Connections**, check the hostname, source device and exit. If the site loads through the expected exit, leave DNS as it is. If no record appears, check [device access controls](#devices) and confirm that both the DNS query and the connection go through this router.
+
 ## Set and verify the router’s DNS {#configure-dns}
 
 <figure class="guide-figure">

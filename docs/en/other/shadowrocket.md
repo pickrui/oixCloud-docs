@@ -15,6 +15,8 @@ For a personal plan on iPhone or iPad, Universal Subscription refreshes nodes wh
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
+**No Fusion nodes in the list?** Check [device support, line access and filters](/en/account/node-filters#missing-nodes) first. The module below only resolves hostnames for nodes you already have.
+
 ## Fusion nodes appear but fail to connect {#dns}
 
 Some Fusion nodes require dedicated DNS. On the same tab, choose **Import** beside **oix DNS Module**. In **Config → Modules**, verify that `oixCloud DNS` is enabled. For manual import, copy the module URL, tap **+** in the module list, paste and download. Keep this URL private and use it only for the module.
@@ -28,6 +30,6 @@ Some Fusion nodes require dedicated DNS. On the same tab, choose **Import** besi
   <figcaption>Illustration · Fictional data</figcaption>
 </figure>
 
-A successful refresh only confirms that nodes were fetched. If CONNECT fails but browsing works, try a different test target and check the method. If tests pass but browsing fails, check whether routing uses the chosen node and review the site error. If both fail, compare another node in the same subscription.
+A successful refresh only confirms that nodes were fetched. If CONNECT fails but browsing works, try a different test target and check the method. If tests pass but browsing fails, check whether routing uses the chosen node and review the site error. If both fail, compare another node in the same subscription. If every node times out, leave the module enabled and test the same node and site on Wi-Fi and cellular where available. Record which network failed and the actual browsing error. There’s no need to import the module again.
 
-[Check Fusion nodes and filters](/en/account/fusion-dns#fusion-dns) · [Shadowrocket community guide](https://github.com/LOWERTOP/Shadowrocket/wiki/)
+[Check Fusion nodes and filters](/en/account/node-filters#missing-nodes) · [Shadowrocket community guide](https://github.com/LOWERTOP/Shadowrocket/wiki/)

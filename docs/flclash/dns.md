@@ -8,6 +8,8 @@ description: "在 FlClash for oixCloud 设置域名服务器、检查 DNS 覆写
 
 保持现有配置，访问一个此前没有打开过的域名。打开[请求](/flclash/diagnostics#other-platforms-and-routing) → DNS，点对应域名，查看「上游」和缓存状态。命中缓存时可能没有上游信息，可换一个域名重试。应用自己使用加密 DNS 时，查询可能不会显示
 
+**红色的 `context canceled` 表示这次查询被取消**。并行查询中已有可用结果时，其余查询可能被取消。不要把红色记录条数当成访问失败次数。按时间和域名到「请求 → 连接」核对网页是否真的打不开。若反复超时且实际访问也失败，Windows / macOS 可[分项检查 DNS](/flclash/diagnostics#dns-checks)
+
 <span id="configure-dns"></span>
 
 ## DNS 先保留默认

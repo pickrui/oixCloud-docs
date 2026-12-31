@@ -11,10 +11,14 @@ Missing a node? Compare the website and the client first. Before changing filter
 
 Ordinary third-party subscriptions can include **Edge, Home ISP and dedicated IPs**, subject to plan and format. Some Fusion nodes also work in Surge Mac and compatible apps on iPhone, iPad and Apple TV. For CIA, managed [IXP](/en/account/ixp) and GIA, sign in to a dedicated client that supports the line.
 
+**Seeing Fusion but no Edge nodes?** Compatible third-party apps prioritize Fusion by default on plans that include it. In [Node Filters](#preview-client), set both Edge and each Fusion tier you want to **Keep Only**. Selecting Edge alone excludes Fusion.
+
+**Same subscription, but Fusion appears only on your iPhone?** On macOS, only [Surge Mac supports Fusion through a direct subscription](/en/other/surge-fusion#native-fusion). Adding a DNS module to Shadowrocket or another Mac app won’t add those nodes. You can also [sign in to FlClash for oixCloud](/en/flclash/connect#managed-login).
+
 ### Preview filters by client type {#preview-client}
 
 1. In [Subscription Management](https://oixcloud.com/user/sub_manage), find the URL in use and open **Edit → Node Filters**.
-2. For Surge Mac and other third-party apps, set **Preview client** to **Third-party clients**. The preview combines results across apps. **Your app may receive only a subset.** Dedicated client subscriptions skip this step.
+2. If you see **Preview client**, choose how you fetch nodes. Select **Third-party clients** for a URL imported directly into Surge, or **Dedicated clients** for Surge Mac using [oixCloud Helper](/en/other/helper-surge#apply-helper). Dedicated client subscriptions skip this step. The third-party preview combines several apps. **Your app may receive only a subset.**
 3. Set each line you want to **Keep Only**. Select **Fusion**, **Fusion (Advanced)** and **Fusion (Premium)** separately as needed. Include **Edge** or **Home ISP** if you want those lines too. Check the **Kept** count and make sure the region and name filters haven’t excluded your nodes.
 4. Select **Confirm**, then [update the subscription in your app](#apply-filter) and look for the nodes you want. **Devices sharing a URL share its filters.** Use separate URLs for different filters.
 

@@ -13,6 +13,8 @@ Choose the closest symptom, then work through its checks. Change one condition a
 | [Team seat or subscription unavailable](#team-access) | Signed-in account, selected plan, seat status and allowed lines |
 | [Data ran out or renewal did not happen](#plan-continuation) | Pending plans, traffic reset or renewal queue |
 | [Connected but websites do not load](#connected-but-websites-do-not-load) | Local network, traffic capture, mode and selected node |
+| [OS reports the proxy is off](/en/flclash/diagnostics#system-proxy) | Local proxy checks and active network settings |
+| [Offline after quitting or uninstalling](/en/flclash/capture#offline-after-exit) | Check for a manual proxy pointing to a stopped local service |
 | [Slow speeds or high latency](#it-works-but-speed-is-low-or-latency-is-high) | High-speed allowance, restrictions and comparable node tests |
 | [Limited with traffic remaining](#limits) | Points, requests, Working nodes and account notices |
 | [Wrong streaming region](#the-node-works-but-the-streaming-region-is-wrong) | Actual exit, unlock settings and platform conditions |

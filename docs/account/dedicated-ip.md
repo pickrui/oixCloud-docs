@@ -125,6 +125,12 @@
 
 附赠服务以同页显示的卡片为准，持有对应商品未到期的 IP 后可查看地址、账号和使用文档；凭据请勿公开分享
 
+### 重新获取独享 IP 配置，还是让旧链接失效？ {#ip-credentials}
+
+- **换设备或找不到节点**　到[节点列表 → 独享 IP](https://oixcloud.com/user/node?node_level=Exclusive)核对地址和租期，确认[筛选预览](/account/node-filters#preview-client)保留了目标节点，再[刷新客户端](/account/node-filters#apply-filter)。无需重置凭据
+- **单个节点的 AnyTLS 链接已泄露**　链接中含有连接凭据，不要贴到服务单。**重置会影响整个账户，无法只重置一条节点链接**。在[订阅管理](https://oixcloud.com/user/sub_manage)的「账户连接凭据」中点「重置账户连接凭据」，确认后刷新所有客户端。该操作保留已分配的独享 IP 和订阅网址
+- **泄露的是订阅网址**　还需[更换泄露的地址](/account/security#泄露后的对应处理)，否则持有旧网址的人仍可获取新配置
+
 ### 常见问题 {#ip-troubleshooting}
 
 | 现象 | 先检查 |

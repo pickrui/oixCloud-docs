@@ -4,6 +4,8 @@
 
 Expiry and running out of traffic before expiry follow different paths. Both give priority to eligible plans in the activation queue. With no eligible queued plan, **automatic renewal is attempted only at expiry; running out of traffic before then can trigger automatic traffic reset, but never an early automatic renewal**.
 
+**Don’t select “End early” to renew a plan.** [Ending a plan early](/en/account/benefit-credits#end-plan) forfeits its remaining time and data and turns off renewal for that record, even with enough funds. Service stops if no eligible pending plan can take over.
+
 **Want to cancel auto renewal?** Check the price and re-entry conditions before removing a plan from the [renewal queue](#auto-renew). To avoid automatic charges when traffic runs out, also disable [automatic traffic reset](#traffic-reset). Resets leave the expiry date unchanged and can charge more than once per period. Manage dedicated IP renewal separately.
 
 The flow below applies to accounts eligible for continuation. Blocked accounts and accounts suspended for debt do not continue automatically; their active plan ends at expiry and purchased queued plans are kept.
@@ -50,6 +52,12 @@ While at low speed, adding an eligible queued plan causes automatic switching fi
 | Automatic traffic reset | Clears used traffic at the reset price when it runs out, without changing the expiry; see [Automatic traffic reset](#traffic-reset) |
 | Prepare the next period | Add a plan from the store at the current purchase price, subject to stock. It enters the queue without increasing current traffic. Auto-renewal starts off on the new record; adding it does not change the existing renewal target |
 
+## Why is there a renewal estimate after I bought another plan? {#renewal-estimate}
+
+Check that the new order is **Pending** in [Plan Management](https://oixcloud.com/user/bought). **The two allowances stay separate.** When your current plan expires or runs out of data, the next eligible purchase starts automatically without a second charge for that plan. Before switching immediately, check [what manual activation costs](/en/account/plan-changes#manual-activation).
+
+The **Future renewal estimate** in the [User Center](https://oixcloud.com/user) applies after you’ve used your queued purchases. Buying another plan leaves your preferred renewal record in place. If [the promotional price differs from the renewal price](/en/account/coupons#promo-price), compare the billing periods and coupons on both orders.
+
 ## Automatic renewal {#auto-renew}
 
 ::: warning Check the price before removing a renewal
@@ -57,14 +65,14 @@ The [Terms of Service](https://oixcloud.com/tos) say that turning renewal off fo
 :::
 
 <figure class="guide-figure">
-  <a href="/illustrations/account-renewal-en.svg?v=20261127-1" target="_blank" rel="noopener" aria-label="Preferred and backup purchases in the renewal queue">
-    <img src="/illustrations/account-renewal-en.svg?v=20261127-1" alt="Preferred and backup purchases in the renewal queue" width="1120" height="1100" loading="lazy">
+  <a href="/illustrations/account-renewal-en.svg?v=20261231-1" target="_blank" rel="noopener" aria-label="Preferred and backup purchases in the renewal queue">
+    <img src="/illustrations/account-renewal-en.svg?v=20261231-1" alt="Preferred and backup purchases in the renewal queue" width="1120" height="1100" loading="lazy">
   </a>
   <figcaption>Two purchases of the same plan with example prices</figcaption>
 </figure>
 
 1. Open [Plan Management](https://oixcloud.com/user/bought) and turn on **Renewal queue** for the purchase you want to renew. New purchases start with it off. Purchases with the same plan type, tier, node permissions and billing period can share a queue. **Team plans must also have the same seat count.** New entries go last.
-2. In **Renewal queue**, check the **Preferred** record and its price. Drag records, use the up or down arrow key, or select **Sort cheapest first** to sort once at current prices. Select **Remove** to stop renewing one record. Empty the queue to stop automatic plan renewals. Turn off dedicated IP renewals and automatic traffic resets separately.
+2. In **Renewal queue**, check the **Preferred** record and its price. With multiple records on the full website, drag them, use the up or down arrow key, or select **Sort by lowest renewal price and save**. Select **Remove** on each record you want to stop renewing. To stop all automatic plan renewals, check that the queue is empty. Turn off dedicated IP renewals and automatic traffic resets separately.
 3. Team owners should check the next pending plan first, then the preferred renewal. If the next plan has fewer seats, [review the affected seats](/en/account/team#seats) in advance.
 4. Keep enough balance, including commission, to cover the price. Joining normally saves immediately. If service has expired, no pending plan can take over and this record becomes the first eligible purchase, the panel asks you to confirm any nonzero charge. It can be collected at the next scheduled check.
 
@@ -96,9 +104,9 @@ The reset price follows the product's current price for resetting that billing p
 
 ## If automatic continuation did not happen
 
-Check the cause of exhaustion to verify the corresponding continuation conditions:
+**Saving the top-up for renewal?** Check whether the estimated shortfall includes a traffic reset before renewal. If you don’t want a reset, turn off [automatic traffic reset](#traffic-reset) on the active record before adding funds, then check the amount needed for renewal.
 
-- **At expiry**, check pending plans first. If none can take over, check the preferred renewal record, eligibility, billing period and funds including commission. Insufficient funds for the preferred record do not trigger a backup charge.
+- **At expiry**, check pending plans first. If none can take over, check the preferred renewal record, eligibility, billing period and funds including commission. Insufficient funds for the preferred record do not trigger a backup charge. If the record has already ended after a failed renewal, adding funds later won’t retry that renewal. Check for a new order before buying again.
 - **When traffic runs out**: Check whether an activatable plan exists in the queue first. If there are no queued plans, check whether automatic traffic reset is enabled on the active purchase record, the period supports reset, the account is allowed to purchase, and balance (including commission) covers the reset price. Automatic renewal runs only at expiry and is never triggered prematurely by running out of traffic.
 
 Manual activation, upgrade and refund options appear based on order eligibility; when an option is not offered, do not attempt to simulate it by creating duplicate orders.

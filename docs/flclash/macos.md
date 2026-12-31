@@ -48,7 +48,10 @@ d90ef7b1c656bf9a773b558f363115013988d4a9e264a30146cdf37393aa15d4
 - **弹窗中的文件名**　提供提示原文，尤其是引号里的名称。说明警告最早出现在哪一步，例如打开 DMG、启动应用或开启虚拟网卡。如有截图，请只保留提示框并遮住个人信息
 - **下载的安装包名**　提供 DMG 文件名、下载渠道和大致时间。新旧安装包可能同名。原 DMG 还在时，可附上 SHA-256，或在访达中选中文件，按 **Command + I** [显示简介](https://support.apple.com/zh-cn/guide/mac-help/mchlp1774/mac)，只抄下「大小」中的字节数。文件已移除就跳过这一步
 
-若弹窗反复提到 `oixcloud-external-proxy-program`，请查看[独立 Helper 的启动项](/other/surge#helper-alert)。FlClash for oixCloud 的虚拟网卡使用随包提供的 `FlClashHelperService`，无需另装 oixCloud Helper
+**没有打开应用也反复弹窗时，请先看引号里的名称**。安装包大小相同不能确认文件内容相同，也不能据此解除拦截
+
+- `FlClashHelperService` 是 FlClash for oixCloud 的虚拟网卡后台服务，可能在主程序退出后仍由系统启动。保留系统拦截，不要反复开启虚拟网卡或重装服务。请在服务单中说明是否在重启 Mac 后、打开应用前就出现提示
+- `oixcloud-external-proxy-program` 属于独立的 oixCloud Helper。仅在确认不再使用它时，按[独立 Helper 的启动项说明](/other/surge#helper-alert)操作。这些步骤不适用于 `FlClashHelperService`
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-macos-alerts-zh.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="先辨认 macOS 的安全提示">
@@ -75,6 +78,14 @@ d90ef7b1c656bf9a773b558f363115013988d4a9e264a30146cdf37393aa15d4
 看不到「仍要打开」时，先核对提示原文。若已超过一小时，可从「应用程序」再尝试打开一次。公司或学校管理的 Mac 请联系管理员。仍然没有此选项时，请[提交服务单](/help/support)，不要关闭系统安全保护
 
 参阅 Apple 的[打开来自未知开发者的 Mac App](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)和[不同安全提醒的含义](https://support.apple.com/zh-cn/102445)
+
+## 登录时要求访问钥匙串 {#keychain}
+
+若同时出现[恶意软件或损坏警告](#blocked)，请停止操作。单独出现钥匙串提示时，先核对请求的应用和钥匙串项目
+
+1. 确认是自己刚从「应用程序」打开或登录的官方 FlClash for oixCloud。托管设备的项目名可能显示为 `com.oixcloud.clash.managed-device`。来源不明时点「拒绝」
+2. 若系统要求「登录」钥匙串密码，通常填写这台 Mac 的本地登录密码。请勿填写 oixCloud 网站密码。确认来源后可点「允许」授权本次访问，再检查节点能否刷新
+3. 如果密码不被接受或反复提示，先按 [Apple 钥匙串说明](https://support.apple.com/zh-cn/guide/keychain-access/kyca1242/mac)核对。不要清空钥匙串或改名配置目录。联系支持时说明出现在哪一步，附「关于」中的完整版本和构建号，不要发送密码
 
 ## 提示「原配置的加密密钥缺失或无效」 {#missing-key}
 

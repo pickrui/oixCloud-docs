@@ -125,6 +125,12 @@ To renew manually: expand the IP list → check the full address → **Renew** �
 
 Included services appear as cards on the same page while you hold an unexpired IP for the product. The cards provide addresses, credentials and documentation; do not share credentials publicly.
 
+### Recover a dedicated IP profile or invalidate an old link? {#ip-credentials}
+
+- **New device or missing node.** Check the address and term under [Node list → Exclusive IP](https://oixcloud.com/user/node?node_level=Exclusive). Confirm that the [filter preview](/en/account/node-filters#preview-client) includes the node, then [refresh the client](/en/account/node-filters#apply-filter). No reset is needed.
+- **Exposed AnyTLS link for one node.** The link contains credentials. Keep it out of support tickets. **A reset affects the whole account. You can’t reset just one node link.** In [Subscription Management](https://oixcloud.com/user/sub_manage), open **Account connection credentials**, select **Reset connection credentials**, confirm and refresh every client. Your assigned IP and subscription URLs stay the same.
+- **Exposed subscription URL.** [Replace the exposed URL as well](/en/account/security#match-the-response-to-the-leak). Otherwise, anyone holding it can still fetch the new profile.
+
 ### Common problems {#ip-troubleshooting}
 
 | Symptom | Check first |

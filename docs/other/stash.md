@@ -17,6 +17,14 @@
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
 
+### 下载后提示 `yaml: unmarshal errors` {#yaml-error}
+
+配置还未加载，先排查导入格式。若提示 `cannot unmarshal !!seq into string`，表示某个只接受单个值的字段收到了列表。单凭行号无法判断是哪个 DNS 设置或节点出了问题
+
+1. 确认**出错设备**上的 Stash 版本，在 iPhone / iPad 上先更新到 3.4 或以上。保留原配置
+2. 在 Stash 内直接[下载默认完整配置](#import)，不要把「节点列表」或「DNS 覆写」当成完整配置，也不要通过浏览器或转换工具中转。服务会根据客户端版本调整 DNS 格式
+3. 确认新配置能选中并启动。若仍失败，在[服务单](/help/support)中提供设备系统、Stash 版本、导入类型和脱敏后的错误行号及原文，无需提供完整 YAML 或网址
+
 ## 只把节点加到现有配置 {#dns}
 
 「节点列表」需由自己的配置作为代理提供者引用，并分配到策略组。只导入列表时，部分 Fusion 节点还需在同一页签导入「DNS 覆写」，在 Stash 中为使用的配置启用 `oixCloud DNS`。不要分享这两条地址

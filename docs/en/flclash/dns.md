@@ -8,6 +8,8 @@ description: "Set resolvers and check DNS overrides and capture in FlClash for o
 
 Keep your current profile and visit a domain you have not opened before. Go to [Requests](/en/flclash/diagnostics#other-platforms-and-routing) → DNS, select the domain and check **Upstream** and cache status. A cached result may omit the upstream. Try another domain. Apps using their own encrypted DNS may show no entry here.
 
+**A red `context canceled` entry means the lookup was canceled.** Parallel lookups may stop once another returns a usable answer. Counting red entries won’t tell you how many site visits failed. Match the time and hostname under **Requests → Connections** and check whether the site loaded. For repeated timeouts with failed requests on Windows or macOS, [compare the DNS checks](/en/flclash/diagnostics#dns-checks).
+
 <span id="configure-dns"></span>
 
 ## Begin with default DNS

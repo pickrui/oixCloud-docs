@@ -18,7 +18,7 @@ description: "Run network checks, inspect requests and view logs in FlClash for 
 3. Review failures and attention items before taking their suggested actions.
 4. Rerun after each fix and retest the original application.
 
-Checks cover the active profile, core, listeners, system proxy, TUN, DNS and a few HTTPS probes. Passing does not prove that every node, app, UDP or IPv6 path works.
+Checks cover the active profile, core, listeners, system proxy, TUN, DNS, UDP connectivity and a few HTTPS probes. Passing does not prove that every node, app, UDP or IPv6 path works.
 
 ## Understand the results
 
@@ -26,19 +26,33 @@ Checks cover the active profile, core, listeners, system proxy, TUN, DNS and a f
 | --- | --- |
 | No traffic capture | Enable System Proxy/TUN or configure the app |
 | Local port failure | Running core and port conflicts |
-| System proxy mismatch | Competing software or organization policy |
+| System proxy mismatch | [Compare local proxy checks with OS settings](#system-proxy) |
 | TUN route mismatch | Authorization, other VPNs and routes |
 | System path works, proxy fails | Node, rules and core DNS |
 
 The system network path may still use TUN; it is not necessarily a physical direct connection. Cancelled checks or profile changes can leave incomplete results.
 
+### The OS reports the system proxy is disabled {#system-proxy}
+
+1. Stay connected and open **Tools → Network self-check**. If **Local proxy entry** fails, check the mixed port and core. If **Through the local proxy** fails, check the node, routing and [DNS](#dns-checks). Passing both means the check could use the local proxy directly. Check the OS settings to see whether your browser uses it.
+2. In **System proxy settings → Troubleshoot and manual setup**, compare the local address and current mixed port with the [active network service](/en/flclash/capture#desktop-system-proxy). Before editing, record the original values and keep the bypass list. On Windows, enter the address without `http://` and the port in separate fields. On Mac, check both Web Proxy and Secure Web Proxy.
+3. Keep working manual settings. **Reapply system proxy on Mac can change proxies and bypass lists across multiple network services and turn off automatic proxy discovery and configuration.** Consult your administrator first on a managed device.
+4. Select **Check again** and retry the site. If the settings never change or revert later, note whether you use Wi-Fi or Ethernet and when the change occurs. Include [redacted logs from that time](#other-platforms-and-routing). If you set a proxy manually, [check connectivity after quitting](/en/flclash/capture#offline-after-exit).
+
 ### System DNS passes but core DNS or oix DNS times out {#dns-checks}
 
-A result such as `0/2` or `0/3` means none of the probes in that group passed. A successful system DNS check covers only the sampled lookups on that path. These results alone cannot identify a node, network or account issue.
+A result such as `0/2` or `0/3` means none of the probes in that group passed. System and core DNS checks sample public domains. The oix DNS check samples up to three managed node hostnames, which may exclude the current node. If you only see `context canceled`, [check whether it affected browsing](/en/flclash/dns#inspect).
 
 1. Check that the connection is running on the dashboard. If your browser uses the system proxy, check that **System Proxy** is on. Open the affected site to see whether only the latency test failed.
 2. For **core DNS** failures, check DNS overrides in the active profile. For **oix DNS** failures, check the system clock and full version in **About**, refresh nodes under **oixCloud** and reconnect. Keep the existing subscription URL.
-3. If the problem persists, include the time and time zone, ISP, node name and exact failed checks. Hide account details, device addresses and subscription URLs in screenshots. Leave out full browsing logs.
+3. If the system path works but the local proxy test fails, keep the same profile, node and site. Try another network such as a phone hotspot. Compare the checks and actual browsing results before changing system DNS.
+4. If the problem persists, include the time and time zone, ISP, node name and exact failed checks. Hide account details, device addresses and subscription URLs in screenshots. Leave out full browsing logs.
+
+### UDP passes but voice calls break up {#voice}
+
+A passing **UDP connectivity** check means at least one STUN probe received a response under the current routing rules. It cannot measure sustained packet loss or jitter during a call.
+
+During a call, filter [Requests → Connections](#other-platforms-and-routing) by app or UDP and check the actual exit. System Proxy alone may miss the app’s UDP traffic. If there’s no matching record, check [TUN capture](/en/flclash/capture#tun). If the record is present, keep the node fixed and compare calls in the same app on another network.
 
 ## Check domains, matched rules and outbounds on any platform {#other-platforms-and-routing}
 

@@ -50,8 +50,13 @@ const questions = {
 }
 
 const destinations = {
+  'account/coupons.md#promo-price': '续费比新购贵 更换折扣码',
+  'account/renewal.md#renewal-estimate': '加购套餐 流量合并 加购会覆盖吗',
+  'start/change-device.md#old-device': '旧设备还能连接 old device still connects',
+  'flclash/capture.md#offline-after-exit': '退出后无法上网 卸载后没网',
+  'flclash/diagnostics.md#voice': '语音卡顿',
   'account/top-up.md#scan-error': '扫码失败 扫码支付不了 支付宝 微信扫码报错 QR code payment failed',
-  'account/node-filters.md#missing-nodes': '节点不全 missingfusionnodes',
+  'account/node-filters.md#missing-nodes': '节点不全 missingfusionnodes Edge 节点不见了',
   'flclash/macos.md#missing-key': '恢复本地配置 密钥丢失 加密密钥无效 recover local configuration lost key',
   'flclash/diagnostics.md#dns-checks': 'DNS resolution failed DNS 故障 DNS 解析失败 oix DNS timeout',
   'oixflow/connect.md#self-sign': 'ios ipados iphone ipad vpn install download 安装 下载 苹果手机安装 手机下载',
@@ -103,6 +108,14 @@ export function tokenizeSearch(text, field) {
       'download client': '下载客户端',
       'verification code not received': '注册验证码',
       'subscription link': '订阅链接在哪里',
+      'preview client': '预览客户端',
+      'reset connection credentials': '重置账户连接凭据 泄露',
+      'plan renewal price': 'plan renewal price 续费队列',
+      'no edge nodes': 'Edge 节点不见了',
+      'usage trend': 'view usage trend',
+      '查看流量趋势': 'view usage trend',
+      '流量合并': '加购套餐 流量合并',
+      '合并流量': '加购套餐 流量合并',
       'cannot connect': '连接与速度排查 troubleshooting',
       '无法连接': '连接与速度排查 troubleshooting',
       'new phone': '换手机',
@@ -127,6 +140,7 @@ export function tokenizeSearch(text, field) {
     else if (/^(?:已?连接(?:成功)?(?:了)?(?:但|却)?(?:没网|没有网络|无法上网|打不开网页|网页打不开)|connected (?:but )?(?:no internet|offline|cannot browse))$/.test(symptom)) text = 'connectedoffline'
     else if (/^(?:连不上|连接失败|无法连接|连接超时|不能连接|cannot connect|can't connect|connection (?:failed|timeout|timed out))$/.test(symptom)) text = queries['无法连接']
     else if (/^(?:(?:how to )?(?:install|download) (?:on )?)?(?:iphone|ipad|ios|ipados)(?: *(?:vpn|安装|下载|install|download))?$/.test(key)) text = key.replace(/^(?:how to )?/, '').replace(' on ', ' ')
+    else if (/^(?:套餐\s*)?自动续费$/.test(key)) text = '套餐 自动续费 automatic renewal'
     else if (Object.hasOwn(queries, key)) text = queries[key]
     else text = key.replace(/(?:如何|怎么(?:样|办)?|怎样|在哪(?:里)?|\bhow (?:do i|to)\b)/g, ' ').trim() || key
   }

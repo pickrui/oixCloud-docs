@@ -26,6 +26,12 @@
   <figcaption>操作示意 · 虚构数据</figcaption>
 </figure>
 
+### 解析到 198.18.x.x，Ping 不通怎么办？ {#fake-ip}
+
+在「运行状态」查看是否使用 Fake-IP。默认范围内的 `198.18.x.x` 可以是内核分配的虚拟地址，Ping 失败无法说明 DNS 是否正常
+
+在同一台局域网设备上用**原域名**打开网站，再在控制面板「连接」查域名、来源设备和出口。能打开且出口符合预期时，无需修改 DNS。没有记录时，先核对[设备接管范围](#devices)，确认 DNS 查询和后续连接都经过这台路由器
+
 ## 设置并验证路由器 DNS {#configure-dns}
 
 <figure class="guide-figure">

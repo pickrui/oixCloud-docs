@@ -4,11 +4,11 @@ After [installing the plugin](/en/other/openclash), open **Services → OpenClas
 
 ## Sign in to oixCloud {#_2-sign-in-to-oixcloud}
 
-Signing in downloads and selects `oixCloud.yaml` and starts or restarts OpenClash. Switching profiles briefly interrupts any traffic already using the router’s proxy.
+After sign-in, the plugin tries to download `oixCloud.yaml`. On success, it selects the profile and starts or restarts OpenClash. Switching profiles briefly interrupts any traffic already using the router’s proxy.
 
 1. Open LuCI at the router’s LAN address and go to **Services → OpenClash → Plugin Settings → oixCloud**.
 2. Sign in with email and password, or choose **Sign in with Google**, allow the pop-up and select the email of an existing oixCloud account. For a personal token, select **Token Login** and paste the [full Access Token shown when you create it](/en/account/access-tokens#manual-token).
-3. Keep LuCI open until the profile downloads and starts. Verify `oixCloud.yaml` on the status page. For a website account with only a team seat, [switch plans](#team-plan) first. If the download fails, return to the oixCloud tab and choose **Update Config** to see the result.
+3. Keep LuCI open until the profile downloads and starts. Verify `oixCloud.yaml` on the status page. For a website account with only a team seat, [switch plans](#team-plan) first. If the update fails after sign-in, [check which download or validation step failed](/en/other/openclash-update#validation).
 
 Once signed in, the router can load managed nodes without device approval. The first sign-in sends a new-device alert to your account; see [New devices and sign-in alerts](/en/account/client-sign-in#device-approval). Plugin 0.48.014 and earlier cannot tell devices apart, so under **Signed-in clients** on the website it shares one row with other routers on the same old version. Update the plugin and sign in again to list it separately.
 

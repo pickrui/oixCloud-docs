@@ -22,6 +22,10 @@ After success, the card shows your UHD username and expiry. Use **Open UHD Panel
   <figcaption>Example account with an active plan and no UHD account linked</figcaption>
 </figure>
 
+## Can I unlink UHD and keep my account? {#unlink}
+
+The Benefits Center has no self-service option to unlink UHD while keeping the account. **Removing a linked UHD account also deletes it on UHD, so you may lose access and data.** If you only need to correct the link, [contact support](/en/help/support) and specify that you want to keep the original account. Leave out passwords and verification codes.
+
 ## Extend an existing account {#extend}
 
 1. Before expiry, expand **Emby** and select **Extend Access**. Check the credit cost and extra days, then select **Confirm Extension**.

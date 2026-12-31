@@ -1235,7 +1235,7 @@
       "套餐管理": "Plan Management",
       "使用中": "Active",
       "续费队列": "Renewal queue",
-      "低价优先排序": "Sort cheapest first",
+      "按续费价从低到高排序并保存": "Sort by lowest renewal price and save",
       "季付 · ¥100.00": "Quarterly · ¥100.00",
       "季付 · ¥80.00": "Quarterly · ¥80.00",
       "首选": "Preferred",
@@ -3096,7 +3096,7 @@
         ],
         [
           "Set the order",
-          "Drag records or sort once at current renewal prices."
+          "Drag to reorder or sort by price and save."
         ],
         [
           "Check the first choice",

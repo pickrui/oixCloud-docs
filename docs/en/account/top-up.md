@@ -23,8 +23,17 @@ Use the fiat methods currently shown in checkout, such as Alipay or WeChat Pay. 
 ::: warning Check the payment first
 **If you were charged or are unsure, do not pay again.** Check the original order and [Top-up History](https://oixcloud.com/user/code), then [verify your plan](/en/account/payment-status). If the credit is missing, keep the order number, time, amount and receipt for a [payment ticket](/en/help/support#payment).
 
-Only retry after confirming that the order failed or closed without a charge. Refresh checkout to let the system select the gateway again. The payment method may keep the same name.
+Confirm there was no charge. If an order was created, wait until it fails or closes before retrying. Refresh checkout to let the system select the gateway again. The payment method may keep the same name.
 :::
+
+### Payment limit or unavailable payment channel {#payment-limit}
+
+Check the transaction in your payment app first. **If you were charged or the result is unclear, don’t pay again through another channel.** Continue only after confirming there was no charge and no order is pending.
+
+- **Per-transaction maximum or minimum.** Choose an amount within the displayed range or another available method. If the provider allows separate balance top-ups, check the credit after each one. Adding funds alone neither reserves stock nor activates a team plan.
+- **Payment channel temporarily unavailable.** Refresh checkout, choose another available method or try later. This message alone doesn’t establish that you exceeded a limit.
+
+If you opened checkout from the plan store, [check the original automatic purchase](/en/account/payment-status#no-credit). Wait if it’s still processing to avoid a duplicate purchase.
 
 ### WeChat Pay or Alipay shows a page error or -1005 after scanning {#scan-error}
 

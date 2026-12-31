@@ -48,7 +48,10 @@ In your [support ticket](https://oixcloud.com/user/ticket), include your macOS v
 - **Name in the alert.** Include the exact wording, especially the name in quotes. Say when the alert first appeared, for example when opening the DMG, starting the app or enabling TUN. If you have a screenshot, crop it to the alert and hide personal details.
 - **Name of the download.** Include the DMG filename, where you downloaded it and roughly when. Older downloads may have the same filename. If you still have the original DMG, send its SHA-256 checksum or select it in Finder and press **Command + I** to [get info](https://support.apple.com/en-us/guide/mac-help/mchlp1774/mac). Copy only the byte count under **Size**. Skip this check if the file is gone.
 
-If the alert repeatedly names `oixcloud-external-proxy-program`, check the [login items for the standalone Helper](/en/other/surge#helper-alert). FlClash for oixCloud uses the bundled `FlClashHelperService` for TUN. You do not need to install oixCloud Helper separately.
+**If the alert repeats while the app is closed, check the name in quotes.** Matching file sizes cannot verify the contents or clear a security warning.
+
+- `FlClashHelperService` is the TUN background service for FlClash for oixCloud. macOS can start it even when the app is closed. Keep the block in place. Avoid repeatedly enabling TUN or reinstalling the service. Tell support if the alert appears after a restart before you open the app.
+- `oixcloud-external-proxy-program` belongs to the standalone oixCloud Helper. Only if you no longer use it, follow the [standalone Helper login item instructions](/en/other/surge#helper-alert). Those steps don’t apply to `FlClashHelperService`.
 
 <figure class="guide-figure">
   <a href="/illustrations/flclash-macos-alerts-en.svg?v=20261223-1" target="_blank" rel="noopener" aria-label="Identify the macOS alert before proceeding">
@@ -75,6 +78,14 @@ These alerts mean Apple could not verify the app. Only allow this specific app i
 If **Open Anyway** is missing, check the exact message. If more than an hour has passed, try opening the app once more from **Applications**. On a Mac managed by work or school, contact the administrator. If the option is still missing, [contact support](/en/help/support) and leave system protections enabled.
 
 See Apple’s [instructions for opening an app from an unknown developer](https://support.apple.com/en-us/guide/mac-help/mh40616/mac) and [explanation of macOS security alerts](https://support.apple.com/en-us/102445).
+
+## Keychain access prompt during sign-in {#keychain}
+
+Stop if you also see a [malware or damage warning](#blocked). For a keychain prompt alone, check the requesting app and the item name.
+
+1. Confirm that you just opened the official FlClash for oixCloud from Applications or started signing in. The managed device item may appear as `com.oixcloud.clash.managed-device`. Choose **Deny** if you’re unsure who requested access.
+2. If macOS asks for the **login** keychain password, this is usually your local Mac login password. Keep your oixCloud website password out of this dialog. Once you’ve verified the source, choose **Allow** for this request and check whether nodes refresh.
+3. If the password is rejected or the prompt keeps returning, check [Apple’s keychain guidance](https://support.apple.com/guide/keychain-access/kyca1242/mac). Leave the keychain and profile directory intact. Tell support when the prompt appears and include the full version and build from **About**. Never send a password.
 
 ## Missing configuration key {#missing-key}
 

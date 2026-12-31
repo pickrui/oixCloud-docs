@@ -11,10 +11,14 @@
 
 普通第三方订阅支持有权限且格式兼容的 **Edge、Home ISP 和独享 IP**。Surge Mac 和 iPhone、iPad、Apple TV 上的兼容第三方 App 还可获取部分 Fusion 节点。CIA、托管 [IXP](/account/ixp) 和 GIA 请用支持对应线路的专用客户端登录
 
+**只有 Fusion，找不到 Edge？** 套餐含 Fusion 时，兼容的第三方 App 默认优先获取 Fusion。要同时显示 Edge，请在[节点筛选](#preview-client)里将 Edge 和要保留的各档 Fusion 都设为「仅保留」。只选 Edge 会把 Fusion 排除
+
+**同一订阅在 iPhone 有 Fusion，Mac 上却没有？** macOS 的普通订阅目前仅支持 [Surge Mac 直接接入 Fusion](/other/surge-fusion#native-fusion)。Mac 版 Shadowrocket 等其他 App 不会因添加 DNS 模块而获得这些节点。可改用 [FlClash for oixCloud](/flclash/connect#managed-login) 登录
+
 ### 在网页按客户端类型预览 {#preview-client}
 
 1. 打开[订阅管理](https://oixcloud.com/user/sub_manage)，找到正在使用的地址，点「编辑 → 节点筛选」
-2. 使用 Surge Mac 等第三方 App 时，在「预览客户端」中选「第三方客户端」。预览汇总各 App 可用的节点，**单个 App 可能只收到其中一部分**。专用客户端订阅无需选择
+2. 若显示「预览客户端」，按获取节点的方式选择。Surge 直接导入网址选「第三方客户端」，Surge Mac 通过 [oixCloud Helper](/other/helper-surge#apply-helper) 获取节点则选「专用客户端」。专用客户端订阅无需选择。第三方预览汇总多个 App 的结果，**单个 App 可能只收到其中一部分**
 3. 将需要的线路分别设为「仅保留」。Fusion、Fusion (Advanced) 和 Fusion (Premium) 要按需逐项选择，想同时使用 Edge 或 Home ISP 也要选中对应线路。核对「预计保留」数量，检查地区和名称条件是否排除了目标节点
 4. 点「确认」，在[实际使用的客户端中更新订阅](#apply-filter)，核对目标节点。**所有使用同一地址的设备共用筛选条件**，需要不同筛选时请使用不同地址
 

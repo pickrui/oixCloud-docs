@@ -166,7 +166,69 @@
     "targets": ["/account/top-up.html#scan-error"]
   },
   {
-    "terms": ["找不到 Fusion 节点", "missing Fusion nodes"],
+    "terms": ["支付限额", "单笔最高", "payment limit"],
+    "targets": ["/account/top-up.html#payment-limit"]
+  },
+  {
+    "terms": ["续费比新购贵", "更换折扣码", "renewal more expensive"],
+    "targets": ["/account/coupons.html#promo-price"]
+  },
+  {
+    "terms": ["加购套餐", "流量合并", "合并流量", "加购会覆盖吗", "后续续费预估", "future renewal estimate"],
+    "targets": ["/account/renewal.html#renewal-estimate"],
+    "top": 1
+  },
+  {
+    "terms": ["查看流量趋势", "usage trend", "View usage trend"],
+    "targets": ["/account/traffic.html"],
+    "top": 1
+  },
+  {
+    "terms": ["旧设备还能连接", "old device still connects"],
+    "targets": ["/start/change-device.html#old-device"]
+  },
+  {
+    "terms": ["独享 IP 重置", "dedicated IP credentials"],
+    "targets": ["/account/dedicated-ip.html#ip-credentials"]
+  },
+  {
+    "terms": ["解除关联 UHD", "unlink UHD"],
+    "targets": ["/account/uhd.html#unlink"]
+  },
+  {
+    "terms": ["Mac 钥匙串", "keychain access"],
+    "targets": ["/flclash/macos.html#keychain"]
+  },
+  {
+    "terms": ["操作系统报告代理未开启", "system proxy disabled"],
+    "targets": ["/flclash/diagnostics.html#system-proxy"]
+  },
+  {
+    "terms": ["退出后无法上网", "卸载后没网", "offline after quitting"],
+    "targets": ["/flclash/capture.html#offline-after-exit"]
+  },
+  {
+    "terms": ["context canceled"],
+    "targets": ["/flclash/dns.html#inspect"]
+  },
+  {
+    "terms": ["语音卡顿", "UDP voice calls"],
+    "targets": ["/flclash/diagnostics.html#voice"]
+  },
+  {
+    "terms": ["Stash yaml", "yaml: unmarshal errors"],
+    "targets": ["/other/stash.html#yaml-error"]
+  },
+  {
+    "terms": ["订阅未通过内核配置校验", "OpenClash core validation", "OpenClash ruby-yaml"],
+    "targets": ["/other/openclash-update.html#validation"]
+  },
+  {
+    "terms": ["198.18.x.x", "Fake-IP ping"],
+    "targets": ["/other/openclash-network.html#fake-ip"]
+  },
+  {
+    "terms": ["找不到 Fusion 节点", "missing Fusion nodes", "Edge 节点不见了", "no Edge nodes"],
     "targets": ["/account/node-filters.html#missing-nodes"]
   },
   {
@@ -1074,6 +1136,7 @@
   {
     "terms": [
       "套餐 自动续费",
+      "套餐自动续费",
       "plan renewal price",
       "自动重置流量",
       "automatic traffic reset"
